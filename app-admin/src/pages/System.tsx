@@ -15,6 +15,7 @@ const WORKERS: { service: WorkerService; label: MessageKey }[] = [
   { service: 'glossing', label: 'system.glossing' },
   { service: 'importer', label: 'system.importer' },
   { service: 'notifier', label: 'system.notifier' },
+  { service: 'writer', label: 'system.writer' },
 ]
 
 type Health = 'same' | 'different' | 'unknown' | 'offline' | 'never' | 'unreported'

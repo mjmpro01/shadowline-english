@@ -214,6 +214,50 @@ export interface Article extends ArticleInput {
   url: string
 }
 
+/** A topic: questions learners asked that ask the same thing, gathered for
+ *  the blog to answer (`server/internal/questions`). */
+export type TopicState = 'new' | 'pinned' | 'skipped' | 'used'
+export type QuestionSource = 'reddit' | 'stackexchange' | 'searchconsole' | 'manual'
+
+export interface QuestionSample {
+  source: QuestionSource
+  text: string
+  url: string
+  score: number
+  comments: number
+  impressions: number
+}
+
+export interface QuestionTopic {
+  id: string
+  key: string
+  lang: ArticleLang
+  title: string
+  state: TopicState
+  score: number
+  questions: number
+  articlePair: string | null
+  sources: QuestionSource[]
+  samples: QuestionSample[]
+  covered: boolean
+}
+
+export interface QuestionRun {
+  source: string
+  ranAt: string
+  ok: boolean
+  fetched: number
+  added: number
+  error: string
+}
+
+export interface QuestionSourceStatus {
+  source: QuestionSource
+  configured: boolean
+  setting: string
+  lastRun: QuestionRun | null
+}
+
 export interface Dialogue extends DialogueInput {
   id: string
   slug: string
@@ -481,6 +525,27 @@ export const repository = {
 
   previewArticle(bodyMd: string) {
     return api.send<{ html: string }>('POST', '/api/admin/articles/preview', { bodyMd })
+  },
+
+  questionTopics(lang: ArticleLang | '', state: TopicState | '', page = 1) {
+    const q = new URLSearchParams({ lang, state, page: String(page) })
+    return api.get<{ topics: QuestionTopic[]; more: boolean }>(`/api/admin/questions/topics?${q}`)
+  },
+
+  setTopicState(id: string, state: TopicState, articlePair?: string) {
+    return api.send<QuestionTopic>('PATCH', `/api/admin/questions/topics/${id}`, { state, articlePair: articlePair ?? null })
+  },
+
+  addQuestions(lang: ArticleLang | '', text: string) {
+    return api.send<{ added: number }>('POST', '/api/admin/questions/manual', { lang, text })
+  },
+
+  questionSources() {
+    return api.get<QuestionSourceStatus[]>('/api/admin/questions/sources')
+  },
+
+  gatherQuestions() {
+    return api.send<QuestionRun[]>('POST', '/api/admin/questions/gather', {})
   },
 
   dialogues() {

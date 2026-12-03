@@ -6,3 +6,6 @@
 
 # Audio kept on local disk when S3_ENDPOINT is empty.
 blobs/
+
+# Key files mounted at /run/secrets (the Search Console service account).
+secrets/

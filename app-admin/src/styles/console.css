@@ -1231,3 +1231,28 @@ video.clip-preview-media {
     grid-template-columns: 1fr;
   }
 }
+
+/* The questions page: where questions come from, and a topic's questions. */
+.question-sources,
+.question-samples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.question-sources li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+}
+.question-samples li {
+  line-height: 1.5;
+}
+textarea.question-paste {
+  border-radius: 12px;
+  height: auto;
+  padding: 10px 12px;
+  resize: vertical;
+}
