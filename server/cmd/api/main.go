@@ -24,6 +24,7 @@ import (
 	"github.com/shadowline/server/internal/telemetry"
 	"github.com/shadowline/server/internal/tutor"
 	"github.com/shadowline/server/internal/version"
+	"github.com/shadowline/server/internal/writer"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
@@ -126,6 +127,8 @@ func run(log *slog.Logger) error {
 		Users:    kcUsers,
 		Log:      log,
 	}
+	srv.Writer = writer.FromConfig(st, cfg)
+	srv.Writer.Log = log
 	if cfg.TutorConfigured() {
 		srv.Tutor = &tutor.Client{BaseURL: cfg.TutorAPIURL, APIKey: cfg.TutorAPIKey, Model: cfg.TutorModel}
 		// Thirty messages in ten minutes is a learner talking through a line in

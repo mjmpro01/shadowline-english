@@ -54,7 +54,18 @@ createServer((req, res) => {
             phrases: [{ phrase: "I'm keen to learn more about…", note: 'Thể hiện mong muốn một cách tích cực.' }],
           })
         : null
-    const answer = roleplay
+    // The blog's writer agent: an article that passes every rule, in each
+    // language, and a review that passes it.
+    const writing = system.startsWith('You write articles for the Shadowline English blog')
+      ? writerArticle('vi', /^Topic: (.*)$/m.exec(question)?.[1] ?? 'Bài viết')
+      : system.startsWith('You adapt articles from the Shadowline English blog')
+        ? writerArticle('en', 'Since vs for: when to use which')
+        : system.startsWith('You review an article for the Shadowline English blog')
+          ? JSON.stringify({ pass: true, issues: [] })
+          : null
+    const answer = writing
+      ? writing
+      : roleplay
       ? roleplay
       : system.startsWith('You write short, natural everyday English dialogues') && situation
       ? JSON.stringify({
@@ -74,7 +85,7 @@ createServer((req, res) => {
 
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' })
     // A few pieces, a little apart, so the stream is a stream.
-    const pieces = answer.match(/.{1,12}/gs) ?? [answer]
+    const pieces = answer.match(writing ? /.{1,400}/gs : /.{1,12}/gs) ?? [answer]
     let i = 0
     const next = () => {
       if (i === pieces.length) {
@@ -87,3 +98,30 @@ createServer((req, res) => {
     next()
   })
 }).listen(port)
+
+/** An article as the writer agent asks for it, long and shaped enough to
+ *  pass its rules. */
+function writerArticle(lang, title) {
+  const para =
+    lang === 'vi'
+      ? 'Đây là phần giải thích rõ ràng, có ví dụ, giúp người học Việt Nam hiểu khi nào dùng từ này cho đúng trong lúc nói hằng ngày.'
+      : 'This part explains clearly, with examples, how learners can choose the right word when they speak English every day.'
+  const body = [1, 2, 3, 4]
+    .map((n) => `## ${lang === 'vi' ? 'Phần' : 'Part'} ${n}\n\n${Array(7).fill(para).join(' ')}\n\n\`I have lived here since 2020.\` /sɪns/\n`)
+    .join('\n')
+  return JSON.stringify({
+    title,
+    slug: '',
+    description:
+      lang === 'vi'
+        ? 'Hướng dẫn dễ hiểu kèm ví dụ, lỗi hay gặp và bài tập nhỏ để bạn dùng đúng ngay hôm nay khi nói tiếng Anh.'
+        : 'A clear guide with examples, common mistakes and a short exercise, so you use it right when you speak English today.',
+    keyword: lang === 'vi' ? 'since và for' : 'since vs for',
+    topic: lang === 'vi' ? 'Ngữ pháp' : 'Grammar',
+    body_md: body,
+    faq: [
+      { q: lang === 'vi' ? 'Có dùng since với quá khứ đơn không?' : 'Can since go with the past simple?', a: lang === 'vi' ? 'Thường là không.' : 'Usually not.' },
+      { q: lang === 'vi' ? 'For có đứng đầu câu được không?' : 'Can for start a sentence?', a: lang === 'vi' ? 'Có, nhưng ít gặp.' : 'Yes, but rarely.' },
+    ],
+  })
+}

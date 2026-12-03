@@ -55,7 +55,9 @@ func (s *Store) TruncateAll(ctx context.Context) error {
 	_, err := s.pool.Exec(ctx, `
 		truncate users, playlists, clips, clip_sources, transcripts, takes, vocab_words,
 		         scoring_jobs, cut_jobs, transcribe_jobs, dub_jobs, sessions, banners, dialogues,
-		         articles, question_topics, questions, question_runs
-		restart identity cascade`)
+		         articles, question_topics, questions, question_runs, writer_runs
+		restart identity cascade;
+		update writer_settings set enabled = false, per_week = 2, publish_days = '{2,5}', publish_hour = 8,
+		       auto_publish = true`)
 	return err
 }

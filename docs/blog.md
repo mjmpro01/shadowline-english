@@ -135,6 +135,50 @@ không chắc thì để trống, các nguồn khác vẫn chạy.
   bài mới với từ khóa điền sẵn; khi bài được lưu, đề tài chuyển sang "Đã viết".
 - Đề tài đã có bài đăng gần giống thì hiện nhãn "Đã có bài".
 
+## Agent viết bài (mục Agent viết bài trong Console)
+
+Agent chạy trong dịch vụ `writer` và dùng kết nối AI của gia sư (`TUTOR_API_KEY`,
+`TUTOR_MODEL`). Có thể đặt `WRITER_MODEL` để agent dùng một model khác.
+
+**Mặc định tắt.** Khi bật, agent viết theo lịch: số bài mỗi tuần (1–3), ngày nào,
+mấy giờ (giờ Việt Nam). Mặc định là 2 bài mỗi tuần, thứ Ba và thứ Sáu, lúc 8:00.
+
+**Mỗi lượt viết:**
+1. **Chọn đề tài.**
+   - Lấy đề tài **đã ghim** trước, sau đó đến đề tài **mới** có điểm cao nhất ở
+     mục Câu hỏi.
+   - Bỏ qua đề tài đã có bài đăng gần giống, và đề tài viết hỏng trong 30 ngày qua.
+   - Không còn đề tài nào thì agent lấy trong danh sách chủ đề luôn có người hỏi
+     (`server/internal/writer/topics.go`). Mỗi chủ đề chỉ viết một lần.
+2. **Viết bài tiếng Việt.**
+   - Bài trả lời đúng điều người học thắc mắc, không trích nguyên văn câu hỏi.
+   - Có câu ví dụ tiếng Anh kèm IPA, phần lỗi hay gặp, bài tập kèm đáp án, và
+     phần câu hỏi thường gặp.
+3. **Kiểm tra theo quy tắc.**
+   - Độ dài 500–3000 chữ, ít nhất 3 đề mục, ít nhất 3 câu ví dụ, có mô tả và câu
+     hỏi thường gặp.
+   - Không hứa hẹn kiểu "giỏi trong N ngày", không nhắc tới sản phẩm khác, không mã
+     giảm giá hay liên kết tiếp thị, không HTML, không để lộ là AI viết.
+   - Liên kết chỉ được trỏ tới bài đã đăng hoặc từ điển (Cambridge, Oxford…).
+4. **Đọc lại lần hai.** Model đóng vai giáo viên soát lỗi: ví dụ và IPA có đúng
+   không, có bịa số liệu không, ngôn ngữ có nhất quán không.
+   - Có lỗi thì agent **viết lại một lần**.
+5. **Viết bản tiếng Anh** cho người đọc tiếng Anh. Bản này cũng qua đủ bước 3 và 4.
+6. **Đăng.**
+   - Hai bản chỉ được đăng cùng lúc khi **cả hai qua mọi bước kiểm tra** và
+     "Tự đăng" đang bật.
+   - Nếu không, cả hai được **giữ làm nháp** kèm danh sách lỗi cần sửa, để bạn
+     xem trong Bài viết.
+   - Đề tài chuyển sang "Đã viết".
+
+**Giới hạn:**
+- Mỗi khung giờ chỉ viết một lần; khung nào hỏng thì thử lại tối đa 3 lần.
+- Không đăng quá số bài mỗi tuần.
+- Token mỗi ngày bị chặn ở `WRITER_DAILY_TOKENS` (mặc định 150.000, khoảng 5–10 bài).
+
+**Viết ngay một bài:** chạy một lượt ngay lập tức để thử. Lượt này vẫn qua đủ các
+bước kiểm tra, vẫn tính vào giới hạn token, và không đăng quá số bài của tuần.
+
 ## Nguyên tắc nội dung
 
 Áp dụng cho cả bài viết tay lẫn bài do agent viết sau này:

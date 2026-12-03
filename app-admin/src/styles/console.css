@@ -1256,3 +1256,14 @@ textarea.question-paste {
   padding: 10px 12px;
   resize: vertical;
 }
+
+/* The writer agent's page. */
+.writer-days {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.writer-issues {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}

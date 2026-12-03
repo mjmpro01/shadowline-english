@@ -22,6 +22,7 @@ import (
 	"github.com/shadowline/server/internal/store"
 	"github.com/shadowline/server/internal/telemetry"
 	"github.com/shadowline/server/internal/tutor"
+	"github.com/shadowline/server/internal/writer"
 )
 
 type Server struct {
@@ -48,6 +49,9 @@ type Server struct {
 	// QuestionSources are where the blog's questions are gathered from; nil
 	// is the configured ones. Tests put stand-ins here.
 	QuestionSources []questions.Source
+	// Writer is the blog's writer agent, for the console to set up and run.
+	// Nil, or nil Model, means no model: the console says so.
+	Writer *writer.Writer
 	// TutorLimit caps questions per learner; every one is paid for.
 	TutorLimit tutor.Limit
 	// limits are the API's own allowances: password guesses, mails, new words.
@@ -310,6 +314,9 @@ func (s *Server) Routes() http.Handler {
 				r.Post("/admin/questions/manual", s.handleManualQuestions)
 				r.Get("/admin/questions/sources", s.handleQuestionSources)
 				r.Post("/admin/questions/gather", s.handleGatherQuestions)
+				r.Get("/admin/writer", s.handleWriterStatus)
+				r.Put("/admin/writer/settings", s.handleWriterSettings)
+				r.Post("/admin/writer/run", s.handleWriterRun)
 			})
 		})
 	})
