@@ -84,6 +84,7 @@ func (s *Server) Routes() http.Handler {
 		quick(r)
 		r.Get("/healthz", s.handleHealth)
 		r.Handle("/metrics", telemetry.MetricsHandler())
+		s.blogRoutes(r)
 
 		if s.Cfg.AuthFake {
 			// Test-only, and absent entirely from a normal deployment.
@@ -293,6 +294,13 @@ func (s *Server) Routes() http.Handler {
 				r.Put("/admin/sections/{id}/series", s.handleSetSectionSeries)
 				r.Delete("/admin/episodes/{id}", s.handleDeleteEpisode)
 				r.Delete("/admin/clips/{id}", s.handleDeleteClip)
+				r.Get("/admin/articles", s.handleAllArticles)
+				r.Post("/admin/articles", s.handleCreateArticle)
+				r.Post("/admin/articles/preview", s.handlePreviewArticle)
+				r.Put("/admin/articles/{id}", s.handleUpdateArticle)
+				r.Post("/admin/articles/{id}/publish", s.handlePublishArticle)
+				r.Post("/admin/articles/{id}/unpublish", s.handleUnpublishArticle)
+				r.Delete("/admin/articles/{id}", s.handleDeleteArticle)
 			})
 		})
 	})
