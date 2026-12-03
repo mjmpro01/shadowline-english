@@ -58,6 +58,9 @@ type Config struct {
 
 	// Where the browser app is served from, for CORS and post-login redirects.
 	AppOrigin string
+	// The public site the blog is read on (the landing domain), for the
+	// canonical links, sitemap and feeds its pages carry.
+	SiteOrigin string
 
 	// The tutor: any OpenAI-compatible chat endpoint — 9router, in the setup
 	// this was written for. Empty key means the feature is off, and the app
@@ -109,6 +112,7 @@ func Load() (Config, error) {
 		TakesBucket:          env("S3_TAKES_BUCKET", "takes"),
 		DiskRoot:             env("DISK_ROOT", ""),
 		AppOrigin:            env("APP_ORIGIN", "http://localhost:5173"),
+		SiteOrigin:           strings.TrimRight(env("SITE_ORIGIN", "https://shadowline-english.com"), "/"),
 		TutorAPIURL:          strings.TrimRight(env("TUTOR_API_URL", "http://localhost:20128/v1"), "/"),
 		TutorAPIKey:          env("TUTOR_API_KEY", ""),
 		TutorModel:           env("TUTOR_MODEL", ""),

@@ -1185,3 +1185,49 @@ video.clip-preview-media {
     grid-row: 2;
   }
 }
+
+/* The article editor: the Markdown and how the blog will show it, side by
+   side when there is room. */
+.article-editor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.article-form textarea.input {
+  border-radius: 12px;
+  height: auto;
+  padding: 10px 12px;
+}
+.article-editor textarea {
+  resize: vertical;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.article-preview {
+  max-height: 640px;
+  overflow: auto;
+  line-height: 1.6;
+}
+.article-preview h2 {
+  font-size: 20px;
+  margin: 18px 0 6px;
+}
+.article-preview code {
+  background: var(--color-surface-2, rgba(0, 0, 0, 0.06));
+  border-radius: 4px;
+  padding: 0 4px;
+}
+.article-preview table {
+  border-collapse: collapse;
+}
+.article-preview th,
+.article-preview td {
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.15));
+  padding: 4px 8px;
+}
+@media (max-width: 900px) {
+  .article-editor {
+    grid-template-columns: 1fr;
+  }
+}

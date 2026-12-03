@@ -543,6 +543,7 @@ Giới hạn mặc định:
 | `00028_hammer_soil` | `game_plots.level` cho phép tới 4 (đất làm bằng búa của Bram) |
 | `00029_townsfolk` | `game_friendship` (thị trấn Echo, 7.6) |
 | `00044_pvp` | `fighters.rating`, `pvp_wins`, `pvp_losses`; `duels.kind`, `opponent` (bản chụp đối thủ), `opponent_user`, `rating_delta`; `arena_week_points`, `arena_awards`, `arena_settled` |
+| `00048_articles` | Blog: `articles` (một bài, mỗi ngôn ngữ một hàng, `pair_id` nối bản Việt với bản Anh); trang công khai `/blog/` do API dựng HTML — xem `docs/blog.md` |
 | `00046_characters` | `fighters.character`, `fighter_characters`; hoàn xu đồ đã mua (`coin_events.kind = 'refund'`); bỏ `fighter_gear`, `fighter_equipped`, `body/skin/hair`; `duels.skill`, `tier`, `shield`, `focus` |
 | `00045_scoring_version` | `takes.scoring_version`: quy tắc chấm nào đã cho điểm lần ghi này; worker chấm lại lần ghi cũ từ dữ liệu đã lưu khi hàng đợi trống |
 | `00043_duels` | `duels`, `duel_clears`; `fighters.energy`, `energy_at`, `floor` |

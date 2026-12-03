@@ -219,6 +219,7 @@ func newHarness(t *testing.T) *harness {
 		AdminEmails:      map[string]bool{"admin@example.com": true},
 		OAuthRedirectURL: "http://127.0.0.1/auth/google/callback",
 		AppOrigin:        "http://localhost:5173",
+		SiteOrigin:       "https://site.example",
 		DiskRoot:         "unused",
 	}
 

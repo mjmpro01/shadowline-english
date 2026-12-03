@@ -1,0 +1,50 @@
+{{template "head" .}}
+<body>
+{{template "header" .}}
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">{{.W.Home}}</a> › <a href="{{.BlogPath}}">{{.W.Blog}}</a></nav>
+<article>
+<h1>{{.Article.Title}}</h1>
+<p class="meta">{{.W.Author}}{{with .Article.PublishedAt}} · {{$.W.Published}} <time datetime="{{iso .}}">{{date . $.Lang}}</time>{{end}}{{if .Other}} · <a class="other" hreflang="{{.Other.Lang}}" lang="{{.Other.Lang}}" href="{{.Other.Href}}">{{.W.ReadOther}}</a>{{end}}</p>
+<div class="body">{{.Body}}</div>
+{{if .Article.FAQ}}<section class="faq">
+<h2>{{.W.FAQ}}</h2>
+{{range .Article.FAQ}}<details><summary>{{.Q}}</summary><p>{{.A}}</p></details>
+{{end}}</section>{{end}}
+<aside class="cta">
+<h2>{{.W.CTATitle}}</h2>
+<p>{{.W.CTABody}}</p>
+<a class="btn" href="{{.Site.App}}">{{.W.CTAButton}}</a>
+</aside>
+</article>
+</main>
+{{template "footer" .}}
+<script>
+// English in backticks gets a button that says it, with the browser's own
+// voice. Nothing happens where speech is missing.
+(function () {
+  if (!('speechSynthesis' in window)) return;
+  var label = {{.W.Listen}};
+  document.querySelectorAll('article .body code').forEach(function (el) {
+    if (el.closest('pre')) return;
+    var text = el.textContent.trim();
+    var letters = (text.match(/[a-z]/gi) || []).length;
+    if (text.length > 120 || letters < 2 || /[ăâđêôơư]/i.test(text)) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'say';
+    b.textContent = '🔊';
+    b.setAttribute('aria-label', label + ': ' + text);
+    b.addEventListener('click', function () {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.9;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    });
+    el.after(b);
+  });
+})();
+</script>
+</body>
+</html>

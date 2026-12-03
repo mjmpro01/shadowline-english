@@ -181,6 +181,39 @@ export interface DialogueInput {
   position: number
 }
 
+/** A blog article, one language of it, as `server/internal/store/articles.go`
+ *  keeps it; `url` is where the public site shows it. */
+export type ArticleLang = 'vi' | 'en'
+export type ArticleStatus = 'draft' | 'published' | 'unpublished'
+
+export interface ArticleFAQ {
+  q: string
+  a: string
+}
+
+export interface ArticleInput {
+  pairId?: string | null
+  lang: ArticleLang
+  slug: string
+  title: string
+  description: string
+  bodyMd: string
+  faq: ArticleFAQ[]
+  keyword: string
+  topic: string
+}
+
+export interface Article extends ArticleInput {
+  id: string
+  pairId: string
+  status: ArticleStatus
+  source: 'manual' | 'agent'
+  publishedAt: string | null
+  createdAt: string
+  updatedAt: string
+  url: string
+}
+
 export interface Dialogue extends DialogueInput {
   id: string
   slug: string
@@ -420,6 +453,34 @@ export const repository = {
 
   removeBannerImage(id: string) {
     return api.del(`/api/admin/banners/${id}/image`)
+  },
+
+  articles() {
+    return api.get<Article[]>('/api/admin/articles')
+  },
+
+  createArticle(input: ArticleInput) {
+    return api.send<Article>('POST', '/api/admin/articles', input)
+  },
+
+  updateArticle(id: string, input: ArticleInput) {
+    return api.send<Article>('PUT', `/api/admin/articles/${id}`, input)
+  },
+
+  publishArticle(id: string) {
+    return api.send<Article>('POST', `/api/admin/articles/${id}/publish`, {})
+  },
+
+  unpublishArticle(id: string) {
+    return api.send<Article>('POST', `/api/admin/articles/${id}/unpublish`, {})
+  },
+
+  deleteArticle(id: string) {
+    return api.del(`/api/admin/articles/${id}`)
+  },
+
+  previewArticle(bodyMd: string) {
+    return api.send<{ html: string }>('POST', '/api/admin/articles/preview', { bodyMd })
   },
 
   dialogues() {

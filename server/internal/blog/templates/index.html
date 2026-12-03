@@ -1,0 +1,17 @@
+{{template "head" .}}
+<body>
+{{template "header" .}}
+<main class="wrap">
+<h1>{{.W.BlogTitle}}</h1>
+<p class="meta">{{.W.BlogIntro}}</p>
+<p class="other"><a hreflang="{{.W.OtherLang}}" lang="{{.W.OtherLang}}" href="{{if eq .Lang "vi"}}/blog/en/{{else}}/blog/{{end}}">{{.W.ReadOther}}</a></p>
+{{if .List}}<ul class="posts">
+{{range .List}}<li><a class="t" href="{{.Href}}">{{.Title}}</a>
+<div class="meta">{{with .PublishedAt}}<time datetime="{{iso .}}">{{date . $.Lang}}</time>{{end}}{{if .Topic}} · {{.Topic}}{{end}}</div>
+<p>{{.Description}}</p></li>
+{{end}}</ul>{{else}}<p>{{.W.Empty}}</p>{{end}}
+<nav class="pager" aria-label="Pages">{{if .NewerURL}}<a href="{{.NewerURL}}">{{.W.Newer}}</a>{{else}}<span></span>{{end}}{{if .OlderURL}}<a href="{{.OlderURL}}">{{.W.Older}}</a>{{end}}</nav>
+</main>
+{{template "footer" .}}
+</body>
+</html>
