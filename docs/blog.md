@@ -82,6 +82,59 @@ bài trả về **404**. Bản nháp không bao giờ hiện ra ngoài.
 4. **Google Search Console:** gửi `https://shadowline-english.com/blog/sitemap.xml`
    rồi theo dõi số lần hiển thị và lượt nhấp.
 
+## Nguồn câu hỏi (mục Câu hỏi trong Console)
+
+Agent viết bài, và cả bạn, chọn đề tài từ những câu người học **thật sự hỏi**:
+
+- Dịch vụ `writer` thu thập mỗi ngày một lần.
+- Câu hỏi được lọc bỏ loại "xin tài liệu", "tìm bạn học", quảng cáo, nội dung thô tục.
+- Các câu hỏi cùng ý được **gom thành một đề tài**. Ví dụ "since vs for",
+  "difference between since and for" và "phân biệt since và for" là một đề tài.
+- Đề tài được **xếp hạng** theo lượt vote, bình luận và lượt tìm kiếm. Điểm giảm
+  một nửa sau mỗi 30 ngày, và đề tài được hỏi nhiều lần thì được cộng thêm.
+
+Hệ thống chỉ lưu **nội dung câu hỏi và các con số**, không lưu tên người hỏi.
+Nội dung câu hỏi cũng **không bao giờ được đăng**: bài viết là câu trả lời tự viết.
+
+| Nguồn | Cách lấy | Cần đặt trong `server/.env` |
+| --- | --- | --- |
+| **Stack Exchange** (English Language Learners) | API công khai | Không cần gì. `STACKEXCHANGE_KEY` chỉ để tăng hạn mức. |
+| **Reddit** (r/EnglishLearning, r/grammar, r/ENGLISH) | API chính thức, đăng nhập bằng app, chỉ đọc tiêu đề và số liệu | `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_USERNAME` (tùy chọn: `REDDIT_SUBREDDITS`) |
+| **Google Search Console** | API chính thức: những từ khóa người ta gõ rồi thấy trang của bạn | `GSC_CREDENTIALS_FILE=/run/secrets/gsc.json`, `GSC_SITE` |
+| **Facebook** | Không có API đọc group, và tự cào vi phạm điều khoản | Dán tay trong Console (mỗi dòng một câu) |
+
+**Tạo app Reddit:**
+1. Vào https://www.reddit.com/prefs/apps, chọn "create another app…", loại **script**.
+2. Ô redirect uri điền tùy ý, ví dụ `http://localhost`.
+3. Client id là chuỗi ngay dưới tên app; secret là dòng "secret".
+
+Lưu ý điều khoản API của Reddit: lượng gọi ở đây rất nhỏ (vài lần mỗi ngày). Tuy
+vậy, dùng cho mục đích thương mại có thể cần thỏa thuận riêng với Reddit. Thấy
+không chắc thì để trống, các nguồn khác vẫn chạy.
+
+**Nối Google Search Console:**
+1. Trên Google Cloud, tạo **service account** và một khóa JSON cho nó.
+2. Bật **Search Console API** cho project đó.
+3. Trong Search Console, vào Cài đặt → Người dùng và quyền, thêm email của service
+   account với quyền **Bị hạn chế** (chỉ đọc).
+4. Trên máy chủ, lưu khóa vào `server/secrets/gsc.json`. Thư mục này được gắn vào
+   `/run/secrets`, chỉ đọc, và đã nằm trong `.gitignore`.
+5. Đặt hai biến:
+   - `GSC_CREDENTIALS_FILE=/run/secrets/gsc.json`;
+   - `GSC_SITE=sc-domain:shadowline-english.com`. Nếu property là dạng tiền tố
+     URL thì dùng `https://shadowline-english.com/`.
+6. Chạy `docker compose up -d api writer`.
+
+Đừng gửi các khóa này vào chat hay commit vào repo.
+
+**Trong Console:**
+- Mỗi nguồn hiện trạng thái: chưa cấu hình, lần chạy gần nhất, hoặc lỗi.
+- **Thu thập ngay** chạy một lượt ngay lập tức.
+- Ô **Dán câu hỏi** để thêm câu hỏi bằng tay.
+- Mỗi đề tài có các nút **Ghim** (lên đầu), **Bỏ**, và **Viết bài**. "Viết bài" mở
+  bài mới với từ khóa điền sẵn; khi bài được lưu, đề tài chuyển sang "Đã viết".
+- Đề tài đã có bài đăng gần giống thì hiện nhãn "Đã có bài".
+
 ## Nguyên tắc nội dung
 
 Áp dụng cho cả bài viết tay lẫn bài do agent viết sau này:

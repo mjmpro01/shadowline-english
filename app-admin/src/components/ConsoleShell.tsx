@@ -37,6 +37,7 @@ const SECTIONS: Section[] = [
   { to: '/banners', label: 'nav.banners', icon: 'flame' },
   { to: '/dialogues', label: 'nav.dialogues', icon: 'messages-square' },
   { to: '/articles', label: 'nav.articles', icon: 'newspaper' },
+  { to: '/questions', label: 'nav.questions', icon: 'message-circle-question' },
   { to: '/tutor', label: 'nav.tutor', icon: 'message-square' },
 ]
 

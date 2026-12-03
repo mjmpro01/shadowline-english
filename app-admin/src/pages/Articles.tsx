@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { ConfirmDelete } from '../components/ConfirmDelete'
 import { Icon } from '../components/Icon'
 import { Loading } from '../components/LoadState'
@@ -26,7 +27,16 @@ const STATUS_TAG = { draft: 'tag tag-outline', published: 'tag tag-good', unpubl
 
 /** What the editor is open on: an article, a new one, or the other language
  *  of an article that has one language so far. */
-type Editing = { article: Article } | { input: ArticleInput; pairOf?: Article }
+type Editing = { article: Article } | { input: ArticleInput; pairOf?: Article; topic?: string }
+
+/** A new article asked for by address: "Write an article" on a question topic
+ *  opens /articles?new=1&lang=vi&keyword=…&topic=<id>. */
+function asked(params: URLSearchParams): Editing | null {
+  if (params.get('new') !== '1') return null
+  const lang: ArticleLang = params.get('lang') === 'en' ? 'en' : 'vi'
+  const keyword = (params.get('keyword') ?? '').slice(0, 120)
+  return { input: { ...EMPTY, lang, keyword }, topic: params.get('topic') ?? undefined }
+}
 
 /**
  * The blog's articles: written here in Markdown, in Vietnamese and in English,
@@ -36,7 +46,8 @@ export function Articles() {
   const t = useT()
   const [articles, setArticles] = useState<Article[] | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [editing, setEditing] = useState<Editing | null>(null)
+  const [params, setParams] = useSearchParams()
+  const [editing, setEditing] = useState<Editing | null>(() => asked(params))
   const [deleting, setDeleting] = useState<Article | null>(null)
 
   const load = useCallback(async () => {
@@ -83,8 +94,15 @@ export function Articles() {
     return (
       <ArticleEditor
         editing={editing}
-        onClose={() => setEditing(null)}
+        onClose={() => {
+          setEditing(null)
+          if (params.get('new')) setParams({}, { replace: true })
+        }}
         onSaved={(saved) => {
+          // A topic written about is done with.
+          const topic = 'topic' in editing ? editing.topic : undefined
+          if (topic) void repository.setTopicState(topic, 'used', saved.pairId).catch(() => undefined)
+          if (params.get('new')) setParams({}, { replace: true })
           replace(saved)
           setEditing(null)
         }}

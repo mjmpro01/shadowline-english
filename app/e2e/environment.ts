@@ -78,6 +78,8 @@ export function serverEnv(): NodeJS.ProcessEnv {
     S3_ENDPOINT: '',
     ADDR: `:${API_PORT}`,
     APP_ORIGIN: APP_URL,
+    // No question source reaches the internet from a test.
+    STACKEXCHANGE_SITES: 'off',
     OAUTH_REDIRECT_URL: `${API_URL}/auth/google/callback`,
     ADMIN_EMAILS: ADMIN_EMAIL,
     LOG_LEVEL: 'WARNING',

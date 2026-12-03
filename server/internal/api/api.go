@@ -16,6 +16,7 @@ import (
 	"github.com/shadowline/server/internal/config"
 	"github.com/shadowline/server/internal/keycloak"
 	"github.com/shadowline/server/internal/notify"
+	"github.com/shadowline/server/internal/questions"
 	"github.com/shadowline/server/internal/remote"
 	"github.com/shadowline/server/internal/storage"
 	"github.com/shadowline/server/internal/store"
@@ -44,6 +45,9 @@ type Server struct {
 	// Tutor answers the learner's chat. Nil when TUTOR_API_KEY is unset, and
 	// the app then leaves the chat out.
 	Tutor *tutor.Client
+	// QuestionSources are where the blog's questions are gathered from; nil
+	// is the configured ones. Tests put stand-ins here.
+	QuestionSources []questions.Source
 	// TutorLimit caps questions per learner; every one is paid for.
 	TutorLimit tutor.Limit
 	// limits are the API's own allowances: password guesses, mails, new words.
@@ -301,6 +305,11 @@ func (s *Server) Routes() http.Handler {
 				r.Post("/admin/articles/{id}/publish", s.handlePublishArticle)
 				r.Post("/admin/articles/{id}/unpublish", s.handleUnpublishArticle)
 				r.Delete("/admin/articles/{id}", s.handleDeleteArticle)
+				r.Get("/admin/questions/topics", s.handleQuestionTopics)
+				r.Patch("/admin/questions/topics/{id}", s.handleSetTopicState)
+				r.Post("/admin/questions/manual", s.handleManualQuestions)
+				r.Get("/admin/questions/sources", s.handleQuestionSources)
+				r.Post("/admin/questions/gather", s.handleGatherQuestions)
 			})
 		})
 	})

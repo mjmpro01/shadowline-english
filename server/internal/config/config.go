@@ -62,6 +62,17 @@ type Config struct {
 	// canonical links, sitemap and feeds its pages carry.
 	SiteOrigin string
 
+	// Where the blog's questions are gathered from (docs/blog.md). A source
+	// left unset is off; Stack Exchange needs nothing.
+	RedditClientID     string
+	RedditClientSecret string
+	RedditUsername     string
+	RedditSubreddits   []string
+	StackExchangeKey   string
+	StackExchangeSites []string
+	SearchConsoleKey   string
+	SearchConsoleSite  string
+
 	// The tutor: any OpenAI-compatible chat endpoint — 9router, in the setup
 	// this was written for. Empty key means the feature is off, and the app
 	// hides the chat rather than offering one that cannot answer.
@@ -113,6 +124,14 @@ func Load() (Config, error) {
 		DiskRoot:             env("DISK_ROOT", ""),
 		AppOrigin:            env("APP_ORIGIN", "http://localhost:5173"),
 		SiteOrigin:           strings.TrimRight(env("SITE_ORIGIN", "https://shadowline-english.com"), "/"),
+		RedditClientID:       env("REDDIT_CLIENT_ID", ""),
+		RedditClientSecret:   env("REDDIT_CLIENT_SECRET", ""),
+		RedditUsername:       env("REDDIT_USERNAME", ""),
+		RedditSubreddits:     names(env("REDDIT_SUBREDDITS", "EnglishLearning,grammar,ENGLISH")),
+		StackExchangeKey:     env("STACKEXCHANGE_KEY", ""),
+		StackExchangeSites:   names(env("STACKEXCHANGE_SITES", "ell")),
+		SearchConsoleKey:     env("GSC_CREDENTIALS_FILE", ""),
+		SearchConsoleSite:    env("GSC_SITE", ""),
 		TutorAPIURL:          strings.TrimRight(env("TUTOR_API_URL", "http://localhost:20128/v1"), "/"),
 		TutorAPIKey:          env("TUTOR_API_KEY", ""),
 		TutorModel:           env("TUTOR_MODEL", ""),
@@ -232,6 +251,18 @@ func emailSet(raw string) map[string]bool {
 	for _, part := range strings.Split(raw, ",") {
 		if e := strings.ToLower(strings.TrimSpace(part)); e != "" {
 			out[e] = true
+		}
+	}
+	return out
+}
+
+// names is a comma-separated list, trimmed, with the empty ones left out;
+// "off" is none at all.
+func names(raw string) []string {
+	var out []string
+	for _, part := range strings.Split(raw, ",") {
+		if part = strings.TrimSpace(part); part != "" && part != "off" {
+			out = append(out, part)
 		}
 	}
 	return out

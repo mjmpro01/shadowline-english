@@ -9,6 +9,7 @@ import { Shelves } from './pages/Shelves'
 import { Banners } from './pages/Banners'
 import { Dialogues } from './pages/Dialogues'
 import { Articles } from './pages/Articles'
+import { Questions } from './pages/Questions'
 import { Import } from './pages/Import'
 import { Tutor } from './pages/Tutor'
 import { Growth } from './pages/Growth'
@@ -48,6 +49,7 @@ export const router = createBrowserRouter(
             { path: 'banners', element: <Banners /> },
             { path: 'dialogues', element: <Dialogues /> },
             { path: 'articles', element: <Articles /> },
+            { path: 'questions', element: <Questions /> },
             { path: 'system', element: <System /> },
             { path: '*', element: <Navigate to="/cut" replace /> },
           ],

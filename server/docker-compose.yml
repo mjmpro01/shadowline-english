@@ -109,6 +109,9 @@ services:
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
     ports:
       - "8080:8080"
+    # The Search Console key, for "Gather now" in the console (docs/blog.md).
+    volumes:
+      - ./secrets:/run/secrets:ro
     # So TUTOR_API_URL can point at a 9router running on the host itself, as
     # http://host.docker.internal:20128/v1. Docker Desktop has the name already;
     # Linux needs it spelled out.
@@ -183,6 +186,25 @@ services:
     environment:
       OTEL_SERVICE_NAME: shadowline-notifier
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Gathers the questions learners ask, once a day, for the blog to answer
+  # (docs/blog.md). Stack Exchange needs nothing; Reddit and Search Console
+  # are read once their keys are in .env.
+  writer:
+    build:
+      context: .
+      args:
+        SHADOWLINE_VERSION: ${SHADOWLINE_VERSION:-}
+    env_file: .env
+    entrypoint: ["/usr/local/bin/writer"]
+    environment:
+      OTEL_SERVICE_NAME: shadowline-writer
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+    volumes:
+      - ./secrets:/run/secrets:ro
     depends_on:
       postgres:
         condition: service_healthy
