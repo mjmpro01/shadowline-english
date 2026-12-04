@@ -1,6 +1,7 @@
 // Command writer looks after the blog's content: it gathers the questions
-// learners ask about English, once a day, for the blog to answer (see
-// internal/questions and docs/blog.md). Writing articles from them comes next.
+// learners ask about English, once a day (internal/questions), and on the days
+// and hour set in the console writes an article on the most asked one and
+// publishes it (internal/writer). See docs/blog.md.
 //
 // It runs beside the API, from the same image and the same environment. A
 // source with nothing configured is left out; Stack Exchange needs nothing, so
@@ -23,13 +24,14 @@ import (
 	"github.com/shadowline/server/internal/store"
 	"github.com/shadowline/server/internal/telemetry"
 	"github.com/shadowline/server/internal/version"
+	"github.com/shadowline/server/internal/writer"
 )
 
 // Service is the name the writer beats under.
 const Service = "writer"
 
 // look is how often it checks whether a gather is due.
-const look = 10 * time.Minute
+const look = 5 * time.Minute
 
 func main() {
 	log := telemetry.NewLogger()
@@ -64,6 +66,12 @@ func run(log *slog.Logger) error {
 		}
 	}
 
+	w := writer.FromConfig(st, cfg)
+	w.Log = log
+	if w.Model == nil {
+		log.Info("the writer has no model: set TUTOR_API_KEY (and TUTOR_MODEL, or WRITER_MODEL) to write articles")
+	}
+
 	var busy atomic.Bool
 	beat := func() {
 		if err := st.Beat(ctx, Service, busy.Load(), version.Current(), version.Started); err != nil && ctx.Err() == nil {
@@ -87,6 +95,11 @@ func run(log *slog.Logger) error {
 		if err := gatherIfDue(ctx, st, sources, &busy, log); err != nil && ctx.Err() == nil {
 			log.Warn("gathering questions failed", "error", err)
 		}
+		busy.Store(true)
+		if _, err := w.Due(ctx); err != nil && ctx.Err() == nil {
+			log.Warn("writing an article failed", "error", err)
+		}
+		busy.Store(false)
 		select {
 		case <-ctx.Done():
 			return nil

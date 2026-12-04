@@ -11,6 +11,9 @@ import (
 
 // fold lowercases a text and takes the Vietnamese marks off its letters, so
 // "Phân biệt" and "phan biet" are the same words; punctuation becomes space.
+// Fold is fold, for other packages.
+func Fold(s string) string { return fold(s) }
+
 func fold(s string) string {
 	var b strings.Builder
 	for _, r := range norm.NFD.String(strings.ToLower(s)) {

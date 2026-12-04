@@ -258,6 +258,43 @@ export interface QuestionSourceStatus {
   lastRun: QuestionRun | null
 }
 
+/** The writer agent, as `server/internal/writer` runs it. */
+export interface WriterSettings {
+  enabled: boolean
+  perWeek: number
+  /** ISO weekdays, Monday 1 to Sunday 7, on Vietnam's clock. */
+  publishDays: number[]
+  publishHour: number
+  autoPublish: boolean
+}
+
+export type WriterRunStatus = 'running' | 'published' | 'draft' | 'failed' | 'skipped'
+
+export interface WriterRun {
+  id: number
+  slot: string | null
+  trigger: 'schedule' | 'manual'
+  status: WriterRunStatus
+  topicTitle: string
+  articlePair: string | null
+  issues: string[]
+  error: string
+  promptTokens: number
+  completionTokens: number
+  startedAt: string
+  finishedAt: string | null
+}
+
+export interface WriterStatus {
+  configured: boolean
+  settings: WriterSettings
+  runs: WriterRun[]
+  nextSlot: string | null
+  tokensToday: number
+  dailyTokens: number
+  publishedThisWeek: number
+}
+
 export interface Dialogue extends DialogueInput {
   id: string
   slug: string
@@ -546,6 +583,18 @@ export const repository = {
 
   gatherQuestions() {
     return api.send<QuestionRun[]>('POST', '/api/admin/questions/gather', {})
+  },
+
+  writer() {
+    return api.get<WriterStatus>('/api/admin/writer')
+  },
+
+  saveWriterSettings(settings: WriterSettings) {
+    return api.send<WriterSettings>('PUT', '/api/admin/writer/settings', settings)
+  },
+
+  runWriter() {
+    return api.send<{ started: boolean }>('POST', '/api/admin/writer/run', {})
   },
 
   dialogues() {

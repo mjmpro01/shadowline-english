@@ -32,6 +32,12 @@ const PATHS: Record<string, React.ReactNode> = {
       <path d="M12 17h.01" />
     </>
   ),
+  'pen-line': (
+    <>
+      <path d="M12 20h9" />
+      <path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </>
+  ),
   newspaper: (
     <>
       <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />

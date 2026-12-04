@@ -73,6 +73,11 @@ type Config struct {
 	SearchConsoleKey   string
 	SearchConsoleSite  string
 
+	// The writer agent's own model, when it should not be the tutor's, and
+	// how many tokens it may spend a day (0: no cap).
+	WriterModel       string
+	WriterDailyTokens int
+
 	// The tutor: any OpenAI-compatible chat endpoint — 9router, in the setup
 	// this was written for. Empty key means the feature is off, and the app
 	// hides the chat rather than offering one that cannot answer.
@@ -132,6 +137,8 @@ func Load() (Config, error) {
 		StackExchangeSites:   names(env("STACKEXCHANGE_SITES", "ell")),
 		SearchConsoleKey:     env("GSC_CREDENTIALS_FILE", ""),
 		SearchConsoleSite:    env("GSC_SITE", ""),
+		WriterModel:          env("WRITER_MODEL", ""),
+		WriterDailyTokens:    atoi(env("WRITER_DAILY_TOKENS", "150000")),
 		TutorAPIURL:          strings.TrimRight(env("TUTOR_API_URL", "http://localhost:20128/v1"), "/"),
 		TutorAPIKey:          env("TUTOR_API_KEY", ""),
 		TutorModel:           env("TUTOR_MODEL", ""),
@@ -254,6 +261,12 @@ func emailSet(raw string) map[string]bool {
 		}
 	}
 	return out
+}
+
+// atoi is a number setting; one that is not a number is 0.
+func atoi(s string) int {
+	n, _ := strconv.Atoi(strings.TrimSpace(s))
+	return n
 }
 
 // names is a comma-separated list, trimmed, with the empty ones left out;
