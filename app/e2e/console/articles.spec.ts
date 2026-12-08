@@ -15,6 +15,9 @@ test.beforeEach(async ({ page }) => {
 test('an article written in the console is a page on the site once published', async ({ page }) => {
   await page.goto('/admin/articles')
   await expect(page.getByText('No articles yet.')).toBeVisible()
+  // The site serves the blog (here, the API is the site).
+  await expect(page.getByTestId('blog-site')).toContainText('Public blog is live')
+  await expect(page.getByTestId('blog-site').getByRole('link')).toHaveAttribute('href', `${API_URL}/blog/`)
 
   await page.getByRole('button', { name: 'New article' }).click()
   const form = page.getByRole('form', { name: 'New article' })
@@ -60,7 +63,7 @@ test('an article written in the console is a page on the site once published', a
   await en.getByRole('button', { name: 'Save and publish' }).click()
   await expect(page.getByTestId('article-since-vs-for-when-to-use-which').getByText('Published', { exact: true })).toBeVisible()
   const vi = await (await page.request.get(`${API_URL}/blog/phan-biet-since-va-for`)).text()
-  expect(vi).toContain('hreflang="en" href="https://shadowline-english.com/blog/en/since-vs-for-when-to-use-which"')
+  expect(vi).toContain(`hreflang="en" href="${API_URL}/blog/en/since-vs-for-when-to-use-which"`)
 
   // Taken down, the address says it is gone.
   await page.getByTestId('article-phan-biet-since-va-for').getByRole('button', { name: 'Take down' }).click()

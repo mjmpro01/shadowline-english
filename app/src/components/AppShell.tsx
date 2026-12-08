@@ -48,6 +48,14 @@ const GUIDE: Tab = {
   icon: 'circle-help',
 }
 
+/** Beside the guide, for the same reason: on a phone it is reached from
+ *  Profile. */
+const BLOG: Tab = {
+  to: '/blog',
+  label: 'nav.blog',
+  icon: 'newspaper',
+}
+
 const PROFILE: Tab = {
   to: '/profile',
   label: 'nav.profile',
@@ -64,7 +72,7 @@ const PROFILE: Tab = {
  * There is no plank for the admin console. It is a separate build at /admin/
  * that its few users open by address; the learner's menu is for learning.
  */
-const TILTS = ['-1.2deg', '1deg', '-0.8deg', '1.3deg', '-1deg', '0.7deg', '-0.6deg', '1.1deg', '-0.9deg']
+const TILTS = ['-1.2deg', '1deg', '-0.8deg', '1.3deg', '-1deg', '0.7deg', '-0.6deg', '1.1deg', '-0.9deg', '0.8deg']
 
 export function AppShell() {
   const t = useT()
@@ -79,7 +87,7 @@ export function AppShell() {
     navigate('/login', { replace: true })
   }
 
-  const items = [...TABS, GUIDE, PROFILE]
+  const items = [...TABS, GUIDE, BLOG, PROFILE]
 
   return (
     <TourProvider>

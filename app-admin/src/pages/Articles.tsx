@@ -5,7 +5,7 @@ import { Icon } from '../components/Icon'
 import { Loading } from '../components/LoadState'
 import { useT } from '../i18n'
 import { ApiError } from '../lib/api'
-import { repository, type Article, type ArticleInput, type ArticleLang } from '../repository'
+import { repository, type Article, type ArticleInput, type ArticleLang, type BlogSite } from '../repository'
 
 const EMPTY: ArticleInput = {
   lang: 'vi',
@@ -36,6 +36,59 @@ function asked(params: URLSearchParams): Editing | null {
   const lang: ArticleLang = params.get('lang') === 'en' ? 'en' : 'vi'
   const keyword = (params.get('keyword') ?? '').slice(0, 120)
   return { input: { ...EMPTY, lang, keyword }, topic: params.get('topic') ?? undefined }
+}
+
+/**
+ * Whether the public blog can be read: the site's web server has to pass /blog
+ * on to the API, and until it does every article published here is invisible.
+ */
+function SiteCheck() {
+  const t = useT()
+  const [site, setSite] = useState<BlogSite | null>(null)
+  const [checking, setChecking] = useState(false)
+
+  const check = useCallback(async () => {
+    setChecking(true)
+    try {
+      setSite(await repository.blogSite())
+    } catch {
+      setSite(null)
+    } finally {
+      setChecking(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    // Every setState inside check() but the first runs after an await.
+    // eslint-disable-next-line react/set-state-in-effect
+    void check()
+  }, [check])
+
+  if (site === null) return null
+  if (site.reachable) {
+    return (
+      <div className="card-meta" data-testid="blog-site" data-reachable="">
+        <span className="tag tag-good">{t('articles.site.ok')}</span>{' '}
+        <a href={site.url} target="_blank" rel="noreferrer">
+          {site.url}
+        </a>
+      </div>
+    )
+  }
+  return (
+    <div className="card elev-sm stack gap-2 site-check" role="status" data-testid="blog-site">
+      <div className="row gap-2 wrap" style={{ alignItems: 'center' }}>
+        <span className="tag tag-warn">{t('articles.site.offTag')}</span>
+        <strong>{t('articles.site.off', site.url)}</strong>
+      </div>
+      <div className="card-meta">
+        {site.status ? t('articles.site.status', site.status) : t('articles.site.noAnswer')} {t('articles.site.fix')}
+      </div>
+      <button type="button" className="btn btn-secondary" style={{ alignSelf: 'flex-start' }} disabled={checking} onClick={() => void check()}>
+        {t('articles.site.again')}
+      </button>
+    </div>
+  )
 }
 
 /**
@@ -124,6 +177,8 @@ export function Articles() {
           {t('articles.new')}
         </button>
       </div>
+
+      <SiteCheck />
 
       {error !== null && (
         <div className="card-meta" role="alert">

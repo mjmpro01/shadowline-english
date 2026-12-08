@@ -13,6 +13,9 @@
     'nav.features': 'Tính năng',
     'nav.why': 'Vì sao shadowing',
     'nav.faq': 'Hỏi đáp',
+    'nav.blog': 'Blog',
+    'footer.blogVi': 'Blog tiếng Việt',
+    'footer.blogEn': 'Blog tiếng Anh',
     'nav.signIn': 'Đăng nhập',
     'nav.start': 'Bắt đầu miễn phí',
     'hero.eyebrow': 'Luyện phát âm theo cách diễn viên tập luyện',
@@ -143,6 +146,10 @@
     document.documentElement.lang = lang
     document.title = META[lang].title
     document.querySelector('meta[name="description"]').setAttribute('content', META[lang].description)
+    // The header's one blog link opens the blog in the page's language.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-blog-link]'), function (link) {
+      link.setAttribute('href', lang === 'vi' ? '/blog/' : '/blog/en/')
+    })
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (button) {
       button.setAttribute('aria-pressed', String(button.getAttribute('data-lang') === lang))
     })

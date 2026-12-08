@@ -72,15 +72,73 @@ bài trả về **404**. Bản nháp không bao giờ hiện ra ngoài.
 
 ## Việc làm một lần trên máy chủ
 
-1. **nginx:** thêm khối `location /blog` vào server của tên miền chính, xem
-   `ops/nginx/vhost.example.conf`. Sau đó chạy
-   `sudo nginx -t && sudo systemctl reload nginx`.
-2. **`server/.env`:** `SITE_ORIGIN=https://shadowline-english.com`. Đây là giá trị
+Bài viết do API dựng, nhưng người đọc và Google mở nó qua tên miền chính. Tới khi
+nginx của tên miền chính chuyển `/blog` sang API, `https://shadowline-english.com/blog/`
+trả về 404 và bài đăng trong Console không ai thấy. Trang **Bài viết** trong
+Console tự kiểm tra việc này: nó báo "Blog công khai đang chạy" khi đã được, và
+"Chưa mở được" kèm mã lỗi khi chưa.
+
+### 1. Thêm `location /blog` vào nginx
+
+1. Mở file cấu hình của tên miền chính, thường là
+   `/etc/nginx/sites-available/shadowline-english.com` (hoặc
+   `/etc/nginx/conf.d/…`). Tìm khối `server` có `server_name shadowline-english.com`
+   và `listen 443 ssl`, là khối phục vụ thư mục `landing/`.
+2. Dán khối này vào trong khối `server` đó, **trước** dấu `}` đóng, cạnh các
+   `location` đã có (bản đầy đủ ở `ops/nginx/vhost.example.conf`):
+
+   ```nginx
+   location /blog {
+       proxy_pass         http://127.0.0.1:8090;
+       proxy_http_version 1.1;
+       proxy_set_header   Host              $host;
+       proxy_set_header   X-Real-IP         $remote_addr;
+       proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+       proxy_set_header   X-Forwarded-Proto $scheme;
+       proxy_intercept_errors off;
+   }
+   ```
+
+   `8090` là cổng API mà khối của `app.shadowline-english.com` đang
+   `proxy_pass` tới; dùng đúng cổng đó nếu máy chủ của bạn khác.
+3. Kiểm tra cú pháp rồi tải lại:
+
+   ```sh
+   sudo nginx -t && sudo systemctl reload nginx
+   ```
+
+### 2. Kiểm tra
+
+```sh
+curl -sI https://shadowline-english.com/blog/ | head -1
+curl -s https://shadowline-english.com/blog/sitemap.xml | head -3
+```
+
+- `HTTP/2 200` và sitemap bắt đầu bằng `<?xml … <urlset`: xong.
+- `404`: nginx chưa có khối trên, hoặc dán nhầm vào khối `server` khác (ví dụ
+  khối cổng 80 chỉ chuyển hướng sang https). Xem lại bước 1.
+- `502 Bad Gateway`: nginx đã chuyển nhưng API không trả lời ở cổng đó. Kiểm
+  tra `docker compose ps` và cổng trong `proxy_pass`.
+
+Sau đó mở Console → Bài viết: dòng trên cùng phải là "Blog công khai đang chạy".
+
+### 3. Còn lại
+
+1. **`server/.env`:** `SITE_ORIGIN=https://shadowline-english.com`. Đây là giá trị
    mặc định, chỉ cần đặt khi tên miền khác.
-3. **`robots.txt`:** file trong `landing/` đã có dòng
+2. **`robots.txt`:** file trong `landing/` đã có dòng
    `Sitemap: https://shadowline-english.com/blog/sitemap.xml`.
-4. **Google Search Console:** gửi `https://shadowline-english.com/blog/sitemap.xml`
+3. **Google Search Console:** gửi `https://shadowline-english.com/blog/sitemap.xml`
    rồi theo dõi số lần hiển thị và lượt nhấp.
+
+## Người đọc tìm thấy blog ở đâu
+
+- **Trang chủ:** link "Blog" trên thanh menu (mở blog theo ngôn ngữ đang xem), và
+  hai link "Blog tiếng Việt" / "Blog tiếng Anh" ở chân trang.
+- **Trong app:** mục **Blog** ở menu bên trái (trên điện thoại: Hồ sơ → Đọc blog).
+  App đọc bài qua `GET /api/blog` và `GET /api/blog/{lang}/{slug}`, cùng nội dung
+  và cùng cách dựng Markdown với trang công khai, nên không phụ thuộc vào nginx.
+  Mỗi ví dụ tiếng Anh viết trong dấu `` ` `` có nút 🔊 để nghe.
 
 ## Nguồn câu hỏi (mục Câu hỏi trong Console)
 

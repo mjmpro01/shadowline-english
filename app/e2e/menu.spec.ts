@@ -19,8 +19,8 @@ test('a plank per place, and the one you are on is lit', async ({ page }) => {
 
   const planks = page.locator('.menu-plank')
   // Dashboard, Shadowing, Dictation, Dialogues, Arena, Vocabulary, Progress,
-  // Guide, Profile.
-  await expect(planks).toHaveCount(9)
+  // Guide, Blog, Profile.
+  await expect(planks).toHaveCount(10)
   await expect(planks.filter({ hasText: 'Shadowing' })).toHaveAttribute('aria-current', 'page')
   await expect(planks.filter({ hasText: 'Shadowing' }).getByText('HERE')).toBeVisible()
 

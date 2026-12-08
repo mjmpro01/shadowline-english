@@ -52,6 +52,14 @@ describe('locales', () => {
           'nav.tab.library',
           'library.title',
           'series.back',
+          // "Blog" is the word in Vietnamese too, and each language's name
+          // and link are written in that language whatever the app's.
+          'nav.blog',
+          'blog.title',
+          'blog.lang.vi',
+          'blog.lang.en',
+          'blog.readEn',
+          'blog.readVi',
         ].includes(key),
     )
     expect(untranslated.map(([key]) => key)).toEqual([])
