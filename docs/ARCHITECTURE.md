@@ -543,6 +543,7 @@ Giới hạn mặc định:
 | `00028_hammer_soil` | `game_plots.level` cho phép tới 4 (đất làm bằng búa của Bram) |
 | `00029_townsfolk` | `game_friendship` (thị trấn Echo, 7.6) |
 | `00044_pvp` | `fighters.rating`, `pvp_wins`, `pvp_losses`; `duels.kind`, `opponent` (bản chụp đối thủ), `opponent_user`, `rating_delta`; `arena_week_points`, `arena_awards`, `arena_settled` |
+| `00052_daily_words` | Từ mới hôm nay: `daily_word_prefs` (số từ mỗi ngày, trình độ), `daily_words` (từ giao mỗi ngày, mỗi từ giao một lần), `daily_word_days` (ngày đã học xong); `vocab_words.source` — xem `docs/wordbank.md` |
 | `00051_wordbank` | Bộ từ vựng chuẩn: `wordbank` (~3.000 từ A1–B2, chủ đề, nghĩa tiếng Việt, câu ví dụ và bản dịch), nạp từ `server/internal/db/data/wordbank.tsv` mỗi khi file đổi — xem `docs/wordbank.md` |
 | `00050_writer` | Agent viết bài: `writer_settings` (bật/tắt, số bài mỗi tuần, ngày và giờ đăng, tự đăng), `writer_runs` (mỗi lượt viết: đề tài, kết quả, lỗi cần sửa, token); mỗi khung giờ chỉ viết một lần — xem `docs/blog.md` |
 | `00049_questions` | Câu hỏi của người học cho blog: `question_topics` (đề tài đã gom và xếp hạng), `questions` (chỉ chữ và số liệu, không lưu người hỏi), `question_runs`; dịch vụ `writer` thu thập mỗi ngày — xem `docs/blog.md` |

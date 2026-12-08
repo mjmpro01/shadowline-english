@@ -72,6 +72,11 @@ export interface Repository {
   dismissReminderPrompt(): Promise<void>
   /** Where the learner left off, or null. */
   continueWatching(): Promise<Continue | null>
+  /** Today's new words, drawn the first time they are asked for. */
+  dailyWords(): Promise<DailyWords>
+  saveDailyPrefs(perDay: number, level: WordLevel): Promise<DailyPrefs>
+  /** Puts the day's words in the vocabulary, scheduled by how the quiz went. */
+  finishDailyWords(results: DailyResult[]): Promise<{ added: number; first: boolean }>
   /** A page of the blog's published articles in one language, newest first. */
   blogPosts(lang: BlogLang, page: number): Promise<BlogList>
   /** One published article, its body already rendered by the server. */
@@ -378,6 +383,8 @@ export interface Today {
   vocabDue: number
   dictationsDue: number
   firstDictation: Dictation | null
+  /** Today's new words from the word bank: how many, and whether they are learned. */
+  dailyWords: { count: number; finished: boolean }
   /** Reminders on, with a browser to send to. */
   remindersOn: boolean
   /** The learner said "later" to being asked to turn reminders on. */
@@ -427,6 +434,46 @@ export interface PlaylistPage {
 /** Where the learner left off: an episode they were practising, how far
  *  through it they are, and the next clip in it. */
 export type BlogLang = 'vi' | 'en'
+
+export type WordLevel = 'A1' | 'A2' | 'B1' | 'B2'
+export const WORD_LEVELS: WordLevel[] = ['A1', 'A2', 'B1', 'B2']
+export const DAILY_WORD_COUNTS = [5, 10, 20] as const
+
+/** A word of the standard word bank. */
+export interface BankWord {
+  word: string
+  pos: string
+  level: WordLevel
+  topic: string
+  rank: number
+  meaningVi: string
+  example: string
+  exampleVi: string
+  ipa: string
+}
+
+export interface DailyPrefs {
+  perDay: number
+  level: WordLevel
+  /** False until the learner has chosen; the screen asks first. */
+  chosen: boolean
+}
+
+/** "Từ mới hôm nay": the day's words, and others for the quiz's wrong answers. */
+export interface DailyWords extends DailyPrefs {
+  day: string
+  finished: boolean
+  words: BankWord[]
+  extras: { word: string; meaningVi: string }[]
+  /** Words of the bank this learner has not been given yet. */
+  left: number
+}
+
+export interface DailyResult {
+  word: string
+  known: boolean
+  right: boolean
+}
 
 /** A published article in the blog's list. */
 export interface BlogCard {
@@ -844,6 +891,18 @@ class ApiRepository implements Repository {
 
   dismissReminderPrompt() {
     return api.send<void>('POST', '/api/reminders/prompt-dismissed', {})
+  }
+
+  dailyWords() {
+    return api.get<DailyWords>('/api/daily-words')
+  }
+
+  saveDailyPrefs(perDay: number, level: WordLevel) {
+    return api.send<DailyPrefs>('PUT', '/api/daily-words/prefs', { perDay, level })
+  }
+
+  finishDailyWords(results: DailyResult[]) {
+    return api.send<{ added: number; first: boolean }>('POST', '/api/daily-words/finish', { results })
   }
 
   blogPosts(lang: BlogLang, page: number) {

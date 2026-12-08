@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { dueDeck, daysUntil, nextDue } from '../lib/flashcards'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useT } from '../i18n'
 import type { MessageKey } from '../i18n/en'
 import { Icon } from '../components/Icon'
@@ -79,6 +79,17 @@ export function VocabularyScreen() {
           </button>
         )}
       </div>
+
+      <Link className="card elev-sm daily-entry" to="/vocabulary/today" data-testid="daily-entry">
+        <span className="daily-entry-mark" aria-hidden="true">
+          ✨
+        </span>
+        <span className="stack gap-1">
+          <strong>{t('daily.title')}</strong>
+          <span className="card-meta">{t('daily.entry')}</span>
+        </span>
+        <Icon name="chevron-right" size={18} />
+      </Link>
 
       {/* Saying nothing is due is the schedule working, not the app being
           empty — so it says when the next word comes round, and leaves the
