@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useClip } from '../lib/useClip'
 import { CaptionLine } from '../components/CaptionLine'
 import { heardCount, heardIn } from '../lib/words'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useT } from '../i18n'
 import { ClipPlayer } from '../components/ClipPlayer'
 import { DubExport } from '../components/DubExport'
@@ -38,6 +38,7 @@ import { normalizeWord } from '../lib/text'
 import { useApp } from '../store/context'
 import { useRemote } from '../lib/remote'
 import { nextClipAfter } from '../lib/clips'
+import { nextDailyClip } from '../lib/dailyQuiz'
 import { repository } from '../repository'
 import { explain, takeProblem } from '../lib/errors'
 
@@ -114,10 +115,18 @@ function Practice() {
   const episode = useRemote(video?.episodeId ?? '', (id) => (id ? repository.episode(id) : Promise.resolve(null)))
   const nextClip =
     video && episode.state === 'ready' && episode.value ? nextClipAfter(episode.value.clips, video.id) : null
+  // Shadowing the day's example sentences ("?daily=1"): next goes to the next
+  // sentence of the day, and after the last back to the day's words.
+  const [params] = useSearchParams()
+  const daily = params.get('daily') === '1'
+  const dailyDay = useRemote(daily ? 'daily' : '', (key) => (key ? repository.dailyWords() : Promise.resolve(null)))
+  const dailyReady = daily && dailyDay.state === 'ready' && !!dailyDay.value
+  const nextDaily = dailyReady && video ? nextDailyClip(dailyDay.value?.words ?? [], video.id) : null
   // Asked for now, so the next clip opens without a wait.
   useEffect(() => {
     if (nextClip) void ensureClips([nextClip.id])
-  }, [nextClip, ensureClips])
+    if (nextDaily) void ensureClips([nextDaily])
+  }, [nextClip, nextDaily, ensureClips])
   // Match the clip's own length so a one-second line does not wait out a song.
   // Floor at half a second so a zero/missing duration still stops itself.
   const recordLimit = Math.min(
@@ -251,8 +260,11 @@ function Practice() {
   // episode, or, after the last one, back to the episode's list.
   const moreLines = lineIndex < video.captions.length - 1
   const episodeDone = !moreLines && !nextClip && episode.state === 'ready' && !!episode.value
+  const dailyDone = !moreLines && !nextDaily && dailyReady
   const goNext = () => {
     if (moreLines) nextLine()
+    else if (nextDaily) navigate(`/library/${nextDaily}/practice?daily=1`)
+    else if (dailyDone) navigate('/vocabulary/today')
     else if (nextClip) navigate(`/library/${nextClip.id}/practice`)
     else if (episodeDone && video.episodeId) navigate(`/library/e/${video.episodeId}`)
   }
@@ -575,10 +587,10 @@ function Practice() {
             <button
               type="button"
               className="btn btn-secondary btn-block"
-              disabled={!take || !(moreLines || nextClip || episodeDone)}
+              disabled={!take || !(moreLines || nextClip || episodeDone || nextDaily || dailyDone)}
               onClick={goNext}
             >
-              {episodeDone ? t('practice.backToEpisode') : t('practice.nextLine')}
+              {dailyDone ? t('daily.backToDaily') : episodeDone ? t('practice.backToEpisode') : t('practice.nextLine')}
             </button>
             <button
               type="button"
@@ -618,7 +630,7 @@ function Practice() {
       </div>
 
       <div className="row between">
-        <button type="button" className="btn btn-ghost" onClick={() => navigate('/library')}>
+        <button type="button" className="btn btn-ghost" onClick={() => navigate(daily ? '/vocabulary/today' : '/library')}>
           <Icon name="log-out" size={15} />
           {t('practice.exit')}
         </button>

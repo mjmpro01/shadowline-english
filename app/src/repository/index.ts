@@ -77,6 +77,7 @@ export interface Repository {
   saveDailyPrefs(perDay: number, level: WordLevel): Promise<DailyPrefs>
   /** Puts the day's words in the vocabulary, scheduled by how the quiz went. */
   finishDailyWords(results: DailyResult[]): Promise<{ added: number; first: boolean }>
+  finishDailyDictation(right: number, total: number): Promise<{ first: boolean }>
   /** A page of the blog's published articles in one language, newest first. */
   blogPosts(lang: BlogLang, page: number): Promise<BlogList>
   /** One published article, its body already rendered by the server. */
@@ -450,6 +451,8 @@ export interface BankWord {
   example: string
   exampleVi: string
   ipa: string
+  /** The clip that reads the example aloud, once the server has made it. */
+  clipId?: string | null
 }
 
 export interface DailyPrefs {
@@ -903,6 +906,10 @@ class ApiRepository implements Repository {
 
   finishDailyWords(results: DailyResult[]) {
     return api.send<{ added: number; first: boolean }>('POST', '/api/daily-words/finish', { results })
+  }
+
+  finishDailyDictation(right: number, total: number) {
+    return api.send<{ first: boolean }>('POST', '/api/daily-words/dictation', { right, total })
   }
 
   blogPosts(lang: BlogLang, page: number) {

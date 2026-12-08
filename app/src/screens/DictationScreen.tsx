@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useT, type Translate } from '../i18n'
 import { Icon } from '../components/Icon'
+import { DictationWord } from '../components/DictationWord'
 import { Loading } from '../components/LoadState'
 import {
   SELF_KINDS,
@@ -11,7 +12,6 @@ import {
   markKey,
   score,
   type ErrorKind,
-  type Mark,
 } from '../lib/dictation'
 import { explain } from '../lib/errors'
 import { useRemote } from '../lib/remote'
@@ -500,7 +500,7 @@ function Check({
               </button>
               <p className="dict-text">
                 {marks[c].map((m, k) => (
-                  <Word key={k} mark={m} t={t} />
+                  <DictationWord key={k} mark={m} t={t} />
                 ))}
               </p>
             </div>
@@ -581,31 +581,6 @@ function Check({
       </div>
     </section>
   )
-}
-
-function Word({ mark, t }: { mark: Mark; t: Translate }) {
-  switch (mark.kind) {
-    case 'right':
-      return <span className="dict-w" data-kind="right">{mark.expected.raw} </span>
-    case 'wrong':
-      return (
-        <span className="dict-w" data-kind="wrong">
-          <del>{mark.typed.raw}</del> <ins>{mark.expected.raw}</ins>{' '}
-        </span>
-      )
-    case 'missing':
-      return (
-        <span className="dict-w" data-kind="missing" title={t('dictation.missed')}>
-          {mark.expected.raw}{' '}
-        </span>
-      )
-    case 'extra':
-      return (
-        <span className="dict-w" data-kind="extra" title={t('dictation.notSaid')}>
-          <del>{mark.typed.raw}</del>{' '}
-        </span>
-      )
-  }
 }
 
 function Again({

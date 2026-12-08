@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { blank, buildQuiz, GAP } from '../src/lib/dailyQuiz'
+import { blank, buildQuiz, GAP, dailyClips, nextDailyClip } from '../src/lib/dailyQuiz'
 import type { BankWord } from '../src/repository'
 
 const word = (w: string, meaningVi: string, example: string): BankWord => ({
@@ -64,5 +64,21 @@ describe('buildQuiz', () => {
       expect(new Set(q.options).size).toBe(4)
       expect(q.options).toContain(q.answer)
     }
+  })
+})
+
+describe('the day’s sentences to shadow', () => {
+  const words = [{ clipId: 'a' }, { clipId: null }, { clipId: 'c' }, {}, { clipId: 'e' }]
+
+  it('goes through the ones read aloud, in the day’s order', () => {
+    expect(dailyClips(words)).toEqual(['a', 'c', 'e'])
+    expect(nextDailyClip(words, 'a')).toBe('c')
+    expect(nextDailyClip(words, 'c')).toBe('e')
+  })
+
+  it('has nothing after the last, nor after a clip that is not the day’s', () => {
+    expect(nextDailyClip(words, 'e')).toBeNull()
+    expect(nextDailyClip(words, 'zzz')).toBeNull()
+    expect(nextDailyClip([], 'a')).toBeNull()
   })
 })
