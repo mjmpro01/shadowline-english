@@ -70,6 +70,10 @@ func Migrate(ctx context.Context, pool *pgxpool.Pool) error {
 	if err := seedWordRanksOnce(ctx, pool); err != nil {
 		return fmt.Errorf("migration %s: %w", wordRanksMigration, err)
 	}
+	// After word_ranks, which gives each word its rank.
+	if err := seedWordbank(ctx, pool); err != nil {
+		return fmt.Errorf("migration %s: %w", wordbankMigration, err)
+	}
 	return nil
 }
 
