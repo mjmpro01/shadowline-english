@@ -25,6 +25,7 @@ const (
 	ActDialoguePass    = "dialogue_pass"
 	ActRoleplayTurn    = "roleplay_turn"
 	ActDailyWords      = "daily_words"
+	ActDailyDictation  = "daily_dictation"
 )
 
 var activityPoints = map[string]int{
@@ -35,6 +36,7 @@ var activityPoints = map[string]int{
 	ActDialoguePass:    1,
 	ActRoleplayTurn:    2,
 	ActDailyWords:      5,
+	ActDailyDictation:  3,
 }
 
 // Goals a learner can choose, in points a day.

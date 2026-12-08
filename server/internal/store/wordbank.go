@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 
+	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 )
 
@@ -21,6 +22,9 @@ type WordbankEntry struct {
 	Example   string `json:"example"`
 	ExampleVi string `json:"exampleVi"`
 	IPA       string `json:"ipa"`
+	// ClipID is the clip that reads the example aloud, once the worker has
+	// made it; null until then. Filled in for a learner's words of the day.
+	ClipID *uuid.UUID `json:"clipId"`
 }
 
 // WordbankSummary counts the word bank by level and by topic.

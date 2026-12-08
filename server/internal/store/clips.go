@@ -68,6 +68,9 @@ type Clip struct {
 	StartSeconds float64   `json:"startSeconds"`
 	EndSeconds   float64   `json:"-"`
 	CreatedAt    time.Time `json:"createdAt"`
+	// Kind is "library" for a line of the library, "wordbank" for a word
+	// bank example sentence read aloud by the worker.
+	Kind string `json:"kind"`
 }
 
 // video_pending is derived: no picture yet, and a cut still owed. A job row
@@ -88,7 +91,7 @@ const clipColumns = `id, title, source, playlist, categories, featured, timestam
 	)),
 	(audio_key is null and exists (
 		select 1 from cut_jobs j where j.clip_id = clips.id and j.state <> 'failed'
-	))`
+	)), clips.kind`
 
 func scanClip(row pgx.Row) (Clip, error) {
 	var c Clip
@@ -96,7 +99,7 @@ func scanClip(row pgx.Row) (Clip, error) {
 	err := row.Scan(&c.ID, &c.Title, &c.Source, &c.Playlist, &c.Categories, &c.Featured,
 		&c.TimestampLabel, &c.DurationSeconds, &c.Summary, &captions, &c.AudioKey, &c.VideoKey,
 		&c.PosterKey, &c.SourceID, &c.PlaylistID, &c.StartSeconds, &c.EndSeconds, &c.CreatedAt,
-		&c.VideoPending, &c.AudioPending)
+		&c.VideoPending, &c.AudioPending, &c.Kind)
 	if err != nil {
 		return c, mapErr(err)
 	}
@@ -109,7 +112,7 @@ func scanClip(row pgx.Row) (Clip, error) {
 }
 
 func (s *Store) ListClips(ctx context.Context) ([]Clip, error) {
-	rows, err := s.pool.Query(ctx, `select `+clipColumns+` from clips order by created_at, title`)
+	rows, err := s.pool.Query(ctx, `select `+clipColumns+` from clips where `+inLibrary+` order by created_at, title`)
 	if err != nil {
 		return nil, err
 	}
