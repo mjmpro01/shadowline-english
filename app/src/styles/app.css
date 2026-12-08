@@ -5222,3 +5222,174 @@ h1.shelf-title.shelf-title {
   align-items: center;
   background: var(--color-accent-100);
 }
+
+/* ---- Từ mới hôm nay ---------------------------------------------------- */
+.daily {
+  max-width: 680px;
+}
+.daily-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+  flex-direction: row;
+  background: var(--color-accent-100);
+}
+.daily-entry > .stack {
+  flex: 1;
+}
+.daily-entry-mark {
+  font-size: 26px;
+}
+.daily-choice {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.daily-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--color-divider);
+  font-weight: 600;
+  cursor: pointer;
+}
+.daily-pill input,
+.daily-level input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.daily-pill[data-checked],
+.daily-level[data-checked] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-100);
+}
+.daily-pill:focus-within,
+.daily-level:focus-within {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.daily-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-2);
+}
+.daily-level {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-divider);
+  cursor: pointer;
+}
+.daily-card {
+  gap: var(--space-2);
+}
+.daily-card[data-known] {
+  opacity: 0.75;
+}
+.daily-headword {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.daily-word {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 34px;
+  line-height: 1.1;
+}
+.daily-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.daily-meaning {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+.daily-example {
+  padding: 10px 14px;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface-2);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.daily-example p {
+  margin: 0;
+  line-height: 1.5;
+}
+.daily-example p + p {
+  margin-top: 4px;
+}
+.daily-say {
+  border: 0;
+  background: none;
+  padding: 2px 4px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.daily-say:focus-visible {
+  outline: 2px solid var(--color-accent);
+  border-radius: 4px;
+}
+.daily-known {
+  align-self: flex-start;
+}
+.daily-known[aria-pressed='true'] {
+  color: var(--color-accent-ink);
+}
+.duel-cloze {
+  font-size: 20px;
+  line-height: 1.4;
+}
+.daily-feedback {
+  margin: var(--space-2) 0 0;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+.daily-feedback[data-right] {
+  color: var(--color-accent-ink);
+}
+.daily-done {
+  align-items: flex-start;
+}
+.daily-done-mark {
+  font-size: 34px;
+}
+.daily-empty {
+  color: var(--color-text-muted);
+}
+.daily-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.daily-list li {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.daily-list-word {
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .daily-word {
+    font-size: 28px;
+  }
+}

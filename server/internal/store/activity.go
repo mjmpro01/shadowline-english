@@ -24,6 +24,7 @@ const (
 	ActDictationReview = "dictation_review"
 	ActDialoguePass    = "dialogue_pass"
 	ActRoleplayTurn    = "roleplay_turn"
+	ActDailyWords      = "daily_words"
 )
 
 var activityPoints = map[string]int{
@@ -33,6 +34,7 @@ var activityPoints = map[string]int{
 	ActDictationReview: 3,
 	ActDialoguePass:    1,
 	ActRoleplayTurn:    2,
+	ActDailyWords:      5,
 }
 
 // Goals a learner can choose, in points a day.
@@ -294,6 +296,8 @@ type Today struct {
 	VocabDue       int        `json:"vocabDue"`
 	DictationsDue  int        `json:"dictationsDue"`
 	FirstDictation *Dictation `json:"firstDictation"`
+	// DailyWords is today's new words from the word bank.
+	DailyWords TodayDailyWords `json:"dailyWords"`
 	// RemindersOn is reminders turned on with a browser to send to;
 	// ReminderPromptDismissed is the learner saying "later" to being asked.
 	RemindersOn             bool `json:"remindersOn"`
@@ -350,6 +354,9 @@ func (s *Store) Today(ctx context.Context, user uuid.UUID, now time.Time) (Today
 		return out, err
 	}
 	out.DictationsDue = len(dictations.Due)
+	if out.DailyWords, err = s.dailyToday(ctx, user, day); err != nil {
+		return out, err
+	}
 	if len(dictations.Due) > 0 {
 		out.FirstDictation = &dictations.Due[0]
 	}

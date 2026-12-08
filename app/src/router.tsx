@@ -6,6 +6,7 @@ import { AnalysisScreen } from './screens/AnalysisScreen'
 import { BlogPostScreen } from './screens/BlogPostScreen'
 import { BlogScreen } from './screens/BlogScreen'
 import { ArenaScreen } from './screens/ArenaScreen'
+import { DailyWordsScreen } from './screens/DailyWordsScreen'
 import { DashboardScreen } from './screens/DashboardScreen'
 import { DuelScreen } from './screens/DuelScreen'
 import { DialogueScreen } from './screens/DialogueScreen'
@@ -76,6 +77,7 @@ export const router = createBrowserRouter([
       { path: 'arena/duel', element: <DuelScreen /> },
       { path: 'vocabulary', element: <VocabularyScreen /> },
       { path: 'vocabulary/practice', element: <FlashcardsScreen /> },
+      { path: 'vocabulary/today', element: <DailyWordsScreen /> },
       { path: 'progress', element: <ProgressScreen /> },
       { path: 'guide', element: <GuideScreen /> },
       { path: 'blog', element: <BlogScreen /> },

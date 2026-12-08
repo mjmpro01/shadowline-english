@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { AvatarSlot } from '../components/AvatarSlot'
 import { Dialog } from '../components/Dialog'
 import { Icon } from '../components/Icon'
+import { DailyWordsCard } from '../components/DailyWordsCard'
 import { GoalPicker } from '../components/TodayCard'
 import { RemindersCard } from '../components/RemindersCard'
 import { AchievementsCard } from '../components/AchievementsCard'
@@ -119,6 +120,8 @@ export function ProfileScreen() {
           />
         </div>
       )}
+
+      <DailyWordsCard />
 
       <AchievementsCard />
       <MedalsCard />

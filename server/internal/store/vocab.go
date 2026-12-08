@@ -31,9 +31,13 @@ type VocabWord struct {
 // collected it before the lookup finished. The card's own columns are the
 // fallback, which is what keeps the starter words — written by hand, never
 // looked up — showing what they always showed.
+//
+// A card from the word bank is the exception: its meaning is the bank's
+// Vietnamese one, which is what a learner here wants to see.
 const vocabColumns = `id, word,
 	coalesce(nullif((select g.ipa from glosses g where g.word = vocab_words.word), ''), vocab_words.ipa),
-	coalesce(nullif((select g.meaning from glosses g where g.word = vocab_words.word), ''), vocab_words.meaning),
+	case when vocab_words.source = 'wordbank' and vocab_words.meaning <> '' then vocab_words.meaning
+	     else coalesce(nullif((select g.meaning from glosses g where g.word = vocab_words.word), ''), vocab_words.meaning) end,
 	status, clip_id, reviewed_at, interval_days, due_at`
 
 func scanVocab(row pgx.Row) (VocabWord, error) {

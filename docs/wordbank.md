@@ -75,4 +75,32 @@ Số lượng lúc tạo:
 ## Đọc từ API
 
 - `GET /api/wordbank/summary`: số từ theo trình độ và theo chủ đề.
-- Các API cho "Từ mới hôm nay" sẽ có ở bước sau.
+- `GET /api/daily-words`, `PUT /api/daily-words/prefs`, `POST /api/daily-words/finish`:
+  "Từ mới hôm nay", bên dưới.
+
+## Từ mới hôm nay
+
+Mỗi ngày học viên nhận 5, 10 hoặc 20 từ (tự chọn), bắt đầu từ trình độ đã chọn.
+
+1. **Chọn lần đầu:** mở **Từ vựng → Từ mới hôm nay** (hoặc mục "Học N từ mới
+   hôm nay" trên thẻ Hôm nay ở Tổng quan). Lần đầu app hỏi số từ mỗi ngày và
+   trình độ. Đổi lại được ở nút Cài đặt trong màn hình đó, hoặc ở Hồ sơ → "Từ mới
+   mỗi ngày". Thay đổi áp dụng từ bộ từ ngày hôm sau.
+2. **Cách chọn từ:** lấy những từ thông dụng nhất (theo `rank`) từ trình độ đã
+   chọn trở lên, bỏ qua từ học viên đã có trong sổ từ vựng và từ đã được giao các
+   ngày trước. Bộ từ của một ngày (giờ Việt Nam) được chọn một lần, lần đầu mở,
+   và giữ nguyên cả ngày.
+3. **Học:** mỗi từ một thẻ: từ, IPA, loại từ, nút 🔊, nghĩa tiếng Việt, câu ví
+   dụ có 🔊 và bản dịch. Nút "Mình biết từ này rồi" bỏ từ đó khỏi bài kiểm tra.
+4. **Kiểm tra:** mỗi từ một câu, lần lượt ba kiểu: chọn nghĩa, nghe chọn từ,
+   điền từ vào câu ví dụ. Đáp án sai lấy từ các từ khác cùng trình độ.
+5. **Xong:** các từ vào sổ từ vựng với nghĩa tiếng Việt:
+   - từ đã biết được đánh dấu "đã thuộc";
+   - từ làm đúng hẹn ôn ngày mai;
+   - từ làm sai cần ôn ngay hôm nay.
+
+   Mỗi ngày làm xong được **+5 điểm** (và 5 xu), chỉ một lần.
+
+Bảng dữ liệu: `daily_word_prefs`, `daily_words`, `daily_word_days` (migration
+`00052`). Thẻ từ vựng có thêm cột `source`: thẻ lấy từ bộ từ (`wordbank`) giữ
+nghĩa tiếng Việt thay vì nghĩa tiếng Anh tra từ điển.

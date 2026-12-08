@@ -31,6 +31,15 @@ export function TodayCard({ today, onChange }: { today: Today; onChange: (next: 
       go: () => navigate(`/library/${clip.id}/practice`),
     })
   }
+  if (today.dailyWords && !today.dailyWords.finished) {
+    items.push({
+      key: 'daily',
+      icon: 'message-square',
+      label: t('today.dailyWords', today.dailyWords.count),
+      hint: t('today.points', 5),
+      go: () => navigate('/vocabulary/today'),
+    })
+  }
   if (today.vocabDue > 0) {
     items.push({
       key: 'vocab',
