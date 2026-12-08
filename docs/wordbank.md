@@ -104,3 +104,60 @@ Mỗi ngày học viên nhận 5, 10 hoặc 20 từ (tự chọn), bắt đầu 
 Bảng dữ liệu: `daily_word_prefs`, `daily_words`, `daily_word_days` (migration
 `00052`). Thẻ từ vựng có thêm cột `source`: thẻ lấy từ bộ từ (`wordbank`) giữ
 nghĩa tiếng Việt thay vì nghĩa tiếng Anh tra từ điển.
+
+## Giọng đọc và luyện câu
+
+Câu ví dụ của mọi từ trong bộ từ được **đọc sẵn trên máy chủ**, nên câu nghe giống
+nhau trên mọi điện thoại, không phụ thuộc giọng đọc của trình duyệt.
+
+- **Giọng:** [Piper](https://github.com/OHF-Voice/piper1-gpl) với giọng
+  `en_US-kristin-medium` (nữ, giọng Mỹ).
+  - Giọng Kristin được huấn luyện từ bản ghi LibriVox, là **public domain**
+    (xem MODEL_CARD của giọng trên Hugging Face `rhasspy/piper-voices`).
+  - Thư viện `piper-tts` theo giấy phép **GPL-3.0**. Nó chỉ chạy trong worker
+    trên máy chủ của mình và không được gửi tới học viên, nên không phát sinh nghĩa
+    vụ công bố mã của app.
+  - Tránh các giọng có giấy phép phi thương mại hoặc hạn chế (ví dụ `lessac`,
+    `ryan`, `hfc_*`) nếu muốn đổi giọng.
+- **Ai đọc, khi nào:** worker chấm điểm (`scoring`) đọc khi rảnh, mỗi lần 10 câu,
+  nên bài ghi âm của học viên không bao giờ phải chờ.
+  - Từ đã giao cho học viên nào đó được đọc trước, rồi đến phần còn lại theo trình
+    độ và độ thông dụng.
+  - Khoảng 0,15–0,5 giây một câu trên CPU, nên cả ~3.000 câu xong trong khoảng
+    10–25 phút sau lần triển khai đầu. Mỗi câu là một file MP3 mono 64 kbps,
+    khoảng 15 KB, tổng cộng khoảng 50 MB trong bucket `clips` (`wordbank/…`).
+  - Sửa câu ví dụ trong `wordbank.tsv`: câu mới được đọc lại tự động (so bằng
+    md5 của câu). Clip của câu cũ được giữ, vì bài ghi âm cũ trỏ vào nó.
+- **Cấu hình (`scoring/Dockerfile`, biến môi trường của worker):**
+
+  | Biến | Ý nghĩa |
+  | --- | --- |
+  | `TTS_VOICE` | Đường dẫn file `.onnx` của giọng. Image tự tải Kristin (~60 MB) lúc build. |
+  | `TTS_ENGINE` | `off` tắt việc đọc; `tone` là giọng giả (tiếng ngân có cao độ) chỉ dùng cho test. |
+  | `TTS_SCOPE` | `given`: chỉ đọc câu của từ đã giao cho học viên (dùng trong e2e). |
+
+  Không có giọng thì worker ghi một dòng log và bỏ qua; app dùng giọng trình
+  duyệt cho câu chưa có bản đọc.
+- **Dữ liệu (migration `00053`):**
+  - `clips.kind`: `library` cho clip thường, `wordbank` cho câu ví dụ. Clip
+    `wordbank` không xuất hiện trong thư viện, tìm kiếm, "Học tiếp theo" hay
+    studio, nhưng ghi âm trên chúng được chấm và tính điểm như mọi bài khác.
+  - `wordbank_audio(word, clip_id, example_hash, voice)`: câu nào do clip nào
+    đọc.
+  - `daily_word_days.dictated_at`: ngày đó đã chép chính tả chưa.
+
+### Sau khi học xong từ mới hôm nay
+
+Màn hình "Từ mới hôm nay" (lúc xong bài và khi mở lại trong ngày) có thẻ
+**Luyện câu ví dụ** với hai nút:
+
+1. **Chép chính tả câu ví dụ** (`/vocabulary/today/dictation`): nghe từng câu
+   (có nút "Nghe chậm" 0,75×), gõ lại, bấm Kiểm tra để xem từ đúng, sai, thiếu và
+   bản dịch. Xong cả ngày được **+3 điểm**, một lần mỗi ngày
+   (`POST /api/daily-words/dictation`).
+2. **Shadowing câu ví dụ**: mở màn Luyện nói với câu đầu tiên
+   (`/library/<clip>/practice?daily=1`). Ghi âm, được chấm điểm như clip thường;
+   "Câu tiếp theo" sang câu kế của ngày, câu cuối thì về "Từ mới hôm nay".
+
+Khi giọng đọc của câu chưa có, nút Shadowing chờ và hiện "Đang tạo giọng đọc…";
+app hỏi lại mỗi 5 giây trong một phút.

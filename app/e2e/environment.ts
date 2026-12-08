@@ -98,6 +98,12 @@ export function serverEnv(): NodeJS.ProcessEnv {
     // browser test. The check is covered where its input can be controlled:
     // ../../scoring/tests/test_words.py and test_worker.py.
     WORD_CHECK: '0',
+    // The word bank's example sentences are read by a made-up voice, a hum
+    // shaped like speech: the real one is a 60 MB download. And only the
+    // sentences of words a learner has been given, since every test empties
+    // the database and the whole bank would be read again each time.
+    TTS_ENGINE: 'tone',
+    TTS_SCOPE: 'given',
     // The tutor talks to the fake router, never to a real model: those cost
     // money and answer differently every time.
     TUTOR_API_URL: `${ROUTER_URL}/v1`,

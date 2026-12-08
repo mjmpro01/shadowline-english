@@ -13,11 +13,16 @@ import (
 // open. Everything here exists so that no screen has to ask for the library to
 // answer a question about part of it.
 
+// inLibrary keeps out the clips that are not part of the library: the word
+// bank's example sentences, read aloud by the worker, are clips so they can be
+// shadowed and scored, but nobody browses or searches for them.
+const inLibrary = `clips.kind = 'library'`
+
 // FeaturedClips is what the dashboard offers. An admin picks these, so there
 // are a handful of them and no paging.
 func (s *Store) FeaturedClips(ctx context.Context) ([]Clip, error) {
 	return s.clipsFrom(ctx,
-		`select `+clipColumns+` from clips where featured order by created_at, title`)
+		`select `+clipColumns+` from clips where featured and `+inLibrary+` order by created_at, title`)
 }
 
 // MaxClipIDs caps a batch lookup. The screens that use one are asking about a
@@ -47,7 +52,7 @@ func (s *Store) ClipsByIDs(ctx context.Context, ids []uuid.UUID) ([]Clip, error)
 func (s *Store) NextUp(ctx context.Context, userID uuid.UUID) (Clip, error) {
 	clip, err := scanClip(s.pool.QueryRow(ctx, `
 		select `+clipColumns+` from clips
-		where not exists (
+		where `+inLibrary+` and not exists (
 			select 1 from takes t where t.clip_id = clips.id and t.user_id = $1
 		)
 		order by created_at, title
@@ -67,6 +72,7 @@ func (s *Store) NextUp(ctx context.Context, userID uuid.UUID) (Clip, error) {
 			where user_id = $1 and score is not null
 			group by clip_id
 		) b on b.clip_id = clips.id
+		where `+inLibrary+`
 		order by coalesce(b.best, 0), created_at
 		limit 1`, userID))
 }
@@ -84,10 +90,10 @@ type Summary struct {
 func (s *Store) LibrarySummary(ctx context.Context) (Summary, error) {
 	var out Summary
 	err := s.pool.QueryRow(ctx, `
-		select (select count(*) from clips),
+		select (select count(*) from clips where `+inLibrary+`),
 		       (select count(*) from playlists),
 		       (select coalesce(array_agg(distinct tag order by tag), '{}')
-		        from clips, unnest(categories) tag)`).
+		        from clips, unnest(categories) tag where `+inLibrary+`)`).
 		Scan(&out.Clips, &out.Series, &out.Categories)
 	return out, err
 }
@@ -103,9 +109,9 @@ func (s *Store) StudioClips(ctx context.Context, query string, limit, offset int
 	q := strings.TrimSpace(query)
 	like := "%" + escapeLike(q) + "%"
 
-	const match = `$1 = '' or title ilike $2 or playlist ilike $2 or source ilike $2
+	const match = inLibrary + ` and ($1 = '' or title ilike $2 or playlist ilike $2 or source ilike $2
 		or captions::text ilike $2
-		or exists (select 1 from unnest(categories) tag where tag ilike $2)`
+		or exists (select 1 from unnest(categories) tag where tag ilike $2))`
 
 	var total int
 	if err := s.pool.QueryRow(ctx,
@@ -153,6 +159,6 @@ func (s *Store) NextClipNumber(ctx context.Context, playlist string) (int, error
 	var next int
 	err := s.pool.QueryRow(ctx, `
 		select coalesce(max((regexp_match(title, '^[Cc]lip\s+(\d+)$'))[1]::int), 0) + 1
-		from clips where playlist = $1`, strings.TrimSpace(playlist)).Scan(&next)
+		from clips where playlist = $1 and `+inLibrary, strings.TrimSpace(playlist)).Scan(&next)
 	return next, err
 }

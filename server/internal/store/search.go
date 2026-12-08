@@ -91,9 +91,9 @@ func (s *Store) Search(ctx context.Context, query string) (Results, error) {
 	// wants that clip, not every line that happens to contain the word.
 	rows, err = s.pool.Query(ctx, `select `+clipColumns+`
 		from clips
-		where title ilike $1 or playlist ilike $1 or source ilike $1
+		where `+inLibrary+` and (title ilike $1 or playlist ilike $1 or source ilike $1
 		   or captions::text ilike $1
-		   or exists (select 1 from unnest(categories) tag where tag ilike $1)
+		   or exists (select 1 from unnest(categories) tag where tag ilike $1))
 		order by (case when title ilike $1 then 0 else 1 end), playlist, start_seconds, title
 		limit `+itoa(searchLimit), like)
 	if err != nil {

@@ -104,3 +104,89 @@ test('the Today card offers the day’s words, and Profile changes how many', as
   expect(day.words).toHaveLength(20)
   expect(day.words.every((w) => w.level >= 'B1')).toBe(true)
 })
+
+interface Sentence {
+  word: string
+  meaningVi: string
+  example: string
+  clipId: string | null
+}
+
+/** Learns the day's words through the API and waits for the worker to read
+ *  their example sentences aloud. */
+async function finishTheDay(page: Page): Promise<Sentence[]> {
+  expect((await page.request.put(`${API_URL}/api/daily-words/prefs`, { data: { perDay: 5, level: 'A1' } })).ok()).toBe(true)
+  const day = (await (await page.request.get(`${API_URL}/api/daily-words`)).json()) as { words: Sentence[] }
+  const results = day.words.map((w) => ({ word: w.word, known: false, right: true }))
+  expect((await page.request.post(`${API_URL}/api/daily-words/finish`, { data: { results } })).ok()).toBe(true)
+  let words: Sentence[] = []
+  await expect
+    .poll(
+      async () => {
+        words = ((await (await page.request.get(`${API_URL}/api/daily-words`)).json()) as { words: Sentence[] }).words
+        return words.filter((w) => w.clipId).length
+      },
+      { timeout: 60_000, message: 'the worker reads the sentences aloud' },
+    )
+    .toBe(5)
+  return words
+}
+
+test('the day’s sentences, written down from hearing them', async ({ page }) => {
+  const words = await finishTheDay(page)
+  await page.goto('/vocabulary/today')
+  const practice = page.getByTestId('daily-practice')
+  await expect(practice.getByRole('button', { name: 'Shadow the sentences' })).toBeEnabled()
+  await practice.getByRole('button', { name: 'Write the sentences down' }).click()
+  await expect(page).toHaveURL(/\/vocabulary\/today\/dictation$/)
+
+  const box = page.getByLabel('Type what you hear…')
+  for (const [i, w] of words.entries()) {
+    await expect(page.getByText(`Sentence ${i + 1} of 5`)).toBeVisible()
+    await page.getByRole('button', { name: /Listen/ }).click()
+    // The second is written with its last word missing; the rest exactly.
+    const typed = i === 1 ? w.example.split(' ').slice(0, -1).join(' ') : w.example
+    await box.fill(typed)
+    await page.getByRole('button', { name: 'Check' }).click()
+    const marks = page.getByTestId('daily-dict-marks')
+    await expect(marks).toBeVisible()
+    if (i === 1) await expect(marks.locator('[data-kind="missing"]')).toHaveCount(1)
+    else await expect(marks.locator('[data-kind="right"]').first()).toBeVisible()
+    await page.getByRole('button', { name: i === 4 ? 'See how it went' : 'Next sentence' }).click()
+  }
+
+  const done = page.getByTestId('daily-dict-done')
+  await expect(done).toContainText('Done! You wrote down 5 sentences.')
+  await expect(done).toContainText('+3 points')
+  const total = words.reduce((n, w) => n + w.example.split(/\s+/).length, 0)
+  await expect(done).toContainText(`${total - 1} of ${total} words right.`)
+
+  // Counted once: the second time gives nothing.
+  const again = await page.request.post(`${API_URL}/api/daily-words/dictation`, { data: { right: 1, total: 1 } })
+  expect(((await again.json()) as { first: boolean }).first).toBe(false)
+})
+
+test('the day’s sentences, shadowed one after another', async ({ page }) => {
+  const words = await finishTheDay(page)
+  await page.goto('/vocabulary/today')
+  await page.getByTestId('daily-practice').getByRole('button', { name: 'Shadow the sentences' }).click()
+  await expect(page).toHaveURL(new RegExp(`/library/${words[0].clipId}/practice\\?daily=1$`))
+  await expect(page.getByText(words[0].example).first()).toBeVisible()
+
+  await page.getByRole('button', { name: 'Record', exact: true }).click()
+  await page.waitForTimeout(2600)
+  await page.getByRole('button', { name: 'Stop' }).click()
+  await expect(page.locator('.card', { hasText: 'PITCH MATCH SCORE' }).locator('.score-badge-number')).toBeVisible({
+    timeout: 20_000,
+  })
+
+  await page.getByRole('button', { name: 'Next line', exact: true }).click()
+  await expect(page).toHaveURL(new RegExp(`/library/${words[1].clipId}/practice\\?daily=1$`))
+  await expect(page.getByText(words[1].example).first()).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Record', exact: true })).toBeVisible()
+
+  // None of it is in the library.
+  await page.goto('/library')
+  await page.getByLabel('Search the library').fill(words[0].example.split(' ').slice(0, 3).join(' '))
+  await expect(page.getByText(words[0].example)).toHaveCount(0)
+})

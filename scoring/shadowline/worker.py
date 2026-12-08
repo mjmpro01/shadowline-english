@@ -31,6 +31,7 @@ from .queue import Job, Queue
 from .rescore import rescore_batch
 from .storage import ObjectMissing, Storage, from_env as storage_from_env
 from .transcribe import Transcriber, WhisperTranscriber
+from .tts import Narrator, speaker_from_env, synthesize_batch
 from . import telemetry
 from .heartbeat import Heartbeat
 
@@ -209,6 +210,12 @@ def main() -> int:
                 "no usable transcription model — takes will be scored on prosody "
                 "alone, and a hummed line will score like a spoken one"
             )
+    # The voice that reads the word bank's example sentences, when there is
+    # one. Loaded now for the same reason as the transcriber.
+    speaker = speaker_from_env()
+    narrator = Narrator(speaker, only_given=os.environ.get("TTS_SCOPE") == "given") if speaker else None
+    if narrator:
+        log.info("reading the word bank's sentences with %s", speaker.voice)
     running = True
 
     def stop(*_: object) -> None:
@@ -239,6 +246,10 @@ def main() -> int:
                         # without holding up a single learner's new take.
                         if not worked:
                             worked = rescore_batch(conn) > 0
+                        # Then read a few of the word bank's sentences aloud,
+                        # a handful at a time so a new take never waits long.
+                        if not worked and narrator:
+                            worked = synthesize_batch(conn, blobs, narrator) > 0
                         heartbeat.busy = False
                         if not worked:
                             time.sleep(IDLE_SLEEP)

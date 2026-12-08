@@ -86,3 +86,17 @@ export function buildQuiz(
     })
   return out
 }
+
+/** The day's sentences that have been read aloud, as clips, in the day's
+ *  order: what "Shadow the sentences" goes through. */
+export function dailyClips(words: Pick<BankWord, 'clipId'>[]): string[] {
+  return words.flatMap((w) => (w.clipId ? [w.clipId] : []))
+}
+
+/** The sentence to shadow after this one, or null after the last — or when
+ *  this clip is not one of the day's. */
+export function nextDailyClip(words: Pick<BankWord, 'clipId'>[], clipId: string): string | null {
+  const clips = dailyClips(words)
+  const at = clips.indexOf(clipId)
+  return at < 0 ? null : (clips[at + 1] ?? null)
+}

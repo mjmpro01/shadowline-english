@@ -19,6 +19,10 @@ var DailyPerDay = []int{5, 10, 20}
 // ErrBadDailyPrefs is a number of words or a level that is not offered.
 var ErrBadDailyPrefs = errors.New("words a day is 5, 10 or 20, and the level A1 to B2")
 
+// ErrNotFinished is the day's sentences written down before the day's words
+// were learned.
+var ErrNotFinished = errors.New("today's words are not learned yet")
+
 // ErrNotToday is an answer about a word that was not one of today's.
 var ErrNotToday = errors.New("that word is not one of today's")
 
@@ -126,15 +130,18 @@ func (s *Store) DailyWords(ctx context.Context, user uuid.UUID, now time.Time) (
 			}
 		}
 		rows, err := tx.Query(ctx, `
-			select w.word, w.pos, w.level, w.topic, w.rank, w.meaning_vi, w.example, w.example_vi, coalesce(g.ipa, '')
+			select w.word, w.pos, w.level, w.topic, w.rank, w.meaning_vi, w.example, w.example_vi, coalesce(g.ipa, ''),
+			       a.clip_id
 			from daily_words d join wordbank w on w.word = d.word left join glosses g on g.word = w.word
+			left join wordbank_audio a on a.word = w.word and a.example_hash = md5(w.example)
 			where d.user_id = $1 and d.day = $2 order by d.position`, user, day)
 		if err != nil {
 			return err
 		}
 		out.Words, err = pgx.CollectRows(rows, func(r pgx.CollectableRow) (WordbankEntry, error) {
 			var e WordbankEntry
-			err := r.Scan(&e.Word, &e.POS, &e.Level, &e.Topic, &e.Rank, &e.MeaningVi, &e.Example, &e.ExampleVi, &e.IPA)
+			err := r.Scan(&e.Word, &e.POS, &e.Level, &e.Topic, &e.Rank, &e.MeaningVi, &e.Example, &e.ExampleVi, &e.IPA,
+				&e.ClipID)
 			return e, err
 		})
 		if err != nil {
@@ -246,6 +253,30 @@ func (s *Store) FinishDailyWords(ctx context.Context, user uuid.UUID, results []
 		return nil
 	})
 	return out, err
+}
+
+// FinishDailyDictation notes that the learner wrote the day's example
+// sentences down from hearing them. First is true the first time today, which
+// is the only time it counts.
+func (s *Store) FinishDailyDictation(ctx context.Context, user uuid.UUID, now time.Time) (first bool, err error) {
+	day, _, _ := VietnamDay(now)
+	tag, err := s.pool.Exec(ctx, `update daily_word_days set dictated_at = $3
+		where user_id = $1 and day = $2 and dictated_at is null`, user, day, now)
+	if err != nil {
+		return false, err
+	}
+	if tag.RowsAffected() == 1 {
+		return true, nil
+	}
+	var finished bool
+	if err := s.pool.QueryRow(ctx, `select exists (select 1 from daily_word_days where user_id = $1 and day = $2)`,
+		user, day).Scan(&finished); err != nil {
+		return false, err
+	}
+	if !finished {
+		return false, ErrNotFinished
+	}
+	return false, nil
 }
 
 // dailyToday is how many words today holds, or would on being opened, and

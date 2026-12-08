@@ -20,6 +20,14 @@ ARG WHISPER_MODEL=small.en
 ENV WHISPER_MODEL=${WHISPER_MODEL} \
     HF_HOME=/home/worker/.cache/huggingface
 RUN python -c "from faster_whisper import WhisperModel; WhisperModel('${WHISPER_MODEL}', device='cpu', compute_type='int8')"
+# The voice that reads the word bank's example sentences: Piper's "Kristin",
+# trained on LibriVox recordings (public domain). About 60 MB; fetched at build
+# time like the Whisper weights.
+ARG TTS_VOICE_NAME=en_US-kristin-medium
+ARG TTS_VOICE_URL=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/kristin/medium
+ENV TTS_VOICE=/home/worker/piper/${TTS_VOICE_NAME}.onnx
+RUN mkdir -p /home/worker/piper \
+ && python -c "import urllib.request as u, sys; [u.urlretrieve(f'${TTS_VOICE_URL}/${TTS_VOICE_NAME}.{x}', f'/home/worker/piper/${TTS_VOICE_NAME}.{x}') for x in ('onnx', 'onnx.json')]"
 # Which code this image is, for the console's System page. Last, so a new
 # commit does not throw away the Whisper layer above it.
 ARG SHADOWLINE_VERSION=
