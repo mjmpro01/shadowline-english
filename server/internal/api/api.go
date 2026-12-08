@@ -205,6 +205,8 @@ func (s *Server) Routes() http.Handler {
 			r.Post("/words/{word}", s.handleLookupWord)
 			r.Get("/words/{word}", s.handleGetWord)
 
+			r.Get("/wordbank/summary", s.handleWordbankSummary)
+
 			r.Get("/vocab", s.handleListVocab)
 			r.Post("/vocab", s.handleCreateVocab)
 			r.Patch("/vocab/{id}", s.handleUpdateVocab)
