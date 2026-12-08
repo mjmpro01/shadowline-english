@@ -72,6 +72,10 @@ export interface Repository {
   dismissReminderPrompt(): Promise<void>
   /** Where the learner left off, or null. */
   continueWatching(): Promise<Continue | null>
+  /** A page of the blog's published articles in one language, newest first. */
+  blogPosts(lang: BlogLang, page: number): Promise<BlogList>
+  /** One published article, its body already rendered by the server. */
+  blogPost(lang: BlogLang, slug: string): Promise<BlogPost>
   /** Episodes new to the learner, followed series first. */
   newEpisodes(): Promise<NewEpisodes>
   /** Records that the learner opened an episode: no longer new to them. */
@@ -422,6 +426,35 @@ export interface PlaylistPage {
 
 /** Where the learner left off: an episode they were practising, how far
  *  through it they are, and the next clip in it. */
+export type BlogLang = 'vi' | 'en'
+
+/** A published article in the blog's list. */
+export interface BlogCard {
+  id: string
+  lang: BlogLang
+  slug: string
+  title: string
+  description: string
+  topic: string
+  publishedAt: string | null
+}
+
+export interface BlogList {
+  posts: BlogCard[]
+  more: boolean
+}
+
+/** One article to read: `html` is the server's own rendering of its Markdown,
+ *  with no raw HTML from the writer in it, the same the public site shows. */
+export interface BlogPost extends BlogCard {
+  html: string
+  faq: { q: string; a: string }[]
+  /** The other language of the article, when it is published too. */
+  other: { lang: BlogLang; slug: string } | null
+  /** Its address on the public site. */
+  url: string
+}
+
 export interface Continue {
   episode: Episode
   playlist: Playlist | null
@@ -811,6 +844,14 @@ class ApiRepository implements Repository {
 
   dismissReminderPrompt() {
     return api.send<void>('POST', '/api/reminders/prompt-dismissed', {})
+  }
+
+  blogPosts(lang: BlogLang, page: number) {
+    return api.get<BlogList>(`/api/blog?lang=${lang}&page=${page}`)
+  }
+
+  blogPost(lang: BlogLang, slug: string) {
+    return api.get<BlogPost>(`/api/blog/${lang}/${encodeURIComponent(slug)}`)
   }
 
   async continueWatching() {

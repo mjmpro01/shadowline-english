@@ -203,6 +203,14 @@ export interface ArticleInput {
   topic: string
 }
 
+/** What the console found when it asked the public site for the blog. */
+export interface BlogSite {
+  url: string
+  reachable: boolean
+  status: number
+  error?: string
+}
+
 export interface Article extends ArticleInput {
   id: string
   pairId: string
@@ -558,6 +566,12 @@ export const repository = {
 
   deleteArticle(id: string) {
     return api.del(`/api/admin/articles/${id}`)
+  },
+
+  /** Whether the public site serves the blog: its web server has to pass
+   *  /blog on to the API. */
+  blogSite() {
+    return api.get<BlogSite>('/api/admin/articles/site')
   },
 
   previewArticle(bodyMd: string) {

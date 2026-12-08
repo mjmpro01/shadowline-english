@@ -78,6 +78,9 @@ export function serverEnv(): NodeJS.ProcessEnv {
     S3_ENDPOINT: '',
     ADDR: `:${API_PORT}`,
     APP_ORIGIN: APP_URL,
+    // The public site is the API itself here: it renders /blog/, which is all
+    // the site has to serve for the console's check that the blog is reachable.
+    SITE_ORIGIN: API_URL,
     // No question source reaches the internet from a test.
     STACKEXCHANGE_SITES: 'off',
     OAUTH_REDIRECT_URL: `${API_URL}/auth/google/callback`,

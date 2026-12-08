@@ -3,6 +3,8 @@ import { AppShell } from './components/AppShell'
 import { RequireAuth } from './components/RequireAuth'
 import { AchievementsScreen } from './screens/AchievementsScreen'
 import { AnalysisScreen } from './screens/AnalysisScreen'
+import { BlogPostScreen } from './screens/BlogPostScreen'
+import { BlogScreen } from './screens/BlogScreen'
 import { ArenaScreen } from './screens/ArenaScreen'
 import { DashboardScreen } from './screens/DashboardScreen'
 import { DuelScreen } from './screens/DuelScreen'
@@ -76,6 +78,8 @@ export const router = createBrowserRouter([
       { path: 'vocabulary/practice', element: <FlashcardsScreen /> },
       { path: 'progress', element: <ProgressScreen /> },
       { path: 'guide', element: <GuideScreen /> },
+      { path: 'blog', element: <BlogScreen /> },
+      { path: 'blog/:lang/:slug', element: <BlogPostScreen /> },
       { path: 'profile', element: <ProfileScreen /> },
       { path: 'achievements', element: <AchievementsScreen /> },
       { path: '*', element: <Navigate to="/library" replace /> },

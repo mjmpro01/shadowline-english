@@ -3,6 +3,7 @@ package api
 import (
 	"bytes"
 	"errors"
+	"io"
 	"net/http"
 	"strconv"
 	"time"
@@ -279,4 +280,163 @@ func (s *Server) handlePreviewArticle(w http.ResponseWriter, r *http.Request) {
 	}
 	site := s.blogSite()
 	writeJSON(w, http.StatusOK, map[string]string{"html": string(blog.Markdown(body.BodyMD, site.Origin, site.App))})
+}
+
+// --- The blog inside the app ---------------------------------------------------
+
+// blogCard is a published article in the app's list of them.
+type blogCard struct {
+	ID          string     `json:"id"`
+	Lang        string     `json:"lang"`
+	Slug        string     `json:"slug"`
+	Title       string     `json:"title"`
+	Description string     `json:"description"`
+	Topic       string     `json:"topic"`
+	PublishedAt *time.Time `json:"publishedAt"`
+}
+
+func cardOf(a store.Article) blogCard {
+	return blogCard{ID: a.ID.String(), Lang: a.Lang, Slug: a.Slug, Title: a.Title,
+		Description: a.Description, Topic: a.Topic, PublishedAt: a.PublishedAt}
+}
+
+// blogPost is one article as the app reads it: the body already rendered by
+// the same Markdown the site uses, so nothing raw reaches the page.
+type blogPost struct {
+	blogCard
+	HTML  string             `json:"html"`
+	FAQ   []store.ArticleFAQ `json:"faq"`
+	Other *blogRef           `json:"other"`
+	URL   string             `json:"url"`
+}
+
+// blogRef points at the other language of an article.
+type blogRef struct {
+	Lang string `json:"lang"`
+	Slug string `json:"slug"`
+}
+
+func blogLang(r *http.Request) (string, bool) {
+	switch lang := r.URL.Query().Get("lang"); lang {
+	case "", "vi":
+		return "vi", true
+	case "en":
+		return "en", true
+	default:
+		return "", false
+	}
+}
+
+func (s *Server) handleBlogList(w http.ResponseWriter, r *http.Request) {
+	lang, ok := blogLang(r)
+	if !ok {
+		fail(w, http.StatusBadRequest, "lang is vi or en")
+		return
+	}
+	pageNo := 1
+	if p := r.URL.Query().Get("page"); p != "" {
+		n, err := strconv.Atoi(p)
+		if err != nil || n < 1 || n > 10_000 {
+			fail(w, http.StatusBadRequest, "page is a number from 1")
+			return
+		}
+		pageNo = n
+	}
+	list, more, err := s.Store.PublishedArticles(r.Context(), lang, (pageNo-1)*blogPageSize, blogPageSize)
+	if err != nil {
+		s.failErr(w, err, "blog list")
+		return
+	}
+	cards := make([]blogCard, 0, len(list))
+	for _, a := range list {
+		cards = append(cards, cardOf(a))
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"posts": cards, "more": more})
+}
+
+func (s *Server) handleBlogPost(w http.ResponseWriter, r *http.Request) {
+	lang := chi.URLParam(r, "lang")
+	if lang != "vi" && lang != "en" {
+		fail(w, http.StatusNotFound, "not found")
+		return
+	}
+	a, err := s.Store.ArticleBySlug(r.Context(), lang, chi.URLParam(r, "slug"))
+	if errors.Is(err, store.ErrNotFound) {
+		failCode(w, http.StatusNotFound, "blog.notFound", "no such article")
+		return
+	}
+	if err != nil {
+		s.failErr(w, err, "blog post")
+		return
+	}
+	if a.Status != "published" {
+		failCode(w, http.StatusGone, "blog.gone", "the article was taken down")
+		return
+	}
+	other, err := s.Store.ArticlePartner(r.Context(), a)
+	if err != nil {
+		s.failErr(w, err, "blog post partner")
+		return
+	}
+	site := s.blogSite()
+	post := blogPost{
+		blogCard: cardOf(a),
+		HTML:     string(blog.Markdown(a.BodyMD, site.Origin, site.App)),
+		FAQ:      a.FAQ,
+		URL:      site.Origin + blog.Path(a.Lang, a.Slug),
+	}
+	if post.FAQ == nil {
+		post.FAQ = []store.ArticleFAQ{}
+	}
+	if other != nil {
+		post.Other = &blogRef{Lang: other.Lang, Slug: other.Slug}
+	}
+	writeJSON(w, http.StatusOK, post)
+}
+
+// --- Is the public blog reachable? -------------------------------------------
+
+// siteCheckTimeout is how long the console waits for the public site.
+const siteCheckTimeout = 5 * time.Second
+
+// handleBlogSite asks the public site for the blog's sitemap, the way a search
+// engine would. The blog is rendered here but read through the site's own web
+// server, which has to pass /blog on; until it does, the console says so.
+func (s *Server) handleBlogSite(w http.ResponseWriter, r *http.Request) {
+	url := s.Cfg.SiteOrigin + "/blog/sitemap.xml"
+	out := struct {
+		URL       string `json:"url"`
+		Reachable bool   `json:"reachable"`
+		Status    int    `json:"status"`
+		Error     string `json:"error,omitempty"`
+	}{URL: s.Cfg.SiteOrigin + "/blog/"}
+
+	client := s.SiteCheck
+	if client == nil {
+		client = &http.Client{}
+	}
+	// A redirect is answered as it is: a sitemap that moves is not one the
+	// site serves.
+	c := *client
+	c.Timeout = siteCheckTimeout
+	c.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+
+	req, err := http.NewRequestWithContext(r.Context(), http.MethodGet, url, nil)
+	if err != nil {
+		out.Error = err.Error()
+		writeJSON(w, http.StatusOK, out)
+		return
+	}
+	req.Header.Set("User-Agent", "shadowline-site-check/1.0")
+	resp, err := c.Do(req)
+	if err != nil {
+		out.Error = "could not reach the site"
+		writeJSON(w, http.StatusOK, out)
+		return
+	}
+	defer resp.Body.Close()
+	body, _ := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
+	out.Status = resp.StatusCode
+	out.Reachable = resp.StatusCode == http.StatusOK && bytes.Contains(body, []byte("<urlset"))
+	writeJSON(w, http.StatusOK, out)
 }

@@ -52,6 +52,9 @@ type Server struct {
 	// Writer is the blog's writer agent, for the console to set up and run.
 	// Nil, or nil Model, means no model: the console says so.
 	Writer *writer.Writer
+	// SiteCheck asks the public site whether the blog is served there; nil
+	// is a plain client. Tests put a stand-in here.
+	SiteCheck *http.Client
 	// TutorLimit caps questions per learner; every one is paid for.
 	TutorLimit tutor.Limit
 	// limits are the API's own allowances: password guesses, mails, new words.
@@ -207,6 +210,9 @@ func (s *Server) Routes() http.Handler {
 			r.Patch("/vocab/{id}", s.handleUpdateVocab)
 			r.Delete("/vocab/{id}", s.handleDeleteVocab)
 
+			r.Get("/blog", s.handleBlogList)
+			r.Get("/blog/{lang}/{slug}", s.handleBlogPost)
+
 			r.Get("/today", s.handleToday)
 			r.Get("/push/key", s.handlePushKey)
 			r.Post("/push/subscribe", s.handleSubscribe)
@@ -303,6 +309,7 @@ func (s *Server) Routes() http.Handler {
 				r.Delete("/admin/episodes/{id}", s.handleDeleteEpisode)
 				r.Delete("/admin/clips/{id}", s.handleDeleteClip)
 				r.Get("/admin/articles", s.handleAllArticles)
+				r.Get("/admin/articles/site", s.handleBlogSite)
 				r.Post("/admin/articles", s.handleCreateArticle)
 				r.Post("/admin/articles/preview", s.handlePreviewArticle)
 				r.Put("/admin/articles/{id}", s.handleUpdateArticle)
