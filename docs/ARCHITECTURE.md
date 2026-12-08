@@ -865,10 +865,14 @@ Server giữ toàn bộ trạng thái và quyết định mọi kết quả; tr�
    trường tuần chốt như bảng luyện tập tuần (khi đọc bảng và trong mỗi vòng
    notifier), top 3 nhận 150/90/60 xu. Mỗi trận giữ bản chụp đối thủ lúc vào
    trận (`duels.opponent`), nên họ đổi nhân vật giữa trận cũng không ảnh hưởng.
-7. **Câu hỏi** (`internal/arena/questions.go`: nghĩa, nghe, xếp chữ, IPA) lấy từ
-   của chính người học trước (đến hạn ôn trước), thiếu thì lấy từ phổ biến trong
-   dải của tầng (`word_ranks` + `glosses`); mỗi câu cập nhật lịch ôn của từ như
-   khi ôn thẻ. Mỗi câu trả lời kèm số lượt, nên bấm hai lần chỉ tính một.
+7. **Câu hỏi** (`internal/arena/questions.go`: nghĩa, nghe, xếp chữ, IPA, điền
+   từ vào câu) chỉ lấy từ **bộ từ chuẩn** (`wordbank`, ~3.000 từ, xem
+   `docs/wordbank.md`): nghĩa là nghĩa tiếng Việt ngắn của bộ từ, câu điền từ là
+   câu ví dụ kèm bản dịch làm gợi ý. Từ của chính người học có trong bộ từ được
+   hỏi trước (đến hạn ôn trước), thiếu thì lấy ngẫu nhiên theo trình độ của tầng:
+   tầng 1–5 A1, 6–10 A2–B1, 11–15 B1–B2; đấu với bóng theo điểm: dưới 1100 A1–A2,
+   dưới 1300 A2–B1, còn lại B1–B2. Mỗi câu cập nhật lịch ôn của từ như khi ôn
+   thẻ. Mỗi câu trả lời kèm số lượt, nên bấm hai lần chỉ tính một.
 
 ## 13. Cấu hình
 

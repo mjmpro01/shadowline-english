@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -396,5 +397,57 @@ func TestALateRightAnswerIsHitBack(t *testing.T) {
 	turn, after := h.answer(t, c, d, h.key(t, id))
 	if !turn.Right || turn.Dealt == 0 || !turn.Countered || turn.Taken == 0 || after.HP != d.HP-turn.Taken || turn.Speed > 20 {
 		t.Fatalf("late: %+v %+v", turn, after)
+	}
+}
+
+func TestADuelAsksAboutTheWordBank(t *testing.T) {
+	h := newHarness(t)
+	c, id := h.fighter(t, "bank@example.com")
+	ctx := context.Background()
+	meanings := map[string]bool{}
+	levels := map[string]string{}
+	rows, err := h.pool.Query(ctx, `select word, level, meaning_vi from wordbank`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for rows.Next() {
+		var w, l, m string
+		if err := rows.Scan(&w, &l, &m); err != nil {
+			t.Fatal(err)
+		}
+		levels[w], meanings[m] = l, true
+	}
+	rows.Close()
+
+	// Floor one: everyday words, their Vietnamese meanings on offer.
+	d := h.startDuel(t, c, 1)
+	kinds := map[string]bool{}
+	for i := 0; i < 12 && d.State == "active"; i++ {
+		var word string
+		if err := h.pool.QueryRow(ctx, `select q_word from duels where id = $1`, d.ID).Scan(&word); err != nil {
+			t.Fatal(err)
+		}
+		if levels[word] != "A1" {
+			t.Fatalf("floor 1 asked about %q (%q)", word, levels[word])
+		}
+		kinds[d.Question.Kind] = true
+		if d.Question.Kind == "meaning" {
+			for _, o := range d.Question.Options {
+				if !meanings[o] {
+					t.Fatalf("%q is not a meaning from the word bank", o)
+				}
+			}
+		}
+		if d.Question.Kind == "cloze" && !strings.Contains(d.Question.Prompt, arena.Gap) {
+			t.Fatalf("cloze: %+v", d.Question)
+		}
+		turn, next := h.answer(t, c, d, h.key(t, id))
+		if !turn.Right {
+			t.Fatalf("the key was wrong: %+v", turn)
+		}
+		d = next
+	}
+	if !kinds["meaning"] && !kinds["cloze"] {
+		t.Errorf("kinds asked: %v", kinds)
 	}
 }

@@ -161,3 +161,24 @@ Màn hình "Từ mới hôm nay" (lúc xong bài và khi mở lại trong ngày)
 
 Khi giọng đọc của câu chưa có, nút Shadowing chờ và hiện "Đang tạo giọng đọc…";
 app hỏi lại mỗi 5 giây trong một phút.
+
+## Đấu trường
+
+Câu hỏi trong Đấu trường (đấu tháp và đấu với bóng) chỉ lấy từ bộ từ này:
+
+- **Từ được hỏi:** từ trong sổ từ vựng của học viên mà có trong bộ từ được hỏi
+  trước, đến hạn ôn trước (mỗi câu trả lời cập nhật lịch ôn); còn lại lấy ngẫu
+  nhiên theo trình độ:
+
+  | Ở đâu | Trình độ |
+  | --- | --- |
+  | Tầng 1–5 | A1 |
+  | Tầng 6–10 | A2, B1 |
+  | Tầng 11–15 | B1, B2 |
+  | Đấu với bóng, điểm dưới 1100 | A1, A2 |
+  | Đấu với bóng, điểm 1100–1299 | A2, B1 |
+  | Đấu với bóng, từ 1300 | B1, B2 |
+
+- **Kiểu câu:** chọn nghĩa tiếng Việt, nghe chọn từ, đọc IPA chọn từ, xếp chữ (gợi
+  ý bằng nghĩa tiếng Việt), và **điền từ vào câu ví dụ** (gợi ý bằng bản dịch, thêm
+  3 giây). Đáp án sai lấy từ các từ cùng trình độ.

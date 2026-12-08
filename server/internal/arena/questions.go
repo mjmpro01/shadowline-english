@@ -12,8 +12,9 @@ type Entry struct {
 	Word    string `json:"word"`
 	IPA     string `json:"ipa"`
 	Meaning string `json:"meaning"`
-	// Sentence uses the word as it is spelled, and SentenceVi is what it
-	// means: what a cloze question is made of. Most words have none.
+	// Sentence uses the word, and SentenceVi is what it means: what a cloze
+	// question is made of. From the word bank's example, when the word is
+	// in it as it is spelled.
 	Sentence   string `json:"sentence,omitempty"`
 	SentenceVi string `json:"sentenceVi,omitempty"`
 }

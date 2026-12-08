@@ -23,10 +23,10 @@ func TestAShadowIsAsStrongAsTheirCharacter(t *testing.T) {
 		o.Name.Vi != "Lan" || o.Character.ID != "forest_archer" {
 		t.Fatalf("%+v", o)
 	}
-	if len(o.Kinds) != 2 || o.Telegraph != 4 {
+	if len(o.Kinds) != 3 || o.Telegraph != 4 || o.Levels[0] != "A1" {
 		t.Fatalf("a new learner's questions: %+v", o)
 	}
-	if hard := Shadow("u2", "Bao", archer, 1, 1400); len(hard.Kinds) != 4 || hard.RankLo != 2000 {
+	if hard := Shadow("u2", "Bao", archer, 1, 1400); len(hard.Kinds) != 5 || hard.Levels[0] != "B1" {
 		t.Fatalf("a strong learner's questions: %+v", hard)
 	}
 }
