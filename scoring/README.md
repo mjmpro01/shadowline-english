@@ -93,6 +93,16 @@ deploy the backlog drains on its own, new takes always first, and replicas
 share it through `for update skip locked`. Change the marking, raise the
 version, and the whole history follows.
 
+## Reading the word bank aloud
+
+When there is nothing to score or mark again, the worker reads a few of the word
+bank's example sentences aloud (`shadowline/tts.py`), today's words first, and
+keeps each as a clip of kind `wordbank`: learners hear it, write it down and
+shadow it, and a take of it is scored like any other. The voice is Piper's
+"Kristin" (public domain), downloaded by the Dockerfile; `piper-tts` is GPL-3.0
+and only ever runs here. `TTS_ENGINE=tone` is a stand-in voice for the tests,
+`TTS_ENGINE=off` turns it off. See `docs/wordbank.md`.
+
 ## Parity with the browser
 
 This worker replaces `app/src/lib/dsp/`, which scored takes in the browser. The
@@ -167,6 +177,7 @@ shadowline/pitch.py     YIN pitch tracking, ported from the browser
 shadowline/compare.py   DTW and the four metrics
 shadowline/ease.py      the generous scale the learner is shown
 shadowline/rescore.py   marking older takes again from what they stored
+shadowline/tts.py       reading the word bank's example sentences aloud (Piper)
 shadowline/words.py     did they say the line, not just the tune
 shadowline/audio.py     ffmpeg: whatever the browser recorded -> mono 8kHz
 shadowline/queue.py     claim / complete / fail, against the Postgres table
