@@ -309,3 +309,29 @@ test('a day in the Arena: check in, then quests count a won duel', async ({ page
     .poll(async () => (await quests.allInnerTexts()).map((p) => Number(p.split('/')[0])).some((n) => n > 0))
     .toBe(true)
 })
+
+// In trouble, the ultimate: once a duel, a cut-in across the screen, then
+// the blow.
+test('the ultimate, once a duel, when the learner is in trouble', async ({ page }) => {
+  await beggar(page, 'Eo')
+  await page.getByRole('listitem', { name: 'Floor 1: Porter' }).getByRole('button', { name: 'Fight' }).click()
+  await page.waitForURL('**/arena/duel')
+  const ultimate = page.getByRole('button', { name: /Ultimate/ })
+  await expect(ultimate).toHaveCount(0)
+
+  // A quarter of the health left.
+  expect((await page.request.post(`${API_URL}/api/test/arena/duel/hp`, { data: { hp: 10 } })).ok()).toBe(true)
+  await page.reload()
+  await expect(ultimate).toBeVisible()
+  await ultimate.click()
+  await expect(ultimate).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByText('Ultimate ready: answer right to unleash it!')).toBeVisible()
+  await answer(page, true)
+
+  await expect(page.getByTestId('ultimate')).toBeVisible()
+  await expect(page.getByTestId('ultimate')).toContainText('ULTIMATE')
+  await expect(page.locator('.duel-stage .fx[data-ultimate]')).toHaveCount(1, { timeout: 5_000 })
+  await expect(page.getByTestId('ultimate')).toHaveCount(0, { timeout: 5_000 })
+  // Spent: not offered again this duel.
+  await expect(ultimate).toHaveCount(0)
+})

@@ -30,7 +30,14 @@ export function SkillFx({ fx, me, opp }: { fx: Fx; me: Spot; opp: Spot }) {
   } as CSSProperties
   const skill = fx.kind !== 'heavy' && fx.kind !== 'light'
   return (
-    <div className="fx" data-fx={fx.kind} data-from={fx.from} style={style} aria-hidden="true">
+    <div
+      className="fx"
+      data-fx={fx.kind}
+      data-from={fx.from}
+      data-ultimate={fx.ultimate ? '' : undefined}
+      style={style}
+      aria-hidden="true"
+    >
       {skill && <span className="fx-cast" />}
       {fx.kind === 'heal' && <span className="fx-pillar" />}
       {fx.kind === 'focus' && <span className="fx-beam" />}

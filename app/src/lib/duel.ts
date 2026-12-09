@@ -64,6 +64,8 @@ export type FxKind = SkillKind | 'heavy' | 'light'
 export interface Fx {
   kind: FxKind
   from: 'me' | 'opp'
+  /** The once-a-duel finishing move: the same skill, drawn bigger. */
+  ultimate?: boolean
 }
 
 /** The effects a turn plays: the first blow, and the opponent's counter that
@@ -78,6 +80,9 @@ export function fxFor(
   switch (turn.move) {
     case 'special':
       first = { kind: turn.skill ?? 'crit', from: 'me' }
+      break
+    case 'ultimate':
+      first = { kind: turn.skill ?? 'crit', from: 'me', ultimate: true }
       break
     case 'heavy':
       first = { kind: 'heavy', from: 'me' }

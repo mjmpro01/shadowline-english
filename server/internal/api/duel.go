@@ -20,6 +20,7 @@ func (s *Server) duelRefusal(w http.ResponseWriter, err error, action string) {
 		{store.ErrNoEnergy, "duel.noEnergy"},
 		{store.ErrDuelOver, "duel.over"},
 		{store.ErrDuelStale, "duel.stale"},
+		{store.ErrNoUltimate, "duel.noUltimate"},
 	}
 	for _, r := range refusals {
 		if errors.Is(err, r.err) {
@@ -70,16 +71,17 @@ func (s *Server) handleDuelStart(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleDuelAnswer(w http.ResponseWriter, r *http.Request) {
 	u, _ := auth.UserFrom(r.Context())
 	var body struct {
-		ID      int64  `json:"id"`
-		Turn    int    `json:"turn"`
-		Answer  string `json:"answer"`
-		Special bool   `json:"special"`
+		ID       int64  `json:"id"`
+		Turn     int    `json:"turn"`
+		Answer   string `json:"answer"`
+		Special  bool   `json:"special"`
+		Ultimate bool   `json:"ultimate"`
 	}
 	if err := decodeJSON(r, &body); err != nil {
 		fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	turn, duel, err := s.Store.AnswerDuel(r.Context(), u.ID, body.ID, body.Turn, body.Answer, body.Special, time.Now())
+	turn, duel, err := s.Store.AnswerDuel(r.Context(), u.ID, body.ID, body.Turn, body.Answer, body.Special, body.Ultimate, time.Now())
 	if err != nil {
 		s.duelRefusal(w, err, "answer duel")
 		return
@@ -120,6 +122,24 @@ func (s *Server) handleTestEnergy(w http.ResponseWriter, r *http.Request) {
 	}
 	if err := s.Store.SetFighterEnergy(r.Context(), u.ID, body.Energy, time.Now()); err != nil {
 		s.failErr(w, err, "test energy")
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// handleTestDuelHP sets the health in the learner's duel under way, for a
+// browser test of the ultimate. AUTH_FAKE=1 only.
+func (s *Server) handleTestDuelHP(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	var body struct {
+		HP int `json:"hp"`
+	}
+	if err := decodeJSON(r, &body); err != nil {
+		fail(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	if err := s.Store.SetDuelHP(r.Context(), u.ID, body.HP); err != nil {
+		s.duelRefusal(w, err, "test duel hp")
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)

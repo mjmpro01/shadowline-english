@@ -1513,3 +1513,166 @@
     animation: none;
   }
 }
+
+/* --- The ultimate: its button, its cut-in, its bigger blow -------------------- */
+.duel-ultimate {
+  background: linear-gradient(135deg, #ffe27a, #ff9a1f 55%, #e0461b);
+  color: #2a1200;
+  font-weight: 800;
+  border: 2px solid #b84a00;
+  animation: ultimate-ready 1s ease-in-out infinite;
+}
+.duel-ultimate[aria-pressed='true'] {
+  box-shadow: 0 0 0 4px #fff, 0 0 18px 6px #ff9a1f;
+}
+@keyframes ultimate-ready {
+  50% {
+    box-shadow: 0 0 18px 6px rgb(255 160 40 / 0.85);
+    filter: brightness(1.12);
+  }
+}
+.duel-armed-ultimate {
+  color: #b84a00;
+  font-weight: 700;
+}
+.ultimate {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+  background: rgb(8 4 16 / 0);
+  animation: ultimate-dim 1.7s ease-out both;
+}
+@keyframes ultimate-dim {
+  0% {
+    background: rgb(8 4 16 / 0);
+  }
+  12%,
+  70% {
+    background: rgb(8 4 16 / 0.72);
+  }
+  100% {
+    background: rgb(8 4 16 / 0);
+  }
+}
+.ultimate-band {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 50%;
+  height: min(46vh, 360px);
+  translate: 0 -50%;
+  rotate: -8deg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4vw;
+  background:
+    repeating-linear-gradient(100deg, rgb(255 255 255 / 0.18) 0 6px, transparent 6px 40px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ult) 30%, #120818), var(--ult) 45%, color-mix(in srgb, var(--ult) 60%, #fff) 70%, var(--ult));
+  border-block: 6px solid #fff;
+  box-shadow: 0 0 40px 10px color-mix(in srgb, var(--ult) 60%, transparent);
+  animation: ultimate-sweep 1.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes ultimate-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  16% {
+    transform: translateX(0);
+  }
+  62% {
+    transform: translateX(3%);
+  }
+  76%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+.ultimate-face {
+  rotate: 8deg;
+  filter: drop-shadow(0 0 14px #fff) drop-shadow(0 0 30px var(--ult));
+  animation: ultimate-zoom 1.7s ease-out both;
+}
+@keyframes ultimate-zoom {
+  0% {
+    scale: 0.7;
+  }
+  30% {
+    scale: 1.05;
+  }
+  70% {
+    scale: 1.12;
+  }
+  100% {
+    scale: 1.12;
+  }
+}
+.ultimate-words {
+  rotate: 8deg;
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+.ultimate-name {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 6vw, 64px);
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 2px #2a1200;
+  text-shadow: 4px 4px 0 #2a1200, 0 0 24px var(--ult);
+}
+.ultimate-tag {
+  font-family: var(--font-heading);
+  font-size: clamp(14px, 2.4vw, 26px);
+  letter-spacing: 0.3em;
+  color: #fff4c2;
+  text-shadow: 2px 2px 0 #2a1200;
+}
+.ultimate-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  animation: ultimate-flash 1.7s linear both;
+}
+@keyframes ultimate-flash {
+  0%,
+  72% {
+    opacity: 0;
+  }
+  76% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* The blow itself, bigger than a special. */
+.fx[data-ultimate] > * {
+  scale: 1.6;
+}
+.duel-pop-ultimate {
+  font-size: 58px;
+  color: #ff6a00;
+}
+@media (max-width: 640px) {
+  .ultimate-band {
+    flex-direction: column;
+    gap: 0;
+    height: min(60vh, 420px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duel-ultimate,
+  .ultimate,
+  .ultimate-band,
+  .ultimate-face,
+  .ultimate-flash {
+    animation: none !important;
+  }
+  .ultimate {
+    background: rgb(8 4 16 / 0.6);
+  }
+}

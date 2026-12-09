@@ -79,3 +79,11 @@ describe('what a turn draws on the stage', () => {
     expect(fxFor(turn('light'), false, 'crit').counter).toBeNull()
   })
 })
+
+describe('the ultimate on the stage', () => {
+  it('is the skill, from the learner, drawn bigger', () => {
+    const turn = { move: 'ultimate' as const, skill: 'stun' as const, taken: 0, countered: false, shielded: false }
+    expect(fxFor(turn, false, 'crit').first).toEqual({ kind: 'stun', from: 'me', ultimate: true })
+    expect(fxFor(turn, true, 'crit').first).toEqual({ kind: 'stun', from: 'me', ultimate: true })
+  })
+})

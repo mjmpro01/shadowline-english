@@ -44,7 +44,10 @@ type duelJSON struct {
 	Focus       int      `json:"focus"`
 	Seconds     int      `json:"seconds"`
 	HPMax       int      `json:"hpMax"`
-	Opponent    struct {
+	// The ultimate.
+	UltimateReady bool `json:"ultimateReady"`
+	UltimateUsed  bool `json:"ultimateUsed"`
+	Opponent      struct {
 		ID        string `json:"id"`
 		Character struct {
 			ID string `json:"id"`
@@ -70,6 +73,7 @@ type duelTurnJSON struct {
 	Focus     int    `json:"focus"`
 	Countered bool   `json:"countered"`
 	Speed     int    `json:"speed"`
+	Wasted    bool   `json:"wasted"`
 }
 
 type towerJSON struct {
@@ -449,5 +453,58 @@ func TestADuelAsksAboutTheWordBank(t *testing.T) {
 	}
 	if !kinds["meaning"] && !kinds["cloze"] {
 		t.Errorf("kinds asked: %v", kinds)
+	}
+}
+
+func TestTheUltimateLandsOnceADuelWhenTheLearnerIsInTrouble(t *testing.T) {
+	h := newHarness(t)
+	c, id := h.fighter(t, "ultimate@example.com")
+	d := h.startDuel(t, c, 1)
+	if d.UltimateReady {
+		t.Fatalf("ready at full health: %+v", d)
+	}
+	expectCode(t, c.json("POST", "/api/arena/duel/answer",
+		map[string]any{"id": d.ID, "turn": d.Turn, "answer": h.key(t, id), "ultimate": true}),
+		http.StatusConflict, "duel.noUltimate")
+
+	// In trouble: a quarter of their health left.
+	expectStatus(t, c.json("POST", "/api/test/arena/duel/hp", map[string]any{"hp": d.HPMax / 4}), http.StatusNoContent)
+	d = expect[struct {
+		Duel duelJSON `json:"duel"`
+	}](t, c.json("GET", "/api/arena/duel", nil), http.StatusOK).Duel
+	if !d.UltimateReady || d.UltimateUsed {
+		t.Fatalf("not ready in trouble: %+v", d)
+	}
+	before := d.OppHP
+	got := expect[struct {
+		Turn duelTurnJSON `json:"turn"`
+		Duel duelJSON     `json:"duel"`
+	}](t, c.json("POST", "/api/arena/duel/answer",
+		map[string]any{"id": d.ID, "turn": d.Turn, "answer": h.key(t, id), "ultimate": true}), http.StatusOK)
+	if got.Turn.Move != "ultimate" || got.Turn.Skill != "crit" || got.Turn.Dealt < 10 {
+		t.Fatalf("the ultimate: %+v", got.Turn)
+	}
+	if got.Duel.OppHP != max(0, before-got.Turn.Dealt) || !got.Duel.UltimateUsed || got.Duel.UltimateReady {
+		t.Fatalf("after: %+v", got.Duel)
+	}
+	if got.Duel.State == "active" {
+		expectCode(t, c.json("POST", "/api/arena/duel/answer",
+			map[string]any{"id": got.Duel.ID, "turn": got.Duel.Turn, "answer": h.key(t, id), "ultimate": true}),
+			http.StatusConflict, "duel.noUltimate")
+	}
+}
+
+func TestAnUltimateArmedForAWrongAnswerIsSpent(t *testing.T) {
+	h := newHarness(t)
+	c, _ := h.fighter(t, "wasted@example.com")
+	d := h.startDuel(t, c, 1)
+	expectStatus(t, c.json("POST", "/api/test/arena/duel/hp", map[string]any{"hp": d.HPMax / 4}), http.StatusNoContent)
+	got := expect[struct {
+		Turn duelTurnJSON `json:"turn"`
+		Duel duelJSON     `json:"duel"`
+	}](t, c.json("POST", "/api/arena/duel/answer",
+		map[string]any{"id": d.ID, "turn": d.Turn, "answer": "surely not this", "ultimate": true}), http.StatusOK)
+	if !got.Turn.Wasted || got.Turn.Move != "hit" || !got.Duel.UltimateUsed || got.Duel.UltimateReady {
+		t.Fatalf("wasted: %+v %+v", got.Turn, got.Duel)
 	}
 }

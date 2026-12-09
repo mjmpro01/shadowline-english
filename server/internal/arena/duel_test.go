@@ -255,3 +255,62 @@ func TestAStunShrugsOffACounterToo(t *testing.T) {
 		t.Fatalf("%+v", r)
 	}
 }
+
+func TestTheUltimateIsReadyInTroubleOrOnARun(t *testing.T) {
+	cases := []struct {
+		hp, max, combo int
+		used, want     bool
+	}{
+		{30, 100, 0, false, true},
+		{31, 100, 0, false, false},
+		{100, 100, 5, false, true},
+		{100, 100, 4, false, false},
+		{10, 100, 9, true, false},
+		{0, 0, 0, false, false},
+	}
+	for _, c := range cases {
+		if got := UltimateReady(c.hp, c.max, c.combo, c.used); got != c.want {
+			t.Errorf("%+v: %v", c, got)
+		}
+	}
+}
+
+func TestTheUltimateIsTheSkillTwiceOver(t *testing.T) {
+	base := Fight{
+		Atk: 10, Def: 2, OppAtk: 9, OppDef: 1, Rage: 40, Right: true,
+		HP: 20, MaxHP: 100, OppHP: 500, Skill: SkillCrit, Allowed: 10 * time.Second,
+	}
+	special := base
+	special.Rage, special.Special = RageFull, true
+	s := Resolve(special)
+	ult := base
+	ult.Ultimate = true
+	u := Resolve(ult)
+	if u.Move != MoveUltimate || u.Skill != SkillCrit || u.Dealt != times(s.Dealt, UltimatePower) || u.Wasted {
+		t.Fatalf("ultimate %+v against special %+v", u, s)
+	}
+	if u.Rage <= base.Rage {
+		t.Fatalf("an ultimate still fills the rage: %d", u.Rage)
+	}
+
+	// A heal twice over still stops at the most health there is.
+	heal := ult
+	heal.Skill, heal.HP = SkillHeal, 90
+	if h := Resolve(heal); h.HP != 100 || h.Healed > 10 {
+		t.Fatalf("heal: %+v", h)
+	}
+
+	// A big attack coming is struck down with it.
+	block := ult
+	block.Block = true
+	if b := Resolve(block); b.Move != MoveUltimate || b.Taken != 0 {
+		t.Fatalf("on a big attack: %+v", b)
+	}
+
+	// Wrong: spent for nothing, and the opponent hits.
+	wrong := ult
+	wrong.Right = false
+	if w := Resolve(wrong); w.Move != MoveHit || !w.Wasted || w.Taken == 0 || w.Dealt != 0 {
+		t.Fatalf("wasted: %+v", w)
+	}
+}
