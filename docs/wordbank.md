@@ -175,6 +175,8 @@ Câu hỏi trong Đấu trường (đấu tháp và đấu với bóng) chỉ l�
   | Tầng 1–5 | A1 |
   | Tầng 6–10 | A2, B1 |
   | Tầng 11–15 | B1, B2 |
+  | Tầng 16–25 (chương 2) | B2 |
+  | Tầng 26–30 (chương 2) | B1, B2 |
   | Đấu với bóng, điểm dưới 1100 | A1, A2 |
   | Đấu với bóng, điểm 1100–1299 | A2, B1 |
   | Đấu với bóng, từ 1300 | B1, B2 |

@@ -83,5 +83,14 @@ var Characters = []Character{
 		Skill:  Skill{Kind: SkillHeal, Name: Text{"Master's Breath", "Tâm pháp"}}, Palette: [2]string{"#1c1c1c", "#c9a227"}},
 }
 
-// towerCharacters is who stands on each floor, from the first; "mirror" is the learner.
-var towerCharacters = []string{"porter", "fisherman", "farmer", "stick_fighter", "blacksmith", "temple_monk", "rope_dart", "fan_dancer", "spear_guard", "jade_general", "shadow_runner", "swordswoman", "mirror", "thunder_monk", "tower_master"}
+// towerCharacters is who stands on each floor, from the first; "mirror" is the
+// learner. Chapter 2 (floors 16-30) is the masters, met again higher up.
+var towerCharacters = []string{
+	"porter", "fisherman", "farmer", "stick_fighter", "blacksmith",
+	"temple_monk", "rope_dart", "fan_dancer", "spear_guard", "jade_general",
+	"shadow_runner", "swordswoman", "mirror", "thunder_monk", "tower_master",
+	// Chapter 2: above the clouds.
+	"forest_archer", "twin_sabre", "chain_whip", "war_drummer", "phoenix_archer",
+	"fan_dancer", "swordswoman", "spear_guard", "shadow_runner", "dragon_dancer",
+	"jade_general", "wind_sage", "mirror", "thunder_monk", "tower_master",
+}

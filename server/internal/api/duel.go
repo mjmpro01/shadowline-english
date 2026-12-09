@@ -144,3 +144,21 @@ func (s *Server) handleTestDuelHP(w http.ResponseWriter, r *http.Request) {
 	}
 	w.WriteHeader(http.StatusNoContent)
 }
+
+// handleTestFloor opens the tower up to a floor, for a browser test of the
+// second chapter. AUTH_FAKE=1 only.
+func (s *Server) handleTestFloor(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	var body struct {
+		Floor int `json:"floor"`
+	}
+	if err := decodeJSON(r, &body); err != nil {
+		fail(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	if err := s.Store.SetFighterFloor(r.Context(), u.ID, body.Floor); err != nil {
+		s.failErr(w, err, "test floor")
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}

@@ -639,6 +639,8 @@ export interface ArenaState {
 /** One floor's fighter: one of the characters a learner can play. */
 export interface Opponent {
   floor: number
+  /** 1 for floors 1–15, 2 for the floors above the clouds. */
+  chapter?: number
   id: string
   name: { en: string; vi: string }
   boss: boolean

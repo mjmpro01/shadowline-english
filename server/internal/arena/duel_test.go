@@ -2,12 +2,14 @@ package arena
 
 import (
 	"math"
+	"slices"
+	"strings"
 	"testing"
 	"time"
 )
 
 func TestTheTowerClimbs(t *testing.T) {
-	if len(Tower) != 15 {
+	if len(Tower) != 30 {
 		t.Fatalf("%d floors", len(Tower))
 	}
 	seen := map[string]bool{}
@@ -19,7 +21,10 @@ func TestTheTowerClimbs(t *testing.T) {
 		if o.Boss != (o.Floor%5 == 0) {
 			t.Errorf("floor %d: boss %v", o.Floor, o.Boss)
 		}
-		if c, ok := CharacterByID(o.ID); o.Mirror == ok || (ok && o.Character.ID != c.ID) {
+		if o.Chapter != (i/15)+1 {
+			t.Errorf("floor %d in chapter %d", o.Floor, o.Chapter)
+		}
+		if c, ok := CharacterByID(strings.TrimSuffix(o.ID, "@2")); o.Mirror == ok || (ok && o.Character.ID != c.ID) {
 			t.Errorf("%s is drawn as %q", o.ID, o.Character.ID)
 		}
 		if o.Boss && TierRank(o.Character.Tier) < TierRank(Rare) {
@@ -35,8 +40,19 @@ func TestTheTowerClimbs(t *testing.T) {
 	if _, ok := Floor(0); ok {
 		t.Fatal("floor 0")
 	}
-	if o, ok := Floor(15); !ok || !o.Boss {
-		t.Fatal("the top floor is a boss")
+	if o, ok := Floor(15); !ok || !o.Boss || o.Chapter != 1 {
+		t.Fatal("the first chapter ends with a boss")
+	}
+	if o, ok := Floor(30); !ok || !o.Boss || o.Chapter != 2 || TierRank(o.Character.Tier) != TierRank(Legendary) {
+		t.Fatal("the top floor is a legendary boss")
+	}
+	if o, _ := Floor(16); !slices.Equal(o.Levels, []string{"B2"}) {
+		t.Fatalf("chapter 2 asks B2: %v", o.Levels)
+	}
+	for _, n := range []int{20, 25, 30} {
+		if BossBonus(n) <= BossBonus(n-5) {
+			t.Errorf("boss %d pays no more than %d", n, n-5)
+		}
 	}
 }
 

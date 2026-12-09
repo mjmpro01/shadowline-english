@@ -70,9 +70,19 @@ export type Stage = (typeof STAGES)[number]
  *  another learner. */
 export function stageFor(kind: 'tower' | 'pvp', floor: number): Stage {
   if (kind === 'pvp') return 'arena'
-  if (floor <= 5) return 'market'
-  if (floor <= 10) return 'temple'
+  // The second chapter climbs the same places again, under a stormy sky.
+  const within = ((Math.max(1, floor) - 1) % CHAPTER_FLOORS) + 1
+  if (within <= 5) return 'market'
+  if (within <= 10) return 'temple'
   return 'tower'
+}
+
+/** Floors in a chapter of the tower. */
+export const CHAPTER_FLOORS = 15
+
+/** The chapter a floor is in, counted from 1. */
+export function chapterOf(floor: number): number {
+  return Math.floor((Math.max(1, floor) - 1) / CHAPTER_FLOORS) + 1
 }
 
 /** Put on every art URL, so a new drawing is fetched on the next deploy. */

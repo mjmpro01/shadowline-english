@@ -5,7 +5,7 @@ import { Dialog } from '../components/Dialog'
 import { FighterSprite } from '../components/FighterSprite'
 import { UnlockCelebration } from '../components/UnlockCelebration'
 import { useI18n } from '../i18n'
-import type { Animation } from '../lib/arenaArt'
+import { chapterOf, type Animation } from '../lib/arenaArt'
 import { daysToEarn } from '../lib/duel'
 import { explain } from '../lib/errors'
 import { useRemote } from '../lib/remote'
@@ -534,9 +534,16 @@ function TowerSection({ playing }: { playing: Character }) {
   const remote = useRemote('', () => repository.tower())
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<string | null>(null)
+  // The chapter shown: the learner's own until they pick another.
+  const [picked, setPicked] = useState<number | null>(null)
   if (remote.state !== 'ready') return null
   const tower = remote.value
   const minutes = tower.nextEnergyIn
+  const chapters = [...new Set(tower.floors.map((f) => chapterOf(f.floor)))]
+  const highestOpen = Math.max(1, ...tower.floors.filter((f) => !f.locked).map((f) => f.floor))
+  const chapter = picked ?? chapterOf(highestOpen)
+  const floors = tower.floors.filter((f) => chapterOf(f.floor) === chapter)
+  const chapterLocked = floors.every((f) => f.locked)
 
   const fight = async (floor: number) => {
     setBusy(true)
@@ -583,8 +590,26 @@ function TowerSection({ playing }: { playing: Character }) {
           {note}
         </div>
       )}
-      <ol className="arena-floors">
-        {tower.floors.map((f) => {
+      {chapters.length > 1 && (
+        <div className="arena-chapters" role="tablist" aria-label={t('arena.tower.chapters')}>
+          {chapters.map((c) => (
+            <button
+              key={c}
+              type="button"
+              role="tab"
+              aria-selected={c === chapter}
+              className="arena-chapter-tab"
+              data-chapter={c}
+              onClick={() => setPicked(c)}
+            >
+              {c === 1 ? t('arena.tower.chapter1') : t('arena.tower.chapter2')}
+            </button>
+          ))}
+        </div>
+      )}
+      {chapterLocked && <div className="card-meta arena-chapter-locked">🔒 {t('arena.tower.chapterLocked')}</div>}
+      <ol className="arena-floors" data-chapter={chapter}>
+        {floors.map((f) => {
           return (
             <li
               key={f.floor}
