@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { Link, useNavigate } from 'react-router-dom'
 import { FighterSprite } from '../components/FighterSprite'
 import { SkillFx, type Spot } from '../components/SkillFx'
+import { CUT_IN_MS, UltimateCutIn } from '../components/UltimateCutIn'
 import { QuestionBody } from '../components/QuestionBody'
 import { useI18n } from '../i18n'
 import { artURL, loadArt, stageFor, type Animation, type ArtManifest } from '../lib/arenaArt'
@@ -30,6 +31,9 @@ function critical(turn: DuelTurn): boolean {
  *  flies across the stage, and gets longer. */
 const TURN_MS = 1100
 const SKILL_TURN_MS = 1500
+/** An ultimate: the cut-in, then the blow. When in the cut-in it lands. */
+const ULTIMATE_TURN_MS = CUT_IN_MS + 1000
+const ULTIMATE_LANDS_MS = CUT_IN_MS - 500
 /** How long after the learner's blow the opponent's comes back. */
 const COUNTER_MS = 350
 
@@ -57,6 +61,10 @@ export function DuelScreen() {
   const meRef = useRef<HTMLDivElement | null>(null)
   const oppRef = useRef<HTMLDivElement | null>(null)
   const [armed, setArmed] = useState(false)
+  // The ultimate armed for the next answer, and its cut-in on screen.
+  const [armedUltimate, setArmedUltimate] = useState(false)
+  const [cutIn, setCutIn] = useState(0)
+  const endCutIn = useCallback(() => setCutIn(0), [])
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<string | null>(null)
   const [share, setShare] = useState(1)
@@ -104,24 +112,39 @@ export function DuelScreen() {
       setBusy(true)
       setNote(null)
       try {
-        const result = await repository.answerDuel(duel, given, armed)
+        const result = await repository.answerDuel(duel, given, armed && !armedUltimate, armedUltimate)
         setArmed(false)
+        setArmedUltimate(false)
         setTurn(result.turn)
         const turn = result.turn
         const hurt = turn.taken / Math.max(1, duel.hpMax)
         const mineNow = arena?.roster.find((c) => c.id === arena.fighter?.character)
         const theirSkill = (duel.opponent.mirror ? mineNow?.skill.kind : duel.opponent.character.skill.kind) ?? 'crit'
         const blows = fxFor(turn, duel.block, theirSkill)
-        showFx(blows.first)
         const skillTurn = turn.move === 'special' || (turn.move === 'hit' && duel.block)
-        if (turn.move === 'hit') {
+        if (turn.move === 'ultimate') {
+          // The cut-in first; the blow lands as it clears.
+          setCutIn((n) => n + 1)
+          play('ultimate')
+          window.setTimeout(() => {
+            showFx(blows.first)
+            setMoves((m) => ({ me: 'special', opp: 'hit', key: m.key + 1 }))
+            setImpact((i) => ({ shake: 'strong', flash: '#ffffff', late: true, key: i.key + 1 }))
+            play(`special:${turn.skill ?? 'crit'}` as Sfx)
+          }, ULTIMATE_LANDS_MS)
+        } else {
+          showFx(blows.first)
+        }
+        if (turn.move === 'ultimate') {
+          // Drawn above.
+        } else if (turn.move === 'hit') {
           // Wrong or late: they strike; a big attack missed is their own skill.
           const theirs: Animation = duel.block ? 'special' : 'light'
           setMoves((m) => ({ me: 'hit', opp: theirs, key: m.key + 1 }))
           setImpact((i) => ({ shake: duel.block || hurt > 0.25 ? 'strong' : 'light', late: duel.block, key: i.key + 1 }))
         } else {
           // The learner's blow first; a late one is hit back a moment after.
-          setMoves((m) => ({ me: turn.move, opp: turn.dealt > 0 ? 'hit' : 'idle', key: m.key + 1 }))
+          setMoves((m) => ({ me: turn.move as Animation, opp: turn.dealt > 0 ? 'hit' : 'idle', key: m.key + 1 }))
           setImpact((i) => ({
             shake: turn.move === 'special' ? 'strong' : turn.move === 'heavy' ? 'light' : undefined,
             flash: turn.move === 'special' ? SKILL_FLASH[turn.skill ?? 'crit'] : turn.move === 'heavy' ? '#ffffff' : undefined,
@@ -140,7 +163,9 @@ export function DuelScreen() {
             )
           }
         }
-        if (turn.move === 'special') play(`special:${turn.skill ?? 'crit'}` as Sfx)
+        if (turn.move === 'ultimate') {
+          // Its sounds go with the cut-in.
+        } else if (turn.move === 'special') play(`special:${turn.skill ?? 'crit'}` as Sfx)
         else if (turn.move === 'hit' && duel.block) play(`special:${theirSkill}` as Sfx)
         else play(turn.move as Sfx)
         window.setTimeout(() => {
@@ -153,7 +178,7 @@ export function DuelScreen() {
             key: m.key + 1,
           }))
           setBusy(false)
-        }, skillTurn ? SKILL_TURN_MS : TURN_MS)
+        }, turn.move === 'ultimate' ? ULTIMATE_TURN_MS : skillTurn ? SKILL_TURN_MS : TURN_MS)
       } catch (err) {
         setNote(explain(err, t, t('error.server')))
         // A turn already played, or a duel already over: see where it stands.
@@ -162,7 +187,7 @@ export function DuelScreen() {
         setBusy(false)
       }
     },
-    [duel, busy, armed, t, arena, showFx],
+    [duel, busy, armed, armedUltimate, t, arena, showFx],
   )
 
   // The clock: the share of the time left, and an empty answer when it runs out.
@@ -199,6 +224,7 @@ export function DuelScreen() {
 
   return (
     <div className="duel" data-testid="duel">
+      {cutIn > 0 && <UltimateCutIn key={cutIn} character={mine} colour={SKILL_FLASH[mine.skill.kind]} onDone={endCutIn} />}
       <div className="duel-hud">
         <HealthBar name={`${me.name} (${t('arena.duel.you')})`} hp={duel.hp} max={duel.hpMax} side="left" />
         <div className="duel-round">
@@ -263,7 +289,7 @@ export function DuelScreen() {
           />
           {turn && moves.key > 0 && !moves.beat && turn.dealt > 0 && (
             <span
-              className={`duel-pop${critical(turn) ? ' duel-pop-crit' : ''}${turn.move === 'special' ? ' duel-pop-impact' : ''}`}
+              className={`duel-pop${critical(turn) || turn.move === 'ultimate' ? ' duel-pop-crit' : ''}${turn.move === 'special' ? ' duel-pop-impact' : ''}${turn.move === 'ultimate' ? ' duel-pop-ultimate' : ''}`}
             >
               −{turn.dealt}
               {critical(turn) && <small>{t('arena.duel.crit')}</small>}
@@ -279,7 +305,7 @@ export function DuelScreen() {
               <strong>
                 {turn.late
                   ? t('arena.duel.late')
-                  : turn.move === 'special' && turn.skill
+                  : (turn.move === 'special' || turn.move === 'ultimate') && turn.skill
                     ? `${mine.skill.name[lang]}!`
                     : t(`arena.duel.move.${turn.move}`)}
               </strong>
@@ -295,6 +321,7 @@ export function DuelScreen() {
               {(turn.healed ?? 0) > 0 && <span>{t('arena.duel.healed', turn.healed ?? 0)}</span>}
               {turn.move === 'special' && turn.skill === 'stun' && <span>{t('arena.duel.stunned')}</span>}
               {turn.shielded && <span>{t('arena.duel.shielded')}</span>}
+              {turn.wasted && <span>{t('arena.duel.ultimateWasted')}</span>}
               {(turn.focus ?? 0) > 0 && <span>{t('arena.duel.focused', turn.focus ?? 0)}</span>}
             </div>
           )}
@@ -314,11 +341,25 @@ export function DuelScreen() {
             <button
               type="button"
               className="btn btn-primary duel-special"
-              disabled={duel.rage < 100 || busy || armed || duel.block}
+              disabled={duel.rage < 100 || busy || armed || armedUltimate || duel.block}
               onClick={() => setArmed(true)}
             >
               🔥 {mine.skill.name[lang]}
             </button>
+            {duel.ultimateReady && (
+              <button
+                type="button"
+                className="btn duel-ultimate"
+                aria-pressed={armedUltimate}
+                disabled={busy}
+                onClick={() => {
+                  setArmedUltimate((v) => !v)
+                  setArmed(false)
+                }}
+              >
+                ⚡ {t('arena.duel.ultimate')}
+              </button>
+            )}
             <button
               type="button"
               className="btn btn-ghost"
@@ -329,6 +370,7 @@ export function DuelScreen() {
             </button>
           </div>
           {armed && <div className="card-meta duel-armed">{t('arena.duel.specialArmed')}</div>}
+          {armedUltimate && <div className="card-meta duel-armed duel-armed-ultimate">{t('arena.duel.ultimateArmed')}</div>}
           {note && <div className="card-meta" role="alert">{note}</div>}
         </section>
       ) : (
@@ -337,6 +379,7 @@ export function DuelScreen() {
           onDuel={(next) => {
             setTurn(null)
             setArmed(false)
+            setArmedUltimate(false)
             setMoves((m) => ({ me: 'idle', opp: 'idle', key: m.key + 1 }))
             setDuel(next)
           }}

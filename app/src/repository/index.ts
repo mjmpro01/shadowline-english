@@ -157,7 +157,7 @@ export interface Repository {
   /** The duel under way, or null. */
   duel(): Promise<Duel | null>
   startDuel(floor: number): Promise<Duel>
-  answerDuel(duel: Duel, answer: string, special: boolean): Promise<{ turn: DuelTurn; duel: Duel }>
+  answerDuel(duel: Duel, answer: string, special: boolean, ultimate?: boolean): Promise<{ turn: DuelTurn; duel: Duel }>
   fleeDuel(): Promise<void>
   /** Three rivals to fight: learners rated nearest, or sparring bots. */
   rivals(): Promise<Rival[]>
@@ -735,9 +735,12 @@ export interface Duel {
   skill: SkillKind | ''
   shield: number
   focus: number
+  /** The once-a-duel finishing move: ready to arm now, or spent. */
+  ultimateReady: boolean
+  ultimateUsed: boolean
 }
 
-export type DuelMove = 'light' | 'heavy' | 'special' | 'block' | 'hit'
+export type DuelMove = 'light' | 'heavy' | 'special' | 'ultimate' | 'block' | 'hit'
 
 /** The Arena's day: three quests, a chest for all three, and the check-in. */
 export type QuestKind = 'win_duels' | 'right_answers' | 'use_special' | 'fight_shadow' | 'clear_new_floor' | 'fast_answers'
@@ -788,6 +791,8 @@ export interface DuelTurn {
   countered?: boolean
   /** The share of the time left when the answer came, 0–100. */
   speed: number
+  /** An ultimate armed for a wrong answer: spent for nothing. */
+  wasted?: boolean
 }
 
 /** A milestone reached: "takes.50" is the takes track's target of 50. */
@@ -1142,12 +1147,13 @@ class ApiRepository implements Repository {
     return duel
   }
 
-  answerDuel(duel: Duel, answer: string, special: boolean) {
+  answerDuel(duel: Duel, answer: string, special: boolean, ultimate = false) {
     return api.send<{ turn: DuelTurn; duel: Duel }>('POST', '/api/arena/duel/answer', {
       id: duel.id,
       turn: duel.turn,
       answer,
       special,
+      ultimate,
     })
   }
 

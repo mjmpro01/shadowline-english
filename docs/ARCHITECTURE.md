@@ -546,6 +546,7 @@ Giới hạn mặc định:
 | `00052_daily_words` | Từ mới hôm nay: `daily_word_prefs` (số từ mỗi ngày, trình độ), `daily_words` (từ giao mỗi ngày, mỗi từ giao một lần), `daily_word_days` (ngày đã học xong); `vocab_words.source` — xem `docs/wordbank.md` |
 | `00053_wordbank_audio` | Giọng đọc câu ví dụ: `clips.kind` (`library`/`wordbank`; clip `wordbank` không vào thư viện, tìm kiếm, studio), `wordbank_audio` (câu nào do clip nào đọc, md5 của câu), `daily_word_days.dictated_at` — xem `docs/wordbank.md` |
 | `00054_arena_daily` | Ngày ở Đấu trường: `duels.specials`/`fast` (đếm cho nhiệm vụ), `arena_quest_claims` (phần thưởng nhiệm vụ và rương đã nhận theo ngày), `arena_checkins` (điểm danh, số ngày liên tiếp) |
+| `00055_duel_ultimate` | Tuyệt chiêu cuối: `duels.ultimate_used` (mỗi trận một lần, dùng là mất dù trúng hay trượt) |
 | `00051_wordbank` | Bộ từ vựng chuẩn: `wordbank` (~3.000 từ A1–B2, chủ đề, nghĩa tiếng Việt, câu ví dụ và bản dịch), nạp từ `server/internal/db/data/wordbank.tsv` mỗi khi file đổi — xem `docs/wordbank.md` |
 | `00050_writer` | Agent viết bài: `writer_settings` (bật/tắt, số bài mỗi tuần, ngày và giờ đăng, tự đăng), `writer_runs` (mỗi lượt viết: đề tài, kết quả, lỗi cần sửa, token); mỗi khung giờ chỉ viết một lần — xem `docs/blog.md` |
 | `00049_questions` | Câu hỏi của người học cho blog: `question_topics` (đề tài đã gom và xếp hạng), `questions` (chỉ chữ và số liệu, không lưu người hỏi), `question_runs`; dịch vụ `writer` thu thập mỗi ngày — xem `docs/blog.md` |

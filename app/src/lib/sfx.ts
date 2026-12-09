@@ -23,6 +23,8 @@ export type Sfx =
   | 'special:heal'
   | 'special:stun'
   | 'special:focus'
+  // The ultimate's cut-in: a rising chord, then a boom.
+  | 'ultimate'
 
 /** Whether the duel makes sound: on unless the learner turned it off. */
 export function soundOn(): boolean {
@@ -111,6 +113,12 @@ export function play(sfx: Sfx): void {
         tone(a, t, 180, 1100, 0.35, 'sawtooth', 0.18)
         noise(a, t + 0.3, 0.2, 0.5, 3000)
         tone(a, t + 0.3, 90, 35, 0.3, 'sine', 0.7)
+        break
+      case 'ultimate':
+        ;[220, 277, 330, 440, 554].forEach((f, i) => tone(a, t + i * 0.12, f, f * 1.5, 0.9 - i * 0.1, 'sawtooth', 0.06))
+        noise(a, t, 0.9, 0.12, 5000)
+        tone(a, t + 0.95, 80, 25, 0.6, 'sine', 0.9)
+        noise(a, t + 0.95, 0.4, 0.7, 1600)
         break
       case 'special:crit':
         // A whoosh as it flies, then a heavy crack on landing.

@@ -25,6 +25,8 @@ var (
 	ErrNoEnergy    = errors.New("no energy left for a duel")
 	ErrDuelOver    = errors.New("that duel is over")
 	ErrDuelStale   = errors.New("that answer is for a turn already played")
+	// ErrNoUltimate is the ultimate armed when it is not ready, or spent.
+	ErrNoUltimate = errors.New("the ultimate is not ready")
 )
 
 // reviewWords is how many words of their own a learner needs before every
@@ -69,6 +71,9 @@ type DuelView struct {
 	Skill  string `json:"skill"`
 	Shield int    `json:"shield"`
 	Focus  int    `json:"focus"`
+	// The ultimate: ready to arm now, or spent this duel.
+	UltimateReady bool `json:"ultimateReady"`
+	UltimateUsed  bool `json:"ultimateUsed"`
 }
 
 // DuelTurn is what one answer did.
@@ -101,6 +106,7 @@ type duelRow struct {
 	ratingDelta             int
 	skill                   string
 	tier, shield, focus     int
+	ultimateUsed            bool
 }
 
 // opponentSnap is an opponent as kept with a duel: every number the rules
@@ -130,7 +136,7 @@ func (s opponentSnap) opponent() arena.Opponent {
 const duelColumns = `id, floor, state, hp, hp_max, atk, def, answer_time, rage_stat, opp_hp, opp_max,
 	rage, combo, turn, question, q_word, q_answer, q_block, issued_at, deadline, asked, reviewed,
 	right_count, wrong_count, coins, xp, level_up, first_clear,
-	kind, opponent, opponent_user, rating_delta, skill, tier, shield, focus, bonus`
+	kind, opponent, opponent_user, rating_delta, skill, tier, shield, focus, bonus, ultimate_used`
 
 func scanDuel(row pgx.Row) (duelRow, error) {
 	var d duelRow
@@ -139,7 +145,7 @@ func scanDuel(row pgx.Row) (duelRow, error) {
 		&d.oppHP, &d.oppMax, &d.rage, &d.combo, &d.turn, &raw, &d.question.Word, &d.question.Answer, &d.block,
 		&d.issuedAt, &d.deadline, &d.asked, &d.reviewed, &d.right, &d.wrong, &d.coins, &d.xp,
 		&d.levelUp, &d.firstClear, &d.kind, &opp, &d.opponentUser, &d.ratingDelta,
-		&d.skill, &d.tier, &d.shield, &d.focus, &d.bonus)
+		&d.skill, &d.tier, &d.shield, &d.focus, &d.bonus, &d.ultimateUsed)
 	if err != nil {
 		return d, err
 	}
@@ -179,6 +185,8 @@ func (d duelRow) view() DuelView {
 		Right: d.right, Wrong: d.wrong, Coins: d.coins, XP: d.xp, Bonus: d.bonus,
 		LevelUp: d.levelUp, FirstClear: d.firstClear, Words: d.reviewed,
 		Skill: d.skill, Shield: d.shield, Focus: d.focus,
+		UltimateUsed:  d.ultimateUsed,
+		UltimateReady: d.state == "active" && arena.UltimateReady(d.hp, d.hpMax, d.combo, d.ultimateUsed),
 	}
 	if v.Words == nil {
 		v.Words = []string{}
@@ -390,11 +398,12 @@ func saveDuel(ctx context.Context, tx pgx.Tx, d *duelRow) error {
 		       question = $8, q_word = $9, q_answer = $10, q_block = $11, issued_at = $12, deadline = $13,
 		       asked = $14, reviewed = $15, right_count = $16, wrong_count = $17, coins = $18, xp = $19,
 		       shield = $20, level_up = $21, first_clear = $22, rating_delta = $23, focus = $24, bonus = $25,
+		       ultimate_used = $26,
 		       ended_at = case when $2 = 'active' then null else now() end
 		where id = $1`,
 		d.id, d.state, d.hp, d.oppHP, d.rage, d.combo, d.turn, raw, d.question.Word, d.question.Answer,
 		d.block, d.issuedAt, d.deadline, d.asked, d.reviewed, d.right, d.wrong, d.coins, d.xp, d.shield,
-		d.levelUp, d.firstClear, d.ratingDelta, d.focus, d.bonus)
+		d.levelUp, d.firstClear, d.ratingDelta, d.focus, d.bonus, d.ultimateUsed)
 	return err
 }
 
@@ -490,7 +499,7 @@ func (s *Store) ActiveDuel(ctx context.Context, user uuid.UUID) (*DuelView, erro
 // AnswerDuel plays one answer: right and in time hits the opponent, wrong or
 // late and they hit back. turn is the turn the answer is for: a second answer
 // to the same turn is refused, so a double tap is played once.
-func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn int, answer string, special bool, now time.Time) (DuelTurn, DuelView, error) {
+func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn int, answer string, special, ultimate bool, now time.Time) (DuelTurn, DuelView, error) {
 	var out DuelTurn
 	var view DuelView
 	err := s.inTx(ctx, func(tx pgx.Tx) error {
@@ -510,6 +519,12 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 		}
 		o := d.opponent
 		q := d.question
+		if ultimate {
+			if !arena.UltimateReady(d.hp, d.hpMax, d.combo, d.ultimateUsed) {
+				return ErrNoUltimate
+			}
+			d.ultimateUsed = true
+		}
 
 		out.Late = now.After(d.deadline.Add(arena.Grace))
 		out.Right = !out.Late && q.Right(answer)
@@ -526,7 +541,7 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 
 		out.Result = arena.Resolve(arena.Fight{
 			Atk: d.atk, Def: d.def, RageStat: d.rageStat, OppAtk: o.Atk, OppDef: o.Def,
-			Rage: d.rage, Combo: d.combo, Block: d.block, Special: special,
+			Rage: d.rage, Combo: d.combo, Block: d.block, Special: special, Ultimate: ultimate,
 			Elapsed: now.Sub(d.issuedAt), Allowed: d.deadline.Sub(d.issuedAt),
 			Right: out.Right, HP: d.hp, OppHP: d.oppHP,
 			Skill: d.skill, Tier: d.tier, MaxHP: d.hpMax, Shield: d.shield,
@@ -534,7 +549,7 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 		d.hp, d.oppHP, d.rage, d.combo, d.shield = out.HP, out.OppHP, out.Rage, out.Combo, out.Shield
 		// What the day's quests count: specials landed, fast answers.
 		special, fast := 0, 0
-		if out.Move == arena.MoveSpecial {
+		if out.Move == arena.MoveSpecial || out.Move == arena.MoveUltimate {
 			special = 1
 		}
 		if out.Right && out.Speed >= arena.FastSpeed {
@@ -716,5 +731,16 @@ func (s *Store) DuelAnswerKey(ctx context.Context, user uuid.UUID) (string, erro
 // SetFighterEnergy sets a fighter's energy outright. For the tests only.
 func (s *Store) SetFighterEnergy(ctx context.Context, user uuid.UUID, energy int, now time.Time) error {
 	_, err := s.pool.Exec(ctx, `update fighters set energy = $2, energy_at = $3 where user_id = $1`, user, energy, now)
+	return err
+}
+
+// SetDuelHP sets the health in a learner's duel under way. Tests only: it is
+// how a browser test gets a learner into trouble without losing on purpose.
+func (s *Store) SetDuelHP(ctx context.Context, user uuid.UUID, hp int) error {
+	tag, err := s.pool.Exec(ctx, `update duels set hp = least(hp_max, greatest(1, $2)) where user_id = $1 and state = 'active'`,
+		user, hp)
+	if err == nil && tag.RowsAffected() == 0 {
+		return ErrDuelOver
+	}
 	return err
 }

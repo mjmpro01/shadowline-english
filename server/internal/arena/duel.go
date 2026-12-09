@@ -48,8 +48,10 @@ const (
 	MoveLight   = "light"
 	MoveHeavy   = "heavy"
 	MoveSpecial = "special"
-	MoveBlock   = "block"
-	MoveHit     = "hit"
+	// MoveUltimate is the once-a-duel finishing move.
+	MoveUltimate = "ultimate"
+	MoveBlock    = "block"
+	MoveHit      = "hit"
 )
 
 // AnswerSeconds is the time a question gives: the fighter's time, less the
@@ -77,16 +79,40 @@ func IsTelegraph(turn int, o Opponent) bool {
 	return o.Telegraph > 0 && turn > 0 && turn%o.Telegraph == 0
 }
 
+// The ultimate: once a duel, when the learner is in trouble or on a run of
+// right answers, the character's skill at twice its power.
+const (
+	// UltimateHPTenths is the health left, in tenths of the most, at or under
+	// which it is ready: 3, so 30%.
+	UltimateHPTenths = 3
+	// UltimateCombo is the run of right answers that readies it too.
+	UltimateCombo = 5
+	// UltimatePower multiplies the skill's damage and healing.
+	UltimatePower = 2.0
+)
+
+// UltimateReady is whether the ultimate can be armed: not used yet this duel,
+// and the learner low on health or on a run.
+func UltimateReady(hp, maxHP, combo int, used bool) bool {
+	if used {
+		return false
+	}
+	return (maxHP > 0 && hp*10 <= maxHP*UltimateHPTenths) || combo >= UltimateCombo
+}
+
 // Fight is the state an answer acts on.
 type Fight struct {
-	Atk, Def  int
-	RageStat  int
-	OppAtk    int
-	OppDef    int
-	Rage      int
-	Combo     int
-	Block     bool
-	Special   bool
+	Atk, Def int
+	RageStat int
+	OppAtk   int
+	OppDef   int
+	Rage     int
+	Combo    int
+	Block    bool
+	Special  bool
+	// Ultimate is the finishing move armed: it lands on a right answer and is
+	// spent either way.
+	Ultimate  bool
 	Elapsed   time.Duration
 	Allowed   time.Duration
 	Right     bool
@@ -121,6 +147,8 @@ type Result struct {
 	Countered bool `json:"countered,omitempty"`
 	// Speed is the share of the time left when the answer came, 0 to 100.
 	Speed int `json:"speed"`
+	// Wasted is an ultimate armed for an answer that was wrong.
+	Wasted bool `json:"wasted,omitempty"`
 }
 
 // used is the share of the time an answer took, 0 to 1; an answer with no
@@ -178,6 +206,17 @@ func Resolve(f Fight) Result {
 	s := used(f)
 	r.Speed = int(math.Round(100 * (1 - s)))
 	switch {
+	case f.Right && f.Ultimate:
+		// Twice the skill, whatever the turn: a big attack coming is struck
+		// down with it.
+		r.Move = MoveUltimate
+		var shield int
+		r.Dealt, r.Healed, shield, r.Focus = skill(f)
+		r.Dealt = times(r.Dealt, UltimatePower)
+		r.Healed = times(r.Healed, UltimatePower)
+		r.Shield = max(r.Shield, shield)
+		r.Skill = f.Skill
+		r.Combo++
 	case f.Block && f.Right:
 		r.Move = MoveBlock
 		r.Dealt = hit(f.Atk, f.OppDef)
@@ -208,7 +247,11 @@ func Resolve(f Fight) Result {
 		r.Taken = hit(f.OppAtk, f.Def)
 		r.Combo = 0
 	}
+	r.Wasted = f.Ultimate && !f.Right
 	switch {
+	case r.Move == MoveUltimate:
+		// It does not use rage: a special can still follow.
+		r.Rage = min(RageFull, f.Rage+RageBase+5*f.RageStat)
 	case r.Move == MoveSpecial:
 		r.Rage = 0
 	case f.Right:
