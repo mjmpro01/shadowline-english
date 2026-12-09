@@ -7,7 +7,22 @@
 
 const KEY = 'shadowline.arena.sound'
 
-export type Sfx = 'light' | 'heavy' | 'special' | 'block' | 'hit' | 'ko' | 'win' | 'tick'
+export type Sfx =
+  | 'light'
+  | 'heavy'
+  | 'special'
+  | 'block'
+  | 'hit'
+  | 'ko'
+  | 'win'
+  | 'tick'
+  // Each skill sounds like what it does; 'special' is the one they share.
+  | 'special:crit'
+  | 'special:combo'
+  | 'special:drain'
+  | 'special:heal'
+  | 'special:stun'
+  | 'special:focus'
 
 /** Whether the duel makes sound: on unless the learner turned it off. */
 export function soundOn(): boolean {
@@ -96,6 +111,41 @@ export function play(sfx: Sfx): void {
         tone(a, t, 180, 1100, 0.35, 'sawtooth', 0.18)
         noise(a, t + 0.3, 0.2, 0.5, 3000)
         tone(a, t + 0.3, 90, 35, 0.3, 'sine', 0.7)
+        break
+      case 'special:crit':
+        // A whoosh as it flies, then a heavy crack on landing.
+        noise(a, t, 0.4, 0.25, 4000)
+        tone(a, t, 300, 1400, 0.35, 'sawtooth', 0.12)
+        noise(a, t + 0.5, 0.25, 0.7, 2200)
+        tone(a, t + 0.5, 110, 30, 0.4, 'sine', 0.8)
+        break
+      case 'special:combo':
+        ;[0.2, 0.56].forEach((d, i) => {
+          noise(a, t + d, 0.08, 0.5, 3200)
+          tone(a, t + d, 220 + i * 90, 90, 0.12, 'square', 0.18)
+        })
+        break
+      case 'special:drain':
+        tone(a, t, 260, 60, 0.9, 'sawtooth', 0.12)
+        tone(a, t + 0.1, 263, 62, 0.8, 'triangle', 0.12)
+        noise(a, t + 0.5, 0.2, 0.35, 900)
+        tone(a, t + 0.85, 300, 900, 0.4, 'sine', 0.12)
+        break
+      case 'special:heal':
+        ;[523, 659, 784, 1047, 1319].forEach((f, i) => tone(a, t + i * 0.08, f, f, 0.3, 'sine', 0.12))
+        noise(a, t + 0.55, 0.12, 0.3, 2500)
+        break
+      case 'special:stun':
+        noise(a, t + 0.28, 0.3, 0.6, 6000)
+        tone(a, t + 0.3, 1800, 200, 0.25, 'square', 0.1)
+        tone(a, t + 0.55, 160, 120, 0.15, 'sine', 0.6)
+        ;[0.75, 0.9, 1.05].forEach((d) => tone(a, t + d, 1400, 1700, 0.1, 'triangle', 0.08))
+        break
+      case 'special:focus':
+        ;[0, 0.12].forEach((d) => tone(a, t + d, 1800, 1800, 0.04, 'square', 0.08))
+        tone(a, t + 0.2, 400, 1600, 0.5, 'sine', 0.15)
+        tone(a, t + 0.2, 404, 1610, 0.5, 'triangle', 0.08)
+        noise(a, t + 0.55, 0.15, 0.4, 2500)
         break
       case 'block':
         tone(a, t, 1250, 1100, 0.12, 'square', 0.12)

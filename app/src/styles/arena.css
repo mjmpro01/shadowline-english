@@ -982,3 +982,422 @@
     display: none;
   }
 }
+
+/* --- Blows drawn across the stage (SkillFx) -----------------------------------
+   Gathered at the one who throws it (--ax, --ay), flying to the other
+   (--tx, --ty), bursting on them. --dir is 1 left to right, -1 back. */
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  --c1: #ffd34d;
+  --c2: #ff7828;
+}
+.fx[data-fx='crit'] {
+  --c1: #fff1a8;
+  --c2: #ff6a1a;
+}
+.fx[data-fx='combo'] {
+  --c1: #fff6c2;
+  --c2: #ffc928;
+}
+.fx[data-fx='drain'] {
+  --c1: #ff6b7d;
+  --c2: #6a0018;
+}
+.fx[data-fx='heal'] {
+  --c1: #d9ffe4;
+  --c2: #2fbf63;
+}
+.fx[data-fx='stun'] {
+  --c1: #fffbd0;
+  --c2: #f2c400;
+}
+.fx[data-fx='focus'] {
+  --c1: #dff0ff;
+  --c2: #2f86ff;
+}
+.fx[data-fx='heavy'] {
+  --c1: #ffffff;
+  --c2: #ff9a3c;
+}
+.fx[data-fx='light'] {
+  --c1: #ffffff;
+  --c2: #ffd34d;
+}
+.fx > * {
+  position: absolute;
+  left: var(--ax);
+  top: var(--ay);
+  translate: -50% -50%;
+}
+/* Power gathering at the thrower. */
+.fx-cast {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c1) 0 18%, var(--c2) 38%, transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: fx-cast 0.45s ease-out both;
+}
+@keyframes fx-cast {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+  }
+  40% {
+    opacity: 1;
+    scale: 1.1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.4;
+  }
+}
+/* What flies across: an orb by default, shaped per skill below. */
+.fx-shot {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, var(--c1), var(--c2) 60%, transparent 72%);
+  box-shadow:
+    calc(-18px * var(--dir)) 0 18px 4px color-mix(in srgb, var(--c2) 70%, transparent),
+    calc(-40px * var(--dir)) 0 26px 2px color-mix(in srgb, var(--c2) 35%, transparent);
+  opacity: 0;
+  animation: fx-travel 0.38s cubic-bezier(0.4, 0, 0.9, 0.6) 0.2s both;
+}
+@keyframes fx-travel {
+  0% {
+    opacity: 0;
+    left: var(--ax);
+    top: var(--ay);
+    scale: 0.5;
+  }
+  15% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+    left: var(--tx);
+    top: var(--ty);
+    scale: 1.1;
+  }
+  100% {
+    opacity: 0;
+    left: var(--tx);
+    top: var(--ty);
+  }
+}
+/* A blazing crescent, turning as it flies. */
+.fx[data-fx='crit'] .fx-shot {
+  width: 96px;
+  height: 128px;
+  background: transparent;
+  box-shadow:
+    inset calc(-20px * var(--dir)) 0 0 0 var(--c2),
+    inset calc(-30px * var(--dir)) 0 0 0 color-mix(in srgb, var(--c1) 80%, transparent);
+  filter: drop-shadow(0 0 10px var(--c2)) drop-shadow(0 0 22px #ff3d00);
+  animation-name: fx-travel, fx-spin;
+  animation-duration: 0.38s, 0.38s;
+}
+@keyframes fx-spin {
+  from {
+    rotate: calc(-25deg * var(--dir));
+  }
+  to {
+    rotate: calc(25deg * var(--dir));
+  }
+}
+/* Two quick fists of light, the second a moment later. */
+.fx[data-fx='combo'] .fx-shot {
+  width: 42px;
+  height: 42px;
+  animation-duration: 0.28s;
+}
+.fx[data-fx='combo'] .fx-shot-2 {
+  animation-delay: 0.36s;
+}
+/* A dark orb with a red trail. */
+.fx[data-fx='drain'] .fx-shot {
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 45% 45%, #2a0008 0 30%, var(--c2) 52%, var(--c1) 64%, transparent 74%);
+}
+/* A small green wave, after the pillar at the thrower. */
+.fx[data-fx='heal'] .fx-shot {
+  width: 38px;
+  height: 70px;
+  border-radius: 50%;
+  animation-delay: 0.35s;
+}
+.fx-pillar {
+  top: calc(var(--ay) - 30px);
+  width: 70px;
+  height: 260px;
+  border-radius: 40px;
+  background: linear-gradient(to top, transparent, color-mix(in srgb, var(--c2) 75%, transparent) 30%, var(--c1) 60%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: fx-pillar 0.8s ease-out both;
+}
+@keyframes fx-pillar {
+  0% {
+    opacity: 0;
+    scale: 0.4 0.2;
+  }
+  35% {
+    opacity: 1;
+    scale: 1 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.6 1.15;
+  }
+}
+/* A beam that stretches from the thrower to the target. */
+.fx-beam {
+  left: min(var(--ax), var(--tx));
+  translate: 0 -50%;
+  width: var(--span);
+  height: 26px;
+  border-radius: 14px;
+  background: linear-gradient(to bottom, transparent, var(--c2) 25%, var(--c1) 50%, var(--c2) 75%, transparent);
+  box-shadow: 0 0 22px 6px color-mix(in srgb, var(--c2) 55%, transparent);
+  transform-origin: calc(50% - 50% * var(--dir)) 50%;
+  opacity: 0;
+  animation: fx-beam 0.6s ease-out 0.18s both;
+}
+@keyframes fx-beam {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1) scaleY(0.2);
+  }
+}
+/* A bolt from the top of the stage onto the target. */
+.fx-bolt {
+  left: var(--tx);
+  top: 0;
+  translate: -50% 0;
+  width: 44px;
+  height: calc(var(--ty) + 20px);
+  overflow: visible;
+  opacity: 0;
+  animation: fx-bolt 0.45s steps(1, end) 0.28s both;
+}
+.fx-bolt polyline {
+  fill: var(--c1);
+  stroke: var(--c2);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px var(--c2));
+}
+@keyframes fx-bolt {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.2;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* Stars round a stunned head, for the rest of the turn. */
+.fx-stars {
+  left: var(--tx);
+  top: calc(var(--ty) - 80px);
+  font-size: 18px;
+  letter-spacing: 4px;
+  color: var(--c2);
+  text-shadow: 0 0 6px #fff;
+  white-space: nowrap;
+  opacity: 0;
+  animation: fx-stars 1s ease-in-out 0.6s both;
+}
+@keyframes fx-stars {
+  0% {
+    opacity: 0;
+    rotate: -20deg;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    rotate: 20deg;
+  }
+  100% {
+    opacity: 0.9;
+    rotate: -10deg;
+  }
+}
+/* The burst on the target: a ring, a flash, sparks thrown out. */
+.fx-hit {
+  left: var(--tx);
+  top: var(--ty);
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 6px solid var(--c1);
+  background: radial-gradient(circle, var(--c1) 0 14%, color-mix(in srgb, var(--c2) 80%, transparent) 30%, transparent 62%);
+  box-shadow: 0 0 30px 6px var(--c2);
+  opacity: 0;
+  animation: fx-hit 0.42s ease-out 0.52s both;
+}
+.fx-hit i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 24px;
+  margin: -12px 0 0 -4px;
+  border-radius: 4px;
+  background: var(--c1);
+  box-shadow: 0 0 6px var(--c2);
+  rotate: var(--a);
+  animation: fx-spark 0.42s ease-out 0.52s both;
+}
+@keyframes fx-hit {
+  0% {
+    opacity: 0;
+    scale: 0.2;
+  }
+  5% {
+    opacity: 1;
+    scale: 0.25;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.25;
+  }
+}
+@keyframes fx-spark {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: calc(sin(var(--a)) * 80px) calc(cos(var(--a)) * -80px);
+  }
+}
+.fx-hit-2 {
+  animation-delay: 0.68s;
+  scale: 0.8;
+}
+/* Life drawn back from the target to the thrower. */
+.fx-back {
+  left: var(--tx);
+  top: var(--ty);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c1);
+  box-shadow:
+    calc(-16px * var(--dir)) -10px 0 0 #ff9fb0,
+    calc(-30px * var(--dir)) 8px 0 -2px var(--c1),
+    calc(-46px * var(--dir)) -4px 0 -3px #ff9fb0;
+  opacity: 0;
+  animation: fx-back 0.5s ease-in 0.85s both;
+}
+@keyframes fx-back {
+  0% {
+    opacity: 0;
+    left: var(--tx);
+    top: var(--ty);
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.2;
+    left: var(--ax);
+    top: var(--ay);
+  }
+}
+/* A plain hit: only the burst, straight away, smaller for a light one. */
+.fx[data-fx='heavy'] .fx-hit {
+  animation-delay: 0.1s;
+}
+.fx[data-fx='heavy'] .fx-hit i {
+  animation-delay: 0.1s;
+}
+.fx[data-fx='light'] .fx-hit {
+  width: 80px;
+  height: 80px;
+  border-width: 4px;
+  animation-delay: 0.08s;
+}
+.fx[data-fx='light'] .fx-hit i {
+  height: 14px;
+  animation-delay: 0.08s;
+}
+/* A skill's flash and shake land with its impact, not its cast: the flash
+   stays clear until then (a plain delay would hold its first, brightest
+   frame over the whole stage). */
+.duel-stage[data-late] .duel-flash {
+  animation: duel-flash-late 0.9s ease-out both;
+}
+@keyframes duel-flash-late {
+  0%,
+  55% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.duel-stage[data-late][data-shake] {
+  animation-delay: 0.5s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx > * {
+    display: none;
+  }
+  .fx .fx-hit {
+    display: block;
+    animation: none;
+    opacity: 0.35;
+    scale: 0.8;
+  }
+  .fx .fx-hit i {
+    display: none;
+  }
+}
+/* A skill's damage shows when it lands on the target, not when it is thrown. */
+.duel-pop-impact {
+  animation: duel-pop-impact 1.4s ease-out both;
+}
+@keyframes duel-pop-impact {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+  44% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50px) scale(1.2);
+  }
+}

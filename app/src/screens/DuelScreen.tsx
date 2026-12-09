@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { FighterSprite } from '../components/FighterSprite'
+import { SkillFx, type Spot } from '../components/SkillFx'
 import { QuestionBody } from '../components/QuestionBody'
 import { useI18n } from '../i18n'
 import { artURL, loadArt, stageFor, type Animation, type ArtManifest } from '../lib/arenaArt'
-import { percent, swing, timeShare } from '../lib/duel'
+import { fxFor, percent, swing, timeShare, type Fx } from '../lib/duel'
 import { play, setSoundOn, soundOn, unlockSound, type Sfx } from '../lib/sfx'
 import { explain } from '../lib/errors'
 import { repository, type ArenaState, type Duel, type DuelTurn } from '../repository'
@@ -25,8 +26,10 @@ function critical(turn: DuelTurn): boolean {
   return (turn.move === 'special' && turn.skill === 'crit') || (turn.move === 'heavy' && turn.speed >= 80)
 }
 
-/** How long a turn's blows play before the next question. */
+/** How long a turn's blows play before the next question; a skill's effect
+ *  flies across the stage, and gets longer. */
 const TURN_MS = 1100
+const SKILL_TURN_MS = 1500
 /** How long after the learner's blow the opponent's comes back. */
 const COUNTER_MS = 350
 
@@ -45,7 +48,14 @@ export function DuelScreen() {
   // The fighters' moves; beat 2 is the opponent hitting back a late answer.
   const [moves, setMoves] = useState<{ me: Animation; opp: Animation; key: number; beat?: 2 }>({ me: 'idle', opp: 'idle', key: 0 })
   // The stage's weight for a blow: a shake, a flash in a colour.
-  const [impact, setImpact] = useState<{ shake?: 'light' | 'strong'; flash?: string; key: number }>({ key: 0 })
+  const [impact, setImpact] = useState<{ shake?: 'light' | 'strong'; flash?: string; late?: boolean; key: number }>({
+    key: 0,
+  })
+  // The blow drawn across the stage, and where the two fighters stand on it.
+  const [fx, setFx] = useState<{ fx: Fx; me: Spot; opp: Spot; key: number } | null>(null)
+  const stageRef = useRef<HTMLDivElement | null>(null)
+  const meRef = useRef<HTMLDivElement | null>(null)
+  const oppRef = useRef<HTMLDivElement | null>(null)
   const [armed, setArmed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<string | null>(null)
@@ -74,6 +84,18 @@ export function DuelScreen() {
     }
   }, [navigate, t])
 
+  /** Draws a blow from where the fighters stand now. */
+  const showFx = useCallback((next: Fx | null) => {
+    if (!next) return
+    const stage = stageRef.current?.getBoundingClientRect()
+    const centre = (el: HTMLElement | null): Spot => {
+      const r = el?.getBoundingClientRect()
+      if (!stage || !r) return { x: 0, y: 0 }
+      return { x: r.left - stage.left + r.width / 2, y: r.top - stage.top + r.height * 0.5 }
+    }
+    setFx((f) => ({ fx: next, me: centre(meRef.current), opp: centre(oppRef.current), key: (f?.key ?? 0) + 1 }))
+  }, [])
+
   const answer = useCallback(
     async (given: string) => {
       if (!duel || busy || duel.state !== 'active') return
@@ -87,28 +109,40 @@ export function DuelScreen() {
         setTurn(result.turn)
         const turn = result.turn
         const hurt = turn.taken / Math.max(1, duel.hpMax)
+        const mineNow = arena?.roster.find((c) => c.id === arena.fighter?.character)
+        const theirSkill = (duel.opponent.mirror ? mineNow?.skill.kind : duel.opponent.character.skill.kind) ?? 'crit'
+        const blows = fxFor(turn, duel.block, theirSkill)
+        showFx(blows.first)
+        const skillTurn = turn.move === 'special' || (turn.move === 'hit' && duel.block)
         if (turn.move === 'hit') {
           // Wrong or late: they strike; a big attack missed is their own skill.
           const theirs: Animation = duel.block ? 'special' : 'light'
           setMoves((m) => ({ me: 'hit', opp: theirs, key: m.key + 1 }))
-          setImpact((i) => ({ shake: duel.block || hurt > 0.25 ? 'strong' : 'light', key: i.key + 1 }))
+          setImpact((i) => ({ shake: duel.block || hurt > 0.25 ? 'strong' : 'light', late: duel.block, key: i.key + 1 }))
         } else {
           // The learner's blow first; a late one is hit back a moment after.
           setMoves((m) => ({ me: turn.move, opp: turn.dealt > 0 ? 'hit' : 'idle', key: m.key + 1 }))
           setImpact((i) => ({
             shake: turn.move === 'special' ? 'strong' : turn.move === 'heavy' ? 'light' : undefined,
             flash: turn.move === 'special' ? SKILL_FLASH[turn.skill ?? 'crit'] : turn.move === 'heavy' ? '#ffffff' : undefined,
+            late: turn.move === 'special',
             key: i.key + 1,
           }))
           if (turn.countered) {
-            window.setTimeout(() => {
-              setMoves((m) => ({ me: 'hit', opp: 'light', key: m.key + 1, beat: 2 }))
-              setImpact((i) => ({ shake: hurt > 0.25 ? 'strong' : 'light', key: i.key + 1 }))
-              play('hit')
-            }, COUNTER_MS)
+            window.setTimeout(
+              () => {
+                setMoves((m) => ({ me: 'hit', opp: 'light', key: m.key + 1, beat: 2 }))
+                setImpact((i) => ({ shake: hurt > 0.25 ? 'strong' : 'light', key: i.key + 1 }))
+                showFx(blows.counter)
+                play('hit')
+              },
+              turn.move === 'special' ? COUNTER_MS + 600 : COUNTER_MS,
+            )
           }
         }
-        play(turn.move as Sfx)
+        if (turn.move === 'special') play(`special:${turn.skill ?? 'crit'}` as Sfx)
+        else if (turn.move === 'hit' && duel.block) play(`special:${theirSkill}` as Sfx)
+        else play(turn.move as Sfx)
         window.setTimeout(() => {
           setDuel(result.duel)
           const over = result.duel.state !== 'active'
@@ -119,7 +153,7 @@ export function DuelScreen() {
             key: m.key + 1,
           }))
           setBusy(false)
-        }, TURN_MS)
+        }, skillTurn ? SKILL_TURN_MS : TURN_MS)
       } catch (err) {
         setNote(explain(err, t, t('error.server')))
         // A turn already played, or a duel already over: see where it stands.
@@ -128,7 +162,7 @@ export function DuelScreen() {
         setBusy(false)
       }
     },
-    [duel, busy, armed, t],
+    [duel, busy, armed, t, arena, showFx],
   )
 
   // The clock: the share of the time left, and an empty answer when it runs out.
@@ -203,17 +237,22 @@ export function DuelScreen() {
         data-boss={o.boss ? '' : undefined}
         style={stageArt ? ({ '--stage': `url("${artURL(stageArt)}")` } as CSSProperties) : undefined}
         data-shake={impact.shake}
+        data-late={impact.late ? '' : undefined}
         key={`stage-${impact.key}`}
+        ref={stageRef}
       >
         {impact.flash && <span className="duel-flash" style={{ '--flash': impact.flash } as CSSProperties} aria-hidden="true" />}
-        <div className="duel-fighter" key={`me-${moves.key}`}>
+        {fx && <SkillFx key={fx.key} fx={fx.fx} me={fx.me} opp={fx.opp} />}
+        <div className="duel-fighter" key={`me-${moves.key}`} ref={meRef}>
           <FighterSprite character={mine} animation={moves.me} skill={turn?.skill} label={me.name} size={200} />
           {turn && moves.key > 0 && turn.taken > 0 && (moves.beat === 2 || !turn.countered) && (
-            <span className="duel-pop duel-pop-hurt">−{turn.taken}</span>
+            <span className={`duel-pop duel-pop-hurt${turn.move === 'hit' && duel.block ? ' duel-pop-impact' : ''}`}>
+              −{turn.taken}
+            </span>
           )}
           {turn && moves.key > 0 && !moves.beat && (turn.healed ?? 0) > 0 && <span className="duel-pop duel-pop-heal">+{turn.healed}</span>}
         </div>
-        <div className="duel-fighter" key={`opp-${moves.key}`}>
+        <div className="duel-fighter" key={`opp-${moves.key}`} ref={oppRef}>
           <FighterSprite
             character={theirs}
             animation={moves.opp}
@@ -223,7 +262,9 @@ export function DuelScreen() {
             size={o.boss ? 230 : 200}
           />
           {turn && moves.key > 0 && !moves.beat && turn.dealt > 0 && (
-            <span className={`duel-pop${critical(turn) ? ' duel-pop-crit' : ''}`}>
+            <span
+              className={`duel-pop${critical(turn) ? ' duel-pop-crit' : ''}${turn.move === 'special' ? ' duel-pop-impact' : ''}`}
+            >
               −{turn.dealt}
               {critical(turn) && <small>{t('arena.duel.crit')}</small>}
             </span>

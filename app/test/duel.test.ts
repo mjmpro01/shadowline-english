@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { daysToEarn, optionKey, percent, pickLetter, pickTile, spelled, swing, timeShare } from '../src/lib/duel'
+import { daysToEarn, fxFor, optionKey, percent, pickLetter, pickTile, spelled, swing, timeShare } from '../src/lib/duel'
 
 describe('a duel on screen', () => {
   it('counts the time down from the whole to nothing', () => {
@@ -46,5 +46,36 @@ describe('a duel on screen', () => {
     expect(daysToEarn(150, 50)).toBe(3)
     // Nothing earned lately: the daily goal's 20 coins a day.
     expect(daysToEarn(150, 0)).toBe(8)
+  })
+})
+
+describe('what a turn draws on the stage', () => {
+  const turn = (move: 'light' | 'heavy' | 'special' | 'block' | 'hit', more = {}) => ({
+    move,
+    taken: 0,
+    countered: false,
+    shielded: false,
+    ...more,
+  })
+
+  it('a skill flies from the learner to the opponent', () => {
+    expect(fxFor(turn('special', { skill: 'drain' }), false, 'stun').first).toEqual({ kind: 'drain', from: 'me' })
+  })
+
+  it('plain blows are a heavy or a light burst', () => {
+    expect(fxFor(turn('heavy'), false, 'stun').first).toEqual({ kind: 'heavy', from: 'me' })
+    expect(fxFor(turn('light'), false, 'stun').first).toEqual({ kind: 'light', from: 'me' })
+    expect(fxFor(turn('block'), true, 'stun').first).toEqual({ kind: 'light', from: 'me' })
+  })
+
+  it('a missed big attack is the opponent’s own skill landing on the learner', () => {
+    expect(fxFor(turn('hit', { taken: 9 }), true, 'stun').first).toEqual({ kind: 'stun', from: 'opp' })
+    expect(fxFor(turn('hit', { taken: 4 }), false, 'stun').first).toEqual({ kind: 'light', from: 'opp' })
+  })
+
+  it('a late right answer is hit back, unless a stun shield took it', () => {
+    expect(fxFor(turn('light', { countered: true, taken: 3 }), false, 'crit').counter).toEqual({ kind: 'light', from: 'opp' })
+    expect(fxFor(turn('light', { countered: true, taken: 3, shielded: true }), false, 'crit').counter).toBeNull()
+    expect(fxFor(turn('light'), false, 'crit').counter).toBeNull()
   })
 })

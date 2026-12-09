@@ -239,3 +239,25 @@ func TestATakeIsTheDaysLearningAndTheNextClipIsOnTheList(t *testing.T) {
 		t.Fatalf("after a take: %+v (clips %s, %s)", day, clips[0].ID, clips[1].ID)
 	}
 }
+
+func TestTheFirstOpenOfADayIsSaidOnce(t *testing.T) {
+	h := newHarness(t)
+	learner := h.login("first@example.com")
+	type meJSON struct {
+		FirstToday bool `json:"firstToday"`
+	}
+	if !expect[meJSON](t, learner.do("GET", "/auth/me", "", nil), http.StatusOK).FirstToday {
+		t.Fatal("the first open of the day is not first")
+	}
+	if expect[meJSON](t, learner.do("GET", "/auth/me", "", nil), http.StatusOK).FirstToday {
+		t.Fatal("the second open of the day is first")
+	}
+	// The next Vietnam day is a first again.
+	first, err := h.store.SawToday(context.Background(), h.userID(t, "first@example.com"), time.Now().Add(24*time.Hour))
+	if err != nil || !first {
+		t.Fatalf("tomorrow: %v %v", first, err)
+	}
+	if expect[meJSON](t, h.anonymous().do("GET", "/auth/me", "", nil), http.StatusOK).FirstToday {
+		t.Fatal("nobody signed in has a first open")
+	}
+}
