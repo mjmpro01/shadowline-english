@@ -5393,3 +5393,23 @@ h1.shelf-title.shelf-title {
     font-size: 28px;
   }
 }
+
+/* Something waiting behind a menu entry: the Arena's daily rewards. */
+.menu-plank,
+.tabbar-link {
+  position: relative;
+}
+.nav-dot {
+  position: absolute;
+  top: 6px;
+  left: 34px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #e5322d;
+  box-shadow: 0 0 0 2px #fff;
+}
+.tabbar-link .nav-dot {
+  top: 4px;
+  left: calc(50% + 6px);
+}

@@ -5,6 +5,7 @@ import type { MessageKey } from '../i18n/en'
 import { useApp } from '../store/context'
 import { AchievementCelebration } from './AchievementCelebration'
 import { ArenaLanding } from './ArenaLanding'
+import { useArenaWaiting } from '../lib/arenaDot'
 import { Icon, type IconName } from './Icon'
 import { TutorChat } from './TutorChat'
 import { TourProvider } from '../tour/TourProvider'
@@ -89,6 +90,12 @@ export function AppShell() {
   }
 
   const items = [...TABS, GUIDE, BLOG, PROFILE]
+  // The Arena's daily rewards waiting: a dot on its entry.
+  const arenaWaiting = useArenaWaiting()
+  const dot = (to: string) =>
+    to === '/arena' && arenaWaiting > 0 ? (
+      <span className="nav-dot" role="img" aria-label={t('arena.daily.waiting', arenaWaiting)} />
+    ) : null
 
   return (
     <TourProvider>
@@ -132,6 +139,7 @@ export function AppShell() {
                 <NavLink to={tab.to} className="menu-plank" title={t(tab.label)} data-tour={`nav${tab.to}`}>
                   <span className="menu-nail" />
                   <Icon name={tab.icon} size={26} />
+                  {dot(tab.to)}
                   {/* The badge lives inside the label rather than beside it,
                       because collapsed the label becomes a sign that swings out
                       and the badge has to swing out with it. */}
@@ -194,6 +202,7 @@ export function AppShell() {
               title={t(tab.label)}
             >
               <Icon name={tab.icon} size={19} />
+              {dot(tab.to)}
               <span className="tabbar-label">{t(tab.short ?? tab.label)}</span>
             </NavLink>
             ),

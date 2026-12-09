@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { ArenaDailyCard } from '../components/ArenaDailyCard'
 import { Dialog } from '../components/Dialog'
 import { FighterSprite } from '../components/FighterSprite'
 import { UnlockCelebration } from '../components/UnlockCelebration'
@@ -24,6 +25,15 @@ export function ArenaScreen() {
   // What the server answered last, once anything has been done here.
   const [state, setState] = useState<ArenaState | null>(null)
   const current = state ?? (remote.state === 'ready' ? remote.value : null)
+  // Bumped when a daily reward lands, so the tower shows the energy it gave.
+  const [version, setVersion] = useState(0)
+  const rewarded = () => {
+    setVersion((v) => v + 1)
+    void repository
+      .arena()
+      .then(setState)
+      .catch(() => undefined)
+  }
 
   if (remote.state === 'error' && !state) {
     return <div className="card-meta">{t('arena.loadFailed')}</div>
@@ -43,12 +53,14 @@ export function ArenaScreen() {
         <Purse coins={current.coins} />
       </div>
 
+      <ArenaDailyCard onReward={rewarded} />
+
       <FighterCard state={current} fighter={fighter} playing={playing} onChange={setState} />
       <Roster state={current} onChange={setState} />
 
       <PvPSection />
       <ArenaBoardSection />
-      <TowerSection playing={playing} />
+      <TowerSection key={version} playing={playing} />
     </div>
   )
 }

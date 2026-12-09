@@ -275,3 +275,37 @@ test('a late right answer is hit back', async ({ page }) => {
   await expect(verdict).toBeVisible()
   await expect(verdict).toContainText('Hit back −')
 })
+
+// The Arena's day: a check-in that pays, and quests that count the day's duels.
+test('a day in the Arena: check in, then quests count a won duel', async ({ page }) => {
+  await beggar(page, 'Dao')
+  const daily = page.getByTestId('arena-daily')
+  await expect(daily.getByRole('heading', { name: 'Today in the Arena' })).toBeVisible()
+  await expect(page.locator('.nav-dot').first()).toBeVisible()
+  await expect(daily.locator('.arena-quest')).toHaveCount(3)
+  await expect(daily.locator('.arena-checkin-day')).toHaveCount(7)
+
+  await daily.getByRole('button', { name: 'Check in · +20 coins' }).click()
+  await expect(page.getByTestId('coins')).toHaveText('20 coins')
+  await expect(daily.getByRole('button', { name: /Check in/ })).toHaveCount(0)
+  await expect(daily.getByText('1 days in a row')).toBeVisible()
+  await expect(daily.locator('.arena-checkin-day[data-state="taken"]')).toHaveCount(1)
+  // Nothing else is waiting yet: the menu's dot goes.
+  await expect(page.locator('.nav-dot')).toHaveCount(0)
+
+  // A duel won, fast and right: at least one of the day's quests moves.
+  await page.getByRole('listitem', { name: 'Floor 1: Porter' }).getByRole('button', { name: 'Fight' }).click()
+  await page.waitForURL('**/arena/duel')
+  for (let i = 0; i < 30; i++) {
+    if (await page.getByRole('heading', { name: 'You win!' }).isVisible()) break
+    if (!(await answer(page, true))) break
+  }
+  await page.getByRole('region', { name: 'You win!' }).getByRole('link', { name: 'Back to the Arena' }).click()
+  const quests = page.getByTestId('arena-daily').locator('.arena-quest .card-meta')
+  await expect(quests).toHaveCount(3)
+  // Two of the six (a special, a shadow) a won duel need not move; any three
+  // of them hold at least one it does.
+  await expect
+    .poll(async () => (await quests.allInnerTexts()).map((p) => Number(p.split('/')[0])).some((n) => n > 0))
+    .toBe(true)
+})
