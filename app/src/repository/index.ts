@@ -161,6 +161,9 @@ export interface Repository {
   fleeDuel(): Promise<void>
   /** Three rivals to fight: learners rated nearest, or sparring bots. */
   rivals(): Promise<Rival[]>
+  arenaDaily(): Promise<ArenaDaily>
+  claimQuest(quest: string): Promise<ArenaDaily>
+  checkin(): Promise<{ reward: CheckinReward; daily: ArenaDaily }>
   startPvP(rival: string): Promise<Duel>
   /** This week's Arena board; a week just ended has its top three paid first. */
   arenaBoard(): Promise<ArenaBoard>
@@ -736,6 +739,34 @@ export interface Duel {
 
 export type DuelMove = 'light' | 'heavy' | 'special' | 'block' | 'hit'
 
+/** The Arena's day: three quests, a chest for all three, and the check-in. */
+export type QuestKind = 'win_duels' | 'right_answers' | 'use_special' | 'fight_shadow' | 'clear_new_floor' | 'fast_answers'
+
+export interface DailyQuest {
+  kind: QuestKind
+  target: number
+  progress: number
+  done: boolean
+  claimed: boolean
+  coins: number
+  energy: number
+}
+
+export interface CheckinReward {
+  day: number
+  coins: number
+  fillEnergy: boolean
+}
+
+export interface ArenaDaily {
+  day: string
+  quests: DailyQuest[]
+  chest: { ready: boolean; claimed: boolean; coins: number }
+  checkin: { streak: number; claimedToday: boolean; next: number; round: CheckinReward[] }
+  /** Rewards waiting to be taken. */
+  unclaimed: number
+}
+
 export interface DuelTurn {
   move: DuelMove
   dealt: number
@@ -1126,6 +1157,18 @@ class ApiRepository implements Repository {
 
   rivals() {
     return api.get<Rival[]>('/api/arena/rivals')
+  }
+
+  arenaDaily() {
+    return api.get<ArenaDaily>('/api/arena/daily')
+  }
+
+  claimQuest(quest: string) {
+    return api.send<ArenaDaily>('POST', '/api/arena/quests/claim', { quest })
+  }
+
+  checkin() {
+    return api.send<{ reward: CheckinReward; daily: ArenaDaily }>('POST', '/api/arena/checkin', {})
   }
 
   async startPvP(rival: string) {

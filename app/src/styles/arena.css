@@ -1401,3 +1401,115 @@
     transform: translate(-50%, -50px) scale(1.2);
   }
 }
+
+/* --- The Arena's day: check-in, quests, chest ---------------------------------- */
+.arena-checkin {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.arena-checkin-day {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 2px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 12px;
+}
+.arena-checkin-day[data-state='taken'] {
+  opacity: 0.6;
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+}
+.arena-checkin-day[data-state='today'] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  animation: checkin-glow 1.6s ease-in-out infinite;
+}
+.arena-checkin-day[data-big] {
+  background: color-mix(in srgb, #ffd34d 22%, var(--color-surface));
+}
+.arena-checkin-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+.arena-checkin-coins {
+  font-weight: 700;
+}
+.arena-checkin-energy {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  font-size: 13px;
+}
+@keyframes checkin-glow {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+}
+.arena-quests {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.arena-quest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+.arena-quest[data-done] {
+  border-color: var(--color-accent);
+}
+.arena-quest-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-border) 70%, transparent);
+  overflow: hidden;
+}
+.arena-quest-bar span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 0.4s ease;
+}
+.arena-chest {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--color-border);
+  font-weight: 600;
+}
+.arena-chest > span:first-child {
+  font-size: 24px;
+}
+.arena-chest[data-ready] {
+  border-style: solid;
+  border-color: #e0a92e;
+  background: color-mix(in srgb, #ffd34d 15%, transparent);
+}
+@media (max-width: 520px) {
+  .arena-checkin {
+    gap: 3px;
+  }
+  .arena-checkin-day {
+    font-size: 10px;
+    padding: 6px 0;
+  }
+  .arena-checkin-icon {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena-checkin-day[data-state='today'] {
+    animation: none;
+  }
+}

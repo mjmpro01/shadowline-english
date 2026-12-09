@@ -28,6 +28,10 @@ func (s *Server) arenaRefusal(w http.ResponseWriter, err error, action string) {
 		{store.ErrNotOwned, http.StatusConflict, "arena.notOwned"},
 		{store.ErrNotStarter, http.StatusBadRequest, "arena.invalid"},
 		{store.ErrNotEnoughCoins, http.StatusConflict, "arena.notEnoughCoins"},
+		{store.ErrQuestNotDone, http.StatusConflict, "quest.notDone"},
+		{store.ErrQuestClaimed, http.StatusConflict, "quest.claimed"},
+		{store.ErrQuestUnknown, http.StatusBadRequest, "quest.unknown"},
+		{store.ErrCheckedIn, http.StatusConflict, "checkin.done"},
 	}
 	for _, r := range refusals {
 		if errors.Is(err, r.err) {

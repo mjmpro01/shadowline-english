@@ -41,6 +41,10 @@ const BY_CODE: Record<string, MessageKey> = {
   'duel.over': 'error.duelOver',
   'duel.stale': 'error.duelStale',
   'pvp.self': 'error.pvpSelf',
+  'quest.notDone': 'error.questNotDone',
+  'quest.claimed': 'error.questClaimed',
+  'quest.unknown': 'error.questUnknown',
+  'checkin.done': 'error.checkinDone',
 }
 
 /**

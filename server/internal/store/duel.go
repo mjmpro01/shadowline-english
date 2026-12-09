@@ -532,6 +532,20 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 			Skill: d.skill, Tier: d.tier, MaxHP: d.hpMax, Shield: d.shield,
 		})
 		d.hp, d.oppHP, d.rage, d.combo, d.shield = out.HP, out.OppHP, out.Rage, out.Combo, out.Shield
+		// What the day's quests count: specials landed, fast answers.
+		special, fast := 0, 0
+		if out.Move == arena.MoveSpecial {
+			special = 1
+		}
+		if out.Right && out.Speed >= arena.FastSpeed {
+			fast = 1
+		}
+		if special+fast > 0 {
+			if _, err := tx.Exec(ctx, `update duels set specials = specials + $2, fast = fast + $3 where id = $1`,
+				d.id, special, fast); err != nil {
+				return err
+			}
+		}
 		if out.Focus > 0 {
 			d.focus = out.Focus
 		}
