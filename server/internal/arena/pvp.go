@@ -48,11 +48,11 @@ func Shadow(id string, name string, c Character, level, rating int) Opponent {
 	}
 	switch {
 	case rating < 1100:
-		o.Kinds, o.RankLo, o.RankHi = []string{AskMeaning, AskListen}, 1, 3000
+		o.Kinds, o.Levels = []string{AskMeaning, AskListen, AskCloze}, []string{"A1", "A2"}
 	case rating < 1300:
-		o.Kinds, o.RankLo, o.RankHi = []string{AskMeaning, AskListen, AskIPA}, 1, 6000
+		o.Kinds, o.Levels = []string{AskMeaning, AskListen, AskIPA, AskCloze}, []string{"A2", "B1"}
 	default:
-		o.Kinds, o.RankLo, o.RankHi = []string{AskMeaning, AskListen, AskIPA, AskScramble}, 2000, 10000
+		o.Kinds, o.Levels = []string{AskMeaning, AskListen, AskIPA, AskScramble, AskCloze}, []string{"B1", "B2"}
 	}
 	return o
 }

@@ -28,7 +28,7 @@ func TestTheTowerClimbs(t *testing.T) {
 		if i > 0 && !o.Boss && !Tower[i-1].Boss && (o.HP <= Tower[i-1].HP || o.Atk < Tower[i-1].Atk) {
 			t.Errorf("floor %d is not harder than %d", o.Floor, o.Floor-1)
 		}
-		if len(o.Kinds) == 0 || o.RankLo >= o.RankHi {
+		if len(o.Kinds) == 0 || len(o.Levels) == 0 {
 			t.Errorf("%s asks nothing", o.ID)
 		}
 	}

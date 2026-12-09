@@ -15,6 +15,8 @@ const (
 	MinSeconds = 5
 	// ScrambleExtra is the time added for putting letters in order.
 	ScrambleExtra = 6
+	// ClozeExtra is the time added for reading a sentence to fill in.
+	ClozeExtra = 3
 	// HeavyWithin is how early, as a share of the time, a right answer has
 	// to come to be drawn as a heavy hit. The damage itself falls with every
 	// second taken (see Resolve).
@@ -51,15 +53,18 @@ const (
 )
 
 // AnswerSeconds is the time a question gives: the fighter's time, less the
-// opponent's, and more for a scramble; never under MinSeconds. A blockable
+// opponent's, and more for a scramble or a sentence; never under MinSeconds. A blockable
 // attack gives less: it has to be quick. focused adds a focus skill's seconds.
 func AnswerSeconds(fighterTime int, o Opponent, kind string, block, focused bool) int {
 	s := max(MinSeconds, fighterTime-o.TimeDelta)
 	if focused {
 		s += FocusSeconds
 	}
-	if kind == AskScramble {
+	switch kind {
+	case AskScramble:
 		s += ScrambleExtra
+	case AskCloze:
+		s += ClozeExtra
 	}
 	if block {
 		s = max(MinSeconds-1, s*7/10)

@@ -22,11 +22,10 @@ type Opponent struct {
 	TimeDelta int `json:"-"`
 	// Telegraph is how often a big, blockable attack comes: every Nth turn.
 	Telegraph int `json:"-"`
-	// Kinds are the questions asked, and RankLo..RankHi the band of common
-	// words they come from when the learner's own run out.
+	// Kinds are the questions asked, and Levels the word bank's levels
+	// (A1 to B2) their words come from when the learner's own run out.
 	Kinds  []string `json:"-"`
-	RankLo int      `json:"-"`
-	RankHi int      `json:"-"`
+	Levels []string `json:"-"`
 
 	Coins int `json:"coins"`
 	XP    int `json:"xp"`
@@ -61,14 +60,14 @@ var Tower = func() []Opponent {
 		}
 		switch {
 		case n <= 5:
-			o.RankLo, o.RankHi = 1, 2000
-			o.Kinds = []string{AskMeaning, AskListen}
+			o.Levels = []string{"A1"}
+			o.Kinds = []string{AskMeaning, AskListen, AskCloze}
 		case n <= 10:
-			o.RankLo, o.RankHi = 1500, 5000
-			o.Kinds = []string{AskMeaning, AskListen, AskIPA}
+			o.Levels = []string{"A2", "B1"}
+			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskCloze}
 		default:
-			o.RankLo, o.RankHi = 4000, 10000
-			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskScramble}
+			o.Levels = []string{"B1", "B2"}
+			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskScramble, AskCloze}
 		}
 		if n >= 3 && n <= 5 {
 			o.Kinds = append(o.Kinds, AskIPA)

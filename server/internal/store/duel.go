@@ -109,16 +109,21 @@ type opponentSnap struct {
 	arena.Opponent
 	TimeDelta, Telegraph int
 	Kinds                []string
-	RankLo, RankHi       int
+	Levels               []string
 }
 
 func snapOf(o arena.Opponent) opponentSnap {
-	return opponentSnap{o, o.TimeDelta, o.Telegraph, o.Kinds, o.RankLo, o.RankHi}
+	return opponentSnap{o, o.TimeDelta, o.Telegraph, o.Kinds, o.Levels}
 }
 
 func (s opponentSnap) opponent() arena.Opponent {
 	o := s.Opponent
-	o.TimeDelta, o.Telegraph, o.Kinds, o.RankLo, o.RankHi = s.TimeDelta, s.Telegraph, s.Kinds, s.RankLo, s.RankHi
+	o.TimeDelta, o.Telegraph, o.Kinds, o.Levels = s.TimeDelta, s.Telegraph, s.Kinds, s.Levels
+	// A duel started before its words came from the word bank kept a band of
+	// ranks instead: it draws from every level.
+	if len(o.Levels) == 0 {
+		o.Levels = WordbankLevels
+	}
 	return o
 }
 
@@ -232,29 +237,32 @@ func addEnergy(ctx context.Context, tx pgx.Tx, user uuid.UUID, n int, now time.T
 	return err
 }
 
-// duelWord is the word for the next question: the learner's own, due ones
-// first, not asked yet this duel; or, for a learner with few words yet, now
-// and then a common one from the floor's band.
+// duelWord is the word for the next question, always one of the word bank's:
+// the learner's own, due ones first, not asked yet this duel; or, for a
+// learner with few of them yet, now and then one of the floor's levels.
+//
+// Only words of the bank, so every meaning on offer is its short Vietnamese
+// one, and a word the learner tapped in a clip, with only an English
+// definition, never stands out among them as the right answer.
 func duelWord(ctx context.Context, tx pgx.Tx, user uuid.UUID, o arena.Opponent, asked []string, turn int) (arena.Entry, bool, error) {
 	if asked == nil {
 		asked = []string{} // nil goes to Postgres as null, and "= any(null)" matches nothing
 	}
 	var mine int
 	if err := tx.QueryRow(ctx, `
-		select count(*)::int from vocab_words v left join glosses g on g.word = v.word
-		where v.user_id = $1
-		  and coalesce(nullif(g.ipa, ''), v.ipa) <> '' and coalesce(nullif(g.meaning, ''), v.meaning) <> ''`,
-		user).Scan(&mine); err != nil {
+		select count(*)::int from vocab_words v join wordbank w on w.word = lower(v.word)
+		where v.user_id = $1`, user).Scan(&mine); err != nil {
 		return arena.Entry{}, false, err
 	}
 	var e arena.Entry
 	if mine > 0 && (mine >= reviewWords || turn%2 == 1) {
 		err := tx.QueryRow(ctx, `
-			select v.word, coalesce(nullif(g.ipa, ''), v.ipa), coalesce(nullif(g.meaning, ''), v.meaning)
-			from vocab_words v left join glosses g on g.word = v.word
-			where v.user_id = $1 and not (v.word = any($2))
-			  and coalesce(nullif(g.ipa, ''), v.ipa) <> '' and coalesce(nullif(g.meaning, ''), v.meaning) <> ''
-			order by v.due_at, v.created_at limit 1`, user, asked).Scan(&e.Word, &e.IPA, &e.Meaning)
+			select w.word, coalesce(nullif(g.ipa, ''), v.ipa, ''), w.meaning_vi, w.example, w.example_vi
+			from vocab_words v join wordbank w on w.word = lower(v.word)
+			left join glosses g on g.word = w.word
+			where v.user_id = $1 and not (w.word = any($2))
+			order by v.due_at, v.created_at limit 1`, user, asked).
+			Scan(&e.Word, &e.IPA, &e.Meaning, &e.Sentence, &e.SentenceVi)
 		if err == nil {
 			return e, true, nil
 		}
@@ -263,23 +271,24 @@ func duelWord(ctx context.Context, tx pgx.Tx, user uuid.UUID, o arena.Opponent, 
 		}
 	}
 	err := tx.QueryRow(ctx, `
-		select g.word, g.ipa, g.meaning
-		from word_ranks rk join glosses g on g.word = rk.word
-		where rk.rank between $1 and $2 and g.ipa <> '' and g.meaning <> '' and not (g.word = any($3))
-		order by random() limit 1`, o.RankLo, o.RankHi, asked).Scan(&e.Word, &e.IPA, &e.Meaning)
+		select w.word, coalesce(g.ipa, ''), w.meaning_vi, w.example, w.example_vi
+		from wordbank w left join glosses g on g.word = w.word
+		where w.level = any($1) and not (w.word = any($2))
+		order by random() limit 1`, o.Levels, asked).
+		Scan(&e.Word, &e.IPA, &e.Meaning, &e.Sentence, &e.SentenceVi)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return e, false, nil
 	}
 	return e, err == nil, err
 }
 
-// duelWrongAnswers are words from the floor's band to choose among.
+// duelWrongAnswers are other words of the floor's levels to choose among.
 func duelWrongAnswers(ctx context.Context, tx pgx.Tx, o arena.Opponent, target string) ([]arena.Entry, error) {
 	rows, err := tx.Query(ctx, `
-		select g.word, g.ipa, g.meaning
-		from word_ranks rk join glosses g on g.word = rk.word
-		where rk.rank between $1 and $2 and g.ipa <> '' and g.meaning <> '' and g.word <> $3
-		order by random() limit 16`, o.RankLo, max(o.RankHi, 2000), target)
+		select w.word, coalesce(g.ipa, ''), w.meaning_vi
+		from wordbank w left join glosses g on g.word = w.word
+		where w.level = any($1) and w.word <> $2
+		order by random() limit 16`, o.Levels, target)
 	if err != nil {
 		return nil, err
 	}
@@ -507,8 +516,10 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 		out.Answer = q.Answer
 		out.Entry = arena.Entry{Word: q.Word}
 		_ = tx.QueryRow(ctx, `
-			select coalesce(nullif(g.ipa, ''), v.ipa, ''), coalesce(nullif(g.meaning, ''), v.meaning, '')
+			select coalesce(nullif(g.ipa, ''), v.ipa, ''),
+			       coalesce(b.meaning_vi, nullif(g.meaning, ''), v.meaning, '')
 			from (select $2::text as word) w
+			left join wordbank b on b.word = w.word
 			left join glosses g on g.word = w.word
 			left join vocab_words v on v.user_id = $1 and v.word = w.word`, user, q.Word).
 			Scan(&out.Entry.IPA, &out.Entry.Meaning)
