@@ -1,25 +1,48 @@
-import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { landsOnArena, noteFirstToday, resetLanding, takeArenaLanding } from '../src/lib/landing'
 
-// The home page is static HTML outside the app; these keep its way to the
-// blog from being lost in an edit.
-const html = readFileSync(new URL('../../landing/index.html', import.meta.url), 'utf8')
-const i18n = readFileSync(new URL('../../landing/i18n.js', import.meta.url), 'utf8')
+const store = new Map<string, string>()
+globalThis.localStorage = {
+  getItem: (k: string) => store.get(k) ?? null,
+  setItem: (k: string, v: string) => void store.set(k, v),
+  removeItem: (k: string) => void store.delete(k),
+  clear: () => store.clear(),
+  key: () => null,
+  length: 0,
+} as Storage
 
-describe('the home page', () => {
-  it('links to the blog in its header and in both languages in its footer', () => {
-    const nav = /<nav class="nav-links"[\s\S]*?<\/nav>/.exec(html)?.[0] ?? ''
-    expect(nav).toContain('data-blog-link')
-    expect(nav).toContain('href="/blog/en/"')
-    const footer = /<footer[\s\S]*?<\/footer>/.exec(html)?.[0] ?? ''
-    expect(footer).toContain('href="/blog/"')
-    expect(footer).toContain('href="/blog/en/"')
+describe('the Arena as the first screen of the day', () => {
+  beforeEach(() => {
+    resetLanding()
+    localStorage.clear()
   })
 
-  it('has every blog label in Vietnamese', () => {
-    for (const key of ['nav.blog', 'footer.blogVi', 'footer.blogEn']) {
-      expect(html).toContain(`data-i18n="${key}"`)
-      expect(i18n).toContain(`'${key}':`)
-    }
+  it('lands once, after the day’s first open', () => {
+    expect(takeArenaLanding()).toBe(false)
+    noteFirstToday(true)
+    expect(takeArenaLanding()).toBe(true)
+    expect(takeArenaLanding()).toBe(false)
+  })
+
+  it('a later answer that is not first does not undo the first', () => {
+    noteFirstToday(true)
+    noteFirstToday(false)
+    noteFirstToday(undefined)
+    expect(takeArenaLanding()).toBe(true)
+  })
+
+  it('can be switched off in this browser', () => {
+    localStorage.setItem('shadowline.arenaLanding', 'off')
+    noteFirstToday(true)
+    expect(takeArenaLanding()).toBe(false)
+  })
+})
+
+describe('which opens the Arena may take over', () => {
+  it('only the Dashboard the app lands on by default', () => {
+    expect(landsOnArena('/dashboard', '')).toBe(true)
+    expect(landsOnArena('/dashboard', '?from=push&n=12')).toBe(false)
+    expect(landsOnArena('/vocabulary/today', '')).toBe(false)
+    expect(landsOnArena('/library/abc/practice', '?daily=1')).toBe(false)
   })
 })

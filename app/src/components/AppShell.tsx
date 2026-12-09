@@ -4,6 +4,7 @@ import { useT } from '../i18n'
 import type { MessageKey } from '../i18n/en'
 import { useApp } from '../store/context'
 import { AchievementCelebration } from './AchievementCelebration'
+import { ArenaLanding } from './ArenaLanding'
 import { Icon, type IconName } from './Icon'
 import { TutorChat } from './TutorChat'
 import { TourProvider } from '../tour/TourProvider'
@@ -91,6 +92,7 @@ export function AppShell() {
 
   return (
     <TourProvider>
+      <ArenaLanding />
       <div className="app">
         {/* First in the tab order, shown only when focused: without it every
             screen starts with its menu's stops before its own content. Focus

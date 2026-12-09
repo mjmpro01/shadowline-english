@@ -238,6 +238,8 @@ test('a full rage unleashes the character’s own skill', async ({ page }) => {
   await expect(page.getByText('Special ready — answer right to unleash it')).toBeVisible()
   await answer(page, true)
   await expect(page.getByRole('img', { name: 'Bao' })).toHaveAttribute('data-skill', 'crit')
+  // It flies across and lands on the porter.
+  await expect(page.locator('.duel-stage .fx[data-fx="crit"][data-from="me"]')).toHaveCount(1)
   await expect(page.getByRole('status').filter({ hasText: 'Desperate Fist!' })).toBeVisible()
 })
 

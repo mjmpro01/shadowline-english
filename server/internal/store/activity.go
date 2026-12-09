@@ -249,11 +249,15 @@ func (s *Store) LogActivity(ctx context.Context, user uuid.UUID, kind string, no
 }
 
 // SawToday records that a learner opened the app today, for daily actives and
-// retention.
-func (s *Store) SawToday(ctx context.Context, user uuid.UUID, now time.Time) error {
+// retention. First is true for the first time on a Vietnam day: the app opens
+// on the Arena then.
+func (s *Store) SawToday(ctx context.Context, user uuid.UUID, now time.Time) (first bool, err error) {
 	day, _, _ := VietnamDay(now)
-	_, err := s.pool.Exec(ctx, `insert into user_days (user_id, day) values ($1, $2) on conflict do nothing`, user, day)
-	return err
+	tag, err := s.pool.Exec(ctx, `insert into user_days (user_id, day) values ($1, $2) on conflict do nothing`, user, day)
+	if err != nil {
+		return false, err
+	}
+	return tag.RowsAffected() == 1, nil
 }
 
 // SetGoal sets a learner's daily goal, one of Goals.

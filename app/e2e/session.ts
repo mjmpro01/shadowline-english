@@ -12,8 +12,19 @@ import { ADMIN_EMAIL, API_URL, LEARNER_EMAIL } from './environment'
 export async function signIn(
   page: Page,
   email: string,
-  { tour = false, nativeLanguage = 'en' as string | null } = {},
+  { tour = false, nativeLanguage = 'en' as string | null, arenaLanding = false } = {},
 ): Promise<void> {
+  // The day's first open of the app goes to the Arena, and every test's
+  // account is new today: the tests not about that open on the Dashboard.
+  if (!arenaLanding) {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('shadowline.arenaLanding', 'off')
+      } catch {
+        // The API's own origin, before the redirect, may refuse.
+      }
+    })
+  }
   // The guided tour starts by itself for a learner with no takes, and holds the
   // screen while it runs: every test not about the tour starts as a browser
   // that has already seen it. Scoped to this page, so a tour test can open a

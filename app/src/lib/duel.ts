@@ -3,6 +3,8 @@
  * back in order. No React, so they are tested on their own.
  */
 
+import type { DuelTurn, SkillKind } from '../repository'
+
 /** How much of the time is left, 1 → 0. */
 export function timeShare(issuedAt: number, deadline: number, now: number): number {
   const total = deadline - issuedAt
@@ -54,4 +56,42 @@ export function swing(speed: number): number {
 export function daysToEarn(short: number, perDay: number): number {
   if (short <= 0) return 0
   return Math.ceil(short / Math.max(20, perDay))
+}
+
+/** What a blow looks like on the stage: a skill's own effect, or a plain
+ *  heavy or light hit, thrown by the learner (`me`) or the opponent. */
+export type FxKind = SkillKind | 'heavy' | 'light'
+export interface Fx {
+  kind: FxKind
+  from: 'me' | 'opp'
+}
+
+/** The effects a turn plays: the first blow, and the opponent's counter that
+ *  follows a late right answer. A missed big attack is the opponent's own
+ *  skill, landing on the learner. */
+export function fxFor(
+  turn: Pick<DuelTurn, 'move' | 'skill' | 'countered' | 'taken' | 'shielded'>,
+  block: boolean,
+  theirSkill: SkillKind,
+): { first: Fx | null; counter: Fx | null } {
+  let first: Fx | null
+  switch (turn.move) {
+    case 'special':
+      first = { kind: turn.skill ?? 'crit', from: 'me' }
+      break
+    case 'heavy':
+      first = { kind: 'heavy', from: 'me' }
+      break
+    case 'light':
+    case 'block':
+      first = { kind: 'light', from: 'me' }
+      break
+    case 'hit':
+      first = block ? { kind: theirSkill, from: 'opp' } : { kind: 'light', from: 'opp' }
+      break
+    default:
+      first = null
+  }
+  const counter: Fx | null = turn.countered && turn.taken > 0 && !turn.shielded ? { kind: 'light', from: 'opp' } : null
+  return { first, counter }
 }

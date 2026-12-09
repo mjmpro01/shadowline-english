@@ -240,10 +240,13 @@ func (s *Server) handleMe(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{"user": nil})
 		return
 	}
-	if err := s.Store.SawToday(context.WithoutCancel(r.Context()), u.ID, time.Now()); err != nil {
+	first, err := s.Store.SawToday(context.WithoutCancel(r.Context()), u.ID, time.Now())
+	if err != nil {
 		s.Log.Warn("cannot record a day seen", "user", u.ID, "error", err)
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"user": s.profileOf(r.Context(), u)})
+	// firstToday: the first time the app is opened on a Vietnam day, which it
+	// opens on the Arena.
+	writeJSON(w, http.StatusOK, map[string]any{"user": s.profileOf(r.Context(), u), "firstToday": first})
 }
 
 func (s *Server) handleLogout(w http.ResponseWriter, r *http.Request) {
