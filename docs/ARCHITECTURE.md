@@ -509,6 +509,9 @@ Giới hạn mặc định:
 | `arena_week_points` | Mỗi người mỗi tuần: số trận thắng bóng và điểm (3 điểm một trận, 4 nếu đối thủ xếp hạng cao hơn) |
 | `arena_awards` | Top 3 bảng Đấu trường mỗi tuần và số xu đã trả (150/90/60) |
 | `arena_settled` | Tuần Đấu trường đã chốt, để không trả hai lần |
+| `world_bosses` | Trùm tuần: nhân vật huyền thoại, máu chung (500 × số người chơi Đấu trường tuần trước, ít nhất 5), sát thương đã gây, lúc gục, lúc trả thưởng |
+| `world_boss_hits` | Sát thương và số trận của mỗi người với trùm tuần (3 trận/ngày) |
+| `world_boss_awards` | Thưởng trùm tuần đã trả: 150 xu mỗi người + 500/300/200 cho top 3 khi trùm gục, 50 xu khi trùm còn đứng |
 | `word_ranks` | Độ phổ biến của từ, dùng để chọn từ cho câu hỏi |
 
 ### 7.7 Lịch sử migration
@@ -548,6 +551,7 @@ Giới hạn mặc định:
 | `00054_arena_daily` | Ngày ở Đấu trường: `duels.specials`/`fast` (đếm cho nhiệm vụ), `arena_quest_claims` (phần thưởng nhiệm vụ và rương đã nhận theo ngày), `arena_checkins` (điểm danh, số ngày liên tiếp) |
 | `00055_duel_ultimate` | Tuyệt chiêu cuối: `duels.ultimate_used` (mỗi trận một lần, dùng là mất dù trúng hay trượt) |
 | `00056_tower_chapter2` | Tháp lên 30 tầng (chương 2: tầng 16–30); ai đã qua tầng 15 được mở tầng 16 |
+| `00057_world_boss` | Trùm tuần cả server: `duels.kind` thêm `boss`; `world_bosses` (trùm mỗi tuần, máu chung, sát thương đã gây, lúc gục, lúc trả thưởng), `world_boss_hits` (sát thương và số trận của mỗi người), `world_boss_awards` (xu đã trả, hạng) |
 | `00051_wordbank` | Bộ từ vựng chuẩn: `wordbank` (~3.000 từ A1–B2, chủ đề, nghĩa tiếng Việt, câu ví dụ và bản dịch), nạp từ `server/internal/db/data/wordbank.tsv` mỗi khi file đổi — xem `docs/wordbank.md` |
 | `00050_writer` | Agent viết bài: `writer_settings` (bật/tắt, số bài mỗi tuần, ngày và giờ đăng, tự đăng), `writer_runs` (mỗi lượt viết: đề tài, kết quả, lỗi cần sửa, token); mỗi khung giờ chỉ viết một lần — xem `docs/blog.md` |
 | `00049_questions` | Câu hỏi của người học cho blog: `question_topics` (đề tài đã gom và xếp hạng), `questions` (chỉ chữ và số liệu, không lưu người hỏi), `question_runs`; dịch vụ `writer` thu thập mỗi ngày — xem `docs/blog.md` |

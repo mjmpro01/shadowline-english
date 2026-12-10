@@ -74,6 +74,11 @@ type DuelView struct {
 	// The ultimate: ready to arm now, or spent this duel.
 	UltimateReady bool `json:"ultimateReady"`
 	UltimateUsed  bool `json:"ultimateUsed"`
+	// A fight with the week's boss: the damage this duel did, and the shared
+	// health left of the boss and its most.
+	BossDamage int `json:"bossDamage,omitempty"`
+	BossHP     int `json:"bossHp,omitempty"`
+	BossHPMax  int `json:"bossHpMax,omitempty"`
 }
 
 // DuelTurn is what one answer did.
@@ -190,6 +195,9 @@ func (d duelRow) view() DuelView {
 	}
 	if v.Words == nil {
 		v.Words = []string{}
+	}
+	if d.kind == "boss" {
+		v.BossDamage = d.oppMax - d.oppHP
 	}
 	if d.state == "active" {
 		q := d.question
@@ -493,6 +501,9 @@ func (s *Store) ActiveDuel(ctx context.Context, user uuid.UUID) (*DuelView, erro
 		return nil, err
 	}
 	v := d.view()
+	if err := withBoss(ctx, s.pool, &v); err != nil {
+		return nil, err
+	}
 	return &v, nil
 }
 
@@ -577,6 +588,10 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 		}
 
 		switch {
+		case d.kind == "boss" && (d.hp <= 0 || d.turn >= arena.BossTurns):
+			if err := s.bossFinish(ctx, tx, user, d, f); err != nil {
+				return err
+			}
 		case d.oppHP <= 0 && d.kind == "pvp":
 			if err := s.pvpFinish(ctx, tx, user, d, f, true, now); err != nil {
 				return err
@@ -605,7 +620,7 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 			return err
 		}
 		view = d.view()
-		return nil
+		return withBoss(ctx, tx, &view)
 	})
 	return out, view, err
 }

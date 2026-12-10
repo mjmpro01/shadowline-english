@@ -259,6 +259,8 @@ func (s *Server) Routes() http.Handler {
 			r.Post("/arena/duel/flee", s.handleDuelFlee)
 			r.Get("/arena/rivals", s.handleRivals)
 			r.Get("/arena/daily", s.handleArenaDaily)
+			r.Get("/arena/boss", s.handleWorldBoss)
+			r.Post("/arena/boss/start", s.handleStartBossDuel)
 			r.Post("/arena/quests/claim", s.handleClaimQuest)
 			r.Post("/arena/checkin", s.handleCheckin)
 			r.Post("/arena/pvp/start", s.handlePvPStart)

@@ -100,3 +100,9 @@ export function fxFor(
   const counter: Fx | null = turn.countered && turn.taken > 0 && !turn.shielded ? { kind: 'light', from: 'opp' } : null
   return { first, counter }
 }
+
+/** Whole days until the week's boss leaves, counting today. */
+export function bossDaysLeft(endsAt: string, now = Date.now()): number {
+  const left = new Date(endsAt).getTime() - now
+  return Math.max(1, Math.ceil(left / 86_400_000))
+}

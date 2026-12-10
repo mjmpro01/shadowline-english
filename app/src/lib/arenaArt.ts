@@ -67,9 +67,10 @@ export type Stage = (typeof STAGES)[number]
 
 /** Where a duel is fought: the riverside market for floors 1–5, the mountain
  *  temple for 6–10, the tower's top for 11–15, and the ring for a duel against
- *  another learner. */
-export function stageFor(kind: 'tower' | 'pvp', floor: number): Stage {
-  if (kind === 'pvp') return 'arena'
+ *  another learner or the week's boss. */
+export function stageFor(kind: 'tower' | 'pvp' | 'boss', floor: number): Stage {
+  // A shadow and the week's boss are fought in the ring.
+  if (kind === 'pvp' || kind === 'boss') return 'arena'
   // The second chapter climbs the same places again, under a stormy sky.
   const within = ((Math.max(1, floor) - 1) % CHAPTER_FLOORS) + 1
   if (within <= 5) return 'market'

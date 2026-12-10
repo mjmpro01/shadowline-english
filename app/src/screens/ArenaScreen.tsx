@@ -4,6 +4,7 @@ import { ArenaDailyCard } from '../components/ArenaDailyCard'
 import { Dialog } from '../components/Dialog'
 import { FighterSprite } from '../components/FighterSprite'
 import { UnlockCelebration } from '../components/UnlockCelebration'
+import { WorldBossSection } from '../components/WorldBossSection'
 import { useI18n } from '../i18n'
 import { chapterOf, type Animation } from '../lib/arenaArt'
 import { daysToEarn } from '../lib/duel'
@@ -54,6 +55,7 @@ export function ArenaScreen() {
       </div>
 
       <ArenaDailyCard onReward={rewarded} />
+      <WorldBossSection />
 
       <FighterCard state={current} fighter={fighter} playing={playing} onChange={setState} />
       <Roster state={current} onChange={setState} />
