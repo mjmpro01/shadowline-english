@@ -20,6 +20,13 @@ test('a street kid practises, unlocks the fisherman, and plays him', async ({ pa
   await create.getByRole('button', { name: 'Enter the Arena' }).click()
 
   const arena = page.getByTestId('arena')
+  // Fighting comes first: the fighter at a glance above the tower.
+  await expect(arena.getByRole('tab', { name: 'Fight' })).toHaveAttribute('aria-selected', 'true')
+  await expect(arena.getByRole('img', { name: 'Minh' })).toHaveAttribute('data-character', 'street_kid')
+  await expect(arena.getByRole('listitem', { name: 'Floor 1: Porter' })).toBeVisible()
+  // The characters have their own page, kept across a reload.
+  await arena.getByRole('tab', { name: 'Characters' }).click()
+  await expect(page).toHaveURL(/tab=characters/)
   await expect(arena.getByRole('heading', { name: 'Minh' })).toBeVisible()
   await expect(arena.getByText('Level 1', { exact: true })).toBeVisible()
   await expect(arena.getByRole('img', { name: 'Minh' })).toHaveAttribute('data-character', 'street_kid')
@@ -68,6 +75,7 @@ test('a rich fighter unlocks a legend, who hits harder, and the name can change'
   expect(set.ok()).toBeTruthy()
   await page.reload()
 
+  await page.getByRole('tab', { name: 'Characters' }).click()
   await page.getByRole('tab', { name: 'Legendary' }).click()
   const monk = page.getByRole('article', { name: 'Thunder Monk' })
   await monk.getByRole('button', { name: /Unlock · 4000/ }).click()
@@ -193,7 +201,9 @@ test('a learner beats another learner’s shadow and climbs the Arena board', as
   const lan = page.getByRole('listitem', { name: 'Lan' })
   await expect(lan).toContainText('Level 1')
   await expect(page.getByText('Sparring').first()).toBeVisible()
+  await page.getByRole('tab', { name: 'Rankings' }).click()
   await expect(page.getByText('Nobody has won a duel this week yet — be the first.')).toBeVisible()
+  await page.getByRole('tab', { name: 'Fight' }).click()
 
   await lan.getByRole('button', { name: 'Fight' }).click()
   await page.waitForURL('**/arena/duel')
@@ -218,12 +228,13 @@ test('a learner beats another learner’s shadow and climbs the Arena board', as
 
   await page.goto('/arena')
   await expect(page.getByTestId('rating')).toHaveText('Rating 1016')
+  // Fought today: Lan is not offered again until tomorrow.
+  await expect(page.getByRole('listitem', { name: 'Lan' })).toHaveCount(0)
+  await page.getByRole('tab', { name: 'Rankings' }).click()
   const board = page.getByRole('region', { name: 'This week in the Arena' })
   await expect(board.getByRole('listitem')).toHaveCount(1)
   await expect(board).toContainText('1 win')
   await expect(board).toContainText('3 points')
-  // Fought today: Lan is not offered again until tomorrow.
-  await expect(page.getByRole('listitem', { name: 'Lan' })).toHaveCount(0)
 })
 
 // Four right answers fill the rage: the beggar's own skill is the button, and
@@ -254,6 +265,7 @@ test('a full rage unleashes the character’s own skill', async ({ page }) => {
 // and how far off they are.
 test('a character can be previewed, with what it would change', async ({ page }) => {
   await beggar(page, 'Chi')
+  await page.getByRole('tab', { name: 'Characters' }).click()
   const fisherman = page.getByRole('article', { name: 'Fisherman' })
   await expect(fisherman).toContainText('days of practice')
   await fisherman.getByRole('button', { name: 'See', exact: true }).click()

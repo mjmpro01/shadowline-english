@@ -5,6 +5,7 @@ import { useI18n } from '../i18n'
 import { bossDaysLeft, percent } from '../lib/duel'
 import { explain } from '../lib/errors'
 import { useRemote } from '../lib/remote'
+import { PHONE, useViewport } from '../lib/viewport'
 import { repository, type WorldBoss } from '../repository'
 
 /**
@@ -16,6 +17,7 @@ export function WorldBossSection() {
   const { t, locale } = useI18n()
   const lang = locale === 'vi' ? 'vi' : 'en'
   const navigate = useNavigate()
+  const { width } = useViewport()
   const remote = useRemote('boss', () => repository.worldBoss())
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<string | null>(null)
@@ -52,10 +54,10 @@ export function WorldBossSection() {
 
       <div className="world-boss-main">
         <div className="world-boss-figure">
-          <FighterSprite character={boss.character} facing="left" size={160} animation={boss.defeated ? 'ko' : 'idle'} />
+          <FighterSprite character={boss.character} facing="left" size={width < PHONE ? 96 : 128} animation={boss.defeated ? 'ko' : 'idle'} />
         </div>
         <div className="stack gap-2" style={{ minWidth: 0, flex: 1 }}>
-          <div className="card-meta">{t('arena.boss.intro')}</div>
+          <div className="card-meta world-boss-intro">{t('arena.boss.intro')}</div>
           <div
             className="world-boss-bar"
             role="meter"

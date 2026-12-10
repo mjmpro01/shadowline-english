@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ArenaDailyCard } from '../components/ArenaDailyCard'
 import { Dialog } from '../components/Dialog'
 import { FighterSprite } from '../components/FighterSprite'
@@ -10,10 +10,15 @@ import { chapterOf, type Animation } from '../lib/arenaArt'
 import { daysToEarn } from '../lib/duel'
 import { explain } from '../lib/errors'
 import { useRemote } from '../lib/remote'
+import { PHONE, useViewport } from '../lib/viewport'
 import { repository, type ArenaState, type Character, type Fighter, type FighterStats, type Tier } from '../repository'
 import '../styles/arena.css'
 
 const TIERS: Tier[] = ['common', 'rare', 'epic', 'legendary']
+
+/** The Arena's three pages: fighting first. */
+const TABS = ['fight', 'characters', 'ranking'] as const
+type Tab = (typeof TABS)[number]
 
 /**
  * The Arena: a fighter who starts as one of two free characters, coins earned
@@ -28,6 +33,10 @@ export function ArenaScreen() {
   const current = state ?? (remote.state === 'ready' ? remote.value : null)
   // Bumped when a daily reward lands, so the tower shows the energy it gave.
   const [version, setVersion] = useState(0)
+  // The page shown, kept in the address so going back returns to it.
+  const [params, setParams] = useSearchParams()
+  const tab: Tab = TABS.find((x) => x === params.get('tab')) ?? 'fight'
+  const show = (next: Tab) => setParams(next === 'fight' ? {} : { tab: next }, { replace: true })
   const rewarded = () => {
     setVersion((v) => v + 1)
     void repository
@@ -46,23 +55,52 @@ export function ArenaScreen() {
 
   return (
     <div className="stack gap-6 arena" data-testid="arena">
-      <div className="row between wrap gap-3">
+      <div className="row between gap-3 arena-head" style={{ alignItems: 'center' }}>
         <div>
           <h1 style={{ marginBottom: 2 }}>{t('arena.title')}</h1>
-          <div className="card-meta">{t('arena.subtitle')}</div>
+          <div className="card-meta arena-head-sub">{t('arena.subtitle')}</div>
         </div>
         <Purse coins={current.coins} />
       </div>
 
-      <ArenaDailyCard onReward={rewarded} />
-      <WorldBossSection />
+      {tab !== 'characters' && (
+        <ArenaHero key={version} fighter={fighter} playing={playing} onOpen={() => show('characters')} />
+      )}
 
-      <FighterCard state={current} fighter={fighter} playing={playing} onChange={setState} />
-      <Roster state={current} onChange={setState} />
+      <div className="arena-tabs" role="tablist" aria-label={t('arena.title')}>
+        {TABS.map((one) => (
+          <button
+            key={one}
+            type="button"
+            role="tab"
+            id={`arena-tab-${one}`}
+            aria-selected={tab === one}
+            aria-controls="arena-panel"
+            className="arena-tab"
+            onClick={() => show(one)}
+          >
+            {t(`arena.tabs.${one}`)}
+          </button>
+        ))}
+      </div>
 
-      <PvPSection />
-      <ArenaBoardSection />
-      <TowerSection key={version} playing={playing} />
+      <div id="arena-panel" role="tabpanel" aria-labelledby={`arena-tab-${tab}`} className="stack gap-6">
+        {tab === 'fight' && (
+          <>
+            <TowerSection key={version} playing={playing} />
+            <ArenaDailyCard onReward={rewarded} />
+            <WorldBossSection />
+            <PvPSection />
+          </>
+        )}
+        {tab === 'characters' && (
+          <>
+            <FighterCard state={current} fighter={fighter} playing={playing} onChange={setState} />
+            <Roster state={current} onChange={setState} />
+          </>
+        )}
+        {tab === 'ranking' && <ArenaBoardSection />}
+      </div>
     </div>
   )
 }
@@ -157,6 +195,49 @@ function useAct(onChange: (s: ArenaState) => void) {
   return { busy, note, act }
 }
 
+/** The fighter at a glance, above the Arena's pages: who they play, their
+ *  level and experience, their energy and rating. Opens the characters. */
+function ArenaHero({ fighter, playing, onOpen }: { fighter: Fighter; playing: Character; onOpen: () => void }) {
+  const { t, locale } = useI18n()
+  const lang = locale === 'vi' ? 'vi' : 'en'
+  const { width } = useViewport()
+  const tower = useRemote('hero', () => repository.tower())
+  const info = tower.state === 'ready' ? tower.value : null
+  return (
+    <section className="card elev-sm arena-hero" aria-label={fighter.name}>
+      <button type="button" className="arena-hero-look" onClick={onOpen} aria-label={t('arena.hero.open')}>
+        <FighterSprite character={playing} label={fighter.name} size={width < PHONE ? 72 : 96} />
+      </button>
+      <div className="stack gap-1" style={{ minWidth: 0, flex: 1 }}>
+        <div className="row gap-2 wrap" style={{ alignItems: 'baseline' }}>
+          <strong className="arena-hero-name">{fighter.name}</strong>
+          <span className="tag tag-neutral">{t('arena.level', fighter.level)}</span>
+          <span className="card-meta">{playing.name[lang]}</span>
+        </div>
+        {info && (
+          <>
+            <div
+              className="arena-hero-xp"
+              role="meter"
+              aria-label={t('arena.xp', info.xp, info.xpNext)}
+              aria-valuemin={0}
+              aria-valuemax={info.xpNext}
+              aria-valuenow={info.xp}
+            >
+              <span style={{ width: `${Math.min(100, Math.round((100 * info.xp) / Math.max(1, info.xpNext)))}%` }} />
+            </div>
+            <div className="row gap-3 wrap card-meta">
+              <span>{t('arena.xp', info.xp, info.xpNext)}</span>
+              <span>⚡ {t('arena.tower.energy', info.energy, info.energyMax)}</span>
+              <span>🏅 {t('arena.pvp.rating', info.rating)}</span>
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  )
+}
+
 /** The fighter as they stand: the character played, their stats and skill. */
 function FighterCard({
   state,
@@ -171,6 +252,7 @@ function FighterCard({
 }) {
   const { t, locale } = useI18n()
   const lang = locale === 'vi' ? 'vi' : 'en'
+  const { width } = useViewport()
   const [renaming, setRenaming] = useState(false)
   const [name, setName] = useState(fighter.name)
   const { busy, note, act } = useAct((next) => {
@@ -179,7 +261,7 @@ function FighterCard({
   })
   return (
     <section className="card elev-sm arena-stage">
-      <FighterSprite character={playing} label={fighter.name} />
+      <FighterSprite character={playing} label={fighter.name} size={width < PHONE ? 128 : 176} />
       <div className="stack gap-2" style={{ minWidth: 0 }}>
         {renaming ? (
           <form
@@ -240,6 +322,7 @@ function Roster({ state, onChange }: { state: ArenaState; onChange: (s: ArenaSta
   const [previewing, setPreviewing] = useState<string | null>(null)
   const [unlocked, setUnlocked] = useState<string | null>(null)
   const { busy, note, act } = useAct(onChange)
+  const { width } = useViewport()
   const owned = state.roster.filter((c) => c.owned).length
   const byId = (id: string | null) => state.roster.find((c) => c.id === id)
 
@@ -326,7 +409,7 @@ function Roster({ state, onChange }: { state: ArenaState; onChange: (s: ArenaSta
                   onClick={() => setPreviewing(c.id)}
                   aria-label={`${t('arena.preview')}: ${name}`}
                 >
-                  <FighterSprite character={c} size={96} />
+                  <FighterSprite character={c} size={width < PHONE ? 72 : 96} />
                 </button>
                 <div className="stack gap-1" style={{ minWidth: 0 }}>
                   <div className="row between gap-2" style={{ alignItems: 'baseline' }}>
@@ -538,6 +621,9 @@ function TowerSection({ playing }: { playing: Character }) {
   const [note, setNote] = useState<string | null>(null)
   // The chapter shown: the learner's own until they pick another.
   const [picked, setPicked] = useState<number | null>(null)
+  // Only the floors around the one being climbed, until asked for all.
+  const [all, setAll] = useState(false)
+  const { width } = useViewport()
   if (remote.state !== 'ready') return null
   const tower = remote.value
   const minutes = tower.nextEnergyIn
@@ -546,6 +632,8 @@ function TowerSection({ playing }: { playing: Character }) {
   const chapter = picked ?? chapterOf(highestOpen)
   const floors = tower.floors.filter((f) => chapterOf(f.floor) === chapter)
   const chapterLocked = floors.every((f) => f.locked)
+  const near = towerWindow(floors, highestOpen)
+  const shown = all ? floors : near
 
   const fight = async (floor: number) => {
     setBusy(true)
@@ -566,7 +654,7 @@ function TowerSection({ playing }: { playing: Character }) {
           <h2 id="tower-title" style={{ margin: 0 }}>
             {t('arena.tower.title')}
           </h2>
-          <div className="card-meta">{t('arena.tower.intro')}</div>
+          <div className="card-meta arena-tower-intro">{t('arena.tower.intro')}</div>
         </div>
         <div className="arena-energy" title={t('arena.tower.energyHow')}>
           <span className="arena-pips" aria-hidden="true">
@@ -577,9 +665,6 @@ function TowerSection({ playing }: { playing: Character }) {
           <strong data-testid="energy">{t('arena.tower.energy', tower.energy, tower.energyMax)}</strong>
           {minutes > 0 && <span className="card-meta">{t('arena.tower.next', minutes)}</span>}
         </div>
-      </div>
-      <div className="card-meta">
-        {t('arena.level', tower.level)} · {t('arena.xp', tower.xp, tower.xpNext)}
       </div>
       {tower.activeDuel && (
         <button type="button" className="btn btn-primary" onClick={() => navigate('/arena/duel')}>
@@ -611,7 +696,7 @@ function TowerSection({ playing }: { playing: Character }) {
       )}
       {chapterLocked && <div className="card-meta arena-chapter-locked">🔒 {t('arena.tower.chapterLocked')}</div>}
       <ol className="arena-floors" data-chapter={chapter}>
-        {floors.map((f) => {
+        {shown.map((f) => {
           return (
             <li
               key={f.floor}
@@ -620,7 +705,12 @@ function TowerSection({ playing }: { playing: Character }) {
               data-locked={f.locked || undefined}
               aria-label={`${t('arena.tower.floor', f.floor)}: ${f.name[lang]}`}
             >
-              <FighterSprite character={f.mirror ? playing : f.character} facing="left" size={72} animation="idle" />
+              <FighterSprite
+                character={f.mirror ? playing : f.character}
+                facing="left"
+                size={width < PHONE ? 56 : 72}
+                animation="idle"
+              />
               <div className="stack gap-1" style={{ minWidth: 0 }}>
                 <span className="card-kicker">
                   {t('arena.tower.floor', f.floor)}
@@ -648,8 +738,23 @@ function TowerSection({ playing }: { playing: Character }) {
           )
         })}
       </ol>
+      {near.length < floors.length && (
+        <div>
+          <button type="button" className="btn btn-ghost" aria-expanded={all} onClick={() => setAll((v) => !v)}>
+            {all ? t('arena.tower.showLess') : t('arena.tower.showAll', floors.length)}
+          </button>
+        </div>
+      )}
     </section>
   )
+}
+
+/** The floors worth showing in a chapter: the last one beaten, the one to
+ *  fight now, and the next two to come. A chapter not being climbed shows
+ *  whole. */
+function towerWindow<F extends { floor: number }>(floors: F[], highestOpen: number): F[] {
+  if (!floors.some((f) => f.floor === highestOpen)) return floors
+  return floors.filter((f) => f.floor >= highestOpen - 1 && f.floor <= highestOpen + 2)
 }
 
 /** Rivals to fight: the learners rated nearest, or sparring bots. */
@@ -661,6 +766,7 @@ function PvPSection() {
   const tower = useRemote('', () => repository.tower())
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<string | null>(null)
+  const { width } = useViewport()
 
   const fight = async (id: string) => {
     setBusy(true)
@@ -700,7 +806,7 @@ function PvPSection() {
         <ul className="arena-rivals">
           {rivals.value.map((r) => (
             <li key={r.id} className="card elev-sm arena-rival" aria-label={r.name}>
-              <FighterSprite character={r.character} facing="left" size={84} />
+              <FighterSprite character={r.character} facing="left" size={width < PHONE ? 64 : 84} />
               <div className="stack gap-1" style={{ minWidth: 0 }}>
                 <strong>{r.name}</strong>
                 <span className="card-meta">
