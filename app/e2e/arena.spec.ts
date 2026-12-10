@@ -100,15 +100,22 @@ function escape(s: string) {
 /** Answers the question on screen, rightly or not, once it is the server's. */
 async function answer(page: import('@playwright/test').Page, right: boolean): Promise<boolean> {
   const res = await page.request.get(`${API_URL}/api/arena/duel`)
-  const { duel } = (await res.json()) as { duel: { turn: number } | null }
+  const { duel } = (await res.json()) as { duel: { turn: number; kind: string } | null }
   if (!duel) return false
-  await expect(page.getByText(`Round ${duel.turn}`, { exact: true })).toBeVisible()
+  const round = duel.kind === 'boss' ? `Question ${duel.turn}/10` : `Round ${duel.turn}`
+  await expect(page.getByText(round, { exact: true })).toBeVisible()
   const options = page.locator('.duel-option')
+  const tiles = page.locator('.duel-tile')
   // The last answer may still be landing: wait for the next question, or the end.
   const ended = page.locator('.duel-outcome')
-  await expect(options.first().and(page.locator(':enabled')).or(ended)).toBeVisible()
+  await expect(options.or(tiles).first().and(page.locator(':enabled')).or(ended)).toBeVisible()
   if (await ended.isVisible()) return false
   const key = (await (await page.request.get(`${API_URL}/api/test/arena/duel/answer`)).json()) as { answer: string }
+  if (await tiles.first().isVisible()) {
+    // A word to spell: typed letter by letter.
+    await page.keyboard.type(right ? key.answer : [...key.answer].reverse().join(''))
+    return true
+  }
   const match = options.filter({ hasText: new RegExp(`^\\d${escape(key.answer)}$`) })
   if (right) await match.click()
   else await options.filter({ hasNotText: new RegExp(`^\\d${escape(key.answer)}$`) }).first().click()
@@ -357,4 +364,45 @@ test('the second chapter of the tower opens above floor 15', async ({ page }) =>
   const stage = page.getByTestId('duel').locator('.duel-stage')
   await expect(stage).toHaveAttribute('data-stage', 'market')
   await expect(stage).toHaveAttribute('data-chapter', '2')
+})
+
+// The week's boss: one health bar for everyone. A fight is ten questions; what
+// it deals comes off the shared bar, and puts the learner on the damage board.
+test('the week’s boss is fought together, ten questions a fight', async ({ page }) => {
+  await beggar(page)
+  const section = page.getByTestId('world-boss')
+  await expect(section).toContainText('Weekly boss')
+  await expect(section.getByTestId('boss-hp')).toHaveText('2,500 / 2,500 health left')
+  await expect(section.getByTestId('boss-fights')).toHaveText('You fought 0/3 times today')
+  await expect(section).toContainText('Nobody has hit this week’s boss yet')
+
+  await section.getByRole('button', { name: 'Fight the boss' }).click()
+  await page.waitForURL('**/arena/duel')
+  const duel = page.getByTestId('duel')
+  await expect(duel.getByTestId('duel-round')).toHaveText('Question 1/10')
+  const stage = duel.locator('.duel-stage')
+  await expect(stage).toHaveAttribute('data-stage', 'arena')
+  await expect(stage).toHaveAttribute('data-world-boss', '')
+  // The bar is the shared pool, not this fight's.
+  const bar = duel.getByRole('meter', { name: /^Weekly boss: / })
+  await expect(bar).toHaveAttribute('aria-valuemax', '2500')
+
+  for (let i = 0; i < 12; i++) {
+    if (!(await answer(page, true))) break
+  }
+  const outcome = page.getByRole('region', { name: 'Your fight with the weekly boss is over' })
+  await expect(outcome).toBeVisible()
+  const dealt = Number((await outcome.getByTestId('boss-dealt').textContent())?.match(/\d+/)?.[0])
+  expect(dealt).toBeGreaterThan(0)
+  const left = `${(2500 - dealt).toLocaleString('en')} / 2,500 health left`
+  await expect(outcome).toContainText('+15 XP')
+  await expect(outcome).toContainText(left)
+  await expect(outcome.getByRole('button', { name: 'Fight again' })).toBeVisible()
+
+  await outcome.getByRole('link', { name: 'Back to the Arena' }).click()
+  await expect(section.getByTestId('boss-hp')).toHaveText(left)
+  await expect(section.getByTestId('boss-fights')).toContainText('You fought 1/3 times today')
+  await expect(section.getByRole('list', { name: 'Damage board' }).getByRole('listitem')).toHaveText([
+    `🥇Minh${dealt.toLocaleString('en')} damage`,
+  ])
 })

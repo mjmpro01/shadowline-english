@@ -42,6 +42,8 @@ const BY_CODE: Record<string, MessageKey> = {
   'duel.stale': 'error.duelStale',
   'duel.noUltimate': 'error.duelNoUltimate',
   'pvp.self': 'error.pvpSelf',
+  'boss.tired': 'error.bossTired',
+  'boss.defeated': 'error.bossDefeated',
   'quest.notDone': 'error.questNotDone',
   'quest.claimed': 'error.questClaimed',
   'quest.unknown': 'error.questUnknown',

@@ -57,6 +57,9 @@ func (n *Notifier) RunOnce(ctx context.Context) error {
 	if err := n.Store.SettleArenaWeeks(ctx, n.now()); err != nil {
 		n.Log.Warn("cannot settle the arena board", "error", err)
 	}
+	if err := n.Store.SettleWorldBosses(ctx, n.now()); err != nil {
+		n.Log.Warn("cannot settle the week's boss", "error", err)
+	}
 	learners, err := n.Store.RemindableLearners(ctx)
 	if err != nil {
 		return err

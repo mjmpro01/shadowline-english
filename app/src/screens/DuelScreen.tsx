@@ -9,6 +9,7 @@ import { artURL, chapterOf, loadArt, stageFor, type Animation, type ArtManifest 
 import { fxFor, percent, swing, timeShare, type Fx } from '../lib/duel'
 import { play, setSoundOn, soundOn, unlockSound, type Sfx } from '../lib/sfx'
 import { explain } from '../lib/errors'
+import { useRemote } from '../lib/remote'
 import { repository, type ArenaState, type Duel, type DuelTurn } from '../repository'
 import '../styles/arena.css'
 
@@ -29,6 +30,9 @@ function critical(turn: DuelTurn): boolean {
 
 /** How long a turn's blows play before the next question; a skill's effect
  *  flies across the stage, and gets longer. */
+/** Questions in a fight with the week's boss. Kept equal to arena.BossTurns. */
+const BOSS_TURNS = 10
+
 const TURN_MS = 1100
 const SKILL_TURN_MS = 1500
 /** An ultimate: the cut-in, then the blow. When in the cut-in it lands. */
@@ -174,7 +178,8 @@ export function DuelScreen() {
           if (over) play(result.duel.state === 'won' ? 'win' : 'ko')
           setMoves((m) => ({
             me: over ? (result.duel.state === 'won' ? 'win' : 'ko') : 'idle',
-            opp: over ? (result.duel.state === 'won' ? 'ko' : 'win') : 'idle',
+            // The week's boss never falls in one fight: it only stands back.
+            opp: over ? (result.duel.state === 'won' ? (result.duel.kind === 'boss' ? 'idle' : 'ko') : 'win') : 'idle',
             key: m.key + 1,
           }))
           setBusy(false)
@@ -220,6 +225,15 @@ export function DuelScreen() {
   const o = duel.opponent
   const theirs = o.mirror ? mine : o.character
   const stage = stageFor(duel.kind, duel.floor)
+  const boss = duel.kind === 'boss'
+  // Another fight from the outcome: a clean stage for it.
+  const restart = (next: Duel) => {
+    setTurn(null)
+    setArmed(false)
+    setArmedUltimate(false)
+    setMoves((m) => ({ me: 'idle', opp: 'idle', key: m.key + 1 }))
+    setDuel(next)
+  }
   const stageArt = art?.stages?.[stage]
 
   return (
@@ -229,9 +243,15 @@ export function DuelScreen() {
         <HealthBar name={`${me.name} (${t('arena.duel.you')})`} hp={duel.hp} max={duel.hpMax} side="left" />
         <div className="duel-round">
           <span className="card-kicker">
-            {duel.kind === 'pvp' ? t('arena.pvp.rating', duel.opponent.rating ?? 0) : t('arena.tower.floor', duel.floor)}
+            {duel.kind === 'pvp'
+              ? t('arena.pvp.rating', duel.opponent.rating ?? 0)
+              : boss
+                ? t('arena.boss.kicker')
+                : t('arena.tower.floor', duel.floor)}
           </span>
-          <strong>{t('arena.duel.round', duel.turn)}</strong>
+          <strong data-testid="duel-round">
+            {boss ? t('arena.boss.question', Math.min(duel.turn, BOSS_TURNS), BOSS_TURNS) : t('arena.duel.round', duel.turn)}
+          </strong>
           <button
             type="button"
             className="btn btn-ghost duel-sound"
@@ -248,9 +268,9 @@ export function DuelScreen() {
           </button>
         </div>
         <HealthBar
-          name={duel.kind === 'pvp' ? t('arena.pvp.vs', o.name[lang]) : o.name[lang]}
-          hp={duel.oppHp}
-          max={duel.oppMax}
+          name={duel.kind === 'pvp' ? t('arena.pvp.vs', o.name[lang]) : boss ? t('arena.boss.versus', o.name[lang]) : o.name[lang]}
+          hp={boss ? (duel.bossHp ?? duel.oppHp) : duel.oppHp}
+          max={boss ? (duel.bossHpMax ?? duel.oppMax) : duel.oppMax}
           side="right"
           boss={o.boss}
         />
@@ -262,6 +282,7 @@ export function DuelScreen() {
         data-chapter={duel.kind === 'tower' && chapterOf(duel.floor) > 1 ? chapterOf(duel.floor) : undefined}
         data-art={stageArt ? '' : undefined}
         data-boss={o.boss ? '' : undefined}
+        data-world-boss={boss ? '' : undefined}
         style={stageArt ? ({ '--stage': `url("${artURL(stageArt)}")` } as CSSProperties) : undefined}
         data-shake={impact.shake}
         data-late={impact.late ? '' : undefined}
@@ -286,7 +307,7 @@ export function DuelScreen() {
             skill={moves.opp === 'special' ? theirs.skill.kind : undefined}
             facing="left"
             label={o.name[lang]}
-            size={o.boss ? 230 : 200}
+            size={boss ? 260 : o.boss ? 230 : 200}
           />
           {turn && moves.key > 0 && !moves.beat && turn.dealt > 0 && (
             <span
@@ -375,16 +396,11 @@ export function DuelScreen() {
           {note && <div className="card-meta" role="alert">{note}</div>}
         </section>
       ) : (
-        <Outcome
-          duel={duel}
-          onDuel={(next) => {
-            setTurn(null)
-            setArmed(false)
-            setArmedUltimate(false)
-            setMoves((m) => ({ me: 'idle', opp: 'idle', key: m.key + 1 }))
-            setDuel(next)
-          }}
-        />
+        boss ? (
+          <BossOutcome duel={duel} onDuel={restart} />
+        ) : (
+          <Outcome duel={duel} onDuel={restart} />
+        )
       )}
     </div>
   )
@@ -405,6 +421,63 @@ function HealthBar({ name, hp, max, side, boss }: { name: string; hp: number; ma
         {hp}/{max}
       </span>
     </div>
+  )
+}
+
+/** A fight with the week's boss is over: what it did to the shared pool. */
+function BossOutcome({ duel, onDuel }: { duel: Duel; onDuel: (d: Duel) => void }) {
+  const { t, locale } = useI18n()
+  const boss = useRemote(`boss-${duel.id}`, () => repository.worldBoss())
+  const [note, setNote] = useState<string | null>(null)
+  const again = async () => {
+    setNote(null)
+    try {
+      onDuel(await repository.startBossDuel())
+    } catch (err) {
+      setNote(explain(err, t, t('error.server')))
+    }
+  }
+  const left = boss.state === 'ready' && !boss.value.defeated && boss.value.fightsLeft > 0
+  return (
+    <section className="card elev-sm duel-outcome" data-won={duel.state === 'won'} aria-labelledby="duel-outcome-title">
+      <h2 id="duel-outcome-title">{t('arena.boss.outcome')}</h2>
+      <div className="duel-boss-dealt" data-testid="boss-dealt">
+        ⚔ {t('arena.boss.dealt', duel.bossDamage ?? 0)}
+      </div>
+      <div className="card-meta">{t('arena.duel.xpGained', duel.xp)}</div>
+      {duel.state === 'lost' && <p className="card-meta">{t('arena.boss.knocked')}</p>}
+      {duel.levelUp && <div className="duel-levelup">⭐ {t('arena.duel.levelUp')}</div>}
+      {boss.state === 'ready' && (
+        <div className="card-meta">
+          {boss.value.defeated
+            ? `🏆 ${t('arena.boss.fallen')}`
+            : t('arena.boss.left', boss.value.hp.toLocaleString(locale), boss.value.hpMax.toLocaleString(locale))}
+        </div>
+      )}
+      {duel.words.length > 0 && (
+        <div className="stack gap-1">
+          <span className="card-kicker">{t('arena.duel.words')}</span>
+          <div className="row gap-2 wrap">
+            {duel.words.map((w) => (
+              <span key={w} className="tag tag-neutral">
+                {w}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+      {note && <div className="card-meta" role="alert">{note}</div>}
+      <div className="row gap-2 wrap">
+        {left && (
+          <button type="button" className="btn btn-primary" onClick={() => void again()}>
+            {t('arena.boss.again')}
+          </button>
+        )}
+        <Link className={left ? 'btn btn-ghost' : 'btn btn-primary'} to="/arena">
+          {t('arena.boss.back')}
+        </Link>
+      </div>
+    </section>
   )
 }
 

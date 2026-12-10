@@ -21,6 +21,9 @@ func (s *Server) duelRefusal(w http.ResponseWriter, err error, action string) {
 		{store.ErrDuelOver, "duel.over"},
 		{store.ErrDuelStale, "duel.stale"},
 		{store.ErrNoUltimate, "duel.noUltimate"},
+		{store.ErrBossTired, "boss.tired"},
+		{store.ErrBossDefeated, "boss.defeated"},
+		{store.ErrNoFighter, "arena.noFighter"},
 	}
 	for _, r := range refusals {
 		if errors.Is(err, r.err) {

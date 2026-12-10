@@ -55,6 +55,7 @@ describe('where a duel is fought', () => {
   })
   it('is the ring against another learner, whatever the floor', () => {
     expect(stageFor('pvp', 1)).toBe('arena')
+    expect(stageFor('boss', 0)).toBe('arena')
     // The second chapter climbs the same places again.
     expect([16, 20, 21, 26, 30].map((f) => stageFor('tower', f))).toEqual(['market', 'market', 'temple', 'tower', 'tower'])
     expect([1, 15, 16, 30].map(chapterOf)).toEqual([1, 1, 2, 2])

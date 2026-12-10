@@ -1740,3 +1740,70 @@
     animation: none;
   }
 }
+
+/* The week's boss, which every learner fights together. */
+.world-boss {
+  border: 2px solid color-mix(in srgb, #8b3dff 45%, var(--color-divider));
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, #8b3dff 14%, transparent), transparent 60%),
+    var(--color-surface);
+}
+.world-boss[data-defeated] {
+  border-color: color-mix(in srgb, #f0a32a 60%, var(--color-divider));
+}
+.world-boss-main {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+.world-boss-figure {
+  flex: none;
+  filter: drop-shadow(0 0 14px color-mix(in srgb, #8b3dff 55%, transparent));
+}
+.world-boss-bar {
+  height: 20px;
+  border-radius: 8px;
+  border: 2px solid var(--game-edge, #3b2a1a);
+  background: color-mix(in srgb, #2b2119 25%, transparent);
+  overflow: hidden;
+}
+.world-boss-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#c46bff, #7a2bd6);
+  transition: width 0.6s ease;
+}
+.world-boss-hp {
+  font-weight: 700;
+}
+.world-boss-fallen {
+  font-weight: 800;
+  color: var(--color-accent-700, #b86b00);
+}
+@media (max-width: 560px) {
+  .world-boss-main {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .world-boss-figure {
+    align-self: center;
+  }
+}
+.duel-stage[data-world-boss] {
+  isolation: isolate;
+}
+/* The ring under a purple-red sky: the week's boss is no ordinary fight. */
+.duel-stage[data-world-boss]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, #5b1a8f 30%, transparent), color-mix(in srgb, #8f1a2a 22%, transparent));
+  mix-blend-mode: multiply;
+}
+.duel-boss-dealt {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #7a2bd6;
+}

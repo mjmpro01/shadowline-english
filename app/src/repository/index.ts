@@ -162,6 +162,9 @@ export interface Repository {
   /** Three rivals to fight: learners rated nearest, or sparring bots. */
   rivals(): Promise<Rival[]>
   arenaDaily(): Promise<ArenaDaily>
+  /** The week's boss: its shared health, the damage board, fights left today. */
+  worldBoss(): Promise<WorldBoss>
+  startBossDuel(): Promise<Duel>
   claimQuest(quest: string): Promise<ArenaDaily>
   checkin(): Promise<{ reward: CheckinReward; daily: ArenaDaily }>
   startPvP(rival: string): Promise<Duel>
@@ -729,7 +732,12 @@ export interface Duel {
   levelUp: boolean
   firstClear: boolean
   words: string[]
-  kind: 'tower' | 'pvp'
+  kind: 'tower' | 'pvp' | 'boss'
+  /** A fight with the week's boss: the damage this fight did, and the
+   *  health left in the pool every learner shares. */
+  bossDamage?: number
+  bossHp?: number
+  bossHpMax?: number
   /** What a duel against a shadow did to the learner's rating. */
   ratingDelta: number
   /** The learner's skill this duel; hits a stun still shrugs off; questions
@@ -740,6 +748,31 @@ export interface Duel {
   /** The once-a-duel finishing move: ready to arm now, or spent. */
   ultimateReady: boolean
   ultimateUsed: boolean
+}
+
+/** The week's boss, which every learner fights together. */
+export interface BossHitter {
+  rank: number
+  name: string
+  damage: number
+  isYou: boolean
+}
+
+export interface WorldBoss {
+  week: string
+  endsAt: string
+  character: Character
+  hpMax: number
+  hp: number
+  defeated: boolean
+  myDamage: number
+  fightsToday: number
+  fightsLeft: number
+  activeDuel: number | null
+  board: BossHitter[]
+  /** The learner's own row when they are outside the top ten. */
+  you: BossHitter | null
+  lastWeek: { character: Character; defeated: boolean; coins: number } | null
 }
 
 export type DuelMove = 'light' | 'heavy' | 'special' | 'ultimate' | 'block' | 'hit'
@@ -1169,6 +1202,15 @@ class ApiRepository implements Repository {
 
   arenaDaily() {
     return api.get<ArenaDaily>('/api/arena/daily')
+  }
+
+  worldBoss() {
+    return api.get<WorldBoss>('/api/arena/boss')
+  }
+
+  async startBossDuel() {
+    const { duel } = await api.send<{ duel: Duel }>('POST', '/api/arena/boss/start', {})
+    return duel
   }
 
   claimQuest(quest: string) {
