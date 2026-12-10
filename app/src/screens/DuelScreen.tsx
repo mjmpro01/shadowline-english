@@ -10,6 +10,7 @@ import { fighterSize, fxFor, percent, swing, timeShare, type Fx } from '../lib/d
 import { play, setSoundOn, soundOn, unlockSound, type Sfx } from '../lib/sfx'
 import { explain } from '../lib/errors'
 import { useRemote } from '../lib/remote'
+import { useViewport } from '../lib/viewport'
 import { repository, type ArenaState, type Duel, type DuelTurn } from '../repository'
 import '../styles/arena.css'
 
@@ -32,18 +33,6 @@ function critical(turn: DuelTurn): boolean {
  *  flies across the stage, and gets longer. */
 /** Questions in a fight with the week's boss. Kept equal to arena.BossTurns. */
 const BOSS_TURNS = 10
-
-/** The viewport's size, kept current, for how big the fighters are drawn. */
-function useViewport(): { width: number; height: number } {
-  const read = () => ({ width: window.innerWidth, height: window.innerHeight })
-  const [size, setSize] = useState(read)
-  useEffect(() => {
-    const onResize = () => setSize(read())
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
-  return size
-}
 
 const TURN_MS = 1100
 const SKILL_TURN_MS = 1500

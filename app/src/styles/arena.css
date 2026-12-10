@@ -1861,13 +1861,13 @@
   font-weight: 800;
   color: var(--color-accent-700, #b86b00);
 }
-@media (max-width: 560px) {
+@media (max-width: 700px) {
   .world-boss-main {
-    flex-direction: column;
-    align-items: stretch;
+    gap: var(--space-3);
+    align-items: flex-start;
   }
-  .world-boss-figure {
-    align-self: center;
+  .world-boss-intro {
+    display: none;
   }
 }
 .duel-stage[data-world-boss] {
@@ -1887,4 +1887,96 @@
   font-size: 1.25rem;
   font-weight: 800;
   color: #7a2bd6;
+}
+
+/* The Arena's pages: fighting, the characters, the rankings. The tabs stay
+   in reach while scrolling. */
+.arena-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-200);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+}
+.arena-tab {
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.arena-tab[aria-selected='true'] {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 1px 0 var(--color-divider), 0 2px 6px rgb(0 0 0 / 0.08);
+}
+.arena-tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* The fighter at a glance. */
+.arena-hero {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+}
+.arena-hero-look {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+}
+.arena-hero-look:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+.arena-hero-name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+.arena-hero-xp {
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, #2b2119 15%, transparent);
+  overflow: hidden;
+}
+.arena-hero-xp > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #7fd3ff, #3b86e0);
+}
+@media (max-width: 700px) {
+  .arena {
+    gap: var(--space-4);
+  }
+  .arena-hero {
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+  }
+  .arena-hero-name {
+    font-size: 1.05rem;
+  }
+  .arena-head h1 {
+    font-size: 1.75rem;
+    margin: 0;
+  }
+  .arena-head-sub,
+  .arena-tower-intro {
+    display: none;
+  }
+  .arena-floor {
+    padding: 8px 12px;
+  }
 }
