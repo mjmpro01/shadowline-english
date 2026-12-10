@@ -6,7 +6,7 @@ import { CUT_IN_MS, UltimateCutIn } from '../components/UltimateCutIn'
 import { QuestionBody } from '../components/QuestionBody'
 import { useI18n } from '../i18n'
 import { artURL, chapterOf, loadArt, stageFor, type Animation, type ArtManifest } from '../lib/arenaArt'
-import { fxFor, percent, swing, timeShare, type Fx } from '../lib/duel'
+import { fighterSize, fxFor, percent, swing, timeShare, type Fx } from '../lib/duel'
 import { play, setSoundOn, soundOn, unlockSound, type Sfx } from '../lib/sfx'
 import { explain } from '../lib/errors'
 import { useRemote } from '../lib/remote'
@@ -33,6 +33,18 @@ function critical(turn: DuelTurn): boolean {
 /** Questions in a fight with the week's boss. Kept equal to arena.BossTurns. */
 const BOSS_TURNS = 10
 
+/** The viewport's size, kept current, for how big the fighters are drawn. */
+function useViewport(): { width: number; height: number } {
+  const read = () => ({ width: window.innerWidth, height: window.innerHeight })
+  const [size, setSize] = useState(read)
+  useEffect(() => {
+    const onResize = () => setSize(read())
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  return size
+}
+
 const TURN_MS = 1100
 const SKILL_TURN_MS = 1500
 /** An ultimate: the cut-in, then the blow. When in the cut-in it lands. */
@@ -50,6 +62,7 @@ export function DuelScreen() {
   const { t, locale } = useI18n()
   const navigate = useNavigate()
   const lang = locale === 'vi' ? 'vi' : 'en'
+  const viewport = useViewport()
   const [arena, setArena] = useState<ArenaState | null>(null)
   const [duel, setDuel] = useState<Duel | null>(null)
   const [turn, setTurn] = useState<DuelTurn | null>(null)
@@ -226,6 +239,8 @@ export function DuelScreen() {
   const theirs = o.mirror ? mine : o.character
   const stage = stageFor(duel.kind, duel.floor)
   const boss = duel.kind === 'boss'
+  const mySize = fighterSize(viewport.width, viewport.height, 'fighter')
+  const theirSize = fighterSize(viewport.width, viewport.height, boss ? 'worldBoss' : o.boss ? 'boss' : 'fighter')
   // Another fight from the outcome: a clean stage for it.
   const restart = (next: Duel) => {
     setTurn(null)
@@ -292,7 +307,7 @@ export function DuelScreen() {
         {impact.flash && <span className="duel-flash" style={{ '--flash': impact.flash } as CSSProperties} aria-hidden="true" />}
         {fx && <SkillFx key={fx.key} fx={fx.fx} me={fx.me} opp={fx.opp} />}
         <div className="duel-fighter" key={`me-${moves.key}`} ref={meRef}>
-          <FighterSprite character={mine} animation={moves.me} skill={turn?.skill} label={me.name} size={200} />
+          <FighterSprite character={mine} animation={moves.me} skill={turn?.skill} label={me.name} size={mySize} />
           {turn && moves.key > 0 && turn.taken > 0 && (moves.beat === 2 || !turn.countered) && (
             <span className={`duel-pop duel-pop-hurt${turn.move === 'hit' && duel.block ? ' duel-pop-impact' : ''}`}>
               −{turn.taken}
@@ -307,7 +322,7 @@ export function DuelScreen() {
             skill={moves.opp === 'special' ? theirs.skill.kind : undefined}
             facing="left"
             label={o.name[lang]}
-            size={boss ? 260 : o.boss ? 230 : 200}
+            size={theirSize}
           />
           {turn && moves.key > 0 && !moves.beat && turn.dealt > 0 && (
             <span
