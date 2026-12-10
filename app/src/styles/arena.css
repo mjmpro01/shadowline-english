@@ -619,22 +619,103 @@
   color: var(--color-accent-700);
 }
 
+/* Phones: the whole fight on one screen. Small fighters (sized in code, so
+   the art is never cropped), a one-line HUD, and the rage bar with the skill
+   buttons right under the stage, before the question, where a thumb reaches
+   them without scrolling. */
 @media (max-width: 700px) {
-  .duel-stage {
-    min-height: 160px;
+  .duel {
+    gap: var(--space-2);
   }
-  .duel-stage .fighter {
-    width: 140px !important;
-    height: 140px !important;
+  .duel-hud {
+    gap: var(--space-2);
+    align-items: center;
+  }
+  .duel-round {
+    font-size: 15px;
+  }
+  .duel-round .card-kicker {
+    display: none;
+  }
+  .duel-health {
+    min-width: 0;
+  }
+  .duel-health-name {
+    font-size: 14px;
+  }
+  .duel-health-name strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .duel-health-name .tag {
+    display: none;
+  }
+  .duel-bar {
+    height: 12px;
+  }
+  .duel-health-num {
+    font-size: 12px;
+  }
+  .duel-stage {
+    min-height: 0;
+    padding: 4px 4%;
+  }
+  .duel-pop {
+    font-size: 22px;
+  }
+  .duel-panel {
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+  .duel-verdict {
+    order: -2;
+    font-size: 14px;
   }
   .duel-bottom {
-    grid-template-columns: 1fr 1fr;
+    order: -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
   }
   .duel-rage {
-    grid-column: 1 / -1;
+    flex: 1 1 100%;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .duel-bottom .btn {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .duel-special {
+    flex: 1 1 auto;
+  }
+  .duel-armed {
+    order: -1;
+  }
+  .duel-question {
+    gap: var(--space-2);
   }
   .duel-word {
     font-size: 24px;
+  }
+  .duel-ipa {
+    font-size: 22px;
+  }
+  .duel-option {
+    min-height: 48px;
+    padding: 8px 10px;
+  }  .duel-keys {
+    display: none;
+  }
+}
+/* A keyboard hint means nothing on a touch screen. */
+@media (hover: none) and (pointer: coarse) {
+  .duel-keys {
+    display: none;
   }
 }
 

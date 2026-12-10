@@ -106,3 +106,22 @@ export function bossDaysLeft(endsAt: string, now = Date.now()): number {
   const left = new Date(endsAt).getTime() - now
   return Math.max(1, Math.ceil(left / 86_400_000))
 }
+
+/** Who stands on a duel's stage, for how big they are drawn. */
+export type FighterRole = 'fighter' | 'boss' | 'worldBoss'
+
+/**
+ * How big a fighter is drawn on a duel's stage, in pixels, for a viewport.
+ * Computed rather than squeezed by CSS, so the art is drawn at the size of its
+ * box and never cropped. Phones get small fighters, so the question and its
+ * answers fit on one screen with the stage.
+ */
+export function fighterSize(width: number, height: number, role: FighterRole): number {
+  if (width < 700) {
+    const short = height < 720
+    if (role === 'fighter') return short ? 96 : 112
+    return short ? 112 : 128
+  }
+  if (width < 1024) return role === 'fighter' ? 160 : role === 'boss' ? 176 : 192
+  return role === 'fighter' ? 176 : role === 'boss' ? 200 : 224
+}
