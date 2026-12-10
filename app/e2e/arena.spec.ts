@@ -335,3 +335,26 @@ test('the ultimate, once a duel, when the learner is in trouble', async ({ page 
   // Spent: not offered again this duel.
   await expect(ultimate).toHaveCount(0)
 })
+
+// Above floor 15, the tower's second chapter: its own tab, locked until then,
+// and the same places again under a stormy sky.
+test('the second chapter of the tower opens above floor 15', async ({ page }) => {
+  await beggar(page, 'Gia')
+  const chapter2 = page.getByRole('tab', { name: 'Chapter 2: Above the Clouds' })
+  await expect(page.getByRole('tab', { name: 'Chapter 1: Market to Tower' })).toHaveAttribute('aria-selected', 'true')
+  await chapter2.click()
+  await expect(page.getByText('Opens once you beat floor 15.')).toBeVisible()
+  await expect(page.getByRole('listitem', { name: 'Floor 16: Forest Archer' })).toBeVisible()
+  await expect(page.getByRole('listitem', { name: 'Floor 30: Tower Master' })).toContainText('Boss')
+
+  expect((await page.request.post(`${API_URL}/api/test/arena/floor`, { data: { floor: 16 } })).ok()).toBe(true)
+  await page.reload()
+  // The learner's own chapter is the one shown.
+  await expect(chapter2).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByText('Opens once you beat floor 15.')).toHaveCount(0)
+  await page.getByRole('listitem', { name: 'Floor 16: Forest Archer' }).getByRole('button', { name: 'Fight' }).click()
+  await page.waitForURL('**/arena/duel')
+  const stage = page.getByTestId('duel').locator('.duel-stage')
+  await expect(stage).toHaveAttribute('data-stage', 'market')
+  await expect(stage).toHaveAttribute('data-chapter', '2')
+})

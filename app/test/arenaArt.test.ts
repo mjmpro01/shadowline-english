@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SHEET, animationOf, characterStack, frameAt, stageFor, wholeStack } from '../src/lib/arenaArt'
+import { SHEET, animationOf, chapterOf, characterStack, frameAt, stageFor, wholeStack } from '../src/lib/arenaArt'
 
 const named = (...names: string[]) => Object.fromEntries(names.map((n) => [n, `${n}.png`]))
 
@@ -55,5 +55,8 @@ describe('where a duel is fought', () => {
   })
   it('is the ring against another learner, whatever the floor', () => {
     expect(stageFor('pvp', 1)).toBe('arena')
+    // The second chapter climbs the same places again.
+    expect([16, 20, 21, 26, 30].map((f) => stageFor('tower', f))).toEqual(['market', 'market', 'temple', 'tower', 'tower'])
+    expect([1, 15, 16, 30].map(chapterOf)).toEqual([1, 1, 2, 2])
   })
 })

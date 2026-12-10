@@ -49,6 +49,7 @@ type duelJSON struct {
 	UltimateUsed  bool `json:"ultimateUsed"`
 	Opponent      struct {
 		ID        string `json:"id"`
+		Chapter   int    `json:"chapter"`
 		Character struct {
 			ID string `json:"id"`
 		} `json:"character"`
@@ -79,6 +80,7 @@ type duelTurnJSON struct {
 type towerJSON struct {
 	Floors []struct {
 		Floor   int  `json:"floor"`
+		Chapter int  `json:"chapter"`
 		Locked  bool `json:"locked"`
 		Cleared bool `json:"cleared"`
 	} `json:"floors"`
@@ -506,5 +508,35 @@ func TestAnUltimateArmedForAWrongAnswerIsSpent(t *testing.T) {
 		map[string]any{"id": d.ID, "turn": d.Turn, "answer": "surely not this", "ultimate": true}), http.StatusOK)
 	if !got.Turn.Wasted || got.Turn.Move != "hit" || !got.Duel.UltimateUsed || got.Duel.UltimateReady {
 		t.Fatalf("wasted: %+v %+v", got.Turn, got.Duel)
+	}
+}
+
+func TestTheSecondChapterOpensAboveTheFirst(t *testing.T) {
+	h := newHarness(t)
+	c, id := h.fighter(t, "climber@example.com")
+	ctx := context.Background()
+	tower := expect[towerJSON](t, c.json("GET", "/api/arena/tower", nil), http.StatusOK)
+	if len(tower.Floors) != 30 || tower.Floors[15].Chapter != 2 || !tower.Floors[15].Locked {
+		t.Fatalf("thirty floors, the second fifteen locked: %+v", tower.Floors[14:17])
+	}
+	expectCode(t, c.json("POST", "/api/arena/duel/start", map[string]any{"floor": 16}), http.StatusConflict, "duel.locked")
+
+	// Past floor 15: the second chapter, its words a level up.
+	expectStatus(t, c.json("POST", "/api/test/arena/floor", map[string]any{"floor": 16}), http.StatusNoContent)
+	tower = expect[towerJSON](t, c.json("GET", "/api/arena/tower", nil), http.StatusOK)
+	if tower.Floors[15].Locked || !tower.Floors[16].Locked {
+		t.Fatalf("floor 16 open, 17 not: %+v", tower.Floors[15:17])
+	}
+	d := h.startDuel(t, c, 16)
+	if d.Floor != 16 || d.Opponent.Chapter != 2 || d.Opponent.ID != "forest_archer@2" {
+		t.Fatalf("floor 16: %+v", d)
+	}
+	var level string
+	if err := h.pool.QueryRow(ctx, `select w.level from duels d join wordbank w on w.word = d.q_word
+		where d.user_id = $1 and d.state = 'active'`, id).Scan(&level); err != nil {
+		t.Fatal(err)
+	}
+	if level != "B2" {
+		t.Fatalf("floor 16 asked an %s word", level)
 	}
 }

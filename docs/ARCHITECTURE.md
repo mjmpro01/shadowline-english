@@ -547,6 +547,7 @@ Giới hạn mặc định:
 | `00053_wordbank_audio` | Giọng đọc câu ví dụ: `clips.kind` (`library`/`wordbank`; clip `wordbank` không vào thư viện, tìm kiếm, studio), `wordbank_audio` (câu nào do clip nào đọc, md5 của câu), `daily_word_days.dictated_at` — xem `docs/wordbank.md` |
 | `00054_arena_daily` | Ngày ở Đấu trường: `duels.specials`/`fast` (đếm cho nhiệm vụ), `arena_quest_claims` (phần thưởng nhiệm vụ và rương đã nhận theo ngày), `arena_checkins` (điểm danh, số ngày liên tiếp) |
 | `00055_duel_ultimate` | Tuyệt chiêu cuối: `duels.ultimate_used` (mỗi trận một lần, dùng là mất dù trúng hay trượt) |
+| `00056_tower_chapter2` | Tháp lên 30 tầng (chương 2: tầng 16–30); ai đã qua tầng 15 được mở tầng 16 |
 | `00051_wordbank` | Bộ từ vựng chuẩn: `wordbank` (~3.000 từ A1–B2, chủ đề, nghĩa tiếng Việt, câu ví dụ và bản dịch), nạp từ `server/internal/db/data/wordbank.tsv` mỗi khi file đổi — xem `docs/wordbank.md` |
 | `00050_writer` | Agent viết bài: `writer_settings` (bật/tắt, số bài mỗi tuần, ngày và giờ đăng, tự đăng), `writer_runs` (mỗi lượt viết: đề tài, kết quả, lỗi cần sửa, token); mỗi khung giờ chỉ viết một lần — xem `docs/blog.md` |
 | `00049_questions` | Câu hỏi của người học cho blog: `question_topics` (đề tài đã gom và xếp hạng), `questions` (chỉ chữ và số liệu, không lưu người hỏi), `question_runs`; dịch vụ `writer` thu thập mỗi ngày — xem `docs/blog.md` |
@@ -872,7 +873,7 @@ Server giữ toàn bộ trạng thái và quyết định mọi kết quả; tr�
    `docs/wordbank.md`): nghĩa là nghĩa tiếng Việt ngắn của bộ từ, câu điền từ là
    câu ví dụ kèm bản dịch làm gợi ý. Từ của chính người học có trong bộ từ được
    hỏi trước (đến hạn ôn trước), thiếu thì lấy ngẫu nhiên theo trình độ của tầng:
-   tầng 1–5 A1, 6–10 A2–B1, 11–15 B1–B2; đấu với bóng theo điểm: dưới 1100 A1–A2,
+   tầng 1–5 A1, 6–10 A2–B1, 11–15 B1–B2, 16–25 B2, 26–30 B1–B2; đấu với bóng theo điểm: dưới 1100 A1–A2,
    dưới 1300 A2–B1, còn lại B1–B2. Mỗi câu cập nhật lịch ôn của từ như khi ôn
    thẻ. Mỗi câu trả lời kèm số lượt, nên bấm hai lần chỉ tính một.
 

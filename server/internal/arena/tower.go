@@ -6,10 +6,12 @@ package arena
 
 // Opponent is the fighter on one floor of the tower.
 type Opponent struct {
-	Floor int    `json:"floor"`
-	ID    string `json:"id"`
-	Name  Text   `json:"name"`
-	Boss  bool   `json:"boss"`
+	Floor int `json:"floor"`
+	// Chapter is 1 for floors 1-15, 2 for the floors above the clouds.
+	Chapter int    `json:"chapter"`
+	ID      string `json:"id"`
+	Name    Text   `json:"name"`
+	Boss    bool   `json:"boss"`
 	// Character is who they are drawn as; Mirror draws them as the learner's
 	// own character instead.
 	Character Character `json:"character"`
@@ -39,6 +41,21 @@ type Opponent struct {
 // mirrorName is the thirteenth floor: the learner's own shadow.
 var mirrorName = Text{"Mirror shadow", "Bóng gương"}
 
+// ChapterFloors is how many floors a chapter of the tower has.
+const ChapterFloors = 15
+
+// Chapter is the chapter floor n is in, counted from 1.
+func Chapter(n int) int { return (max(1, n)-1)/ChapterFloors + 1 }
+
+// chapterSuffix marks a fighter met again in a later chapter, so every floor
+// has an id of its own: "swordswoman@2".
+func chapterSuffix(n int) string {
+	if c := Chapter(n); c > 1 {
+		return "@" + string(rune('0'+c))
+	}
+	return ""
+}
+
 // Tower is every floor, from the first.
 var Tower = func() []Opponent {
 	out := make([]Opponent, len(towerCharacters))
@@ -46,9 +63,11 @@ var Tower = func() []Opponent {
 		n := i + 1
 		boss := n%5 == 0
 		o := Opponent{
-			Floor: n, ID: id, Boss: boss,
+			Floor: n, Chapter: Chapter(n), ID: id + chapterSuffix(n), Boss: boss,
 			Atk: 3 + n, Def: n / 3, HP: 30 + 8*n,
-			TimeDelta: n / 4, Telegraph: 5,
+			// Never more than five seconds off: past that the hardest floors
+			// would be a race against the clock rather than the words.
+			TimeDelta: min(n/4, 5), Telegraph: 5,
 			Coins: 10 + 6*n, XP: 20 * n,
 		}
 		if c, ok := CharacterByID(id); ok {
@@ -65,9 +84,15 @@ var Tower = func() []Opponent {
 		case n <= 10:
 			o.Levels = []string{"A2", "B1"}
 			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskCloze}
-		default:
+		case n <= 15:
 			o.Levels = []string{"B1", "B2"}
 			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskScramble, AskCloze}
+		case n <= 25:
+			o.Levels = []string{"B2"}
+			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskScramble, AskCloze, AskCloze}
+		default:
+			o.Levels = []string{"B1", "B2"}
+			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskScramble, AskScramble, AskCloze, AskCloze}
 		}
 		if n >= 3 && n <= 5 {
 			o.Kinds = append(o.Kinds, AskIPA)
@@ -94,6 +119,12 @@ func BossBonus(floor int) int {
 		return 800
 	case 15:
 		return 1500
+	case 20:
+		return 2000
+	case 25:
+		return 3000
+	case 30:
+		return 5000
 	}
 	return 0
 }

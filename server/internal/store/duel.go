@@ -744,3 +744,14 @@ func (s *Store) SetDuelHP(ctx context.Context, user uuid.UUID, hp int) error {
 	}
 	return err
 }
+
+// SetFighterFloor opens the tower up to a floor. Tests only: a browser test
+// of the second chapter cannot climb fifteen floors first.
+func (s *Store) SetFighterFloor(ctx context.Context, user uuid.UUID, floor int) error {
+	tag, err := s.pool.Exec(ctx, `update fighters set floor = least($2::int, $3::int) where user_id = $1`,
+		user, max(1, floor), len(arena.Tower))
+	if err == nil && tag.RowsAffected() == 0 {
+		return ErrNoFighter
+	}
+	return err
+}

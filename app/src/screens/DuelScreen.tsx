@@ -5,7 +5,7 @@ import { SkillFx, type Spot } from '../components/SkillFx'
 import { CUT_IN_MS, UltimateCutIn } from '../components/UltimateCutIn'
 import { QuestionBody } from '../components/QuestionBody'
 import { useI18n } from '../i18n'
-import { artURL, loadArt, stageFor, type Animation, type ArtManifest } from '../lib/arenaArt'
+import { artURL, chapterOf, loadArt, stageFor, type Animation, type ArtManifest } from '../lib/arenaArt'
 import { fxFor, percent, swing, timeShare, type Fx } from '../lib/duel'
 import { play, setSoundOn, soundOn, unlockSound, type Sfx } from '../lib/sfx'
 import { explain } from '../lib/errors'
@@ -259,6 +259,7 @@ export function DuelScreen() {
       <div
         className="duel-stage"
         data-stage={stage}
+        data-chapter={duel.kind === 'tower' && chapterOf(duel.floor) > 1 ? chapterOf(duel.floor) : undefined}
         data-art={stageArt ? '' : undefined}
         data-boss={o.boss ? '' : undefined}
         style={stageArt ? ({ '--stage': `url("${artURL(stageArt)}")` } as CSSProperties) : undefined}
@@ -427,6 +428,11 @@ function Outcome({ duel, onDuel }: { duel: Duel; onDuel: (d: Duel) => void }) {
           <div className="duel-paid">🪙 {t('arena.duel.paid', duel.coins)} · {t('arena.duel.xpGained', duel.xp)}</div>
           {duel.kind === 'pvp' && <RatingChange delta={duel.ratingDelta} />}
           {duel.firstClear && <div className="card-meta">{t('arena.duel.firstClear')}</div>}
+          {duel.firstClear && duel.kind === 'tower' && duel.floor === 15 && (
+            <div className="duel-chapter" role="status">
+              🌩 {t('arena.tower.chapterOpened')}
+            </div>
+          )}
           {duel.bonus > 0 && <div className="duel-paid">🏆 {t('arena.duel.bonus', duel.bonus)}</div>}
           {duel.levelUp && <div className="duel-levelup">⭐ {t('arena.duel.levelUp')}</div>}
         </div>

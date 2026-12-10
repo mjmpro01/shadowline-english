@@ -36,7 +36,7 @@ func TestBotsAndRewards(t *testing.T) {
 	if !ok || !b.Bot || b.ID != "bot:3" || b.Rating != 975 || b.Character.ID != "farmer" || b.Boss {
 		t.Fatalf("%+v", b)
 	}
-	if BotFloor(20, 1) != len(Tower) || BotFloor(1, -1) != 1 {
+	if BotFloor(40, 1) != len(Tower) || BotFloor(1, -1) != 1 {
 		t.Fatal("bots stay in the tower")
 	}
 	if _, ok := Bot(99); ok {
