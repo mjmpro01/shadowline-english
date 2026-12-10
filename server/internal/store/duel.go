@@ -25,8 +25,6 @@ var (
 	ErrNoEnergy    = errors.New("no energy left for a duel")
 	ErrDuelOver    = errors.New("that duel is over")
 	ErrDuelStale   = errors.New("that answer is for a turn already played")
-	// ErrNoUltimate is the ultimate armed when it is not ready, or spent.
-	ErrNoUltimate = errors.New("the ultimate is not ready")
 )
 
 // reviewWords is how many words of their own a learner needs before every
@@ -510,7 +508,7 @@ func (s *Store) ActiveDuel(ctx context.Context, user uuid.UUID) (*DuelView, erro
 // AnswerDuel plays one answer: right and in time hits the opponent, wrong or
 // late and they hit back. turn is the turn the answer is for: a second answer
 // to the same turn is refused, so a double tap is played once.
-func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn int, answer string, special, ultimate bool, now time.Time) (DuelTurn, DuelView, error) {
+func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn int, answer string, _, _ bool, now time.Time) (DuelTurn, DuelView, error) {
 	var out DuelTurn
 	var view DuelView
 	err := s.inTx(ctx, func(tx pgx.Tx) error {
@@ -530,13 +528,6 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 		}
 		o := d.opponent
 		q := d.question
-		if ultimate {
-			if !arena.UltimateReady(d.hp, d.hpMax, d.combo, d.ultimateUsed) {
-				return ErrNoUltimate
-			}
-			d.ultimateUsed = true
-		}
-
 		out.Late = now.After(d.deadline.Add(arena.Grace))
 		out.Right = !out.Late && q.Right(answer)
 		out.Answer = q.Answer
@@ -550,9 +541,19 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 			left join vocab_words v on v.user_id = $1 and v.word = w.word`, user, q.Word).
 			Scan(&out.Entry.IPA, &out.Entry.Meaning)
 
+		// The big moves fire by themselves on a right answer: the ultimate
+		// once it is ready, otherwise the skill once rage is full (a big
+		// attack coming is blocked first). A wrong answer costs neither.
+		// What the app asked for no longer matters.
+		useUltimate := out.Right && arena.UltimateReady(d.hp, d.hpMax, d.combo, d.ultimateUsed)
+		useSpecial := out.Right && !useUltimate && !d.block && d.rage >= arena.RageFull
+		if useUltimate {
+			d.ultimateUsed = true
+		}
+
 		out.Result = arena.Resolve(arena.Fight{
 			Atk: d.atk, Def: d.def, RageStat: d.rageStat, OppAtk: o.Atk, OppDef: o.Def,
-			Rage: d.rage, Combo: d.combo, Block: d.block, Special: special, Ultimate: ultimate,
+			Rage: d.rage, Combo: d.combo, Block: d.block, Special: useSpecial, Ultimate: useUltimate,
 			Elapsed: now.Sub(d.issuedAt), Allowed: d.deadline.Sub(d.issuedAt),
 			Right: out.Right, HP: d.hp, OppHP: d.oppHP,
 			Skill: d.skill, Tier: d.tier, MaxHP: d.hpMax, Shield: d.shield,
