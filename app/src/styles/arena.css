@@ -474,17 +474,36 @@
   background: #e53935;
 }
 .duel-bottom {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
-  align-items: end;
+  align-items: center;
+}
+.duel-bottom .duel-rage {
+  flex: 1 1 240px;
 }
 .duel-rage {
   display: grid;
   gap: 4px;
 }
-.duel-armed {
+/* What fires on the next right answer: the skill once rage is full, the
+   ultimate once it is ready. No button: it goes by itself. */
+.duel-ready {
+  flex: 0 1 auto;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 2px solid #e0702a;
+  background: linear-gradient(135deg, #fff1df, #ffd9b0);
+  color: #7a2e00;
   font-weight: 700;
+  animation: rage-glow 0.8s ease-in-out infinite alternate;
+}
+.duel-ready-ultimate {
+  border-color: #b84a00;
+  background: linear-gradient(135deg, #ffe27a, #ff9a1f 55%, #e0461b);
+  color: #2a1200;
+  font-weight: 800;
+  animation: ultimate-ready 1s ease-in-out infinite;
 }
 
 .duel-question {
@@ -690,11 +709,11 @@
     padding: 8px 12px;
     font-size: 14px;
   }
-  .duel-special {
-    flex: 1 1 auto;
-  }
-  .duel-armed {
-    order: -1;
+  .duel-ready {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 13px;
+    padding: 6px 10px;
   }
   .duel-question {
     gap: var(--space-2);
@@ -1595,26 +1614,12 @@
   }
 }
 
-/* --- The ultimate: its button, its cut-in, its bigger blow -------------------- */
-.duel-ultimate {
-  background: linear-gradient(135deg, #ffe27a, #ff9a1f 55%, #e0461b);
-  color: #2a1200;
-  font-weight: 800;
-  border: 2px solid #b84a00;
-  animation: ultimate-ready 1s ease-in-out infinite;
-}
-.duel-ultimate[aria-pressed='true'] {
-  box-shadow: 0 0 0 4px #fff, 0 0 18px 6px #ff9a1f;
-}
+/* --- The ultimate: its cut-in, its bigger blow ------------------------------- */
 @keyframes ultimate-ready {
   50% {
     box-shadow: 0 0 18px 6px rgb(255 160 40 / 0.85);
     filter: brightness(1.12);
   }
-}
-.duel-armed-ultimate {
-  color: #b84a00;
-  font-weight: 700;
 }
 .ultimate {
   position: fixed;
@@ -1746,7 +1751,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .duel-ultimate,
+  .duel-ready,
   .ultimate,
   .ultimate-band,
   .ultimate-face,

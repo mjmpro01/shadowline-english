@@ -157,7 +157,8 @@ export interface Repository {
   /** The duel under way, or null. */
   duel(): Promise<Duel | null>
   startDuel(floor: number): Promise<Duel>
-  answerDuel(duel: Duel, answer: string, special: boolean, ultimate?: boolean): Promise<{ turn: DuelTurn; duel: Duel }>
+  /** One answer; a right one fires the skill or the ultimate by itself when ready. */
+  answerDuel(duel: Duel, answer: string): Promise<{ turn: DuelTurn; duel: Duel }>
   fleeDuel(): Promise<void>
   /** Three rivals to fight: learners rated nearest, or sparring bots. */
   rivals(): Promise<Rival[]>
@@ -1182,13 +1183,11 @@ class ApiRepository implements Repository {
     return duel
   }
 
-  answerDuel(duel: Duel, answer: string, special: boolean, ultimate = false) {
+  answerDuel(duel: Duel, answer: string) {
     return api.send<{ turn: DuelTurn; duel: Duel }>('POST', '/api/arena/duel/answer', {
       id: duel.id,
       turn: duel.turn,
       answer,
-      special,
-      ultimate,
     })
   }
 

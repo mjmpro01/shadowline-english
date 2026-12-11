@@ -237,23 +237,24 @@ test('a learner beats another learner’s shadow and climbs the Arena board', as
   await expect(board).toContainText('3 points')
 })
 
-// Four right answers fill the rage: the beggar's own skill is the button, and
-// it plays as his.
-test('a full rage unleashes the character’s own skill', async ({ page }) => {
+// Four right answers fill the rage: the beggar's own skill then fires by
+// itself on the next right answer, and plays as his. No button to press.
+test('a full rage unleashes the character’s own skill by itself', async ({ page }) => {
   await beggar(page, 'Bao')
   await page.getByRole('listitem', { name: 'Floor 1: Porter' }).getByRole('button', { name: 'Fight' }).click()
   await page.waitForURL('**/arena/duel')
-  const skill = page.getByRole('button', { name: /Desperate Fist/ })
-  await expect(skill).toBeDisabled()
+  const ready = page.getByTestId('ready')
+  await expect(ready).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Desperate Fist/ })).toHaveCount(0)
   for (let i = 0; i < 4; i++) await answer(page, true)
-  // The rage is full, but the fifth turn is the porter's big attack, which
-  // only a block answers: the skill waits for the turn after.
+  // The rage is full, but the fifth turn is the porter's big attack: the
+  // skill waits for the turn after.
   await expect(page.getByText('⚠ A big attack is coming — answer right to block it!')).toBeVisible()
-  await expect(skill).toBeDisabled()
-  await answer(page, true)
-  await expect(skill).toBeEnabled()
-  await skill.click()
-  await expect(page.getByText('Special ready — answer right to unleash it')).toBeVisible()
+  await expect(ready).toContainText('block this big attack first')
+  // Missed: the hit lands, but the rage is kept (and the streak is broken,
+  // so the ultimate a streak of five brings does not come first).
+  await answer(page, false)
+  await expect(ready).toHaveText('🔥 Rage full — your next right answer unleashes Desperate Fist!')
   await answer(page, true)
   await expect(page.getByRole('img', { name: 'Bao' })).toHaveAttribute('data-skill', 'crit')
   // It flies across and lands on the porter.
@@ -335,24 +336,22 @@ test('the ultimate, once a duel, when the learner is in trouble', async ({ page 
   await beggar(page, 'Eo')
   await page.getByRole('listitem', { name: 'Floor 1: Porter' }).getByRole('button', { name: 'Fight' }).click()
   await page.waitForURL('**/arena/duel')
-  const ultimate = page.getByRole('button', { name: /Ultimate/ })
-  await expect(ultimate).toHaveCount(0)
+  const ready = page.getByTestId('ready')
+  await expect(ready).toHaveCount(0)
 
-  // A quarter of the health left.
+  // A quarter of the health left: the ultimate is ready, and fires by itself
+  // on the next right answer.
   expect((await page.request.post(`${API_URL}/api/test/arena/duel/hp`, { data: { hp: 10 } })).ok()).toBe(true)
   await page.reload()
-  await expect(ultimate).toBeVisible()
-  await ultimate.click()
-  await expect(ultimate).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByText('Ultimate ready: answer right to unleash it!')).toBeVisible()
+  await expect(ready).toHaveText('⚡ Ultimate ready — your next right answer unleashes it!')
   await answer(page, true)
 
   await expect(page.getByTestId('ultimate')).toBeVisible()
   await expect(page.getByTestId('ultimate')).toContainText('ULTIMATE')
   await expect(page.locator('.duel-stage .fx[data-ultimate]')).toHaveCount(1, { timeout: 5_000 })
   await expect(page.getByTestId('ultimate')).toHaveCount(0, { timeout: 5_000 })
-  // Spent: not offered again this duel.
-  await expect(ultimate).toHaveCount(0)
+  // Spent: not ready again this duel.
+  await expect(ready).toHaveCount(0)
 })
 
 // Above floor 15, the tower's second chapter: its own tab, locked until then,

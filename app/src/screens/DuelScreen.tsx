@@ -66,9 +66,7 @@ export function DuelScreen() {
   const stageRef = useRef<HTMLDivElement | null>(null)
   const meRef = useRef<HTMLDivElement | null>(null)
   const oppRef = useRef<HTMLDivElement | null>(null)
-  const [armed, setArmed] = useState(false)
-  // The ultimate armed for the next answer, and its cut-in on screen.
-  const [armedUltimate, setArmedUltimate] = useState(false)
+  // The ultimate's cut-in on screen.
   const [cutIn, setCutIn] = useState(0)
   const endCutIn = useCallback(() => setCutIn(0), [])
   const [busy, setBusy] = useState(false)
@@ -118,9 +116,8 @@ export function DuelScreen() {
       setBusy(true)
       setNote(null)
       try {
-        const result = await repository.answerDuel(duel, given, armed && !armedUltimate, armedUltimate)
-        setArmed(false)
-        setArmedUltimate(false)
+        // The skill and the ultimate fire by themselves on a right answer.
+        const result = await repository.answerDuel(duel, given)
         setTurn(result.turn)
         const turn = result.turn
         const hurt = turn.taken / Math.max(1, duel.hpMax)
@@ -194,7 +191,7 @@ export function DuelScreen() {
         setBusy(false)
       }
     },
-    [duel, busy, armed, armedUltimate, t, arena, showFx],
+    [duel, busy, t, arena, showFx],
   )
 
   // The clock: the share of the time left, and an empty answer when it runs out.
@@ -233,8 +230,6 @@ export function DuelScreen() {
   // Another fight from the outcome: a clean stage for it.
   const restart = (next: Duel) => {
     setTurn(null)
-    setArmed(false)
-    setArmedUltimate(false)
     setMoves((m) => ({ me: 'idle', opp: 'idle', key: m.key + 1 }))
     setDuel(next)
   }
@@ -347,7 +342,6 @@ export function DuelScreen() {
               {(turn.healed ?? 0) > 0 && <span>{t('arena.duel.healed', turn.healed ?? 0)}</span>}
               {turn.move === 'special' && turn.skill === 'stun' && <span>{t('arena.duel.stunned')}</span>}
               {turn.shielded && <span>{t('arena.duel.shielded')}</span>}
-              {turn.wasted && <span>{t('arena.duel.ultimateWasted')}</span>}
               {(turn.focus ?? 0) > 0 && <span>{t('arena.duel.focused', turn.focus ?? 0)}</span>}
             </div>
           )}
@@ -364,27 +358,16 @@ export function DuelScreen() {
                 <span style={{ width: `${percent(duel.rage, 100)}%` }} />
               </div>
             </div>
-            <button
-              type="button"
-              className="btn btn-primary duel-special"
-              disabled={duel.rage < 100 || busy || armed || armedUltimate || duel.block}
-              onClick={() => setArmed(true)}
-            >
-              🔥 {mine.skill.name[lang]}
-            </button>
-            {duel.ultimateReady && (
-              <button
-                type="button"
-                className="btn duel-ultimate"
-                aria-pressed={armedUltimate}
-                disabled={busy}
-                onClick={() => {
-                  setArmedUltimate((v) => !v)
-                  setArmed(false)
-                }}
-              >
-                ⚡ {t('arena.duel.ultimate')}
-              </button>
+            {duel.ultimateReady ? (
+              <div className="duel-ready duel-ready-ultimate" data-testid="ready">
+                ⚡ {t('arena.duel.autoUltimate')}
+              </div>
+            ) : (
+              duel.rage >= 100 && (
+                <div className="duel-ready" data-testid="ready">
+                  🔥 {duel.block ? t('arena.duel.autoSkillBlock') : t('arena.duel.autoSkill', mine.skill.name[lang])}
+                </div>
+              )
             )}
             <button
               type="button"
@@ -395,8 +378,6 @@ export function DuelScreen() {
               {t('arena.duel.flee')}
             </button>
           </div>
-          {armed && <div className="card-meta duel-armed">{t('arena.duel.specialArmed')}</div>}
-          {armedUltimate && <div className="card-meta duel-armed duel-armed-ultimate">{t('arena.duel.ultimateArmed')}</div>}
           {note && <div className="card-meta" role="alert">{note}</div>}
         </section>
       ) : (

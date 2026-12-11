@@ -20,7 +20,6 @@ func (s *Server) duelRefusal(w http.ResponseWriter, err error, action string) {
 		{store.ErrNoEnergy, "duel.noEnergy"},
 		{store.ErrDuelOver, "duel.over"},
 		{store.ErrDuelStale, "duel.stale"},
-		{store.ErrNoUltimate, "duel.noUltimate"},
 		{store.ErrBossTired, "boss.tired"},
 		{store.ErrBossDefeated, "boss.defeated"},
 		{store.ErrNoFighter, "arena.noFighter"},
