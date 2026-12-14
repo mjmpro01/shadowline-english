@@ -10,6 +10,7 @@ import { Banners } from './pages/Banners'
 import { Dialogues } from './pages/Dialogues'
 import { Articles } from './pages/Articles'
 import { Questions } from './pages/Questions'
+import { Indexing } from './pages/Indexing'
 import { Writer } from './pages/Writer'
 import { Import } from './pages/Import'
 import { Tutor } from './pages/Tutor'
@@ -52,6 +53,7 @@ export const router = createBrowserRouter(
             { path: 'articles', element: <Articles /> },
             { path: 'questions', element: <Questions /> },
             { path: 'writer', element: <Writer /> },
+            { path: 'indexing', element: <Indexing /> },
             { path: 'system', element: <System /> },
             { path: '*', element: <Navigate to="/cut" replace /> },
           ],

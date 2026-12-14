@@ -81,6 +81,8 @@ export function serverEnv(): NodeJS.ProcessEnv {
     // The public site is the API itself here: it renders /blog/, which is all
     // the site has to serve for the console's check that the blog is reachable.
     SITE_ORIGIN: API_URL,
+    // Search engines are told about blog changes at the API's own stand-in.
+    INDEXNOW_ENDPOINT: `${API_URL}/test/indexnow`,
     // No question source reaches the internet from a test.
     STACKEXCHANGE_SITES: 'off',
     OAUTH_REDIRECT_URL: `${API_URL}/auth/google/callback`,

@@ -129,7 +129,48 @@ Sau đó mở Console → Bài viết: dòng trên cùng phải là "Blog công 
 2. **`robots.txt`:** file trong `landing/` đã có dòng
    `Sitemap: https://shadowline-english.com/blog/sitemap.xml`.
 3. **Google Search Console:** gửi `https://shadowline-english.com/blog/sitemap.xml`
-   rồi theo dõi số lần hiển thị và lượt nhấp.
+   một lần rồi theo dõi số lần hiển thị và lượt nhấp. Từ đó máy chủ tự gửi lại mỗi
+   khi blog đổi (xem mục Lập chỉ mục).
+
+## Lập chỉ mục (mục Lập chỉ mục trong Console)
+
+Mỗi khi một bài được **đăng, sửa hay gỡ** (trong Console hay do agent viết), dịch vụ
+`writer` báo cho công cụ tìm kiếm trong vòng **5 phút**:
+
+| Kênh | Làm gì | Cần gì |
+| --- | --- | --- |
+| **Google Search Console** | Gửi lại `/blog/sitemap.xml` cho property, để Google đọc sớm | `GSC_CREDENTIALS_FILE`, `GSC_SITE` (như mục Nguồn câu hỏi), và service account là **Chủ sở hữu (Owner)** của property |
+| **IndexNow** (Bing, Yandex, Naver, Seznam…) | Báo ngay từng địa chỉ thêm, sửa hay gỡ | Không cần tài khoản. Bật sẵn; tắt bằng `INDEXNOW=off` |
+| **Trạng thái trên Google** | Hỏi URL Inspection API từng bài đã được lập chỉ mục chưa, mỗi bài 3 ngày một lần, tối đa 20 bài mỗi lượt | Như Google Search Console (Owner hoặc Full user); hạn mức 2.000 lượt/ngày |
+
+Google **không có API "Yêu cầu lập chỉ mục"** cho bài blog (Indexing API chỉ dành
+cho tin tuyển dụng và livestream), nên máy chủ không dùng nó. Với một bài mãi chưa
+được lập chỉ mục, trang Lập chỉ mục có nút **Mở trong Search Console**: bấm
+"Yêu cầu lập chỉ mục" ở đó bằng tay.
+
+### Việc làm một lần
+
+1. **File khoá IndexNow:** sau khi deploy, mở
+   `https://shadowline-english.com/blog/indexnow.txt`: phải thấy một dãy 32 ký tự.
+   Khoá được tạo một lần và lưu trong cơ sở dữ liệu; nginx đã chuyển `/blog/` về
+   API nên không cần sửa gì thêm.
+2. **Quyền Owner cho service account:** Search Console → Cài đặt → Người dùng và
+   quyền → Thêm người dùng: email `…@….iam.gserviceaccount.com` trong file khoá,
+   quyền **Chủ sở hữu**. Chỉ quyền Full user thì gửi sitemap sẽ bị từ chối (trang
+   Lập chỉ mục hiện lỗi 403), nhưng vẫn xem được trạng thái.
+3. **Không bắt buộc:** thêm site vào **Bing Webmaster Tools** (có thể nhập từ Google
+   Search Console) để xem số liệu của Bing. IndexNow chạy được mà không cần bước này.
+
+### Trang Lập chỉ mục trong Console
+
+- Ba thẻ kênh: đã bật chưa, lần chạy gần nhất, lỗi nếu có (kèm cách cấu hình).
+- **Báo thay đổi ngay** (không chờ 5 phút) và **Gửi lại tất cả**.
+- Danh sách địa chỉ blog: đã báo lúc nào, Google nói gì (Đã lập chỉ mục / Google
+  biết, chưa lập chỉ mục / Chưa kiểm tra / Đã gỡ), lần Google ghé gần nhất, nút
+  **Kiểm tra lại** và **Mở trong Search Console**.
+
+Một kênh lỗi thì các địa chỉ vẫn ở trạng thái chờ và được gửi lại ở lượt sau.
+Bài đổi tiêu đề thì đổi địa chỉ: địa chỉ cũ được báo là đã gỡ.
 
 ## Người đọc tìm thấy blog ở đâu
 

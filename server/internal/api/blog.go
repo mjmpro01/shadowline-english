@@ -11,6 +11,7 @@ import (
 	"github.com/go-chi/chi/v5"
 
 	"github.com/shadowline/server/internal/blog"
+	"github.com/shadowline/server/internal/indexing"
 	"github.com/shadowline/server/internal/store"
 )
 
@@ -150,6 +151,7 @@ func (s *Server) blogRoutes(r chi.Router) {
 	})
 	r.Get("/blog/", s.blogIndex("vi"))
 	r.Get("/blog/sitemap.xml", s.handleBlogSitemap)
+	r.Get(indexing.KeyPath, s.handleIndexNowKey)
 	r.Get("/blog/rss.xml", s.blogFeed("vi"))
 	r.Get("/blog/en", func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/blog/en/", http.StatusMovedPermanently)

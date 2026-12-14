@@ -1267,3 +1267,19 @@ textarea.question-paste {
   margin: 4px 0 0;
   padding-left: 20px;
 }
+
+/* Lập chỉ mục: the ways search engines are told, then each address. */
+.indexing-channels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+.indexing-addr {
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.indexing-error {
+  color: var(--color-danger, #c62828);
+  overflow-wrap: anywhere;
+}

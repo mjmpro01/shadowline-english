@@ -32,6 +32,13 @@ const PATHS: Record<string, React.ReactNode> = {
       <path d="M12 17h.01" />
     </>
   ),
+  'search-check': (
+    <>
+      <path d="m8 11 2 2 4-4" />
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </>
+  ),
   'pen-line': (
     <>
       <path d="M12 20h9" />
