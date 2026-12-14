@@ -72,6 +72,10 @@ type Config struct {
 	StackExchangeSites []string
 	SearchConsoleKey   string
 	SearchConsoleSite  string
+	// IndexNow tells Bing, Yandex and others about each blog change at once:
+	// on unless INDEXNOW=off. Its endpoint can be replaced (for tests).
+	IndexNow         bool
+	IndexNowEndpoint string
 
 	// The writer agent's own model, when it should not be the tutor's, and
 	// how many tokens it may spend a day (0: no cap).
@@ -137,6 +141,8 @@ func Load() (Config, error) {
 		StackExchangeSites:   names(env("STACKEXCHANGE_SITES", "ell")),
 		SearchConsoleKey:     env("GSC_CREDENTIALS_FILE", ""),
 		SearchConsoleSite:    env("GSC_SITE", ""),
+		IndexNow:             env("INDEXNOW", "on") != "off",
+		IndexNowEndpoint:     env("INDEXNOW_ENDPOINT", "https://api.indexnow.org/indexnow"),
 		WriterModel:          env("WRITER_MODEL", ""),
 		WriterDailyTokens:    atoi(env("WRITER_DAILY_TOKENS", "150000")),
 		TutorAPIURL:          strings.TrimRight(env("TUTOR_API_URL", "http://localhost:20128/v1"), "/"),

@@ -14,6 +14,7 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/shadowline/server/internal/auth"
 	"github.com/shadowline/server/internal/config"
+	"github.com/shadowline/server/internal/indexing"
 	"github.com/shadowline/server/internal/keycloak"
 	"github.com/shadowline/server/internal/notify"
 	"github.com/shadowline/server/internal/questions"
@@ -52,6 +53,9 @@ type Server struct {
 	// Writer is the blog's writer agent, for the console to set up and run.
 	// Nil, or nil Model, means no model: the console says so.
 	Writer *writer.Writer
+	// Indexing tells search engines about the blog; nil is the one the
+	// configuration sets up. Tests put one with stand-ins here.
+	Indexing *indexing.Indexer
 	// SiteCheck asks the public site whether the blog is served there; nil
 	// is a plain client. Tests put a stand-in here.
 	SiteCheck *http.Client
@@ -102,6 +106,7 @@ func (s *Server) Routes() http.Handler {
 			r.Post("/test/reset", s.handleTestReset)
 			r.Post("/test/transcript", s.handleTestTranscript)
 			r.Post("/test/transcript/fail", s.handleTestTranscriptFail)
+			r.Post("/test/indexnow", s.handleTestIndexNow)
 		}
 	})
 
@@ -337,6 +342,9 @@ func (s *Server) Routes() http.Handler {
 				r.Get("/admin/writer", s.handleWriterStatus)
 				r.Put("/admin/writer/settings", s.handleWriterSettings)
 				r.Post("/admin/writer/run", s.handleWriterRun)
+				r.Get("/admin/indexing", s.handleIndexing)
+				r.Post("/admin/indexing/submit", s.handleIndexingSubmit)
+				r.Post("/admin/indexing/inspect", s.handleIndexingInspect)
 			})
 		})
 	})

@@ -1,7 +1,8 @@
 // Command writer looks after the blog's content: it gathers the questions
 // learners ask about English, once a day (internal/questions), and on the days
 // and hour set in the console writes an article on the most asked one and
-// publishes it (internal/writer). See docs/blog.md.
+// publishes it (internal/writer); then it tells search engines about whatever
+// changed on the blog (internal/indexing). See docs/blog.md.
 //
 // It runs beside the API, from the same image and the same environment. A
 // source with nothing configured is left out; Stack Exchange needs nothing, so
@@ -20,6 +21,7 @@ import (
 
 	"github.com/shadowline/server/internal/config"
 	"github.com/shadowline/server/internal/db"
+	"github.com/shadowline/server/internal/indexing"
 	"github.com/shadowline/server/internal/questions"
 	"github.com/shadowline/server/internal/store"
 	"github.com/shadowline/server/internal/telemetry"
@@ -72,6 +74,11 @@ func run(log *slog.Logger) error {
 		log.Info("the writer has no model: set TUTOR_API_KEY (and TUTOR_MODEL, or WRITER_MODEL) to write articles")
 	}
 
+	ix := indexing.FromConfig(st, cfg)
+	if ix.Google == nil {
+		log.Info("search console is off: set GSC_CREDENTIALS_FILE and GSC_SITE to submit the blog's sitemap")
+	}
+
 	var busy atomic.Bool
 	beat := func() {
 		if err := st.Beat(ctx, Service, busy.Load(), version.Current(), version.Started); err != nil && ctx.Err() == nil {
@@ -100,6 +107,13 @@ func run(log *slog.Logger) error {
 			log.Warn("writing an article failed", "error", err)
 		}
 		busy.Store(false)
+		// Search engines hear about what was published, edited or taken
+		// down since the last pass, by the agent or in the console.
+		if rep, err := ix.Run(ctx, false, time.Now()); err != nil && !errors.Is(err, indexing.ErrBusy) && ctx.Err() == nil {
+			log.Warn("telling search engines failed", "error", err)
+		} else if rep.Notified > 0 || rep.Inspected > 0 {
+			log.Info("told search engines", "notified", rep.Notified, "inspected", rep.Inspected)
+		}
 		select {
 		case <-ctx.Done():
 			return nil

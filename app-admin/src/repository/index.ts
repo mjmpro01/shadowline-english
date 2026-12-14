@@ -293,6 +293,40 @@ export interface WriterRun {
   finishedAt: string | null
 }
 
+/** One public blog address, as search engines were told about it. */
+export interface IndexedURL {
+  url: string
+  lang: 'vi' | 'en'
+  articleId: string | null
+  title: string
+  live: boolean
+  changedAt: string
+  notifiedAt: string | null
+  /** Google's verdict: PASS (indexed), NEUTRAL (not indexed), FAIL; '' unknown. */
+  googleVerdict: string
+  googleCoverage: string
+  lastCrawl: string | null
+  inspectedAt: string | null
+  error: string
+}
+
+export interface IndexingChannel {
+  name: 'sitemap' | 'indexnow' | 'inspect'
+  configured: boolean
+  last: { channel: string; ranAt: string; ok: boolean; count: number; error: string } | null
+}
+
+export interface IndexingState {
+  origin: string
+  keyLocation: string
+  sitemap: string
+  /** The Search Console property, '' when not set up. */
+  site: string
+  inspectedToday: number
+  channels: IndexingChannel[]
+  urls: IndexedURL[]
+}
+
 export interface WriterStatus {
   configured: boolean
   settings: WriterSettings
@@ -609,6 +643,19 @@ export const repository = {
 
   runWriter() {
     return api.send<{ started: boolean }>('POST', '/api/admin/writer/run', {})
+  },
+
+  indexing() {
+    return api.get<IndexingState>('/api/admin/indexing')
+  },
+
+  /** Tells search engines now: what changed, or every live address again. */
+  submitIndexing(all: boolean) {
+    return api.send<{ pending: number; notified: number; inspected: number }>('POST', '/api/admin/indexing/submit', { all })
+  },
+
+  inspectURL(url: string) {
+    return api.send<IndexedURL>('POST', '/api/admin/indexing/inspect', { url })
   },
 
   dialogues() {
