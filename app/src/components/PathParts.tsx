@@ -107,6 +107,14 @@ export function LevelPicker({ path, onChosen, current }: { path: LearningPath; o
         </div>
         <Knight pose="hello" size={104} />
       </div>
+      <Link to="/path/placement" className="path-place-link" data-testid="placement-link">
+        <span aria-hidden="true">🧭</span>
+        <span className="stack" style={{ gap: 2, minWidth: 0 }}>
+          <strong>{t('path.place.link')}</strong>
+          <span className="card-meta">{t('path.place.linkBody')}</span>
+        </span>
+        <span aria-hidden="true">→</span>
+      </Link>
       <div className="path-picker-grid" role="list">
         {path.stages.map((s) => (
           <button

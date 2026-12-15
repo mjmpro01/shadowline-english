@@ -99,7 +99,7 @@ export function DashboardScreen() {
   const showPath = Boolean(path?.start && (path.next || (!episode && !firstVisit && !today?.nextClip)))
   const scene = showPath && stage && STAGES.includes(stage.id) ? stage.id : 'zero'
   const clip = today?.nextClip
-  const first = <FirstSteps onStart={startFirst} />
+  const first = <FirstSteps onStart={startFirst} placement={Boolean(path && !path.start)} />
 
   return (
     <div className="dashboard">
@@ -247,16 +247,23 @@ export function DashboardScreen() {
   )
 }
 
-function FirstSteps({ onStart }: { onStart: () => Promise<void> }) {
+function FirstSteps({ onStart, placement }: { onStart: () => Promise<void>; placement: boolean }) {
   const t = useT()
   return (
     <section className="dash-lesson" aria-labelledby="first-steps-title">
       <h2 id="first-steps-title">{t('dash.firstTitle')}</h2>
       <p>{t('dash.firstBody')}</p>
-      <button type="button" className="btn btn-primary" data-tour="first-line" onClick={() => void onStart()}>
-        <Icon name="mic" size={18} />
-        {t('dash.firstStart')}
-      </button>
+      <div className="row gap-2 wrap">
+        <button type="button" className="btn btn-primary" data-tour="first-line" onClick={() => void onStart()}>
+          <Icon name="mic" size={18} />
+          {t('dash.firstStart')}
+        </button>
+        {placement && (
+          <Link to="/path/placement" className="btn btn-secondary">
+            {t('path.place.short')}
+          </Link>
+        )}
+      </div>
     </section>
   )
 }

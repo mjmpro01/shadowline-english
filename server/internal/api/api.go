@@ -217,6 +217,8 @@ func (s *Server) Routes() http.Handler {
 			r.Post("/daily-words/dictation", s.handleDailyDictation)
 			r.Get("/path", s.handlePath)
 			r.Put("/path/start", s.handlePathStart)
+			r.Get("/path/placement", s.handlePlacement)
+			r.Post("/path/placement", s.handleFinishPlacement)
 			r.Get("/path/lessons/{id}", s.handlePathLesson)
 			r.Post("/path/lessons/{id}/finish", s.handleFinishPathLesson)
 			r.Get("/path/exams/{stage}", s.handlePathExam)

@@ -472,31 +472,39 @@ func (s *Store) ExamOf(ctx context.Context, user uuid.UUID, stage string, now ti
 	if at+1 < len(p.Stages) {
 		out.Next = p.Stages[at+1].ID
 	}
+	out.Entries, out.Lines, err = s.stageMaterial(ctx, stage)
+	return out, err
+}
+
+// stageMaterial is every word (from the word bank, or the lesson's own) and
+// every dialogue line of a stage's lessons, in order.
+func (s *Store) stageMaterial(ctx context.Context, stage string) ([]PathLessonWord, []db.PathLine, error) {
 	rows, err := s.pool.Query(ctx, `select content from path_lessons where stage_id = $1 order by position`, stage)
 	if err != nil {
-		return out, err
+		return nil, nil, err
 	}
 	var words []db.PathWord
+	var lines []db.PathLine
 	for rows.Next() {
 		var raw []byte
 		if err := rows.Scan(&raw); err != nil {
 			rows.Close()
-			return out, err
+			return nil, nil, err
 		}
 		var l db.PathLesson
 		if err := json.Unmarshal(raw, &l); err != nil {
 			rows.Close()
-			return out, err
+			return nil, nil, err
 		}
 		words = append(words, l.Words...)
-		out.Lines = append(out.Lines, l.Dialogue.Lines...)
+		lines = append(lines, l.Dialogue.Lines...)
 	}
 	rows.Close()
 	if err := rows.Err(); err != nil {
-		return out, err
+		return nil, nil, err
 	}
-	out.Entries, err = s.lessonEntries(ctx, words)
-	return out, err
+	entries, err := s.lessonEntries(ctx, words)
+	return entries, lines, err
 }
 
 // ExamFinish is what an exam did.

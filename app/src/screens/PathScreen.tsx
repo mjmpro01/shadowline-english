@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Loading } from '../components/LoadState'
 import { LevelPicker, StageBadge, StageBanner, StageRoad } from '../components/PathParts'
 import { useText } from '../lib/pathText'
@@ -17,7 +17,8 @@ export function PathScreen() {
   const text = useText()
   const remote = useRemote('path-map', () => repository.path())
   const [path, setPath] = useState<LearningPath | null>(null)
-  const [picking, setPicking] = useState(false)
+  const [params] = useSearchParams()
+  const [picking, setPicking] = useState(params.get('pick') === '1')
   const current = path ?? (remote.state === 'ready' ? remote.value : null)
   if (remote.state === 'error' && !path) return <div className="card-meta">{t('path.loadFailed')}</div>
   if (!current) return <Loading />
