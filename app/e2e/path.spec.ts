@@ -52,21 +52,9 @@ async function answerRight(page: Page, entries: Entry[], lines: Line[]) {
   await expect(page.locator('.daily-feedback')).toHaveText('Right!')
 }
 
-test('a new learner starts at Zero and passes the first lesson', async ({ page }) => {
-  await page.goto('/dashboard')
-  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Path' })).toBeVisible()
-  const picker = page.getByTestId('path-picker')
-  await expect(picker.getByRole('heading', { name: 'Where are you now?' })).toBeVisible()
-  await expect(picker.getByRole('listitem')).toHaveCount(6)
-  await picker.getByRole('listitem', { name: 'Zero: First steps' }).click()
-
-  const home = page.getByTestId('path-home')
-  await expect(home).toContainText('Lesson 1: Hello and goodbye')
-  await expect(home).toContainText('0/18 lessons done')
-  await home.getByRole('button', { name: 'Continue' }).click()
-  await expect(page).toHaveURL(/\/path\/lesson\/zero-01$/)
-
-  const lesson = (await (await page.request.get(`${API_URL}/api/path/lessons/zero-01`)).json()) as {
+/** Plays a lesson open on screen through, every answer right, to its passed screen. */
+async function playLesson(page: Page, id: string, tipSays?: string) {
+  const lesson = (await (await page.request.get(`${API_URL}/api/path/lessons/${id}`)).json()) as {
     entries: Entry[]
     dialogue: { lines: Line[] }
     dictation: number[]
@@ -79,7 +67,7 @@ test('a new learner starts at Zero and passes the first lesson', async ({ page }
   }
   // The tip, its English ready to hear.
   await expect(page.getByTestId('lesson')).toHaveAttribute('data-step', 'tip')
-  await expect(page.getByRole('button', { name: 'Hear: Good morning' })).toBeVisible()
+  if (tipSays) await expect(page.getByRole('button', { name: `Hear: ${tipSays}` })).toBeVisible()
   await page.getByRole('button', { name: 'Next' }).click()
   // The dialogue, line by line.
   for (const l of lesson.dialogue.lines) await expect(page.getByText(l.en, { exact: true })).toBeVisible()
@@ -105,6 +93,24 @@ test('a new learner starts at Zero and passes the first lesson', async ({ page }
   await expect(done.getByRole('img', { name: '3 stars' })).toBeVisible()
   await expect(done).toContainText('+10 points')
   await expect(done).toContainText(`${lesson.entries.length} words went into your Vocabulary`)
+  return done
+}
+
+test('a new learner starts at Zero and passes the first lesson', async ({ page }) => {
+  await page.goto('/dashboard')
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Path' })).toBeVisible()
+  const picker = page.getByTestId('path-picker')
+  await expect(picker.getByRole('heading', { name: 'Where are you now?' })).toBeVisible()
+  await expect(picker.getByRole('listitem')).toHaveCount(6)
+  await picker.getByRole('listitem', { name: 'Zero: First steps' }).click()
+
+  const home = page.getByTestId('path-home')
+  await expect(home).toContainText('Lesson 1: Hello and goodbye')
+  await expect(home).toContainText('0/54 lessons done')
+  await home.getByRole('button', { name: 'Continue' }).click()
+  await expect(page).toHaveURL(/\/path\/lesson\/zero-01$/)
+
+  const done = await playLesson(page, 'zero-01', 'Good morning')
 
   await done.getByRole('button', { name: 'Next lesson' }).click()
   await expect(page).toHaveURL(/\/path\/lesson\/zero-02$/)
@@ -148,5 +154,19 @@ test('the stage exam opens the next stage; a start further on skips the stages b
   await page.getByTestId('path-picker').getByRole('listitem', { name: 'A2: Elementary' }).click()
   await expect(page.getByTestId('stage-state-a1')).toHaveText('Skipped')
   await expect(page.getByTestId('stage-state-a2')).toHaveText('Learning')
-  await expect(page.getByText('This stage is being written — coming soon.').first()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Last weekend' })).toBeVisible()
+})
+
+test('from A2 on, a passed lesson leads into a conversation with the tutor', async ({ page }) => {
+  expect((await page.request.put(`${API_URL}/api/path/start`, { data: { stage: 'a2' } })).ok()).toBe(true)
+  await page.goto('/path/lesson/a2-01')
+  // The knight keeps the learner company, posed for each step.
+  await expect(page.locator('.path-lesson-head .path-knight')).toHaveAttribute('data-pose', 'words')
+  const done = await playLesson(page, 'a2-01')
+  await expect(done.locator('.path-knight')).toHaveAttribute('data-pose', 'cheer')
+  const tutor = done.getByTestId('lesson-tutor')
+  await expect(tutor).toContainText('Talk with the tutor')
+  await tutor.getByRole('button', { name: 'Start talking' }).click()
+  await page.waitForURL(/\/dialogues\/roleplay\/[0-9a-f-]{36}$/)
+  await expect(page.getByRole('heading', { name: 'Last weekend' })).toBeVisible()
 })

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { LevelPicker, StageBadge, StageRoad } from './PathParts'
+import { LevelPicker, StageBadge, StageBanner, StageRoad } from './PathParts'
 import { useText } from '../lib/pathText'
 import { useI18n } from '../i18n'
 import { currentStage } from '../lib/path'
@@ -36,7 +36,7 @@ export function PathHome() {
     <section className="stack gap-3 path-home" aria-labelledby="path-home-title" data-testid="path-home">
       <div className="card elev-sm path-hero">
         <div className="path-hero-ring" style={{ '--done': `${done}%` } as React.CSSProperties} aria-hidden="true">
-          <span>{path.level}</span>
+          {stage ? <StageBadge stage={stage} size={66} /> : <span>{path.level}</span>}
         </div>
         <div className="stack gap-1" style={{ minWidth: 0, flex: 1 }}>
           <span className="card-kicker" id="path-home-title">
@@ -60,7 +60,8 @@ export function PathHome() {
       </div>
 
       {stage && stage.lessons.length > 0 && (
-        <div className="card elev-sm stack gap-2">
+        <div className="card elev-sm stack gap-2 path-stage-card">
+          <StageBanner stage={stage} />
           <div className="row between wrap gap-2">
             <div className="row gap-2" style={{ alignItems: 'center' }}>
               <StageBadge stage={stage} />

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Loading } from '../components/LoadState'
-import { LevelPicker, StageBadge, StageRoad } from '../components/PathParts'
+import { LevelPicker, StageBadge, StageBanner, StageRoad } from '../components/PathParts'
 import { useText } from '../lib/pathText'
 import { useI18n } from '../i18n'
 import { useRemote } from '../lib/remote'
@@ -47,9 +47,10 @@ export function PathScreen() {
       )}
       {current.stages.map((s) => (
         <section key={s.id} className="card elev-sm stack gap-2 path-stage" data-state={s.state} aria-labelledby={`stage-${s.id}`}>
+          <StageBanner stage={s} />
           <div className="row between wrap gap-2">
             <div className="row gap-2" style={{ alignItems: 'center', minWidth: 0 }}>
-              <StageBadge stage={s} />
+              <StageBadge stage={s} size={56} />
               <div style={{ minWidth: 0 }}>
                 <h2 id={`stage-${s.id}`} style={{ margin: 0 }}>
                   {text(s.title)}

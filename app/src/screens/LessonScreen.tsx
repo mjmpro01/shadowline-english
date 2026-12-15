@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Celebrate } from '../components/Celebrate'
 import { DictationWord } from '../components/DictationWord'
 import { Loading } from '../components/LoadState'
-import { Stars, Tip } from '../components/PathParts'
+import { Knight, Stars, Tip, type KnightPose } from '../components/PathParts'
 import { useText } from '../lib/pathText'
 import { QuestionBody } from '../components/QuestionBody'
 import { Say, WordCard } from '../components/WordCard'
@@ -23,6 +23,15 @@ import '../styles/path.css'
 
 const STEPS = ['words', 'tip', 'talk', 'write', 'quiz', 'done'] as const
 type Step = (typeof STEPS)[number]
+
+/** The knight's pose at each step of a lesson. */
+const POSE: Record<Exclude<Step, 'done'>, KnightPose> = {
+  words: 'words',
+  tip: 'tip',
+  talk: 'listen',
+  write: 'write',
+  quiz: 'tip',
+}
 
 /** How long a quiz answer stays on screen before the next question. */
 const FEEDBACK_MS = 1100
@@ -146,13 +155,18 @@ function Lesson({ id }: { id: string }) {
           </Link>
           <span className="card-meta">{t('path.lessonOf', lesson.position, lesson.count)}</span>
         </div>
-        <h1 style={{ margin: 0 }}>{text(lesson.title)}</h1>
-        <div className="path-steps" role="list" aria-label={t('path.steps')}>
-          {STEPS.slice(0, 5).map((s, i) => (
-            <span key={s} role="listitem" className="path-step" data-state={i < at ? 'done' : i === at ? 'now' : 'later'}>
-              {t(`path.step.${s}`)}
-            </span>
-          ))}
+        <div className="row gap-3 path-lesson-head">
+          <div className="stack gap-1" style={{ flex: 1, minWidth: 0 }}>
+            <h1 style={{ margin: 0 }}>{text(lesson.title)}</h1>
+            <div className="path-steps" role="list" aria-label={t('path.steps')}>
+              {STEPS.slice(0, 5).map((s, i) => (
+                <span key={s} role="listitem" className="path-step" data-state={i < at ? 'done' : i === at ? 'now' : 'later'}>
+                  {t(`path.step.${s}`)}
+                </span>
+              ))}
+            </div>
+          </div>
+          {step !== 'done' && <Knight pose={POSE[step]} size={92} />}
         </div>
       </div>
 
@@ -213,9 +227,7 @@ function Lesson({ id }: { id: string }) {
             <Loading />
           ) : result.passed ? (
             <>
-              <span className="path-done-mark" aria-hidden="true">
-                🎉
-              </span>
+              <Knight pose="cheer" size={150} />
               <strong>{t('path.done.passed')}</strong>
               <Stars n={result.stars} label={t('path.stars', result.stars)} />
               <span>{t('path.done.score', result.score)}</span>
@@ -235,9 +247,11 @@ function Lesson({ id }: { id: string }) {
                   {t('path.backHome')}
                 </Link>
               </div>
+              {lesson.talk && <TalkToTutor lessonId={lesson.id} />}
             </>
           ) : (
             <>
+              <Knight pose="retry" size={150} />
               <strong>{t('path.done.failed', LESSON_PASS)}</strong>
               <span>{t('path.done.score', result.score)}</span>
               <div className="row gap-2 wrap">
@@ -262,6 +276,44 @@ function Lesson({ id }: { id: string }) {
 }
 
 /** Hear and say: each line read aloud, then said back and heard. */
+/**
+ * After a lesson from A2 on: the lesson's conversation again, freely, with
+ * the tutor playing the other side and correcting each turn.
+ */
+function TalkToTutor({ lessonId }: { lessonId: string }) {
+  const { t } = useI18n()
+  const navigate = useNavigate()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const start = async () => {
+    setBusy(true)
+    setError('')
+    try {
+      const session = await repository.startRoleplay({ scenario: 'lesson', lessonId })
+      navigate(`/dialogues/roleplay/${session.id}`)
+    } catch (err) {
+      setError(explain(err, t, t('error.server')))
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="card path-tutor stack gap-2" data-testid="lesson-tutor">
+      <strong>{t('path.tutor.title')}</strong>
+      <span className="card-meta">{t('path.tutor.body')}</span>
+      <div>
+        <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void start()}>
+          {busy ? t('roleplay.starting') : t('path.tutor.start')}
+        </button>
+      </div>
+      {error && (
+        <div className="card-meta" role="alert">
+          {error}
+        </div>
+      )}
+    </div>
+  )
+}
+
 function Talk({ lines, title, onBack, onNext }: { lines: PathLine[]; title: string; onBack: () => void; onNext: () => void }) {
   const { t } = useI18n()
   const listener = useListener()

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Celebrate } from '../components/Celebrate'
 import { Loading } from '../components/LoadState'
+import { Knight } from '../components/PathParts'
 import { useText } from '../lib/pathText'
 import { QuestionBody } from '../components/QuestionBody'
 import { useI18n } from '../i18n'
@@ -138,9 +139,7 @@ function Exam({ stage }: { stage: string }) {
           ) : result.passed ? (
             <>
               {cheer && <Celebrate message={t('path.exam.passed')} onDone={() => setCheer(false)} />}
-              <span className="path-done-mark" aria-hidden="true">
-                🏆
-              </span>
+              <Knight pose="trophy" size={160} />
               <strong>{t('path.exam.passed')}</strong>
               <span>{t('path.done.score', result.score)}</span>
               {result.first && <span className="tag tag-accent">{t('path.done.points', 20)}</span>}
@@ -155,6 +154,7 @@ function Exam({ stage }: { stage: string }) {
             </>
           ) : (
             <>
+              <Knight pose="retry" size={150} />
               <strong>{t('path.exam.failed', EXAM_PASS)}</strong>
               <span>{t('path.done.score', result.score)}</span>
               <div className="row gap-2 wrap">

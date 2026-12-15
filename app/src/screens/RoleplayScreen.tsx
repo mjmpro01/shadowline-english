@@ -142,6 +142,7 @@ function Conversation({ session, t }: { session: RoleplaySession; t: Translate }
         scenario: session.scenario,
         topic: session.topic,
         dialogueId: session.dialogueId ?? undefined,
+        lessonId: session.pathLesson ?? undefined,
         side: session.ownSide || undefined,
       })
       navigate(`/dialogues/roleplay/${next.id}`)

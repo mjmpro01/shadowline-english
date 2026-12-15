@@ -24,6 +24,8 @@ type Roleplay struct {
 	DialogueID *uuid.UUID `json:"dialogueId"`
 	Title      string     `json:"title"`
 	Topic      string     `json:"topic"`
+	// PathLesson is the learning-path lesson played, for scenario "lesson".
+	PathLesson *string `json:"pathLesson"`
 	// OwnSide is the side of a dialogue the learner plays.
 	OwnSide   string     `json:"ownSide"`
 	CreatedAt time.Time  `json:"createdAt"`
@@ -48,10 +50,10 @@ type RoleplaySession struct {
 	Feedback json.RawMessage `json:"feedback"`
 }
 
-const roleplayColumns = `id, scenario, dialogue_id, title, topic, own_side, created_at, updated_at, ended_at`
+const roleplayColumns = `id, scenario, dialogue_id, path_lesson, title, topic, own_side, created_at, updated_at, ended_at`
 
 func scanRoleplay(row pgx.Row, r *Roleplay, more ...any) error {
-	return row.Scan(append([]any{&r.ID, &r.Scenario, &r.DialogueID, &r.Title, &r.Topic, &r.OwnSide,
+	return row.Scan(append([]any{&r.ID, &r.Scenario, &r.DialogueID, &r.PathLesson, &r.Title, &r.Topic, &r.OwnSide,
 		&r.CreatedAt, &r.UpdatedAt, &r.EndedAt}, more...)...)
 }
 
@@ -60,9 +62,9 @@ func (s *Store) StartRoleplay(ctx context.Context, user uuid.UUID, r Roleplay, o
 	var out RoleplaySession
 	err := s.inTx(ctx, func(tx pgx.Tx) error {
 		if err := scanRoleplay(tx.QueryRow(ctx, `
-			insert into roleplays (user_id, scenario, dialogue_id, title, topic, own_side)
-			values ($1, $2, $3, $4, $5, $6) returning `+roleplayColumns,
-			user, r.Scenario, r.DialogueID, r.Title, r.Topic, r.OwnSide), &out.Roleplay); err != nil {
+			insert into roleplays (user_id, scenario, dialogue_id, path_lesson, title, topic, own_side)
+			values ($1, $2, $3, $4, $5, $6, $7) returning `+roleplayColumns,
+			user, r.Scenario, r.DialogueID, r.PathLesson, r.Title, r.Topic, r.OwnSide), &out.Roleplay); err != nil {
 			return err
 		}
 		_, err := tx.Exec(ctx, `insert into roleplay_turns (roleplay_id, role, content) values ($1, 'assistant', $2)`,
