@@ -295,11 +295,14 @@ type blogCard struct {
 	Description string     `json:"description"`
 	Topic       string     `json:"topic"`
 	PublishedAt *time.Time `json:"publishedAt"`
+	// Cover is the drawn cover for what it is about (blog.CoverFor).
+	Cover string `json:"cover"`
 }
 
 func cardOf(a store.Article) blogCard {
 	return blogCard{ID: a.ID.String(), Lang: a.Lang, Slug: a.Slug, Title: a.Title,
-		Description: a.Description, Topic: a.Topic, PublishedAt: a.PublishedAt}
+		Description: a.Description, Topic: a.Topic, PublishedAt: a.PublishedAt,
+		Cover: blog.CoverFor(a.Topic, a.Keyword, a.Title)}
 }
 
 // blogPost is one article as the app reads it: the body already rendered by

@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { Medal, UiIconImg } from '../components/Art'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ArenaDailyCard } from '../components/ArenaDailyCard'
 import { Dialog } from '../components/Dialog'
@@ -229,7 +230,9 @@ function ArenaHero({ fighter, playing, onOpen }: { fighter: Fighter; playing: Ch
             <div className="row gap-3 wrap card-meta">
               <span>{t('arena.xp', info.xp, info.xpNext)}</span>
               <span>⚡ {t('arena.tower.energy', info.energy, info.energyMax)}</span>
-              <span>🏅 {t('arena.pvp.rating', info.rating)}</span>
+              <span className="row gap-1" style={{ alignItems: 'center' }}>
+                <UiIconImg name="rating" size={18} /> {t('arena.pvp.rating', info.rating)}
+              </span>
             </div>
           </>
         )}
@@ -841,7 +844,6 @@ function ArenaBoardSection() {
   const remote = useRemote('', () => repository.arenaBoard())
   if (remote.state !== 'ready') return null
   const board = remote.value
-  const medal = ['🥇', '🥈', '🥉']
   return (
     <section className="stack gap-2" aria-labelledby="arena-board-title">
       <div className="row between wrap gap-2">
@@ -854,7 +856,12 @@ function ArenaBoardSection() {
       {board.lastWeek.length > 0 && (
         <div className="card-meta">
           {t('arena.board.lastWeek')}{' '}
-          {board.lastWeek.map((p) => `${medal[p.place - 1]} ${p.name}`).join(' · ')}
+          {board.lastWeek.map((p, i) => (
+            <span key={p.place}>
+              {i > 0 && ' · '}
+              <Medal place={p.place} size={18} /> {p.name}
+            </span>
+          ))}
         </div>
       )}
       {board.rows.length === 0 ? (
@@ -863,7 +870,7 @@ function ArenaBoardSection() {
         <ol className="arena-board">
           {board.rows.map((row) => (
             <li key={row.userId} data-you={row.isYou || undefined}>
-              <span className="mono arena-board-rank">{row.rank <= 3 ? medal[row.rank - 1] : row.rank}</span>
+              <span className="mono arena-board-rank">{row.rank <= 3 ? <Medal place={row.rank} size={22} label={`#${row.rank}`} /> : row.rank}</span>
               <strong>{row.name}</strong>
               <span className="card-meta">{t('arena.board.wins', row.wins)}</span>
               <span className="mono">{t('arena.board.points', row.points)}</span>

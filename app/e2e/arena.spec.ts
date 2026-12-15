@@ -414,6 +414,6 @@ test('the week’s boss is fought together, ten questions a fight', async ({ pag
   await expect(section.getByTestId('boss-hp')).toHaveText(left)
   await expect(section.getByTestId('boss-fights')).toContainText('You fought 1/3 times today')
   await expect(section.getByRole('list', { name: 'Damage board' }).getByRole('listitem')).toHaveText([
-    `🥇Minh${dealt.toLocaleString('en')} damage`,
+    `Minh${dealt.toLocaleString('en')} damage`,
   ])
 })

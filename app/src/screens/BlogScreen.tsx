@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { KnightNote } from '../components/Art'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Loading } from '../components/LoadState'
 import { useI18n } from '../i18n'
@@ -93,8 +94,9 @@ export function BlogScreen() {
       {posts === null && error === null && <Loading />}
       {posts !== null && posts.length === 0 && (
         <div className="card elev-sm blog-empty">
-          <span aria-hidden="true">📰</span>
-          <div>{t('blog.empty')}</div>
+          <KnightNote mood="news" size={110}>
+            <div>{t('blog.empty')}</div>
+          </KnightNote>
         </div>
       )}
 
@@ -103,6 +105,16 @@ export function BlogScreen() {
           {posts.map((post) => (
             <li key={post.id}>
               <Link className="card elev-sm blog-card" to={`/blog/${post.lang}/${post.slug}`} data-testid="blog-card">
+                <img
+                  className="blog-cover"
+                  src={`/ui/blog-${post.cover || 'study'}.webp`}
+                  alt=""
+                  aria-hidden="true"
+                  width={1200}
+                  height={630}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div className="row gap-2 wrap blog-card-meta">
                   {post.topic && <span className="tag tag-outline">{post.topic}</span>}
                   <span className="card-meta">{postDate(post.publishedAt, locale)}</span>

@@ -71,9 +71,7 @@ export function FlashcardsScreen() {
 
       {done ? (
         <div className="card elev-md" style={{ width: '100%', alignItems: 'center', gap: 'var(--space-3)' }}>
-          <span style={{ color: 'var(--score-good)' }}>
-            <Icon name="check-circle" size={36} />
-          </span>
+          <img src="/ui/knight-done.webp" alt="" aria-hidden="true" style={{ height: 120, width: 'auto' }} />
           <div className="card-title">{t('cards.summary', progress.reviewed, progress.known)}</div>
           <div className="card-meta">{t('cards.scheduled')}</div>
           <button type="button" className="btn btn-primary btn-block" onClick={restart}>

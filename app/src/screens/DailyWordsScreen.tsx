@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { KnightNote } from '../components/Art'
 import { Link, useNavigate } from 'react-router-dom'
 import { DailyPractice } from '../components/DailyPractice'
 import { DailyWordsPrefs } from '../components/DailyWordsPrefs'
@@ -161,7 +162,11 @@ export function DailyWordsScreen() {
       <div className="stack gap-4 daily">
         {header}
         {settings}
-        <div className="card elev-sm daily-empty">{t('daily.allDone')}</div>
+        <div className="card elev-sm daily-empty">
+          <KnightNote mood="done" size={100}>
+            <div>{t('daily.allDone')}</div>
+          </KnightNote>
+        </div>
       </div>
     )
   }

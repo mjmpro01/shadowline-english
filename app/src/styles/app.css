@@ -4913,3 +4913,140 @@ h1.shelf-title.shelf-title {
   top: 4px;
   left: calc(50% + 6px);
 }
+
+/* — the app's drawn pieces (components/Art.tsx) — */
+.ach-badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--ach, 40px);
+  height: var(--ach, 40px);
+  border-radius: 50%;
+  padding: 2px;
+  background: var(--ring, transparent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+}
+.ach-badge img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ach-badge[data-tier='0'] {
+  filter: grayscale(0.9);
+  opacity: 0.55;
+  box-shadow: none;
+}
+.ach-badge[data-tier='1'] { --ring: linear-gradient(135deg, #d99b6c, #9a5b2e); }
+.ach-badge[data-tier='2'] { --ring: linear-gradient(135deg, #e9eef2, #9aa6b1); }
+.ach-badge[data-tier='3'] { --ring: linear-gradient(135deg, #ffe08a, #d39a1a); }
+.ach-badge[data-tier='4'] { --ring: conic-gradient(from 30deg, #8ee8f5, #c9b8ff, #8ef5c8, #8ee8f5); }
+.ui-medal,
+.ui-icon {
+  display: inline-block;
+  width: auto;
+  vertical-align: middle;
+  flex: none;
+}
+.knight-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.knight-note img {
+  flex: none;
+  width: auto;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.12));
+}
+.knight-note-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  .knight-note {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+.ach-card-latest li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.today-streak:not([data-lit]) > .ui-icon {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+.today-freezes {
+  display: inline-flex;
+  gap: 2px;
+}
+.today-risk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.today-risk-knight {
+  height: 34px;
+  width: auto;
+}
+.train-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+.train-grid .train-choice {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  overflow: hidden;
+}
+.train-grid .train-choice img {
+  display: block;
+  width: calc(100% + 2 * var(--space-3));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0;
+}
+@media (max-width: 520px) {
+  .train-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+  }
+  .train-grid .train-choice .card-meta {
+    display: none;
+  }
+}
+.blog-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+.blog-card .blog-cover {
+  width: calc(100% + 2 * var(--space-3));
+  max-width: none;
+  margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-1);
+  border-radius: 0;
+}
+.blog-card {
+  overflow: hidden;
+}
+/* With covers, two articles a row where there is room. */
+.blog-list {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.blog-list > li {
+  display: flex;
+}
+.blog-list .blog-card {
+  flex: 1;
+}
+.blog-post-cover {
+  max-height: 320px;
+}

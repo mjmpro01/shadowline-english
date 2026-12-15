@@ -19,6 +19,7 @@ type blogCardJSON struct {
 	Title       string  `json:"title"`
 	Description string  `json:"description"`
 	Topic       string  `json:"topic"`
+	Cover       string  `json:"cover"`
 	PublishedAt *string `json:"publishedAt"`
 }
 
@@ -54,7 +55,7 @@ func TestLearnersReadPublishedArticlesInTheApp(t *testing.T) {
 
 	expect[articleJSON](t, admin.do("POST", "/api/admin/articles/"+vi.ID+"/publish", "", nil), http.StatusOK)
 	list := expect[blogListJSON](t, learner.do("GET", "/api/blog?lang=vi", "", nil), http.StatusOK)
-	if len(list.Posts) != 1 || list.Posts[0].Slug != "phan-biet-since-va-for" || list.Posts[0].Topic != "Ngữ pháp" ||
+	if len(list.Posts) != 1 || list.Posts[0].Slug != "phan-biet-since-va-for" || list.Posts[0].Topic != "Ngữ pháp" || list.Posts[0].Cover != "grammar" ||
 		list.Posts[0].PublishedAt == nil || list.More {
 		t.Fatalf("the list: %+v", list)
 	}

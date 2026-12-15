@@ -97,6 +97,15 @@ export function BlogPostScreen() {
         </div>
         <h1 className="blog-post-title">{value.title}</h1>
         <p className="blog-post-lead">{value.description}</p>
+        <img
+          className="blog-cover blog-post-cover"
+          src={`/ui/blog-${value.cover || 'study'}.webp`}
+          alt=""
+          aria-hidden="true"
+          width={1200}
+          height={630}
+          decoding="async"
+        />
         <div className="row gap-2 wrap">
           {value.other && (
             <Link className="btn btn-secondary" to={`/blog/${value.other.lang}/${value.other.slug}`}>

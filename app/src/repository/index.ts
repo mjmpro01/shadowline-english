@@ -591,6 +591,8 @@ export interface BlogCard {
   description: string
   topic: string
   publishedAt: string | null
+  /** The drawn cover for what it is about: /ui/blog-<cover>.webp. */
+  cover: string
 }
 
 export interface BlogList {

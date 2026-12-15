@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useT } from '../i18n'
-import { achievementIcon } from '../lib/achievements'
+import { tierOf } from '../lib/achievements'
+import { AchievementBadge } from './Art'
 import { useRemote } from '../lib/remote'
 import { repository, type AchievementTier } from '../repository'
 
@@ -34,7 +35,7 @@ export function AchievementsCard() {
         <ul className="ach-card-latest">
           {latest.map((a) => (
             <li key={a.id}>
-              <span aria-hidden="true">{achievementIcon(a.track)}</span> {t('ach.tier', a.track, a.target)}
+              <AchievementBadge track={a.track} tier={tierOf(a.track, a.target)} size={26} /> {t('ach.tier', a.track, a.target)}
             </li>
           ))}
         </ul>
