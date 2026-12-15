@@ -1,10 +1,12 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { firstToPractise } from '../lib/clips'
 import { useRemote } from '../lib/remote'
-import { repository, type Today } from '../repository'
+import { repository, type LearningPath, type Today } from '../repository'
 import { useT } from '../i18n'
-import { PathHome } from '../components/PathHome'
+import { PathHome, StagePreview } from '../components/PathHome'
+import { LevelPicker } from '../components/PathParts'
+import { currentStage } from '../lib/path'
 import { Banners } from '../components/Banners'
 import { ClipFace } from '../components/ClipFace'
 import { Icon } from '../components/Icon'
@@ -12,11 +14,15 @@ import { ListenAgain } from '../components/ListenAgain'
 import { TodayCard } from '../components/TodayCard'
 import { LeaderboardSection } from '../components/Leaderboard'
 import { ContinueCard, NewEpisodesRow } from '../components/KeepGoing'
-import { Mascot } from '../components/Mascot'
 import { statsFor } from '../lib/leaderboard'
 import { colorFor } from '../lib/score'
 import { clock } from '../lib/time'
 import { useApp } from '../store/context'
+import '../styles/dashboard.css'
+
+/** The path's own art: stage landscapes, the knight, the exam chest. */
+const ART = '/path'
+const STAGES = ['zero', 'a1', 'a2', 'b1', 'b2', 'hero']
 
 export function DashboardScreen() {
   const { data, leaderboard } = useApp()
@@ -48,12 +54,34 @@ export function DashboardScreen() {
   const cont = useRemote(todayKey, () => repository.continueWatching())
   const weekly = useRemote(todayKey, () => repository.weeklyLeaderboard())
 
-  /* The HUD. Four numbers a learner checks before deciding whether to practise,
-     so each carries its own glyph: at a glance the row reads as a row of
-     things rather than as four numbers that have to be labelled apart.
+  // The clip and the path load independently. A learner who has not picked
+  // a level should still land directly on their unfinished episode.
+  const pathRemote = useRemote('path', () => repository.path())
+  const [chosenPath, setChosenPath] = useState<LearningPath | null>(null)
+  const path = chosenPath ?? (pathRemote.state === 'ready' ? pathRemote.value : null)
+  const stage = path?.start ? currentStage(path.stages) : undefined
+  const episode = cont.state === 'ready' ? cont.value : null
+  const firstVisit = data.takes.length === 0
+  const hero = useRef<HTMLDivElement>(null)
+  const stageDetails = useRef<HTMLDivElement>(null)
+  const onChosen = (selected: LearningPath) => {
+    setChosenPath(selected)
+    // The picker can be below the fold on a phone. Move focus back to the
+    // new step, not to the content that moved into the picker's place.
+    requestAnimationFrame(() => {
+      const panel = selected.next ? hero.current : stageDetails.current
+      panel?.querySelector<HTMLElement>('.btn-primary, a')?.focus({ preventScroll: true })
+      panel?.scrollIntoView({ block: 'nearest' })
+    })
+  }
 
-     `lit` is what separates a streak that is alive from one that is not. A
-     zero on a flame tile in full colour would be a lie told in amber. */
+  const startFirst = async () => {
+    // A tap before the initial request finished should still open a clip.
+    const clips = remote.state === 'ready' ? remote.value : await repository.featuredClips().catch(() => [])
+    const first = firstToPractise(clips)
+    navigate(first ? `/library/${first.id}/practice` : '/library')
+  }
+
   const summary = [
     { label: t('dash.clipsPractised'), value: new Set(data.takes.map((take) => take.videoId)).size, icon: 'library' as const },
     { label: t('dash.takesRecorded'), value: mine.takes, icon: 'mic' as const },
@@ -66,69 +94,96 @@ export function DashboardScreen() {
     { label: t('dash.dayStreak'), value: streak, icon: 'flame' as const, lit: today ? today.streak.today : streak > 0 },
   ]
 
+  // Show the path only when it really has a step, or there is no other
+  // practice to resume. A stage still being written should not block a clip.
+  const showPath = Boolean(path?.start && (path.next || (!episode && !firstVisit && !today?.nextClip)))
+  const scene = showPath && stage && STAGES.includes(stage.id) ? stage.id : 'zero'
+  const clip = today?.nextClip
+  const first = <FirstSteps onStart={startFirst} />
+
   return (
-    <div className="stack gap-8">
-      <div>
-        <h1 style={{ marginBottom: 2 }}>{t('dash.title')}</h1>
-        <div className="card-meta">{t('dash.subtitle')}</div>
+    <div className="dashboard">
+      <div className="dash-section-head dash-heading">
+        <h1>{t('dash.title')}</h1>
+        {firstVisit ? (
+          <button type="button" className="dash-link" onClick={() => navigate('/guide')}>
+            <Icon name="circle-help" size={17} /> {t('dash.firstGuide')}
+          </button>
+        ) : (
+          <Link className="dash-link" to="/progress">
+            <Icon name="chart-line" size={17} /> {t('nav.progress')}
+          </Link>
+        )}
       </div>
 
-      <Banners placement="dashboard" />
+      <div className="dash-hero" ref={hero}>
+        <img className="dash-landscape" src={`${ART}/banner-${scene}.webp`} alt="" />
+        <img className="dash-guide" src={`${ART}/knight-hello.webp`} alt="" />
+        {showPath && path ? (
+          <PathHome path={path} />
+        ) : episode ? (
+          <ContinueCard cont={episode} />
+        ) : firstVisit ? (
+          first
+        ) : cont.state === 'loading' || pathRemote.state === 'loading' || todayRemote.state === 'loading' ? (
+          <div role="status">{t('common.loading')}</div>
+        ) : (
+          <section className="dash-lesson" aria-labelledby="suggested-clip">
+            <span className="card-kicker"><Icon name="mic" size={16} /> {t('nav.library')}</span>
+            <h2 id="suggested-clip" className="clamp-2">{clip?.title || t('dash.firstTitle')}</h2>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => navigate(clip ? `/library/${clip.id}/practice` : '/library')}
+            >
+              <Icon name="play" size={16} />
+              {clip ? t('library.practice') : t('dash.firstBrowse')}
+            </button>
+          </section>
+        )}
+      </div>
 
-      <PathHome />
+      <PracticeModes />
 
-      {/* Once there is something to show: a take, or any learning today. */}
-      {today && (data.takes.length > 0 || today.points > 0) && <TodayCard today={today} onChange={setToday} />}
+      {today && (!firstVisit || today.points > 0) && <TodayCard today={today} onChange={setToday} />}
+
+      {showPath && episode && <ContinueCard cont={episode} />}
+      {firstVisit && (showPath || episode) && <div className="card dash-extra">{first}</div>}
 
       <ListenAgain />
+      <Banners placement="dashboard" />
 
-      {cont.state === 'ready' && cont.value && <ContinueCard cont={cont.value} />}
+      {path && !path.start && (
+        <div className="dash-levels">
+          <LevelPicker path={path} onChosen={onChosen} />
+          <Link className="dash-link" to="/path">
+            {t('path.seeAll')} <Icon name="chevron-right" size={16} />
+          </Link>
+        </div>
+      )}
+      {stage && <div ref={stageDetails}><StagePreview stage={stage} /></div>}
 
       <NewEpisodesRow />
 
-      {data.takes.length === 0 ? (
-        <FirstSteps
-          onStart={async () => {
-            // Asked for here if the list has not arrived yet: a learner who
-            // presses the button the moment the screen appears used to be
-            // sent to the library instead of into a clip, because the list
-            // was still loading and read as empty.
-            const clips =
-              remote.state === 'ready'
-                ? remote.value
-                : await repository.featuredClips().catch(() => [])
-            const first = firstToPractise(clips)
-            navigate(first ? `/library/${first.id}/practice` : '/library')
-          }}
-          onBrowse={() => navigate('/library')}
-          onGuide={() => navigate('/guide')}
-        />
-      ) : (
-      <div className="grid-scores">
-        {summary.map((stat) => (
-          <div className="card elev-sm gap-1 stat-tile" data-lit={stat.lit ? '' : undefined} key={stat.label}>
-            <div className="stat-tile-icon">
-              <Icon name={stat.icon} size={16} />
+      {!firstVisit && (
+        <div className="grid-scores">
+          {summary.map((stat) => (
+            <div className="card elev-sm gap-1 stat-tile" data-lit={stat.lit ? '' : undefined} key={stat.label}>
+              <div className="stat-tile-icon">
+                <Icon name={stat.icon} size={16} />
+              </div>
+              <div className="mono stat-tile-value" style={{ color: stat.color }}>
+                {stat.value}
+              </div>
+              <div className="card-kicker">{stat.label}</div>
             </div>
-            <div className="mono stat-tile-value" style={{ color: stat.color }}>
-              {stat.value}
-            </div>
-            <div className="card-kicker">{stat.label}</div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
       )}
 
-      <LeaderboardSection allTime={leaderboard} weekly={weekly.state === 'ready' ? weekly.value : null} />
-
-      <div>
-        <div className="card-kicker" style={{ marginBottom: 'var(--space-2)' }}>
-          {t('dash.featured')}
-        </div>
-
-        {featured.length === 0 ? (
-          <div className="card-meta">{t('dash.nothingFeatured')}</div>
-        ) : (
+      {featured.length > 0 && (
+        <section aria-labelledby="dash-featured">
+          <h2 id="dash-featured">{t('dash.featured')}</h2>
           <div className="grid-cards">
             {featured.map((video) => (
               <div className="card elev-sm" key={video.id} style={{ padding: 'var(--space-2)' }}>
@@ -176,63 +231,61 @@ export function DashboardScreen() {
               </div>
             ))}
           </div>
-        )}
-      </div>
+        </section>
+      )}
+
+      <LeaderboardSection allTime={leaderboard} weekly={weekly.state === 'ready' ? weekly.value : null} />
+      <Link to="/arena" className="dash-arena">
+        <img src={`${ART}/chest-closed.webp`} width={56} height={56} loading="lazy" alt="" />
+        <span>
+          <strong>{t('nav.arena')}</strong>
+          <span className="card-meta">{t('arena.subtitle')}</span>
+        </span>
+        <Icon name="chevron-right" size={20} />
+      </Link>
     </div>
   )
 }
 
-/**
- * What a learner sees before their first take: one thing to do, and how.
- *
- * It used to be four tiles reading 0, 0, — and 0, a leaderboard of nobody and
- * "0 learners" — the screen of an app nobody uses, shown to the one person who
- * has just arrived to use it.
- */
-function FirstSteps({
-  onStart,
-  onBrowse,
-  onGuide,
-}: {
-  onStart: () => void | Promise<void>
-  onBrowse: () => void
-  onGuide: () => void
-}) {
+function FirstSteps({ onStart }: { onStart: () => Promise<void> }) {
   const t = useT()
-  const steps = [t('dash.stepListen'), t('dash.stepSpeak'), t('dash.stepScore')]
   return (
-    <section className="card elev-sm first-steps" aria-labelledby="first-steps-title">
-      <div className="first-steps-art" aria-hidden="true">
-        <Mascot whole mood="happy" size={104} />
-      </div>
-      <div className="stack gap-2" style={{ minWidth: 0 }}>
-        <h2 id="first-steps-title" className="first-steps-title">
-          {t('dash.firstTitle')}
-        </h2>
-        <p className="first-steps-body">{t('dash.firstBody')}</p>
-        <ol className="first-steps-list">
-          {steps.map((step, i) => (
-            <li key={step}>
-              <span className="first-steps-number">{i + 1}</span>
-              {step}
-            </li>
-          ))}
-        </ol>
-        <div className="row gap-2 wrap">
-          <button type="button" className="btn btn-primary" data-tour="first-line" onClick={() => void onStart()}>
-            <Icon name="mic" size={18} />
-            {t('dash.firstStart')}
-          </button>
-          <button type="button" className="btn btn-secondary" onClick={onBrowse}>
-            {t('dash.firstBrowse')}
-          </button>
-          <button type="button" className="btn btn-ghost" onClick={onGuide}>
-            <Icon name="circle-help" size={18} />
-            {t('dash.firstGuide')}
-          </button>
-        </div>
-      </div>
+    <section className="dash-lesson" aria-labelledby="first-steps-title">
+      <h2 id="first-steps-title">{t('dash.firstTitle')}</h2>
+      <p>{t('dash.firstBody')}</p>
+      <button type="button" className="btn btn-primary" data-tour="first-line" onClick={() => void onStart()}>
+        <Icon name="mic" size={18} />
+        {t('dash.firstStart')}
+      </button>
     </section>
   )
 }
 
+function PracticeModes() {
+  const t = useT()
+  const navigate = useNavigate()
+  const modes = [
+    { to: '/library', label: t('nav.library'), art: 'listen' },
+    { to: '/dictation', label: t('nav.dictation'), art: 'write' },
+    { to: '/dialogues', label: t('nav.dialogues'), art: 'tip' },
+    { to: '/vocabulary', label: t('nav.vocabulary'), art: 'words' },
+  ]
+  return (
+    <section aria-labelledby="dash-modes">
+      <div className="dash-section-head">
+        <h2 id="dash-modes">{t('nav.train')}</h2>
+        <button type="button" className="dash-link" onClick={() => navigate('/library')}>
+          {t('dash.firstBrowse')} <Icon name="chevron-right" size={16} />
+        </button>
+      </div>
+      <div className="dash-modes">
+        {modes.map(({ to, label, art }) => (
+          <button key={to} type="button" className="dash-mode" data-art={art} onClick={() => navigate(to)}>
+            <img src={`${ART}/knight-${art}.webp`} alt="" width={55} height={66} />
+            <span>{label}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}

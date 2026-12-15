@@ -1,0 +1,322 @@
+/* Home adapts to the width left by the menu, not just the viewport. */
+.dashboard {
+  --dash-green: #17614d;
+  --dash-ink: #183f35;
+  --dash-rim: color-mix(in srgb, var(--color-text) 11%, transparent);
+  --dash-scene: #fff6df;
+  --dash-lift: 0 3px 0 var(--dash-rim);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+:root[data-theme='dark'] .dashboard {
+  --dash-green: #94dfbd;
+  --dash-ink: #e5f8e9;
+  --dash-scene: #252d28;
+  --dash-lift: 0 3px 0 #161616;
+}
+
+.dashboard > * { min-width: 0; }
+.dashboard .card { border-radius: 22px; border: 1px solid var(--dash-rim); }
+.dashboard .elev-sm { box-shadow: var(--dash-lift); }
+.dashboard h1,
+.dashboard h2 {
+  color: var(--dash-ink);
+  font-size: clamp(21px, 3cqi, 26px);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.dashboard h1 { font-size: clamp(24px, 5cqi, 36px); }
+.dash-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.dash-heading { margin-bottom: -10px; }
+.dash-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--dash-green);
+  font: 600 13px/1.4 var(--font-body);
+}
+.dash-link:hover { text-decoration: underline; }
+.dash-link svg, .dashboard .btn svg { flex: none; }
+.dashboard :focus-visible { outline: 3px solid var(--dash-green); outline-offset: 2px; }
+
+/* The one high-contrast action: start, resume a line or take the next lesson. */
+.dash-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: var(--dash-scene);
+  border: 1px solid var(--dash-rim);
+  border-radius: 26px;
+  box-shadow: var(--dash-lift);
+  min-height: clamp(205px, 33cqi, 272px);
+  padding: clamp(16px, 4cqi, 36px);
+}
+.dash-landscape, .dash-hero::before, .dash-guide {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.dash-landscape {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70%;
+}
+.dash-hero::before {
+  content: '';
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(95deg, var(--dash-scene) 5%, color-mix(in srgb, var(--dash-scene) 94%, transparent) 49%, transparent 78%);
+}
+.dash-guide {
+  z-index: 0;
+  width: min(33%, 188px);
+  max-height: 91%;
+  object-fit: contain;
+  right: 5%;
+  bottom: 5%;
+  filter: drop-shadow(0 5px 6px #40251033);
+}
+.dash-hero > section, .dash-hero > [role='status'] {
+  position: relative;
+  width: 62%;
+  overflow-wrap: anywhere;
+}
+.dash-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: start;
+}
+.dash-hero .continue-card {
+  flex-direction: column;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  align-items: stretch;
+}
+.dash-hero .continue-thumb { display: none; }
+.dash-hero h2 {
+  font-size: clamp(22px, 4.4cqi, 35px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.dash-hero .card-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 700 clamp(12px, 2cqi, 14px)/1.4 var(--font-body);
+  color: var(--dash-green);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.dash-lesson p, .dash-hero .card-meta {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: clamp(13px, 2cqi, 15px);
+  line-height: 1.5;
+  margin: 0;
+}
+.dash-hero .continue-bar, .dash-meter {
+  appearance: none;
+  width: min(100%, 290px);
+  margin-top: 5px;
+  height: 8px;
+  background: color-mix(in srgb, var(--dash-ink) 14%, var(--dash-scene));
+  border-radius: 100px;
+  border: 0;
+  overflow: hidden;
+}
+.dash-meter::-webkit-progress-bar { background: transparent; }
+.dash-meter::-webkit-progress-value { background: #299975; border-radius: inherit; }
+.dash-meter::-moz-progress-bar { background: #299975; border-radius: inherit; }
+.dash-hero .continue-bar > span { background: #299975; }
+.dash-hero .btn-primary {
+  --game-edge: #0f473b;
+  --game-lift: 4px;
+  margin: 4px 0;
+  min-height: 46px;
+  padding: 10px clamp(12px, 3cqi, 30px);
+  color: white;
+  background: #187558;
+  border-radius: 16px;
+  font-size: clamp(16px, 2.4cqi, 20px);
+}
+.dash-hero .btn-primary:is(:hover,:active):not(:disabled) { background: #125e47; }
+.dash-hero .btn-ghost { padding-inline: 6px; color: var(--dash-green); }
+.dash-extra .btn-primary, .dashboard > .continue-card .btn-primary {
+  color: var(--dash-green);
+  background: var(--color-surface);
+  border: 1px solid var(--dash-rim);
+  box-shadow: var(--dash-lift);
+}
+
+/* Practice stays within thumb reach, even on a brand-new account. */
+.dash-modes, .dashboard .grid-scores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+.dash-mode {
+  --tint: #70dcaf;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(5px, 1cqi, 10px);
+  padding: 6px clamp(7px, 1.3cqi, 14px);
+  border-radius: 19px;
+  border: 1px solid color-mix(in srgb, var(--tint) 40%, var(--dash-rim));
+  background: color-mix(in srgb, var(--tint) 25%, var(--color-surface));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--tint) 40%, var(--dash-rim));
+  cursor: pointer;
+  text-align: start;
+  font: 700 clamp(15px, 2.1cqi, 16px)/1.14 var(--font-heading);
+  color: var(--color-text);
+}
+.dash-mode[data-art='write'] { --tint: #ffca65; }
+.dash-mode[data-art='tip'] { --tint: #a7baff; }
+.dash-mode[data-art='words'] { --tint: #ffa396; }
+.dash-mode img { width: clamp(39px, 11cqi, 57px); height: auto; }
+.dash-mode span { min-width: 0; overflow-wrap: anywhere; }
+.dash-mode:hover { background: color-mix(in srgb, var(--tint) 40%, var(--color-surface)); }
+.dash-mode:active { transform: translateY(2px); box-shadow: none; }
+
+/* Keep the server-backed daily target, optional tasks and reminders intact. */
+.dashboard .today-card { gap: 12px; }
+.dashboard .today-head { gap: 12px; }
+.dashboard .today-ring-track { stroke: var(--color-surface-2); }
+.dashboard .today-status, .dashboard .today-streak { font-size: 13px; }
+.dashboard .today-streak[data-lit] { color: var(--color-accent-ink); }
+.dashboard .today-item {
+  gap: 7px;
+  min-height: 44px;
+  padding: 7px 9px;
+  border: none;
+  background: color-mix(in srgb, var(--dash-green) 6%, var(--color-surface));
+  border-radius: 13px;
+}
+.dashboard .today-item:hover { background: color-mix(in srgb, var(--dash-green) 12%, var(--color-surface)); }
+.dashboard .today-item-icon { color: var(--dash-green); background: var(--color-surface); }
+.dashboard .today-item-label { font-size: 13px; }
+.dashboard .today-item-hint { color: var(--dash-green); font-weight: 600; }
+
+/* Stage choices on the dashboard are shortcuts. /path retains the full
+   descriptions and the change-level flow. */
+.dashboard .path-picker { gap: 10px; }
+.dashboard .path-picker h2 + .card-meta { margin-top: 6px; }
+.dash-levels > .dash-link { display: flex; justify-content: flex-end; }
+.dashboard .path-picker .card-meta { font-size: 13px; }
+.dashboard .path-picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dashboard .path-picker-item { padding: 8px; border-radius: 16px; gap: 6px; border-width: 1px; }
+.dashboard .path-picker-item strong { font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.dashboard .path-picker-item .card-meta { display: none; }
+.dashboard .path-picker .path-badge {
+  /* The stage emblems from /path/, small in the compact picker. */
+  width: 40px;
+  height: 40px;
+}
+/* The hero above already greets the learner with the knight. */
+.dashboard .path-picker-head .path-knight { display: none; }
+.dash-stage .path-road {
+  display: flex;
+  gap: 10px;
+  padding: 6px 4px 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.dash-stage .path-road::before { content: none; }
+.dash-stage .path-road .path-node {
+  padding: 0;
+  margin: 0;
+  width: min(72%, 212px);
+  flex: none;
+  scroll-snap-align: center;
+}
+.dash-stage .path-node-link {
+  width: 100%;
+  padding: 8px;
+  border-width: 1px;
+  border-radius: 16px;
+}
+.dash-stage .path-node[data-state='next'] .path-node-link { animation: none; }
+.dash-stage .path-node[data-state='locked'] .path-node-link { opacity: 1; color: var(--color-text-muted); }
+.dash-stage .path-node-title { font-size: 13px; }
+
+.dashboard .grid-scores .card-kicker { letter-spacing: 0; text-transform: none; color: var(--color-text-muted); }
+.dashboard h2.card-kicker { letter-spacing: normal; text-transform: none; }
+.dashboard .grid-cards {
+  margin-top: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr));
+  gap: 12px;
+}
+.dashboard .grid-cards .thumb { aspect-ratio: 4 / 3; }
+.dash-arena {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--dash-rim);
+  border-radius: 20px;
+  background: var(--color-surface);
+}
+.dash-arena:hover { border-color: var(--color-accent-ink); }
+.dash-arena > span { flex: 1; }
+.dash-arena .card-meta { font-size: 13px; }
+.dash-arena > svg { flex: none; }
+
+@container (min-width: 570px) {
+  .dashboard .path-picker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dashboard .path-picker .path-badge { width: 46px; height: 46px; }
+  .dashboard .path-picker-item strong, .dashboard .today-item-label { font-size: 14px; }
+  .dashboard .today-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard .grid-scores, .dash-modes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (min-width: 570px) and (max-width: 720px) {
+  .dash-mode { flex-direction: column; justify-content: center; text-align: center; }
+}
+@container (max-width: 535px) {
+  .dash-heading { margin-bottom: -12px; }
+  .dash-hero { border-radius: 22px; }
+  .dash-hero::before {
+    background: linear-gradient(95deg, var(--dash-scene) 2%, color-mix(in srgb, var(--dash-scene) 93%, transparent) 47%, transparent 89%);
+  }
+  .dash-guide { width: 34%; right: 1%; bottom: 68px; max-height: calc(100% - 74px); }
+  .dash-hero > section { width: 100%; }
+  .dash-hero :is(h2, p, .card-kicker, .card-meta, .continue-bar, .dash-meter) { max-width: 68%; }
+  .dash-hero .btn-primary { flex: 1; }
+  .dash-hero .dash-lesson .btn-primary { width: 100%; }
+  .dash-hero .btn-ghost { background: var(--dash-scene); border-radius: 16px; }
+  .dashboard .today-card .btn { padding-inline: 10px; font-size: 15px; }
+}
+@container (max-width: 345px) {
+  .dash-mode { flex-direction: column; text-align: center; justify-content: center; }
+  .dash-hero .btn-primary { padding-inline: 6px; font-size: 14px; }
+  .dash-hero .continue-card .row { gap: 5px; }
+  .dash-link { font-size: 12px; }
+  .dash-hero .btn-ghost { font-size: 13px; }
+  .dashboard .path-picker-item { flex-direction: column; text-align: center; }
+}
