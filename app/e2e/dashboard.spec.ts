@@ -21,7 +21,7 @@ async function practisePublished(page: import('@playwright/test').Page): Promise
 // A new learner is given one thing to do, not four tiles of zeros and a
 // leaderboard of nobody.
 test('signing in for the first time lands on a first step', async ({ page }) => {
-  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your path', level: 1 })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Start your journey' })).toBeVisible()
   await expect(page.locator('.stat-tile')).toHaveCount(0)
 })

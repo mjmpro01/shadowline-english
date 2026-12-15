@@ -4,6 +4,7 @@ import { firstToPractise } from '../lib/clips'
 import { useRemote } from '../lib/remote'
 import { repository, type Today } from '../repository'
 import { useT } from '../i18n'
+import { PathHome } from '../components/PathHome'
 import { Banners } from '../components/Banners'
 import { ClipFace } from '../components/ClipFace'
 import { Icon } from '../components/Icon'
@@ -73,6 +74,8 @@ export function DashboardScreen() {
       </div>
 
       <Banners placement="dashboard" />
+
+      <PathHome />
 
       {/* Once there is something to show: a take, or any learning today. */}
       {today && (data.takes.length > 0 || today.points > 0) && <TodayCard today={today} onChange={setToday} />}

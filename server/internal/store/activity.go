@@ -26,6 +26,8 @@ const (
 	ActRoleplayTurn    = "roleplay_turn"
 	ActDailyWords      = "daily_words"
 	ActDailyDictation  = "daily_dictation"
+	ActPathLesson      = "path_lesson"
+	ActPathExam        = "path_exam"
 )
 
 var activityPoints = map[string]int{
@@ -37,6 +39,8 @@ var activityPoints = map[string]int{
 	ActRoleplayTurn:    2,
 	ActDailyWords:      5,
 	ActDailyDictation:  3,
+	ActPathLesson:      10,
+	ActPathExam:        20,
 }
 
 // Goals a learner can choose, in points a day.
@@ -304,10 +308,19 @@ type Today struct {
 	FirstDictation *Dictation `json:"firstDictation"`
 	// DailyWords is today's new words from the word bank.
 	DailyWords TodayDailyWords `json:"dailyWords"`
+	// Path is the learning path's next step and today's lessons; nil until
+	// the learner has chosen where to start.
+	Path *TodayPath `json:"path"`
 	// RemindersOn is reminders turned on with a browser to send to;
 	// ReminderPromptDismissed is the learner saying "later" to being asked.
 	RemindersOn             bool `json:"remindersOn"`
 	ReminderPromptDismissed bool `json:"reminderPromptDismissed"`
+}
+
+// TodayPath is the learning path in the day's list.
+type TodayPath struct {
+	Next      *PathNext `json:"next"`
+	DoneToday int       `json:"doneToday"`
 }
 
 // Today is the learner's day so far, and the list of what is worth doing.
@@ -362,6 +375,13 @@ func (s *Store) Today(ctx context.Context, user uuid.UUID, now time.Time) (Today
 	out.DictationsDue = len(dictations.Due)
 	if out.DailyWords, err = s.dailyToday(ctx, user, day); err != nil {
 		return out, err
+	}
+	path, err := s.PathOf(ctx, user, now)
+	if err != nil {
+		return out, err
+	}
+	if path.Start != "" {
+		out.Path = &TodayPath{Next: path.Next, DoneToday: path.DoneToday}
 	}
 	if len(dictations.Due) > 0 {
 		out.FirstDictation = &dictations.Due[0]

@@ -1,0 +1,112 @@
+package api
+
+import (
+	"errors"
+	"net/http"
+	"time"
+
+	"github.com/go-chi/chi/v5"
+
+	"github.com/shadowline/server/internal/auth"
+	"github.com/shadowline/server/internal/store"
+)
+
+// The learning path, zero to hero: the map, a lesson, a stage's exam.
+
+func (s *Server) pathRefusal(w http.ResponseWriter, err error, action string) {
+	switch {
+	case errors.Is(err, store.ErrPathLocked):
+		failCode(w, http.StatusForbidden, "path.locked", err.Error())
+	case errors.Is(err, store.ErrBadScore):
+		failCode(w, http.StatusBadRequest, "path.badScore", err.Error())
+	default:
+		s.failErr(w, err, action)
+	}
+}
+
+func (s *Server) handlePath(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	p, err := s.Store.PathOf(r.Context(), u.ID, time.Now())
+	if err != nil {
+		s.failErr(w, err, "path")
+		return
+	}
+	writeJSON(w, http.StatusOK, p)
+}
+
+func (s *Server) handlePathStart(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	var body struct {
+		Stage string `json:"stage"`
+	}
+	if err := decodeJSON(r, &body); err != nil {
+		fail(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	p, err := s.Store.SetPathStart(r.Context(), u.ID, body.Stage)
+	if err != nil {
+		s.failErr(w, err, "path start")
+		return
+	}
+	writeJSON(w, http.StatusOK, p)
+}
+
+func (s *Server) handlePathLesson(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	l, err := s.Store.LessonOf(r.Context(), u.ID, chi.URLParam(r, "id"), time.Now())
+	if err != nil {
+		s.pathRefusal(w, err, "path lesson")
+		return
+	}
+	writeJSON(w, http.StatusOK, l)
+}
+
+func (s *Server) handleFinishPathLesson(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	var body struct {
+		Score int `json:"score"`
+	}
+	if err := decodeJSON(r, &body); err != nil {
+		fail(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	done, err := s.Store.FinishLesson(r.Context(), u.ID, chi.URLParam(r, "id"), body.Score, time.Now())
+	if err != nil {
+		s.pathRefusal(w, err, "finish path lesson")
+		return
+	}
+	if done.First {
+		s.logActivity(r.Context(), u.ID, store.ActPathLesson)
+	}
+	writeJSON(w, http.StatusOK, done)
+}
+
+func (s *Server) handlePathExam(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	e, err := s.Store.ExamOf(r.Context(), u.ID, chi.URLParam(r, "stage"), time.Now())
+	if err != nil {
+		s.pathRefusal(w, err, "path exam")
+		return
+	}
+	writeJSON(w, http.StatusOK, e)
+}
+
+func (s *Server) handleFinishPathExam(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	var body struct {
+		Score int `json:"score"`
+	}
+	if err := decodeJSON(r, &body); err != nil {
+		fail(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	done, err := s.Store.FinishExam(r.Context(), u.ID, chi.URLParam(r, "stage"), body.Score, time.Now())
+	if err != nil {
+		s.pathRefusal(w, err, "finish path exam")
+		return
+	}
+	if done.First {
+		s.logActivity(r.Context(), u.ID, store.ActPathExam)
+	}
+	writeJSON(w, http.StatusOK, done)
+}

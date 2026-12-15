@@ -553,6 +553,7 @@ Giới hạn mặc định:
 | `00056_tower_chapter2` | Tháp lên 30 tầng (chương 2: tầng 16–30); ai đã qua tầng 15 được mở tầng 16 |
 | `00057_world_boss` | Trùm tuần cả server: `duels.kind` thêm `boss`; `world_bosses` (trùm mỗi tuần, máu chung, sát thương đã gây, lúc gục, lúc trả thưởng), `world_boss_hits` (sát thương và số trận của mỗi người), `world_boss_awards` (xu đã trả, hạng) |
 | `00058_blog_indexing` | Lập chỉ mục blog: `indexing_settings` (khoá IndexNow), `indexed_urls` (mỗi địa chỉ blog: còn hay đã gỡ, lúc đổi, lúc đã báo, trạng thái trên Google), `indexing_runs` (mỗi lần gửi sitemap, IndexNow, hỏi Google) |
+| `00059_path` | Lộ trình Zero → Hero: `path_stages`, `path_lessons` (nạp từ `data/path.json`), `path_learners` (chặng bắt đầu), `path_done` (bài đã qua, sao, điểm cao nhất), `path_exams` (bài thi cuối chặng) — xem `docs/path.md` |
 | `00051_wordbank` | Bộ từ vựng chuẩn: `wordbank` (~3.000 từ A1–B2, chủ đề, nghĩa tiếng Việt, câu ví dụ và bản dịch), nạp từ `server/internal/db/data/wordbank.tsv` mỗi khi file đổi — xem `docs/wordbank.md` |
 | `00050_writer` | Agent viết bài: `writer_settings` (bật/tắt, số bài mỗi tuần, ngày và giờ đăng, tự đăng), `writer_runs` (mỗi lượt viết: đề tài, kết quả, lỗi cần sửa, token); mỗi khung giờ chỉ viết một lần — xem `docs/blog.md` |
 | `00049_questions` | Câu hỏi của người học cho blog: `question_topics` (đề tài đã gom và xếp hạng), `questions` (chỉ chữ và số liệu, không lưu người hỏi), `question_runs`; dịch vụ `writer` thu thập mỗi ngày — xem `docs/blog.md` |

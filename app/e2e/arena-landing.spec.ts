@@ -13,8 +13,8 @@ test('the first open of the day lands in the Arena, the next ones on the Dashboa
   await expect(page.getByTestId('arena-create')).toBeVisible()
 
   await page.goto('/dashboard')
-  await expect(page.getByRole('heading', { name: 'Tổng quan' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Lộ trình của bạn', level: 1 })).toBeVisible()
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Tổng quan' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Lộ trình của bạn', level: 1 })).toBeVisible()
   await expect(page).toHaveURL(/\/dashboard$/)
 })

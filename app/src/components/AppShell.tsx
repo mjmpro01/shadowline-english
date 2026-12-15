@@ -21,7 +21,7 @@ interface Tab {
 }
 
 const TABS: Tab[] = [
-  { to: '/dashboard', label: 'nav.dashboard', icon: 'house-plus', short: 'nav.tab.dashboard' },
+  { to: '/dashboard', label: 'nav.dashboard', icon: 'map', short: 'nav.tab.dashboard' },
   { to: '/library', label: 'nav.library', icon: 'book-open', short: 'nav.tab.library' },
   { to: '/dictation', label: 'nav.dictation', icon: 'square-pen', short: 'nav.tab.dictation' },
   { to: '/dialogues', label: 'nav.dialogues', icon: 'messages-square' },

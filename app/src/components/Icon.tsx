@@ -110,6 +110,14 @@ const PATHS: Record<string, React.ReactNode> = {
   // The adventure menu's own set, which the Figma design draws with Lucide:
   // a house that adds, an open book, a speech square, a plotted line, a round
   // user, and the doubled chevrons on the collapse key.
+  // The learning path: a folded map.
+  map: (
+    <>
+      <path d="M14.1 4.4 9.9 2.3a2 2 0 0 0-1.8 0L3.6 4.6A1 1 0 0 0 3 5.5v14a1 1 0 0 0 1.4.9l3.7-1.8a2 2 0 0 1 1.8 0l4.2 2.1a2 2 0 0 0 1.8 0l4.5-2.3a1 1 0 0 0 .6-.9v-14a1 1 0 0 0-1.4-.9l-3.7 1.8a2 2 0 0 1-1.8 0Z" />
+      <path d="M15 5.8v15" />
+      <path d="M9 3.2v15" />
+    </>
+  ),
   'house-plus': (
     <>
       <path d="M3 10.6 12 3l9 7.6" />

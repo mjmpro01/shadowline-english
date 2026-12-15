@@ -1,0 +1,152 @@
+import { expect, test, type Page } from '@playwright/test'
+import { API_URL } from './environment'
+import { startFresh } from './session'
+
+/**
+ * The learning path, zero to hero, as the home screen: where to start, a
+ * lesson step by step, its stars, the next lesson opening, and the stage
+ * exam that opens the next stage.
+ */
+
+interface Entry {
+  word: string
+  meaningVi: string
+  exampleVi: string
+}
+interface Line {
+  en: string
+  vi: string
+}
+
+test.beforeEach(async ({ page }) => {
+  await startFresh(page)
+  // What the browser was last asked to say: a listening question's word.
+  await page.addInitScript(() => {
+    window.speechSynthesis.speak = (u: SpeechSynthesisUtterance) => {
+      ;(window as unknown as { said: string }).said = u.text
+    }
+  })
+})
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const option = (page: Page, text: string) =>
+  page.locator('.duel-option').filter({ has: page.locator('span', { hasText: new RegExp(`^${escape(text)}$`) }) })
+
+/** Answers the question on screen rightly, from the words and lines it was made of. */
+async function answerRight(page: Page, entries: Entry[], lines: Line[]) {
+  const q = page.locator('.duel-question')
+  await expect(q).toBeVisible()
+  const kind = await q.getAttribute('data-kind')
+  let answer = ''
+  if (kind === 'listen') {
+    answer = await page.evaluate(() => (window as unknown as { said: string }).said)
+  } else if (kind === 'cloze') {
+    const hint = (await page.locator('.duel-hint').textContent())?.trim()
+    answer = entries.find((e) => e.exampleVi === hint)?.word ?? ''
+  } else {
+    const prompt = (await page.locator('.duel-word').textContent())?.trim() ?? ''
+    answer = entries.find((e) => e.word === prompt)?.meaningVi ?? lines.find((l) => l.en === prompt)?.vi ?? ''
+  }
+  expect(answer, `an answer for a ${kind} question`).not.toBe('')
+  await option(page, answer).first().click()
+  await expect(page.locator('.daily-feedback')).toHaveText('Right!')
+}
+
+test('a new learner starts at Zero and passes the first lesson', async ({ page }) => {
+  await page.goto('/dashboard')
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Path' })).toBeVisible()
+  const picker = page.getByTestId('path-picker')
+  await expect(picker.getByRole('heading', { name: 'Where are you now?' })).toBeVisible()
+  await expect(picker.getByRole('listitem')).toHaveCount(6)
+  await picker.getByRole('listitem', { name: 'Zero: First steps' }).click()
+
+  const home = page.getByTestId('path-home')
+  await expect(home).toContainText('Lesson 1: Hello and goodbye')
+  await expect(home).toContainText('0/18 lessons done')
+  await home.getByRole('button', { name: 'Continue' }).click()
+  await expect(page).toHaveURL(/\/path\/lesson\/zero-01$/)
+
+  const lesson = (await (await page.request.get(`${API_URL}/api/path/lessons/zero-01`)).json()) as {
+    entries: Entry[]
+    dialogue: { lines: Line[] }
+    dictation: number[]
+  }
+  // The words, one card each.
+  for (const [i, e] of lesson.entries.entries()) {
+    await expect(page.getByTestId('daily-card').getByRole('heading', { level: 2 })).toHaveText(e.word)
+    await expect(page.getByTestId('daily-card')).toContainText(`Word ${i + 1}/${lesson.entries.length}`)
+    await page.getByRole('button', { name: 'Next' }).click()
+  }
+  // The tip, its English ready to hear.
+  await expect(page.getByTestId('lesson')).toHaveAttribute('data-step', 'tip')
+  await expect(page.getByRole('button', { name: 'Hear: Good morning' })).toBeVisible()
+  await page.getByRole('button', { name: 'Next' }).click()
+  // The dialogue, line by line.
+  for (const l of lesson.dialogue.lines) await expect(page.getByText(l.en, { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Next' }).click()
+  // Write the first line down right; skip the other two.
+  const first = lesson.dialogue.lines[lesson.dictation[0]]
+  await page.getByLabel('Type what you hear').fill(first.en)
+  await page.getByRole('button', { name: 'Check', exact: true }).click()
+  const words = first.en.split(/\s+/).length
+  await expect(page.getByRole('status')).toContainText(`${words}/${words} words right`)
+  await page.getByRole('button', { name: 'Next line' }).click()
+  await page.getByRole('button', { name: 'Skip' }).click()
+  await page.getByRole('button', { name: 'Skip' }).click()
+
+  // The check: every question right.
+  const total = lesson.entries.length + 2
+  for (let i = 1; i <= total; i++) {
+    await expect(page.getByText(`Question ${i}/${total}`)).toBeVisible()
+    await answerRight(page, lesson.entries, lesson.dialogue.lines)
+  }
+  const done = page.getByTestId('lesson-done')
+  await expect(done).toContainText('You passed this lesson!')
+  await expect(done.getByRole('img', { name: '3 stars' })).toBeVisible()
+  await expect(done).toContainText('+10 points')
+  await expect(done).toContainText(`${lesson.entries.length} words went into your Vocabulary`)
+
+  await done.getByRole('button', { name: 'Next lesson' }).click()
+  await expect(page).toHaveURL(/\/path\/lesson\/zero-02$/)
+
+  // Home: lesson 2 is next, lesson 1 has its stars, lesson 3 still locked.
+  await page.goto('/dashboard')
+  await expect(page.getByTestId('path-home')).toContainText('Lesson 2: The alphabet and your name')
+  await expect(page.getByRole('link', { name: 'Hello and goodbye' }).getByRole('img', { name: '3 stars' })).toBeVisible()
+  await expect(page.getByLabel('Numbers 1 to 20 · Locked')).toBeVisible()
+  // Today's list offers the next lesson.
+  await expect(page.getByRole('button', { name: /Next lesson on your path: The alphabet and your name/ })).toBeVisible()
+})
+
+test('the stage exam opens the next stage; a start further on skips the stages before', async ({ page }) => {
+  expect((await page.request.put(`${API_URL}/api/path/start`, { data: { stage: 'zero' } })).ok()).toBe(true)
+  await page.goto('/path')
+  await expect(page.getByTestId('stage-state-zero')).toHaveText('Learning')
+  await expect(page.getByTestId('stage-state-a1')).toHaveText('Locked')
+  // A1 can be tested out of; its exam is the one past this stage.
+  await page.getByRole('link', { name: 'Stage exam' }).first().click()
+  await expect(page).toHaveURL(/\/path\/exam\/zero$/)
+
+  const exam = (await (await page.request.get(`${API_URL}/api/path/exams/zero`)).json()) as { entries: Entry[]; lines: Line[] }
+  await page.getByRole('button', { name: 'Start the exam' }).click()
+  for (let i = 1; i <= 20; i++) {
+    await expect(page.getByText(`Question ${i}/20`)).toBeVisible()
+    await answerRight(page, exam.entries, exam.lines)
+  }
+  const done = page.getByTestId('exam-done')
+  await expect(done).toContainText('Stage passed! The next one is open.')
+  await expect(done).toContainText('+20 points')
+  await done.getByRole('button', { name: 'On to the next stage' }).click()
+  await expect(page.getByTestId('path-home')).toContainText('Lesson 1: To be: who I am')
+
+  await page.goto('/path')
+  await expect(page.getByTestId('stage-state-zero')).toHaveText('Passed')
+  await expect(page.getByTestId('stage-state-a1')).toHaveText('Learning')
+
+  // Starting further on: the stages before are skipped, still open to review.
+  await page.getByRole('button', { name: 'Change where I start' }).click()
+  await page.getByTestId('path-picker').getByRole('listitem', { name: 'A2: Elementary' }).click()
+  await expect(page.getByTestId('stage-state-a1')).toHaveText('Skipped')
+  await expect(page.getByTestId('stage-state-a2')).toHaveText('Learning')
+  await expect(page.getByText('This stage is being written — coming soon.').first()).toBeVisible()
+})

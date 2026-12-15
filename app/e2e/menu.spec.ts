@@ -92,7 +92,7 @@ for (const width of [320, 360, 390]) {
 
     await page.goto('/profile')
     await page.getByRole('button', { name: 'Tiếng Việt' }).click()
-    await expect(page.locator('.tabbar-label').first()).toHaveText('Tổng quan')
+    await expect(page.locator('.tabbar-label').first()).toHaveText('Lộ trình')
     expect(await cut()).toEqual([])
   })
 }

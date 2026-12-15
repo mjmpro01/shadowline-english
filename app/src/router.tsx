@@ -17,12 +17,15 @@ import { DictationHomeScreen } from './screens/DictationHomeScreen'
 import { DictationScreen } from './screens/DictationScreen'
 import { DubScreen } from './screens/DubScreen'
 import { EpisodeScreen } from './screens/EpisodeScreen'
+import { ExamScreen } from './screens/ExamScreen'
 import { FlashcardsScreen } from './screens/FlashcardsScreen'
 import { GuideScreen } from './screens/GuideScreen'
 import { HomeScreen } from './screens/HomeScreen'
+import { LessonScreen } from './screens/LessonScreen'
 import { LibraryScreen } from './screens/LibraryScreen'
 import { LegalScreen } from './screens/LegalScreen'
 import { LoginScreen } from './screens/LoginScreen'
+import { PathScreen } from './screens/PathScreen'
 import { PhrasebookScreen } from './screens/PhrasebookScreen'
 import { PracticeScreen } from './screens/PracticeScreen'
 import { ProfileScreen } from './screens/ProfileScreen'
@@ -52,6 +55,9 @@ export const router = createBrowserRouter([
     ),
     children: [
       { path: 'dashboard', element: <DashboardScreen /> },
+      { path: 'path', element: <PathScreen /> },
+      { path: 'path/lesson/:id', element: <LessonScreen /> },
+      { path: 'path/exam/:stage', element: <ExamScreen /> },
       { path: 'library', element: <LibraryScreen /> },
       // The library is a tree: a series, an episode, a clip. Before the
       // :videoId route in the file for readability; each wins on its own
