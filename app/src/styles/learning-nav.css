@@ -269,7 +269,9 @@
     display: inline;
   }
 
+  /* Mid-lesson the tab bar is gone altogether: the lesson's own back link
+     leads out, and nothing else competes with its buttons. */
   .learn-shell[data-study='true'] .tabbar {
-    position: static;
+    display: none;
   }
 }

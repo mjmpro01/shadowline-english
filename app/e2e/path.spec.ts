@@ -170,3 +170,16 @@ test('from A2 on, a passed lesson leads into a conversation with the tutor', asy
   await page.waitForURL(/\/dialogues\/roleplay\/[0-9a-f-]{36}$/)
   await expect(page.getByRole('heading', { name: 'Last weekend' })).toBeVisible()
 })
+
+test('on a phone, the tab bar steps out of the way during a lesson', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 })
+  expect((await page.request.put(`${API_URL}/api/path/start`, { data: { stage: 'zero' } })).ok()).toBe(true)
+  await page.goto('/dashboard')
+  await expect(page.locator('.tabbar')).toBeVisible()
+  await page.getByTestId('path-home').getByRole('button', { name: 'Continue' }).click()
+  await expect(page).toHaveURL(/\/path\/lesson\/zero-01$/)
+  await expect(page.getByTestId('daily-card')).toBeVisible()
+  await expect(page.locator('.tabbar')).toBeHidden()
+  await page.getByRole('link', { name: /Back to my path/ }).click()
+  await expect(page.locator('.tabbar')).toBeVisible()
+})
