@@ -108,6 +108,9 @@ type page struct {
 	Alternates  []alternate
 	JSONLD      []template.JS
 	BlogPath    string
+	// Image is the page's picture for link previews: an article's cover, or
+	// the app's icon.
+	Image string
 
 	// An article.
 	Article *store.Article
@@ -150,6 +153,7 @@ func ArticlePage(out io.Writer, site Site, a store.Article, other *store.Article
 		Lang: a.Lang, W: w, Site: site, Title: a.Title, Description: description, Canonical: url,
 		NoIndex: preview, Article: &a, Body: Markdown(a.BodyMD, site.Origin, site.App),
 		BlogPath: Path(a.Lang, ""),
+		Image:    site.Origin + "/assets/blog/" + CoverFor(a.Topic, a.Keyword, a.Title) + ".jpg",
 	}
 	if other != nil {
 		alt := alternate{Lang: other.Lang, Href: site.Origin + Path(other.Lang, other.Slug)}
@@ -173,6 +177,7 @@ func ArticlePage(out io.Writer, site Site, a store.Article, other *store.Article
 			"description":      description,
 			"inLanguage":       a.Lang,
 			"mainEntityOfPage": url,
+			"image":            p.Image,
 			"datePublished":    published.UTC().Format(time.RFC3339),
 			"dateModified":     a.UpdatedAt.UTC().Format(time.RFC3339),
 			"author":           map[string]any{"@type": "Organization", "name": w.Author, "url": site.Origin + "/"},
