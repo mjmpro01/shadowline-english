@@ -2,6 +2,7 @@ package api_test
 
 import (
 	"net/http"
+	"strings"
 	"sync"
 	"testing"
 )
@@ -245,4 +246,60 @@ func TestAStageExamOpensTheNextAndCanTestOut(t *testing.T) {
 	}
 
 	expectStatus(t, h.anonymous().do("GET", "/api/path", "", nil), http.StatusUnauthorized)
+}
+
+// From A2 on, a lesson ends with its conversation played with the tutor: the
+// tutor takes side A, is shown the lesson's lines and words, and the session
+// is kept like any role-play. Zero and A1 lessons have none, and a lesson not
+// reached cannot be played.
+func TestALessonsConversationIsPlayedWithTheTutor(t *testing.T) {
+	h := newHarness(t)
+	learner := h.login("learner@example.com")
+	expectStatus(t, learner.json("PUT", "/api/path/start", map[string]string{"stage": "a2"}), http.StatusOK)
+
+	type talkJSON struct {
+		Talk bool `json:"talk"`
+	}
+	// No tutor on the server: no conversation offered.
+	if got := expect[talkJSON](t, learner.do("GET", "/api/path/lessons/a2-01", "", nil), http.StatusOK); got.Talk {
+		t.Fatal("a conversation was offered with no tutor set up")
+	}
+
+	fake := withTutor(t, h, 0)
+	if got := expect[talkJSON](t, learner.do("GET", "/api/path/lessons/a2-01", "", nil), http.StatusOK); !got.Talk {
+		t.Fatal("an A2 lesson offers no conversation")
+	}
+	if got := expect[talkJSON](t, learner.do("GET", "/api/path/lessons/zero-01", "", nil), http.StatusOK); got.Talk {
+		t.Fatal("a Zero lesson offers a conversation")
+	}
+
+	fake.answer = []string{`{"better": "", "why": "", "reply": "Hey! What did you do last weekend?"}`}
+	started := expect[struct {
+		roleplayJSON
+		PathLesson *string `json:"pathLesson"`
+	}](t, learner.json("POST", "/api/roleplays", map[string]string{"scenario": "lesson", "lessonId": "a2-01"}), http.StatusCreated)
+	if started.Scenario != "lesson" || started.Title != "Last weekend" || started.OwnSide != "B" ||
+		started.PathLesson == nil || *started.PathLesson != "a2-01" || len(started.Turns) != 1 {
+		t.Fatalf("got %+v", started)
+	}
+	prompt := fake.last(t)[0].Content
+	for _, want := range []string{"You play A. The learner plays B.", "A: What did you do last weekend?", "B: I cleaned my flat and walked in the park.", "laugh"} {
+		if !strings.Contains(prompt, want) {
+			t.Errorf("the prompt has no %q", want)
+		}
+	}
+
+	// A turn goes on from the lesson's scene, read again.
+	fake.answer = []string{`{"better": "", "why": "", "reply": "Nice! Did you relax?"}`}
+	expectStatus(t, learner.json("POST", "/api/roleplays/"+started.ID+"/turns", map[string]string{"text": "I cleaned my room."}), http.StatusOK)
+	if prompt := fake.last(t)[0].Content; !strings.Contains(prompt, "A: What did you do last weekend?") {
+		t.Fatalf("the turn's prompt lost the lesson: %s", prompt)
+	}
+
+	expectCode(t, learner.json("POST", "/api/roleplays", map[string]string{"scenario": "lesson", "lessonId": "zero-01"}),
+		http.StatusBadRequest, "roleplay.invalid")
+	expectCode(t, learner.json("POST", "/api/roleplays", map[string]string{"scenario": "lesson", "lessonId": "a2-05"}),
+		http.StatusForbidden, "path.locked")
+	expectStatus(t, learner.json("POST", "/api/roleplays", map[string]string{"scenario": "lesson", "lessonId": "no-such"}),
+		http.StatusNotFound)
 }

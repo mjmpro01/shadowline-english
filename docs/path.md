@@ -7,10 +7,12 @@ con số 0 đến tự tin nói tiếng Anh, chia thành 6 chặng:
 | --- | --- | --- |
 | Zero | A0 | Chào hỏi, đánh vần tên, số đếm, màu sắc, gia đình, đồ ăn, giờ giấc, hỏi đường |
 | A1 | A1 | *to be*, hiện tại đơn, *can*, *there is/are*, sở thích, giới từ, *some/any*, hiện tại tiếp diễn, *was/were*, *going to* |
-| A2 | A2 | (đang soạn) quá khứ đơn, *will*, so sánh, lời khuyên, câu điều kiện loại 1, hiện tại hoàn thành |
-| B1 | B1 | (đang soạn) bị động, câu tường thuật, mệnh đề quan hệ, điều kiện loại 2 |
-| B2 | B2 | (đang soạn) điều kiện hỗn hợp, *wish*, cụm động từ, từ nối, nhấn mạnh |
-| Hero | B2+ | (đang soạn) thành ngữ, kể chuyện, thuyết trình, phỏng vấn |
+| A2 | A2 | quá khứ đơn (có và bất quy tắc), so sánh hơn và nhất, trạng từ tần suất, *should / have to*, *will*, điều kiện loại 1, hiện tại hoàn thành, gọi món |
+| B1 | B1 | hoàn thành và quá khứ, *used to*, bị động, điều kiện loại 2, câu tường thuật, mệnh đề quan hệ, phỏng đoán, V-ing / to V, nêu ý kiến, gọi điện đặt lịch |
+| B2 | B2 | điều kiện loại 3 và hỗn hợp, *wish*, *have something done*, cụm động từ, từ nối, nhấn mạnh, nói giảm, *make/do/take*, thương lượng |
+| Hero | B2+ | thành ngữ, kể chuyện, lập luận, thuyết trình, phỏng vấn, trò chuyện xã giao |
+
+Tổng cộng 54 bài: Zero 8, A1 10, A2 10, B1 10, B2 10, Hero 6.
 
 ## Một bài học
 
@@ -26,6 +28,11 @@ Mỗi bài 10–15 phút, gồm 5 bước:
 5. **Kiểm tra**: một câu cho mỗi từ (nghĩa, nghe, điền vào chỗ trống) và hai câu về
    nghĩa của câu hội thoại. **Đạt 70% là qua bài**: 1 sao từ 70%, 2 sao từ 85%, 3 sao từ
    95%. Lần qua đầu tiên được **10 điểm** (và xu), và các từ của bài vào mục Từ vựng để ôn.
+
+Từ chặng A2, khi máy chủ có gia sư, bài đã qua có thêm **Nói với gia sư** (không bắt
+buộc, không tính điểm): gia sư đóng một vai trong hội thoại của bài, người học đóng vai
+kia, mỗi câu được sửa cho tự nhiên hơn, cuối buổi có nhận xét. Buổi này lưu như mọi buổi
+nhập vai (scenario `lesson`, migration `00060`).
 
 Bài trong một chặng mở lần lượt. Hết bài thì đến **bài thi cuối chặng**: 20 câu về toàn
 bộ từ và hội thoại của chặng, **đạt 80%** thì mở chặng sau và được **20 điểm**.
@@ -59,3 +66,9 @@ File này là toàn bộ lộ trình, đọc được trên GitHub:
 
 Khi API khởi động, file được nạp vào `path_stages` và `path_lessons` nếu nội dung đổi
 (so bằng mã băm). Test `internal/db/path_test.go` kiểm tra các quy tắc trên.
+
+## Hình minh hoạ
+
+`app/public/path/` (WebP, dùng trong app) và `app/art/path/` (bản gốc để cắt lại):
+huy hiệu chặng `stage-*`, tranh chặng `banner-*`, hiệp sĩ theo từng bước `knight-*`,
+rương thi chặng `chest-*`. Prompt tạo hình ở `docs/path-art-prompts.md`.

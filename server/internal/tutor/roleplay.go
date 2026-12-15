@@ -24,6 +24,9 @@ const (
 	Interview    = "interview"
 	Presentation = "presentation"
 	FromDialogue = "dialogue"
+	// FromLesson is a learning-path lesson's conversation, played like a
+	// dialogue.
+	FromLesson = "lesson"
 )
 
 // Scenario is what the tutor is told about the part it plays.

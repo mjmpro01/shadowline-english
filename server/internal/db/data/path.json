@@ -1091,7 +1091,608 @@
     "vi": "Kể chuyện đã qua, so sánh, đưa lời khuyên, nói về tương lai và trải nghiệm.",
     "en": "Telling what happened, comparing, giving advice, the future and experiences."
    },
-   "lessons": []
+   "lessons": [
+    {
+     "id": "a2-01",
+     "title": {
+      "vi": "Cuối tuần trước: quá khứ đơn có quy tắc",
+      "en": "Last weekend"
+     },
+     "topic": "everyday",
+     "words": [
+      "walk",
+      "clean",
+      "finish",
+      "arrive",
+      "decide",
+      "laugh",
+      "stay",
+      "relax"
+     ],
+     "tip": "**Quá khứ đơn** kể việc đã xong trong quá khứ. Động từ có quy tắc thêm **-ed**:\n\n- `walk → walked`, `clean → cleaned`\n- tận cùng bằng *e* chỉ thêm *-d*: `arrive → arrived`, `decide → decided`\n- phụ âm + *y* đổi thành *-ied*: `study → studied`\n\nCâu phủ định và câu hỏi dùng `did`, động từ **trở về nguyên mẫu**:\n- `I didn't stay at home.` (không nói *didn't stayed*)\n- `Did you relax?` — `Yes, I did.`\n\nMẹo phát âm *-ed* có ba cách:\n- /t/ sau âm vô thanh: `walked`, `laughed`, `finished`\n- /d/ sau âm hữu thanh: `cleaned`, `stayed`, `arrived`\n- /ɪd/ sau *t* và *d*: `decided`, `wanted`\n\nĐừng đọc thành *walk-ét*: `walked` chỉ có **một âm tiết**.",
+     "dialogue": {
+      "title": "Last weekend",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "What did you do last weekend?",
+        "vi": "Cuối tuần trước bạn làm gì?"
+       },
+       {
+        "speaker": "B",
+        "en": "I cleaned my flat and walked in the park.",
+        "vi": "Mình dọn căn hộ và đi dạo trong công viên."
+       },
+       {
+        "speaker": "A",
+        "en": "Did you stay at home on Sunday?",
+        "vi": "Chủ nhật bạn có ở nhà không?"
+       },
+       {
+        "speaker": "B",
+        "en": "No, I didn't. My cousins arrived from Hue.",
+        "vi": "Không. Mấy đứa em họ từ Huế ra."
+       },
+       {
+        "speaker": "A",
+        "en": "That sounds fun. What did you do together?",
+        "vi": "Vui nhỉ. Các bạn đã làm gì cùng nhau?"
+       },
+       {
+        "speaker": "B",
+        "en": "We decided to watch a comedy. We laughed a lot!",
+        "vi": "Bọn mình quyết định xem phim hài. Cười nhiều lắm!"
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      1,
+      5
+     ]
+    },
+    {
+     "id": "a2-02",
+     "title": {
+      "vi": "Một chuyện hôm qua: động từ bất quy tắc",
+      "en": "A story from yesterday"
+     },
+     "topic": "everyday",
+     "words": [
+      "lose",
+      "find",
+      "forget",
+      "break",
+      "leave",
+      "bring",
+      "catch",
+      "fall"
+     ],
+     "tip": "Nhiều động từ thông dụng **bất quy tắc** ở quá khứ, phải học thuộc:\n\n| Hiện tại | Quá khứ |\n| --- | --- |\n| go | went |\n| lose | lost |\n| find | found |\n| forget | forgot |\n| break | broke |\n| leave | left |\n| bring | brought |\n| catch | caught |\n| fall | fell |\n\nCâu phủ định và câu hỏi vẫn dùng `did` + nguyên mẫu: `I didn't find it.` `Did you bring it?`\nKhông nói *Did you found it?*\n\nMẹo nhớ: `brought`, `caught`, `bought`, `thought` cùng đọc vần /ɔːt/ như *ót*.",
+     "dialogue": {
+      "title": "A bad morning",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "You look tired. What happened?",
+        "vi": "Trông bạn mệt thế. Có chuyện gì vậy?"
+       },
+       {
+        "speaker": "B",
+        "en": "I left my phone on the bus this morning.",
+        "vi": "Sáng nay mình để quên điện thoại trên xe buýt."
+       },
+       {
+        "speaker": "A",
+        "en": "Oh no! Did you find it?",
+        "vi": "Ôi không! Bạn tìm lại được không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes. A kind driver brought it to the office.",
+        "vi": "Có. Một bác tài tốt bụng mang nó đến văn phòng."
+       },
+       {
+        "speaker": "A",
+        "en": "Lucky you! Last year I lost my wallet.",
+        "vi": "May thế! Năm ngoái mình làm mất ví."
+       },
+       {
+        "speaker": "B",
+        "en": "Then I fell on the stairs and broke my glasses!",
+        "vi": "Rồi mình còn ngã cầu thang làm vỡ kính nữa!"
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "a2-03",
+     "title": {
+      "vi": "So sánh hơn",
+      "en": "Bigger and better"
+     },
+     "topic": "places",
+     "words": [
+      "compare",
+      "village",
+      "quiet",
+      "noisy",
+      "crowded",
+      "modern",
+      "traditional",
+      "expensive"
+     ],
+     "tip": "**So sánh hơn** giữa hai thứ:\n\n- Tính từ ngắn (1 âm tiết) thêm **-er**: `quiet → quieter`, `cheap → cheaper`, `big → bigger`\n- Tận cùng *y* đổi thành **-ier**: `noisy → noisier`, `busy → busier`\n- Tính từ dài thêm **more**: `more crowded`, `more modern`, `more expensive`, `more traditional`\n- Bất quy tắc: `good → better`, `bad → worse`, `far → further`\n\nSau so sánh hơn dùng **than**: `The city is noisier than the village.`\n\nLỗi hay gặp: *more cheaper* — **sai**, chỉ dùng một cách. Muốn nhấn mạnh thì thêm `much`: `much quieter`.",
+     "dialogue": {
+      "title": "City or village",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Do you prefer the city or your village?",
+        "vi": "Bạn thích thành phố hay làng quê hơn?"
+       },
+       {
+        "speaker": "B",
+        "en": "The village is quieter and much cheaper.",
+        "vi": "Làng quê yên tĩnh hơn và rẻ hơn nhiều."
+       },
+       {
+        "speaker": "A",
+        "en": "But the city is more modern, isn't it?",
+        "vi": "Nhưng thành phố hiện đại hơn, đúng không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes, but it's noisier and more crowded.",
+        "vi": "Đúng, nhưng ồn hơn và đông đúc hơn."
+       },
+       {
+        "speaker": "A",
+        "en": "Hard to compare. Both are good.",
+        "vi": "Khó so sánh thật. Cả hai đều tốt."
+       },
+       {
+        "speaker": "B",
+        "en": "Life in the village is more traditional, too.",
+        "vi": "Cuộc sống ở làng cũng truyền thống hơn."
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "a2-04",
+     "title": {
+      "vi": "So sánh nhất",
+      "en": "The best place"
+     },
+     "topic": "places",
+     "words": [
+      "famous",
+      "popular",
+      "tall",
+      "building",
+      "mountain",
+      "river",
+      "country",
+      "beautiful"
+     ],
+     "tip": "**So sánh nhất** chọn một trong cả nhóm, luôn có **the**:\n\n- Tính từ ngắn: **the + -est**: `the tallest`, `the longest`, `the biggest`\n- Tính từ dài: **the most**: `the most famous`, `the most popular`, `the most beautiful`\n- Bất quy tắc: `good → the best`, `bad → the worst`\n\nThường đi với `in` + nơi chốn: `the tallest building in Vietnam`, hoặc `of` + nhóm: `the best of all`.\n\nKết hợp với hiện tại hoàn thành: `It's the most beautiful place I've ever seen.`\n\nLỗi hay gặp: quên **the** (*It is tallest building*) hoặc dùng *in* với nhóm người: nói `the best student in the class` nhưng `the best of my friends`.",
+     "dialogue": {
+      "title": "Records",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "What's the tallest building in Vietnam?",
+        "vi": "Toà nhà cao nhất Việt Nam là gì?"
+       },
+       {
+        "speaker": "B",
+        "en": "I think it's in Ho Chi Minh City.",
+        "vi": "Mình nghĩ nó ở Thành phố Hồ Chí Minh."
+       },
+       {
+        "speaker": "A",
+        "en": "And the highest mountain?",
+        "vi": "Còn ngọn núi cao nhất?"
+       },
+       {
+        "speaker": "B",
+        "en": "Fansipan. It's the most famous mountain in the country.",
+        "vi": "Fansipan. Đó là ngọn núi nổi tiếng nhất cả nước."
+       },
+       {
+        "speaker": "A",
+        "en": "Which river is the longest?",
+        "vi": "Con sông nào dài nhất?"
+       },
+       {
+        "speaker": "B",
+        "en": "The Mekong. It's also the most popular for boat trips.",
+        "vi": "Sông Mê Kông. Nó cũng được ưa chuộng nhất cho đi thuyền."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "a2-05",
+     "title": {
+      "vi": "Bao lâu một lần: trạng từ tần suất",
+      "en": "How often?"
+     },
+     "topic": "health",
+     "words": [
+      "always",
+      "usually",
+      "often",
+      "sometimes",
+      "rarely",
+      "exercise",
+      "gym",
+      "once"
+     ],
+     "tip": "Trạng từ tần suất, từ nhiều đến ít:\n\n`always (100%) > usually > often > sometimes > rarely > never (0%)`\n\n**Vị trí:**\n- **trước** động từ thường: `I often go to the gym.`\n- **sau** động từ `be`: `She is always late.`\n\nHỏi: `How often do you exercise?` Trả lời bằng cụm từ ở **cuối câu**:\n- `once a week` — một lần một tuần\n- `twice a month` — hai lần một tháng\n- `every day` — mỗi ngày\n\n`Sometimes` có thể đứng **đầu câu**: `Sometimes I walk to work.`\n\nLỗi hay gặp: *I go always to the gym* — **sai**, phải là `I always go to the gym.`",
+     "dialogue": {
+      "title": "Staying fit",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "How often do you exercise?",
+        "vi": "Bạn tập thể dục thường xuyên thế nào?"
+       },
+       {
+        "speaker": "B",
+        "en": "I usually go to the gym three times a week.",
+        "vi": "Mình thường đến phòng tập ba lần một tuần."
+       },
+       {
+        "speaker": "A",
+        "en": "Wow. I rarely exercise. I'm always busy.",
+        "vi": "Chà. Mình hiếm khi tập. Lúc nào cũng bận."
+       },
+       {
+        "speaker": "B",
+        "en": "You can start with a walk once a day.",
+        "vi": "Bạn có thể bắt đầu bằng đi bộ mỗi ngày một lần."
+       },
+       {
+        "speaker": "A",
+        "en": "I sometimes walk to the market.",
+        "vi": "Thỉnh thoảng mình có đi bộ ra chợ."
+       },
+       {
+        "speaker": "B",
+        "en": "Good! Try to do it more often.",
+        "vi": "Tốt! Cố đi thường xuyên hơn nhé."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "a2-06",
+     "title": {
+      "vi": "Lời khuyên: should và have to",
+      "en": "Advice for a cold"
+     },
+     "topic": "health",
+     "words": [
+      {
+       "word": "should",
+       "meaningVi": "nên",
+       "example": "You should drink more water.",
+       "exampleVi": "Bạn nên uống nhiều nước hơn."
+      },
+      "advice",
+      "headache",
+      "fever",
+      "medicine",
+      "rest",
+      "doctor",
+      "cough"
+     ],
+     "tip": "**Should** đưa lời khuyên: `You should rest.` — Bạn nên nghỉ ngơi.\nPhủ định: `You shouldn't go to work.` Hỏi ý kiến: `Should I see a doctor?`\n\n**Have to** là bắt buộc, do hoàn cảnh hoặc quy định:\n- `I have to work tomorrow.` — Mai tôi phải đi làm.\n- `She has to take this medicine twice a day.`\n\nChú ý: `don't have to` nghĩa là **không cần**, không phải *không được*:\n- `You don't have to come.` — Bạn không cần đến.\n- Muốn nói *không được* thì dùng `mustn't`.\n\nSau `should` và `have to` là **động từ nguyên mẫu**: không nói *should to rest* hay *has to takes*.\n\n`advice` là danh từ không đếm được: `some advice`, không nói *an advice*.",
+     "dialogue": {
+      "title": "Feeling ill",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "I have a headache and a bad cough.",
+        "vi": "Mình bị đau đầu và ho nhiều."
+       },
+       {
+        "speaker": "B",
+        "en": "Do you have a fever?",
+        "vi": "Bạn có sốt không?"
+       },
+       {
+        "speaker": "A",
+        "en": "A little. Can you give me some advice?",
+        "vi": "Hơi hơi. Bạn cho mình lời khuyên được không?"
+       },
+       {
+        "speaker": "B",
+        "en": "You should rest and drink warm water.",
+        "vi": "Bạn nên nghỉ ngơi và uống nước ấm."
+       },
+       {
+        "speaker": "A",
+        "en": "But I have to finish a report today.",
+        "vi": "Nhưng hôm nay mình phải làm xong báo cáo."
+       },
+       {
+        "speaker": "B",
+        "en": "You shouldn't work. See a doctor and take some medicine.",
+        "vi": "Bạn không nên làm việc. Đi khám và uống thuốc đi."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "a2-07",
+     "title": {
+      "vi": "Tương lai với will",
+      "en": "I'll help you"
+     },
+     "topic": "everyday",
+     "words": [
+      "promise",
+      "offer",
+      "carry",
+      "heavy",
+      "probably",
+      "forecast",
+      "future",
+      "tomorrow"
+     ],
+     "tip": "**Will** + động từ nguyên mẫu dùng khi:\n\n1. **Quyết định ngay lúc nói** hoặc đề nghị giúp: `That bag looks heavy. I'll carry it.`\n2. **Hứa**: `I promise I'll call you.`\n3. **Dự đoán**: `It will probably rain tomorrow.`\n\nNói về tương lai nói chung: `Nobody knows the future.`\n\nViết tắt: `I'll`, `you'll`, `it'll`. Phủ định: `won't` (= will not): `I won't forget.`\n\nSo sánh với `going to` (bài A1): `going to` là **kế hoạch đã định trước**, `will` là **quyết định tức thì**.\n- `I'm going to visit Da Nang.` (đã lên kế hoạch)\n- `The phone's ringing. I'll answer it!` (quyết định ngay)\n\nVị trí của `probably`: sau `will`, trước `won't`: `It'll probably rain.` / `It probably won't rain.`",
+     "dialogue": {
+      "title": "Moving day",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "That box looks heavy. I'll carry it for you.",
+        "vi": "Cái thùng trông nặng đấy. Để mình bê giúp."
+       },
+       {
+        "speaker": "B",
+        "en": "Thanks! That's a kind offer.",
+        "vi": "Cảm ơn! Bạn tốt quá."
+       },
+       {
+        "speaker": "A",
+        "en": "Will you need help tomorrow too?",
+        "vi": "Mai bạn có cần giúp nữa không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Probably. The forecast says it'll rain.",
+        "vi": "Chắc có. Dự báo nói trời sẽ mưa."
+       },
+       {
+        "speaker": "A",
+        "en": "OK, I promise I'll come at nine.",
+        "vi": "Được, mình hứa sẽ đến lúc chín giờ."
+       },
+       {
+        "speaker": "B",
+        "en": "Great. I won't forget this!",
+        "vi": "Tuyệt. Mình sẽ không quên chuyện này đâu!"
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "a2-08",
+     "title": {
+      "vi": "Câu điều kiện loại 1: nếu… thì…",
+      "en": "If it rains"
+     },
+     "topic": "travel",
+     "words": [
+      {
+       "word": "if",
+       "meaningVi": "nếu",
+       "example": "If it rains, we'll stay at home.",
+       "exampleVi": "Nếu trời mưa, chúng ta sẽ ở nhà."
+      },
+      "cancel",
+      "umbrella",
+      "miss",
+      "late",
+      "traffic",
+      "outside",
+      "hurry"
+     ],
+     "tip": "**Câu điều kiện loại 1** nói về việc **có thể xảy ra** trong tương lai:\n\n`If` + **hiện tại đơn**, **will** + động từ\n\n- `If it rains, we'll cancel the picnic.`\n- `If you don't hurry, you'll miss the bus.`\n\nMệnh đề `if` có thể đứng sau, khi đó **không cần dấu phẩy**: `We'll stay inside if it rains.`\n\nLỗi rất hay gặp: dùng `will` sau `if`. *If it will rain* — **sai**. Sau `if` luôn là hiện tại đơn, dù nói về tương lai.\n\n`unless` = `if not`: `We'll be late unless we leave now.` (Ta sẽ muộn nếu không đi ngay.)",
+     "dialogue": {
+      "title": "A picnic plan",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Look at the sky. If it rains, we'll cancel the picnic.",
+        "vi": "Nhìn trời kìa. Nếu mưa thì mình huỷ dã ngoại."
+       },
+       {
+        "speaker": "B",
+        "en": "Don't worry. I'll bring an umbrella.",
+        "vi": "Đừng lo. Mình sẽ mang ô."
+       },
+       {
+        "speaker": "A",
+        "en": "OK. But hurry! If we're late, we'll miss the bus.",
+        "vi": "Được. Nhưng nhanh lên! Muộn là lỡ xe buýt đấy."
+       },
+       {
+        "speaker": "B",
+        "en": "If there's a lot of traffic, we can take a taxi.",
+        "vi": "Nếu tắc đường, mình đi taxi cũng được."
+       },
+       {
+        "speaker": "A",
+        "en": "Good idea. Let's eat outside if the sun comes out.",
+        "vi": "Ý hay. Nếu nắng lên thì mình ăn ngoài trời."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "a2-09",
+     "title": {
+      "vi": "Bạn đã bao giờ…? Hiện tại hoàn thành",
+      "en": "Have you ever…?"
+     },
+     "topic": "travel",
+     "words": [
+      {
+       "word": "ever",
+       "meaningVi": "đã từng, bao giờ",
+       "example": "Have you ever been to Japan?",
+       "exampleVi": "Bạn đã bao giờ đến Nhật chưa?"
+      },
+      "experience",
+      "abroad",
+      "try",
+      "taste",
+      "already",
+      "yet",
+      "foreign"
+     ],
+     "tip": "**Hiện tại hoàn thành** (`have/has` + **V3**) nói về **trải nghiệm** trong đời, không nói khi nào:\n\n- `I have been to Thailand.` — Tôi đã từng đến Thái Lan.\n- `She has never tried sushi.` — Cô ấy chưa bao giờ ăn sushi.\n- Hỏi: `Have you ever been abroad?` — `Yes, I have.` / `No, I haven't.`\n\n`been` là V3 của `be`, dùng khi **đi rồi về**: `I've been to Hanoi.`\n\n`already` và `yet`:\n- `I've already eaten.` — Tôi ăn rồi.\n- `Have you finished yet?` / `I haven't finished yet.` (`yet` ở cuối câu hỏi và câu phủ định)\n\nNếu nói **thời điểm cụ thể** thì chuyển sang quá khứ đơn: `I went there last year.`",
+     "dialogue": {
+      "title": "Travel stories",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Have you ever been abroad?",
+        "vi": "Bạn đã bao giờ ra nước ngoài chưa?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes, I've been to Korea twice.",
+        "vi": "Rồi, mình đã đến Hàn Quốc hai lần."
+       },
+       {
+        "speaker": "A",
+        "en": "Have you tried Korean barbecue?",
+        "vi": "Bạn ăn thử thịt nướng Hàn chưa?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes! I went to a great place last summer.",
+        "vi": "Rồi! Hè năm ngoái mình đến một quán tuyệt lắm."
+       },
+       {
+        "speaker": "A",
+        "en": "I haven't tasted it yet.",
+        "vi": "Mình vẫn chưa được nếm thử."
+       },
+       {
+        "speaker": "B",
+        "en": "You should. Trying foreign food is a great experience.",
+        "vi": "Bạn nên thử. Ăn món nước ngoài là một trải nghiệm hay."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "a2-10",
+     "title": {
+      "vi": "Ở nhà hàng: would like",
+      "en": "At the restaurant"
+     },
+     "topic": "food",
+     "words": [
+      "order",
+      "menu",
+      "waiter",
+      "bill",
+      "dessert",
+      "recommend",
+      "spicy",
+      "delicious"
+     ],
+     "tip": "Ở nhà hàng, nói lịch sự bằng **would like** thay cho *want*:\n\n- `I'd like the chicken, please.` — Cho tôi món gà.\n- `Would you like a drink?` — Anh/chị dùng đồ uống gì không?\n- Trả lời: `Yes, please.` / `No, thank you.`\n\nNhững câu hay dùng:\n- `Can I see the menu, please?`\n- `What do you recommend?` — Món nào ngon?\n- `Is it spicy?` — Có cay không?\n- `Can we have the bill, please?` — Cho xin hoá đơn. (Người Mỹ hay nói `check`.)\n\nChú ý: sau `would like` là **to + động từ**: `I'd like to order now.` Không nói *I'd like order*.\n\nGọi người phục vụ (`waiter`): `Excuse me!` — đừng gọi *Hey!*\n\n`I want…` với người phục vụ nghe hơi cộc, nên tránh.",
+     "dialogue": {
+      "title": "Dinner out",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Good evening. Are you ready to order?",
+        "vi": "Chào buổi tối. Anh chị gọi món chưa ạ?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes. What do you recommend?",
+        "vi": "Rồi. Bạn gợi ý món nào?"
+       },
+       {
+        "speaker": "A",
+        "en": "The beef noodles are delicious, but a bit spicy.",
+        "vi": "Phở bò rất ngon, nhưng hơi cay."
+       },
+       {
+        "speaker": "B",
+        "en": "That's fine. I'd like the beef noodles, please.",
+        "vi": "Không sao. Cho tôi phở bò nhé."
+       },
+       {
+        "speaker": "A",
+        "en": "Would you like a dessert?",
+        "vi": "Anh chị có dùng tráng miệng không?"
+       },
+       {
+        "speaker": "B",
+        "en": "No, thank you. Can we have the bill, please?",
+        "vi": "Không, cảm ơn. Cho tôi xin hoá đơn nhé."
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      5
+     ]
+    }
+   ]
   },
   {
    "id": "b1",
@@ -1104,7 +1705,608 @@
     "vi": "Diễn đạt ý kiến, kể lại lời người khác, giả định và những câu phức tạp hơn.",
     "en": "Opinions, reported speech, hypotheses and longer sentences."
    },
-   "lessons": []
+   "lessons": [
+    {
+     "id": "b1-01",
+     "title": {
+      "vi": "Đã làm hay đã từng: hoàn thành và quá khứ",
+      "en": "Present perfect or past simple?"
+     },
+     "topic": "work",
+     "words": [
+      "achieve",
+      "career",
+      "recently",
+      "since",
+      "graduate",
+      "improve",
+      "move",
+      "manage"
+     ],
+     "tip": "Hai thì này người Việt hay nhầm vì tiếng Việt đều nói *đã*.\n\n**Quá khứ đơn**: việc xong ở **thời điểm đã biết**, đã khép lại.\n- `I graduated in 2019.` `I moved to Hanoi last year.`\n\n**Hiện tại hoàn thành**: không nói lúc nào, hoặc **còn kéo dài đến bây giờ**.\n- `I've worked here since 2020.` (vẫn đang làm)\n- `I've recently improved my English.` (kết quả còn thấy)\n\nDấu hiệu:\n- quá khứ đơn: `yesterday`, `last year`, `in 2019`, `ago`, `when I was…`\n- hoàn thành: `since`, `for`, `recently`, `just`, `so far`, `ever`, `never`\n\n`for` + khoảng thời gian (`for three years`), `since` + mốc (`since 2020`, `since I graduated`).\n\nLỗi hay gặp: *I have graduated in 2019* — **sai**, vì có mốc thời gian thì dùng quá khứ đơn.",
+     "dialogue": {
+      "title": "A work chat",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "How long have you worked here?",
+        "vi": "Bạn làm ở đây bao lâu rồi?"
+       },
+       {
+        "speaker": "B",
+        "en": "Since 2021. I moved here after I graduated.",
+        "vi": "Từ năm 2021. Mình chuyển đến sau khi tốt nghiệp."
+       },
+       {
+        "speaker": "A",
+        "en": "What have you achieved so far?",
+        "vi": "Đến giờ bạn đã đạt được gì?"
+       },
+       {
+        "speaker": "B",
+        "en": "I've managed two big projects.",
+        "vi": "Mình đã quản lý hai dự án lớn."
+       },
+       {
+        "speaker": "A",
+        "en": "Have you improved your English recently?",
+        "vi": "Gần đây bạn có tiến bộ tiếng Anh không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes. I started a course last spring, and it's helped my career.",
+        "vi": "Có. Mình học một khoá từ mùa xuân năm ngoái, và nó giúp ích cho công việc."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "b1-02",
+     "title": {
+      "vi": "Ngày xưa: used to",
+      "en": "When I was a child"
+     },
+     "topic": "people",
+     "words": [
+      "childhood",
+      "grow",
+      "remember",
+      "neighbour",
+      "habit",
+      "change",
+      "kid",
+      "village"
+     ],
+     "tip": "**used to** + động từ nguyên mẫu: thói quen hoặc tình trạng **trong quá khứ, nay không còn**.\n\n- `I used to live in a village.` — Ngày xưa tôi sống ở làng (bây giờ thì không).\n- `We used to play in the rain.`\n\nPhủ định và câu hỏi: **bỏ -d**:\n- `I didn't use to like vegetables.`\n- `Did you use to walk to school?`\n\nĐừng nhầm với:\n- `be used to + V-ing` — **quen với**: `I'm used to getting up early.`\n- `get used to + V-ing` — **dần quen với**: `I'm getting used to the noise.`\n\nPhát âm: `used to` đọc /ˈjuːstə/ (*diu-x-tơ*), chữ *d* gần như không nghe.\n\nNói chuyện tuổi thơ: `When I was a kid, I used to…` `I remember + V-ing…`",
+     "dialogue": {
+      "title": "Childhood",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Where did you grow up?",
+        "vi": "Bạn lớn lên ở đâu?"
+       },
+       {
+        "speaker": "B",
+        "en": "In a small village. I used to swim in the river every day.",
+        "vi": "Ở một làng nhỏ. Ngày xưa ngày nào mình cũng tắm sông."
+       },
+       {
+        "speaker": "A",
+        "en": "Did you use to help your parents?",
+        "vi": "Hồi đó bạn có hay giúp bố mẹ không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes. I remember feeding the chickens with our neighbour's kids.",
+        "vi": "Có. Mình nhớ là cho gà ăn cùng mấy đứa nhà hàng xóm."
+       },
+       {
+        "speaker": "A",
+        "en": "Has the village changed much?",
+        "vi": "Làng có thay đổi nhiều không?"
+       },
+       {
+        "speaker": "B",
+        "en": "A lot. But I still miss my childhood habits.",
+        "vi": "Nhiều lắm. Nhưng mình vẫn nhớ những thói quen hồi nhỏ."
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "b1-03",
+     "title": {
+      "vi": "Câu bị động: được làm như thế nào",
+      "en": "How it's made"
+     },
+     "topic": "work",
+     "words": [
+      "produce",
+      "factory",
+      "invent",
+      "design",
+      "process",
+      "material",
+      "build",
+      "grow"
+     ],
+     "tip": "**Câu bị động** nhấn vào **vật được tác động**, không quan trọng ai làm:\n\n`be` + **V3** (quá khứ phân từ)\n\n- hiện tại: `Coffee is grown in the Central Highlands.`\n- quá khứ: `The bridge was built in 1902.` (`build → built`)\n- `The telephone was invented in 1876.`\n- hiện tại hoàn thành: `A new factory has been opened.`\n- với động từ khuyết thiếu: `It can be recycled.`\n\nMuốn nói ai làm, thêm **by**: `The phone was designed by a young team.` Thường bỏ `by` nếu người làm không quan trọng hay ai cũng biết.\n\nHay dùng khi mô tả **quy trình**:\n- `First, the beans are picked.`\n- `Then they are dried and roasted.`\n- `Finally, the coffee is packed and exported.`\n\nLỗi hay gặp: quên `be`: *Coffee grown in Dak Lak* — **sai**.",
+     "dialogue": {
+      "title": "A factory visit",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Is this coffee produced in Vietnam?",
+        "vi": "Cà phê này được sản xuất ở Việt Nam à?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes. The beans are grown in Dak Lak.",
+        "vi": "Đúng. Hạt được trồng ở Đắk Lắk."
+       },
+       {
+        "speaker": "A",
+        "en": "What's the process after that?",
+        "vi": "Sau đó quy trình thế nào?"
+       },
+       {
+        "speaker": "B",
+        "en": "They're dried, roasted and then packed in the factory.",
+        "vi": "Chúng được phơi, rang rồi đóng gói trong nhà máy."
+       },
+       {
+        "speaker": "A",
+        "en": "And who designed the packaging?",
+        "vi": "Còn bao bì do ai thiết kế?"
+       },
+       {
+        "speaker": "B",
+        "en": "It was designed by a local artist, using recycled material.",
+        "vi": "Nó được một nghệ sĩ địa phương thiết kế, bằng vật liệu tái chế."
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "b1-04",
+     "title": {
+      "vi": "Câu điều kiện loại 2: nếu tôi là…",
+      "en": "If I were rich"
+     },
+     "topic": "everyday",
+     "words": [
+      "imagine",
+      "rich",
+      "afford",
+      "dream",
+      "island",
+      "quit",
+      "travel",
+      "spend"
+     ],
+     "tip": "**Câu điều kiện loại 2** nói về điều **không có thật hoặc khó xảy ra** ở hiện tại:\n\n`If` + **quá khứ đơn**, **would** + động từ\n\n- `If I were rich, I would travel the world.`\n- `If I had more time, I'd learn to cook.`\n\nVới `be`, dùng **were** cho mọi ngôi: `If I were you…`, `If she were here…` (nói `was` cũng được trong văn nói).\n\n`If I had more money, I'd spend it on books.`\n\nLời khuyên kinh điển: `If I were you, I'd…` — Nếu tôi là bạn, tôi sẽ…\n\nSo sánh với loại 1:\n- `If I win, I'll buy a car.` — có thể xảy ra.\n- `If I won, I'd buy a car.` — chỉ là tưởng tượng.\n\nCâu hỏi để trò chuyện: `What would you do if you didn't have to work?` `Imagine you could live anywhere…`",
+     "dialogue": {
+      "title": "Daydreams",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "What would you do if you were rich?",
+        "vi": "Nếu giàu, bạn sẽ làm gì?"
+       },
+       {
+        "speaker": "B",
+        "en": "I'd quit my job and travel the world.",
+        "vi": "Mình sẽ nghỉ việc và đi du lịch khắp thế giới."
+       },
+       {
+        "speaker": "A",
+        "en": "Really? I'd buy a house on an island.",
+        "vi": "Thật à? Mình thì sẽ mua nhà trên một hòn đảo."
+       },
+       {
+        "speaker": "B",
+        "en": "Imagine that! But we can't afford it.",
+        "vi": "Tưởng tượng xem! Nhưng mình đâu đủ tiền."
+       },
+       {
+        "speaker": "A",
+        "en": "If I were you, I'd start saving now.",
+        "vi": "Nếu mình là bạn, mình sẽ bắt đầu tiết kiệm ngay."
+       },
+       {
+        "speaker": "B",
+        "en": "Good advice. But dreaming is free!",
+        "vi": "Lời khuyên hay. Nhưng mơ thì đâu tốn tiền!"
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "b1-05",
+     "title": {
+      "vi": "Kể lại lời người khác",
+      "en": "She said that…"
+     },
+     "topic": "communication",
+     "words": [
+      "mention",
+      "explain",
+      "admit",
+      "suggest",
+      "complain",
+      "reply",
+      "announce",
+      "tell"
+     ],
+     "tip": "**Câu tường thuật** kể lại lời người khác. Thường lùi thì một bước:\n\n| Lời nói trực tiếp | Kể lại |\n| --- | --- |\n| `\"I'm tired.\"` | `She said she was tired.` |\n| `\"I'll call you.\"` | `He said he would call me.` |\n| `\"I've finished.\"` | `She said she had finished.` |\n\n**say** và **tell** khác nhau:\n- `say` (something): `He said that he was busy.`\n- `tell` + **người**: `He told me that he was busy.` Không nói *He said me*.\n\nKể lại câu hỏi: dùng **if** hoặc từ hỏi, và **không đảo ngữ**:\n- `She asked if I was free.`\n- `He asked where I lived.` (không nói *where did I live*)\n\nĐộng từ hay dùng thay `say`: `explain`, `mention`, `admit`, `complain`, `reply`, `announce`, `suggest` (+ V-ing hoặc *that*).",
+     "dialogue": {
+      "title": "After the meeting",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "What did the manager say in the meeting?",
+        "vi": "Quản lý nói gì trong cuộc họp?"
+       },
+       {
+        "speaker": "B",
+        "en": "She announced that the office would move.",
+        "vi": "Chị ấy thông báo văn phòng sẽ chuyển đi."
+       },
+       {
+        "speaker": "A",
+        "en": "Did she explain why?",
+        "vi": "Chị ấy có giải thích lý do không?"
+       },
+       {
+        "speaker": "B",
+        "en": "She mentioned that the rent was too high.",
+        "vi": "Chị ấy có nhắc là tiền thuê quá cao."
+       },
+       {
+        "speaker": "A",
+        "en": "Did anyone complain?",
+        "vi": "Có ai phàn nàn không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Tom asked if we could work from home. She told him she'd think about it.",
+        "vi": "Tom hỏi liệu có làm ở nhà được không. Chị ấy bảo sẽ cân nhắc."
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "b1-06",
+     "title": {
+      "vi": "Mệnh đề quan hệ: người mà…",
+      "en": "The person who…"
+     },
+     "topic": "work",
+     "words": [
+      "colleague",
+      "manager",
+      "customer",
+      "describe",
+      "author",
+      "tool",
+      "neighbourhood",
+      "company"
+     ],
+     "tip": "**Mệnh đề quan hệ** gắn thêm thông tin vào danh từ, thay cho hai câu ngắn:\n\n- `who` — cho **người**: `She's the colleague who helped me.`\n- `which` — cho **vật**: `This is the tool which saves me time.`\n- `that` — dùng được cho cả hai, rất phổ biến khi nói.\n- `where` — cho **nơi chốn**: `the neighbourhood where I grew up`\n- `whose` — **của ai**: `the author whose book I read`\n\nCó thể bỏ `who/which/that` khi nó là **tân ngữ**:\n- `The customer (that) I called was happy.`\n\nLỗi hay gặp: lặp đại từ. *The man who I met him* — **sai**, bỏ *him*.\n\nDùng để **mô tả** khi không nhớ từ: `It's a thing which you use to open bottles.`",
+     "dialogue": {
+      "title": "Who's who",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Who's the woman who's talking to the manager?",
+        "vi": "Người phụ nữ đang nói chuyện với quản lý là ai vậy?"
+       },
+       {
+        "speaker": "B",
+        "en": "She's a customer whose company buys our software.",
+        "vi": "Chị ấy là khách hàng, công ty chị ấy mua phần mềm của mình."
+       },
+       {
+        "speaker": "A",
+        "en": "Is she the one that wrote that business book?",
+        "vi": "Có phải chị ấy là người viết cuốn sách kinh doanh đó?"
+       },
+       {
+        "speaker": "B",
+        "en": "No, the author is a colleague who used to work here.",
+        "vi": "Không, tác giả là một đồng nghiệp từng làm ở đây."
+       },
+       {
+        "speaker": "A",
+        "en": "Can you describe the tool which she uses?",
+        "vi": "Bạn mô tả được công cụ chị ấy dùng không?"
+       },
+       {
+        "speaker": "B",
+        "en": "It's an app that plans meetings for you.",
+        "vi": "Đó là một ứng dụng tự lên lịch họp cho bạn."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "b1-07",
+     "title": {
+      "vi": "Phỏng đoán: must, might, can't",
+      "en": "It must be…"
+     },
+     "topic": "everyday",
+     "words": [
+      {
+       "word": "must",
+       "meaningVi": "chắc hẳn; phải",
+       "example": "He must be tired after the trip.",
+       "exampleVi": "Chắc hẳn anh ấy mệt sau chuyến đi."
+      },
+      {
+       "word": "might",
+       "meaningVi": "có lẽ, có thể",
+       "example": "It might rain later.",
+       "exampleVi": "Lát nữa có thể sẽ mưa."
+      },
+      "certain",
+      "obvious",
+      "guess",
+      "evidence",
+      "mystery",
+      "probably"
+     ],
+     "tip": "Đoán điều gì đó **dựa trên dấu hiệu**, dùng động từ khuyết thiếu + nguyên mẫu:\n\n- `must` — gần như **chắc chắn đúng**: `The lights are off. They must be out.`\n- `might / may / could` — **có thể**: `She might be in a meeting.`\n- `can't` — gần như **chắc chắn không**: `He can't be hungry. He just ate.`\n\nChú ý: phủ định của `must` khi đoán là **can't**, không phải *mustn't* (*mustn't* nghĩa là cấm).\n\nĐoán về **quá khứ**: thêm `have` + V3:\n- `She must have forgotten.` — Chắc cô ấy quên rồi.\n- `They might have missed the train.`\n\nKhá chắc nhưng không tuyệt đối: `It's probably Linh's.`\n\nCách nói tự nhiên khác: `I guess…`, `I bet…`, `It's obvious that…`, `I'm not certain, but…`",
+     "dialogue": {
+      "title": "Whose is it?",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Whose umbrella is this? It's a mystery.",
+        "vi": "Ô của ai đây? Bí ẩn thật."
+       },
+       {
+        "speaker": "B",
+        "en": "It must be Linh's. She was here this morning.",
+        "vi": "Chắc là của Linh. Sáng nay bạn ấy ở đây."
+       },
+       {
+        "speaker": "A",
+        "en": "It can't be hers. Hers is red.",
+        "vi": "Không thể là của bạn ấy. Ô của bạn ấy màu đỏ."
+       },
+       {
+        "speaker": "B",
+        "en": "Then it might be the new guy's.",
+        "vi": "Vậy có lẽ là của anh chàng mới đến."
+       },
+       {
+        "speaker": "A",
+        "en": "I guess so. There's no other evidence.",
+        "vi": "Chắc vậy. Không có bằng chứng nào khác."
+       },
+       {
+        "speaker": "B",
+        "en": "He must have left it after the meeting.",
+        "vi": "Chắc anh ấy để quên sau buổi họp."
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "b1-08",
+     "title": {
+      "vi": "V-ing hay to V?",
+      "en": "Doing or to do?"
+     },
+     "topic": "communication",
+     "words": [
+      "avoid",
+      "enjoy",
+      "refuse",
+      "agree",
+      "consider",
+      "mind",
+      "decide",
+      "practise"
+     ],
+     "tip": "Sau một số động từ là **V-ing**, sau một số khác là **to + V**. Phải học theo nhóm:\n\n**+ V-ing**: `enjoy`, `avoid`, `mind`, `consider`, `practise`, `finish`, `suggest`\n- `I enjoy cooking.` `Would you mind waiting?`\n\n**+ to V**: `want`, `decide`, `agree`, `refuse`, `hope`, `plan`, `manage`, `need`\n- `She refused to answer.` `We agreed to meet at six.`\n\nVài động từ **đổi nghĩa**:\n- `stop smoking` — bỏ thuốc; `stop to smoke` — dừng lại để hút thuốc\n- `remember locking the door` — nhớ là đã khoá; `remember to lock the door` — nhớ phải khoá\n- `try opening the window` — thử mở xem; `try to open it` — cố mở\n\nSau **giới từ** luôn là V-ing: `I'm good at speaking`, `interested in learning`.",
+     "dialogue": {
+      "title": "Office talk",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Would you mind closing the window?",
+        "vi": "Bạn đóng giúp cửa sổ được không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Sure. Do you enjoy working here?",
+        "vi": "Được thôi. Bạn có thích làm ở đây không?"
+       },
+       {
+        "speaker": "A",
+        "en": "Yes, but I'm considering moving to a new team.",
+        "vi": "Có, nhưng mình đang cân nhắc chuyển sang nhóm mới."
+       },
+       {
+        "speaker": "B",
+        "en": "Have you decided to tell your boss?",
+        "vi": "Bạn đã quyết định nói với sếp chưa?"
+       },
+       {
+        "speaker": "A",
+        "en": "Not yet. I want to avoid making a mistake.",
+        "vi": "Chưa. Mình muốn tránh mắc sai lầm."
+       },
+       {
+        "speaker": "B",
+        "en": "Remember to practise what you'll say first.",
+        "vi": "Nhớ tập trước những gì bạn sẽ nói nhé."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "b1-09",
+     "title": {
+      "vi": "Nêu ý kiến, đồng ý và phản đối",
+      "en": "In my opinion"
+     },
+     "topic": "communication",
+     "words": [
+      "opinion",
+      "agree",
+      "point",
+      "argument",
+      "fair",
+      "convince",
+      "believe",
+      "honestly"
+     ],
+     "tip": "**Nêu ý kiến:**\n- `In my opinion, …` / `I think…` / `I believe…`\n- `Honestly, …` — nói thật thì…\n\n**Đồng ý:**\n- `I agree with you.` (không nói *I am agree*)\n- `That's a fair point.` / `Exactly!`\n\n**Phản đối lịch sự** — người bản xứ hiếm khi nói thẳng *You're wrong*:\n- `I see your point, but…`\n- `I'm not sure I agree.`\n- `That's true, but on the other hand…`\n\n**Thuyết phục:**\n- `Look at it this way: …`\n- `The main argument is that…`\n\nLỗi hay gặp: *According to me* — người bản xứ không nói vậy, hãy dùng `In my opinion` hoặc `I think`.",
+     "dialogue": {
+      "title": "A friendly debate",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "In my opinion, everyone should work from home.",
+        "vi": "Theo mình, ai cũng nên làm việc ở nhà."
+       },
+       {
+        "speaker": "B",
+        "en": "I see your point, but I'm not sure I agree.",
+        "vi": "Mình hiểu ý bạn, nhưng mình không chắc là đồng ý."
+       },
+       {
+        "speaker": "A",
+        "en": "Why not? You save time and money.",
+        "vi": "Sao lại không? Tiết kiệm được thời gian và tiền."
+       },
+       {
+        "speaker": "B",
+        "en": "That's a fair point. But I believe teams need to meet.",
+        "vi": "Đúng vậy. Nhưng mình tin là các nhóm cần gặp nhau."
+       },
+       {
+        "speaker": "A",
+        "en": "Honestly, you haven't convinced me.",
+        "vi": "Nói thật là bạn chưa thuyết phục được mình."
+       },
+       {
+        "speaker": "B",
+        "en": "OK, let's agree to disagree!",
+        "vi": "Thôi, mỗi người một ý vậy!"
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "b1-10",
+     "title": {
+      "vi": "Gọi điện và đặt lịch",
+      "en": "Making an appointment"
+     },
+     "topic": "communication",
+     "words": [
+      "appointment",
+      "available",
+      "arrange",
+      "confirm",
+      "message",
+      "delay",
+      "cancel",
+      "free"
+     ],
+     "tip": "Gọi điện lịch sự dùng **could / would / can**:\n\n- `Could I speak to Ms Hoa, please?`\n- `Could you tell her I called?`\n- `Would Thursday suit you?` / `Is Friday OK for you?`\n\nĐặt và đổi lịch:\n- `I'd like to make an appointment.`\n- `Are you available on Monday morning?`\n- `I'm afraid I have to cancel.` — Rất tiếc tôi phải huỷ.\n- `Can we arrange another time?`\n- `Let me confirm: Tuesday at 3 p.m.`\n\nKhi người cần gặp vắng:\n- `She's not available right now. Can I take a message?`\n- `I'll call back later.`\n\n`I'm afraid…` là cách mở đầu lịch sự khi báo tin không vui.",
+     "dialogue": {
+      "title": "On the phone",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Hello, I'd like to make an appointment with Dr Minh.",
+        "vi": "Xin chào, tôi muốn đặt lịch hẹn với bác sĩ Minh."
+       },
+       {
+        "speaker": "B",
+        "en": "Of course. Are you available on Thursday morning?",
+        "vi": "Vâng. Sáng thứ Năm anh có rảnh không?"
+       },
+       {
+        "speaker": "A",
+        "en": "I'm afraid I'm not free then. Could we arrange Friday?",
+        "vi": "Tiếc là lúc đó tôi không rảnh. Mình hẹn thứ Sáu được không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Friday at ten is fine. Let me confirm your name.",
+        "vi": "Thứ Sáu lúc mười giờ được. Cho tôi xác nhận tên anh."
+       },
+       {
+        "speaker": "A",
+        "en": "It's Nam Tran. If there's a delay, please send me a message.",
+        "vi": "Tôi là Trần Nam. Nếu có trễ, xin nhắn tin cho tôi."
+       },
+       {
+        "speaker": "B",
+        "en": "Certainly. And call us if you need to cancel.",
+        "vi": "Chắc chắn rồi. Và gọi cho chúng tôi nếu anh cần huỷ."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      2,
+      3
+     ]
+    }
+   ]
   },
   {
    "id": "b2",
@@ -1117,7 +2319,616 @@
     "vi": "Nói tự nhiên và chính xác hơn: câu điều kiện phức, cụm động từ, từ nối, nhấn mạnh.",
     "en": "Natural, precise English: mixed conditionals, phrasal verbs, linking and emphasis."
    },
-   "lessons": []
+   "lessons": [
+    {
+     "id": "b2-01",
+     "title": {
+      "vi": "Câu điều kiện loại 3: giá mà đã…",
+      "en": "If I had known"
+     },
+     "topic": "feelings",
+     "words": [
+      "regret",
+      "mistake",
+      "chance",
+      "opportunity",
+      "realize",
+      "prevent",
+      "warning",
+      "apply"
+     ],
+     "tip": "**Câu điều kiện loại 3** nói về quá khứ **đã không xảy ra** — thường để tiếc nuối hoặc rút kinh nghiệm:\n\n`If` + **had + V3**, **would have + V3**\n\n- `If I had known, I would have helped you.` — Nếu biết thì tôi đã giúp bạn rồi.\n- `If she hadn't missed the bus, she wouldn't have been late.`\n\nCó thể dùng `could have` / `might have`: `We could have prevented it.`\n\nKhi nói nhanh:\n- `would have` → `would've` /ˈwʊdəv/\n- `If I'd known…` (`I'd` = `I had`)\n\nĐừng viết *would of*: đó là lỗi chính tả do nghe nhầm.\n\nNói tiếc nuối khác: `I regret not applying.` `I should have listened to the warning.`\n\nLỗi hay gặp: *If I would have known* — **sai**, sau `if` dùng `had + V3`.",
+     "dialogue": {
+      "title": "A missed chance",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Did you apply for that job in Singapore?",
+        "vi": "Bạn có nộp đơn công việc ở Singapore không?"
+       },
+       {
+        "speaker": "B",
+        "en": "No. I didn't realize the deadline was last Friday.",
+        "vi": "Không. Mình không nhận ra hạn chót là thứ Sáu tuần trước."
+       },
+       {
+        "speaker": "A",
+        "en": "What a shame! It was a great opportunity.",
+        "vi": "Tiếc quá! Đó là cơ hội tuyệt vời mà."
+       },
+       {
+        "speaker": "B",
+        "en": "If I'd checked my email, I would've seen the warning.",
+        "vi": "Nếu mình kiểm tra email thì đã thấy lời nhắc rồi."
+       },
+       {
+        "speaker": "A",
+        "en": "Don't regret it too much. Everyone makes mistakes.",
+        "vi": "Đừng tiếc quá. Ai cũng mắc sai lầm."
+       },
+       {
+        "speaker": "B",
+        "en": "True. Next time I won't miss the chance.",
+        "vi": "Đúng. Lần sau mình sẽ không bỏ lỡ cơ hội."
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "b2-02",
+     "title": {
+      "vi": "Câu điều kiện hỗn hợp",
+      "en": "Mixed conditionals"
+     },
+     "topic": "work",
+     "words": [
+      "degree",
+      "decision",
+      "otherwise",
+      "consequence",
+      "background",
+      {
+       "word": "profession",
+       "meaningVi": "nghề nghiệp",
+       "example": "Teaching is a respected profession.",
+       "exampleVi": "Dạy học là một nghề được kính trọng."
+      },
+      "situation",
+      "different"
+     ],
+     "tip": "**Câu điều kiện hỗn hợp** nối **quá khứ** với **hiện tại**:\n\n1. Quá khứ khác đi → hiện tại khác đi:\n`If` + **had + V3**, **would** + V\n- `If I had studied medicine, I would be a doctor now.`\n\n2. Hiện tại khác đi → quá khứ đã khác:\n`If` + **quá khứ đơn**, **would have** + V3\n- `If I were more patient, I wouldn't have shouted at him.`\n\nDấu hiệu nhận biết: có `now`, `today` ở một vế và mốc quá khứ ở vế kia.\n\n**otherwise** = *nếu không thì*:\n`I took that decision; otherwise, I'd be in a very different situation.`\n\nHỏi về xuất thân, nền tảng: `What's your background?` — `I come from a teaching background.`\n\nDùng khi kể về lựa chọn nghề nghiệp, bước ngoặt cuộc đời, và hậu quả (`consequence`) của chúng.",
+     "dialogue": {
+      "title": "Career choices",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Why did you change your profession?",
+        "vi": "Sao bạn lại đổi nghề?"
+       },
+       {
+        "speaker": "B",
+        "en": "My degree was in law, but I loved design.",
+        "vi": "Mình học ngành luật, nhưng lại mê thiết kế."
+       },
+       {
+        "speaker": "A",
+        "en": "If you had stayed in law, you'd be rich now!",
+        "vi": "Nếu bạn theo luật thì giờ đã giàu rồi!"
+       },
+       {
+        "speaker": "B",
+        "en": "Maybe. But I'd be unhappy in that situation.",
+        "vi": "Có thể. Nhưng mình sẽ không vui trong hoàn cảnh đó."
+       },
+       {
+        "speaker": "A",
+        "en": "So it was the right decision?",
+        "vi": "Vậy đó là quyết định đúng?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes. Otherwise, I wouldn't have met my best clients.",
+        "vi": "Đúng. Nếu không thì mình đã không gặp những khách hàng tốt nhất."
+       }
+      ]
+     },
+     "dictation": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "b2-03",
+     "title": {
+      "vi": "Ước gì: wish và if only",
+      "en": "I wish I could"
+     },
+     "topic": "feelings",
+     "words": [
+      "wish",
+      "patient",
+      "confident",
+      "fluent",
+      "honest",
+      "current",
+      "complain",
+      "afford"
+     ],
+     "tip": "**wish** nói điều mong muốn **trái với thực tế**, lùi thì một bước:\n\n- Hiện tại → **quá khứ đơn**: `I wish I were more confident.` (thực tế: không tự tin)\n- Khả năng → **could**: `I wish I could speak English fluently.`\n- Quá khứ → **had + V3**: `I wish I had studied harder.` (tiếc chuyện đã qua)\n- Phàn nàn về người khác → **would**: `I wish he would stop complaining.`\n\n**If only** giống `wish` nhưng mạnh hơn: `If only I could afford it!`\n\nKhông dùng `wish` cho mong muốn tương lai bình thường: nói `I hope you pass`, không nói *I wish you will pass*.\n\nLời chúc lại dùng `wish` + danh từ: `I wish you luck.` `We wish you a merry Christmas.`",
+     "dialogue": {
+      "title": "Wishes",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "I wish I were more fluent in English.",
+        "vi": "Ước gì mình nói tiếng Anh trôi chảy hơn."
+       },
+       {
+        "speaker": "B",
+        "en": "Your English is good! You just need to be more confident.",
+        "vi": "Tiếng Anh của bạn tốt mà! Chỉ cần tự tin hơn thôi."
+       },
+       {
+        "speaker": "A",
+        "en": "To be honest, I wish I had started earlier.",
+        "vi": "Thật lòng thì ước gì mình bắt đầu sớm hơn."
+       },
+       {
+        "speaker": "B",
+        "en": "Be patient with yourself. Your current level is great.",
+        "vi": "Hãy kiên nhẫn với bản thân. Trình độ hiện tại của bạn tốt lắm."
+       },
+       {
+        "speaker": "A",
+        "en": "If only I could afford a private teacher!",
+        "vi": "Giá mà mình đủ tiền thuê gia sư riêng!"
+       },
+       {
+        "speaker": "B",
+        "en": "You don't need one. Practise every day and stop complaining!",
+        "vi": "Bạn không cần đâu. Luyện mỗi ngày và đừng than nữa!"
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "b2-04",
+     "title": {
+      "vi": "Nhờ người khác làm: have something done",
+      "en": "Getting things done"
+     },
+     "topic": "home",
+     "words": [
+      "repair",
+      "install",
+      "deliver",
+      "hire",
+      "schedule",
+      "landlord",
+      "service",
+      "check"
+     ],
+     "tip": "**have / get + vật + V3**: nhờ hoặc thuê người khác làm việc gì đó cho mình.\n\n- `I had my car repaired.` — Tôi đã mang xe đi sửa (thợ sửa, không phải tôi).\n- `We're getting a new air conditioner installed.`\n- `She gets her hair cut every month.`\n\nSo sánh:\n- `I repaired my bike.` — tôi **tự** sửa.\n- `I had my bike repaired.` — tôi **thuê** sửa.\n\n`get` thân mật hơn `have`, dùng nhiều khi nói.\n\nBị động nâng cao trong tin tức: `It is said that…`, `He is believed to be…`\n- `The building is said to be 100 years old.`\n\nLỗi người Việt hay mắc: *I repaired my phone at the shop* khi thật ra thợ sửa — nên nói `I had my phone repaired.`",
+     "dialogue": {
+      "title": "Home repairs",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Your flat looks different!",
+        "vi": "Căn hộ của bạn trông khác hẳn!"
+       },
+       {
+        "speaker": "B",
+        "en": "I had the kitchen repaired and the lights installed.",
+        "vi": "Mình cho sửa bếp và lắp đèn."
+       },
+       {
+        "speaker": "A",
+        "en": "Did your landlord pay for it?",
+        "vi": "Chủ nhà có trả tiền không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes, he hired a service company. I just scheduled the visits.",
+        "vi": "Có, ông ấy thuê một công ty dịch vụ. Mình chỉ hẹn lịch thôi."
+       },
+       {
+        "speaker": "A",
+        "en": "I need to get my air conditioner checked.",
+        "vi": "Mình cần cho người kiểm tra máy lạnh."
+       },
+       {
+        "speaker": "B",
+        "en": "Call them. They'll even get new parts delivered.",
+        "vi": "Gọi họ đi. Họ còn mang cả linh kiện mới đến."
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "b2-05",
+     "title": {
+      "vi": "Cụm động từ ở nơi làm việc",
+      "en": "Phrasal verbs at work"
+     },
+     "topic": "work",
+     "words": [
+      "figure out",
+      {
+       "word": "carry out",
+       "meaningVi": "thực hiện, tiến hành",
+       "example": "They carried out a survey.",
+       "exampleVi": "Họ đã tiến hành một cuộc khảo sát."
+      },
+      "set up",
+      "deal with",
+      {
+       "word": "bring up",
+       "meaningVi": "nêu ra (vấn đề)",
+       "example": "He brought up a good point.",
+       "exampleVi": "Anh ấy nêu ra một ý hay."
+      },
+      "put off"
+     ],
+     "tip": "**Cụm động từ** (phrasal verbs) là động từ + giới từ/trạng từ, nghĩa thường **khác hẳn** từng chữ. Người bản xứ dùng rất nhiều khi nói, thay cho từ \"sang\" hơn:\n\n- `figure out` = understand / solve\n- `carry out` = do, conduct\n- `set up` = establish\n- `deal with` = handle\n- `bring up` = mention, raise\n- `put off` = postpone\n\n**Vị trí tân ngữ** (với cụm tách được như `put off`, `set up`, `bring up`):\n- danh từ: đứng giữa hoặc sau: `put off the meeting` / `put the meeting off`\n- đại từ: **bắt buộc đứng giữa**: `put it off`, không nói *put off it*\n\n`deal with` và `look after` **không tách**: `deal with it`.\n\nMẹo học: học cả câu, không học từng cụm rời.",
+     "dialogue": {
+      "title": "A team meeting",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Have you figured out why sales dropped?",
+        "vi": "Bạn đã tìm ra vì sao doanh số giảm chưa?"
+       },
+       {
+        "speaker": "B",
+        "en": "Not yet. We're carrying out a survey this week.",
+        "vi": "Chưa. Tuần này bọn mình đang làm khảo sát."
+       },
+       {
+        "speaker": "A",
+        "en": "Should we put off the meeting?",
+        "vi": "Mình có nên hoãn cuộc họp không?"
+       },
+       {
+        "speaker": "B",
+        "en": "No, don't put it off. I'll bring up the problem there.",
+        "vi": "Không, đừng hoãn. Mình sẽ nêu vấn đề ở đó."
+       },
+       {
+        "speaker": "A",
+        "en": "Good. Who's dealing with the angry customers?",
+        "vi": "Tốt. Ai đang xử lý khách hàng giận dữ?"
+       },
+       {
+        "speaker": "B",
+        "en": "Lan is. She set up a new support line.",
+        "vi": "Lan đó. Chị ấy lập một đường dây hỗ trợ mới."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "b2-06",
+     "title": {
+      "vi": "Từ nối: although, despite, however",
+      "en": "Linking ideas"
+     },
+     "topic": "communication",
+     "words": [
+      {
+       "word": "however",
+       "meaningVi": "tuy nhiên",
+       "example": "It was cheap. However, it broke quickly.",
+       "exampleVi": "Nó rẻ. Tuy nhiên, nó hỏng nhanh."
+      },
+      "therefore",
+      "although",
+      "despite",
+      "whereas",
+      "instead",
+      "result",
+      "reason"
+     ],
+     "tip": "Từ nối giúp câu nói **mạch lạc** và nghe trình độ hơn hẳn.\n\n**Tương phản:**\n- `although` + **mệnh đề**: `Although it was raining, we went out.`\n- `despite` + **danh từ / V-ing**: `Despite the rain, we went out.`\n- `however` mở đầu câu mới, có dấu phẩy: `It's expensive. However, it's worth it.`\n- `whereas` so sánh hai bên: `I like tea, whereas my wife prefers coffee.`\n\n**Kết quả:** `therefore`, `as a result`, `so`\n\n**Lý do:** `because`, `the reason is that…`: `The reason is that it's cheaper.`\n\n**Thay thế:** `instead (of)`: `Let's walk instead of taking a taxi.`\n\nLỗi hay gặp:\n- *Although…, but…* — **sai** trong tiếng Anh (tiếng Việt nói *tuy… nhưng…*), chỉ dùng một trong hai.\n- *Despite of* — **sai**, nói `despite` hoặc `in spite of`.",
+     "dialogue": {
+      "title": "Reviewing a trip",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Although the hotel was cheap, it was really clean.",
+        "vi": "Dù khách sạn rẻ, nó rất sạch."
+       },
+       {
+        "speaker": "B",
+        "en": "Despite the price, the service was excellent.",
+        "vi": "Dù giá thấp, dịch vụ vẫn rất tốt."
+       },
+       {
+        "speaker": "A",
+        "en": "However, the location wasn't great.",
+        "vi": "Tuy nhiên, vị trí thì không đẹp lắm."
+       },
+       {
+        "speaker": "B",
+        "en": "Right. Therefore, we took taxis everywhere.",
+        "vi": "Đúng. Vì vậy bọn mình đi taxi khắp nơi."
+       },
+       {
+        "speaker": "A",
+        "en": "I prefer the beach, whereas you like the city.",
+        "vi": "Mình thích biển, còn bạn thì thích thành phố."
+       },
+       {
+        "speaker": "B",
+        "en": "Next time let's stay by the sea instead.",
+        "vi": "Lần sau mình ở gần biển nhé."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "b2-07",
+     "title": {
+      "vi": "Nhấn mạnh tự nhiên",
+      "en": "Adding emphasis"
+     },
+     "topic": "communication",
+     "words": [
+      "actually",
+      "especially",
+      "definitely",
+      "absolutely",
+      "particularly",
+      "indeed",
+      "extremely",
+      "totally"
+     ],
+     "tip": "Cách nhấn mạnh làm câu nói có cảm xúc như người bản xứ:\n\n**Trạng từ mạnh** với tính từ:\n- `extremely`, `particularly`, `especially` + tính từ thường: `extremely busy`\n- `absolutely`, `totally` + tính từ **tuyệt đối**: `absolutely amazing`, `totally exhausted` (không nói *very amazing*)\n\n**Câu chẻ** (cleft) đưa điều quan trọng lên trước:\n- `What I need is a holiday.`\n- `It was Lan who solved the problem.`\n\n**do / does / did** nhấn mạnh khẳng định: `I do like your idea!` `She did call you.`\n\n`actually` dùng để **sửa lại** hoặc nói điều bất ngờ, **không** có nghĩa *hiện tại*:\n- `Actually, I'm from Hue, not Hanoi.`\n\n`indeed` trang trọng hơn, thường đứng sau `very` + tính từ: `It was very good indeed.`\n\n`definitely` = chắc chắn: `I'll definitely come.`",
+     "dialogue": {
+      "title": "After the concert",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Did you enjoy the concert?",
+        "vi": "Bạn có thích buổi hoà nhạc không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Absolutely! The singer was extremely good.",
+        "vi": "Cực kỳ! Ca sĩ hát hay vô cùng."
+       },
+       {
+        "speaker": "A",
+        "en": "I did want to go, but I was totally exhausted.",
+        "vi": "Mình thật sự muốn đi, nhưng mình kiệt sức hoàn toàn."
+       },
+       {
+        "speaker": "B",
+        "en": "What you need is a long weekend.",
+        "vi": "Thứ bạn cần là một kỳ nghỉ cuối tuần dài."
+       },
+       {
+        "speaker": "A",
+        "en": "Actually, I'm taking Friday off.",
+        "vi": "Thật ra mình sẽ nghỉ thứ Sáu."
+       },
+       {
+        "speaker": "B",
+        "en": "Great! You definitely deserve it, especially after this month.",
+        "vi": "Tuyệt! Bạn chắc chắn xứng đáng, nhất là sau tháng này."
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "b2-08",
+     "title": {
+      "vi": "Nói giảm, nói tránh: seem, appear, tend",
+      "en": "It seems that…"
+     },
+     "topic": "communication",
+     "words": [
+      "apparently",
+      "likely",
+      "tend",
+      "seem",
+      "appear",
+      "assume",
+      "estimate",
+      "suppose"
+     ],
+     "tip": "Người bản xứ thường **không khẳng định chắc chắn** khi chưa đủ thông tin. Cách nói này gọi là *hedging* — vừa lịch sự vừa chính xác.\n\n- `It seems that…` / `It appears that…` — có vẻ như\n- `Apparently, …` — nghe nói, nghe đâu\n- `tend to` — thường có xu hướng: `People tend to spend more online.`\n- `be likely to` — có khả năng: `Prices are likely to rise.`\n- `I assume…` / `I suppose…` — tôi cho là\n- `We estimate that…` — chúng tôi ước tính\n\nSo sánh:\n- `Sales will fall.` (khẳng định, dễ bị bắt bẻ)\n- `Sales are likely to fall.` (thận trọng, chuyên nghiệp)\n\nRất hữu ích trong email công việc, báo cáo và khi trả lời câu hỏi khó.",
+     "dialogue": {
+      "title": "A progress report",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "How is the new app doing?",
+        "vi": "Ứng dụng mới thế nào rồi?"
+       },
+       {
+        "speaker": "B",
+        "en": "It seems that young users like it.",
+        "vi": "Có vẻ như người dùng trẻ thích nó."
+       },
+       {
+        "speaker": "A",
+        "en": "Apparently, older people find it confusing.",
+        "vi": "Nghe nói người lớn tuổi thấy nó khó dùng."
+       },
+       {
+        "speaker": "B",
+        "en": "They tend to prefer bigger buttons, I suppose.",
+        "vi": "Mình cho là họ thường thích nút to hơn."
+       },
+       {
+        "speaker": "A",
+        "en": "Are we likely to reach our goal?",
+        "vi": "Chúng ta có khả năng đạt mục tiêu không?"
+       },
+       {
+        "speaker": "B",
+        "en": "We estimate about eighty percent, so I assume yes.",
+        "vi": "Bọn mình ước tính khoảng tám mươi phần trăm, nên mình cho là có."
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "b2-09",
+     "title": {
+      "vi": "Kết hợp từ: make, do, take",
+      "en": "Make, do or take?"
+     },
+     "topic": "work",
+     "words": [
+      "effort",
+      "progress",
+      "research",
+      "advantage",
+      "attention",
+      "responsibility",
+      "impression",
+      "damage"
+     ],
+     "tip": "**Collocation** là những từ \"hay đi với nhau\". Dùng đúng nghe tự nhiên hơn hẳn, dù ngữ pháp đúng cả.\n\n**make**:\n- `make an effort`, `make progress`, `make a decision`\n- `make a good impression`, `make a mistake`\n\n**do**:\n- `do research`, `do business`, `do damage`\n- `do your best`, `do homework`\n\n**take**:\n- `take advantage of`, `take responsibility for`, `take part in`, `take notes`\n\n**pay**: `pay attention to`, `pay a visit`\n\nLỗi rất hay gặp của người Việt:\n- *do a mistake* → `make a mistake`\n- *make research* → `do research`\n- *give attention* → `pay attention`\n\nMẹo: mỗi khi học danh từ mới, học luôn động từ đi với nó.",
+     "dialogue": {
+      "title": "A performance review",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "You've made a lot of progress this year.",
+        "vi": "Năm nay bạn tiến bộ nhiều lắm."
+       },
+       {
+        "speaker": "B",
+        "en": "Thanks. I made an effort to do more research.",
+        "vi": "Cảm ơn. Mình đã cố gắng nghiên cứu nhiều hơn."
+       },
+       {
+        "speaker": "A",
+        "en": "And you took responsibility for the new client.",
+        "vi": "Và bạn còn nhận phụ trách khách hàng mới."
+       },
+       {
+        "speaker": "B",
+        "en": "I wanted to make a good impression.",
+        "vi": "Mình muốn tạo ấn tượng tốt."
+       },
+       {
+        "speaker": "A",
+        "en": "Take advantage of this. Ask for a promotion!",
+        "vi": "Tận dụng đi. Xin thăng chức đi!"
+       },
+       {
+        "speaker": "B",
+        "en": "Maybe. But first I need to pay attention to details.",
+        "vi": "Có lẽ. Nhưng trước hết mình cần chú ý đến chi tiết."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "b2-10",
+     "title": {
+      "vi": "Thương lượng và nhượng bộ",
+      "en": "Meeting halfway"
+     },
+     "topic": "work",
+     "words": [
+      "negotiate",
+      "deal",
+      "offer",
+      "condition",
+      "budget",
+      "flexible",
+      "discount",
+      "accept"
+     ],
+     "tip": "Thương lượng (`negotiate`) bằng tiếng Anh cần **lịch sự nhưng rõ ràng**.\n\n**Đưa đề nghị:**\n- `We could offer…` / `How about…?` / `Would you consider…?`\n\n**Đặt điều kiện:**\n- `We can agree to that, on condition that…`\n- `…as long as…` / `…provided that…`\n\n**Từ chối khéo:**\n- `I'm afraid that's beyond our budget.`\n- `That's not quite what we had in mind.`\n\n**Nhượng bộ:**\n- `Let's meet halfway.` — Mỗi bên nhường một chút.\n- `We're flexible on the date.`\n\n**Chốt:**\n- `It's a deal.` / `We can accept that.`\n\nMẹo: dùng `we` thay `I` để nghe chuyên nghiệp, và câu điều kiện loại 2 (`If you ordered more, we would…`) để thăm dò mà chưa hứa.",
+     "dialogue": {
+      "title": "A negotiation",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "We'd like to order five hundred units. Can you offer a discount?",
+        "vi": "Chúng tôi muốn đặt năm trăm sản phẩm. Bên anh có giảm giá không?"
+       },
+       {
+        "speaker": "B",
+        "en": "We could offer five percent.",
+        "vi": "Chúng tôi có thể giảm năm phần trăm."
+       },
+       {
+        "speaker": "A",
+        "en": "I'm afraid that's beyond our budget. How about ten?",
+        "vi": "Tiếc là vậy vượt ngân sách của chúng tôi. Mười phần trăm thì sao?"
+       },
+       {
+        "speaker": "B",
+        "en": "Let's meet halfway: seven, on condition that you pay early.",
+        "vi": "Mình chia đôi nhé: bảy phần trăm, với điều kiện bên chị thanh toán sớm."
+       },
+       {
+        "speaker": "A",
+        "en": "We're flexible on payment. We can accept that.",
+        "vi": "Chúng tôi linh hoạt về thanh toán. Chúng tôi đồng ý."
+       },
+       {
+        "speaker": "B",
+        "en": "Great. It's a deal!",
+        "vi": "Tuyệt. Chốt vậy nhé!"
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      5
+     ]
+    }
+   ]
   },
   {
    "id": "hero",
@@ -1130,7 +2941,405 @@
     "vi": "Thành ngữ, kể chuyện, thuyết trình, phỏng vấn và trò chuyện với người bản xứ.",
     "en": "Idioms, storytelling, presenting, interviews and chatting with native speakers."
    },
-   "lessons": []
+   "lessons": [
+    {
+     "id": "hero-01",
+     "title": {
+      "vi": "Thành ngữ hay gặp",
+      "en": "Idioms you'll hear"
+     },
+     "topic": "communication",
+     "words": [
+      {
+       "word": "piece of cake",
+       "meaningVi": "dễ ợt",
+       "example": "The test was a piece of cake.",
+       "exampleVi": "Bài kiểm tra dễ ợt."
+      },
+      {
+       "word": "break the ice",
+       "meaningVi": "phá vỡ sự ngại ngùng",
+       "example": "He told a joke to break the ice.",
+       "exampleVi": "Anh ấy kể chuyện cười để phá tan không khí ngại ngùng."
+      },
+      {
+       "word": "under the weather",
+       "meaningVi": "hơi mệt, không khoẻ",
+       "example": "I'm feeling a bit under the weather.",
+       "exampleVi": "Tôi thấy hơi mệt trong người."
+      },
+      {
+       "word": "hit the books",
+       "meaningVi": "học bài chăm chỉ",
+       "example": "I have to hit the books tonight.",
+       "exampleVi": "Tối nay tôi phải học bài."
+      },
+      {
+       "word": "call it a day",
+       "meaningVi": "nghỉ, kết thúc công việc",
+       "example": "Let's call it a day.",
+       "exampleVi": "Hôm nay nghỉ ở đây thôi."
+      },
+      {
+       "word": "on the same page",
+       "meaningVi": "cùng quan điểm, hiểu ý nhau",
+       "example": "Are we on the same page?",
+       "exampleVi": "Chúng ta hiểu ý nhau chưa?"
+      }
+     ],
+     "tip": "**Thành ngữ** (idioms) có nghĩa **không đoán được** từ từng chữ. Người bản xứ dùng chúng hằng ngày, nên hiểu được là bước lớn để nghe phim, podcast, đồng nghiệp nước ngoài.\n\n- `It's a piece of cake.` — Dễ ợt.\n- `Let's break the ice.` — Phá vỡ không khí ngại ngùng ban đầu.\n- `I'm under the weather.` — Tôi hơi ốm.\n- `I need to hit the books.` — Phải học bài thôi.\n- `Let's call it a day.` — Hôm nay đến đây thôi.\n- `Are we on the same page?` — Ta hiểu ý nhau chưa?\n\nLời khuyên:\n- Đừng nhồi thành ngữ vào mọi câu — nghe gượng. Một hai câu đúng chỗ là đủ.\n- Thành ngữ thường **cố định**: không nói *a piece of cakes* hay *under the weathers*.\n- Học trong ngữ cảnh: nghe ai đó nói, ghi lại cả câu.",
+     "dialogue": {
+      "title": "Everyday idioms",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "How was the exam? Was it hard?",
+        "vi": "Bài thi sao rồi? Khó không?"
+       },
+       {
+        "speaker": "B",
+        "en": "It was a piece of cake! I hit the books all week.",
+        "vi": "Dễ ợt! Mình học cả tuần mà."
+       },
+       {
+        "speaker": "A",
+        "en": "Nice. I'm a bit under the weather today.",
+        "vi": "Hay đấy. Hôm nay mình hơi mệt."
+       },
+       {
+        "speaker": "B",
+        "en": "Then let's call it a day and get some rest.",
+        "vi": "Vậy nghỉ thôi, đi nghỉ ngơi đi."
+       },
+       {
+        "speaker": "A",
+        "en": "Good idea. Tomorrow we'll plan the party, OK?",
+        "vi": "Ý hay. Mai mình lên kế hoạch cho bữa tiệc nhé?"
+       },
+       {
+        "speaker": "B",
+        "en": "Sure. Let's make sure we're on the same page.",
+        "vi": "Được. Để chắc là mình hiểu ý nhau."
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "hero-02",
+     "title": {
+      "vi": "Kể một câu chuyện cuốn hút",
+      "en": "Telling a good story"
+     },
+     "topic": "communication",
+     "words": [
+      "suddenly",
+      "eventually",
+      "meanwhile",
+      "scared",
+      "relief",
+      "moment",
+      "adventure",
+      "strange"
+     ],
+     "tip": "Một câu chuyện hay có **mở – thắt – mở nút**, và người nghe muốn biết chuyện gì xảy ra tiếp.\n\n**Mở đầu** gây tò mò:\n- `You won't believe what happened to me.`\n- `So, last summer…`\n\n**Dùng thì linh hoạt:**\n- quá khứ tiếp diễn để dựng cảnh: `I was walking home when…`\n- quá khứ đơn cho sự việc chính: `…a dog suddenly jumped out.`\n- quá khứ hoàn thành cho chuyện xảy ra trước: `I had forgotten my phone.`\n\n**Từ chuyển ý:** `suddenly`, `at that moment`, `meanwhile`, `in the end`, `eventually`\n\n**Kết thúc** và cảm xúc:\n- `What a relief!`\n- `I've never been so scared.`\n- `It turned out that…` — hoá ra là…\n\nNgười nghe phản hồi: `No way!`, `Then what happened?`, `Seriously?`",
+     "dialogue": {
+      "title": "A hiking story",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "You won't believe what happened on my trip.",
+        "vi": "Bạn sẽ không tin chuyện xảy ra trong chuyến đi của mình đâu."
+       },
+       {
+        "speaker": "B",
+        "en": "Tell me! What happened?",
+        "vi": "Kể đi! Chuyện gì thế?"
+       },
+       {
+        "speaker": "A",
+        "en": "I was hiking alone when suddenly I heard a strange noise.",
+        "vi": "Mình đang leo núi một mình thì bỗng nghe một tiếng động lạ."
+       },
+       {
+        "speaker": "B",
+        "en": "No way! Were you scared?",
+        "vi": "Thật á! Bạn có sợ không?"
+       },
+       {
+        "speaker": "A",
+        "en": "Terrified! At that moment, a huge goat walked out of the trees.",
+        "vi": "Sợ chết khiếp! Đúng lúc đó, một con dê to tướng bước ra khỏi rừng."
+       },
+       {
+        "speaker": "B",
+        "en": "A goat? What a relief!",
+        "vi": "Một con dê á? May quá!"
+       },
+       {
+        "speaker": "A",
+        "en": "Eventually, it followed me down the mountain. What an adventure!",
+        "vi": "Cuối cùng nó đi theo mình xuống núi. Một chuyến phiêu lưu ra trò!"
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      2,
+      6
+     ]
+    },
+    {
+     "id": "hero-03",
+     "title": {
+      "vi": "Lập luận thuyết phục",
+      "en": "Making your case"
+     },
+     "topic": "communication",
+     "words": [
+      "perspective",
+      "evidence",
+      "outcome",
+      "benefit",
+      "essential",
+      "crucial",
+      "convince",
+      "issue"
+     ],
+     "tip": "Thuyết phục người khác cần **cấu trúc rõ ràng**:\n\n1. **Nêu quan điểm**: `I strongly believe that…` / `From my perspective, …`\n2. **Lý do và bằng chứng**: `The main reason is…` / `There's clear evidence that…` / `For example, …`\n3. **Thừa nhận phía bên kia**: `Of course, some people argue that… However, …`\n4. **Kết luận**: `That's why I think…` / `In the end, the benefits outweigh the costs.`\n\nTừ làm lập luận mạnh hơn:\n- `crucial`, `essential` — rất quan trọng\n- `the key issue is…` — vấn đề cốt lõi\n- `the outcome would be…` — kết quả sẽ là\n\nMẹo: một lý do có ví dụ cụ thể thuyết phục hơn ba lý do chung chung. Kết thúc bằng câu hỏi để kéo người nghe về phía mình: `Wouldn't that be better for everyone?`",
+     "dialogue": {
+      "title": "A debate",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "From my perspective, learning English early is crucial.",
+        "vi": "Theo góc nhìn của mình, học tiếng Anh sớm là cực kỳ quan trọng."
+       },
+       {
+        "speaker": "B",
+        "en": "Why do you think so?",
+        "vi": "Sao bạn nghĩ vậy?"
+       },
+       {
+        "speaker": "A",
+        "en": "There's clear evidence that kids learn pronunciation more easily.",
+        "vi": "Có bằng chứng rõ ràng là trẻ em học phát âm dễ hơn."
+       },
+       {
+        "speaker": "B",
+        "en": "Some people argue it's too much pressure.",
+        "vi": "Có người cho rằng như vậy là quá áp lực."
+       },
+       {
+        "speaker": "A",
+        "en": "Of course. But if it's fun, the benefits are huge.",
+        "vi": "Đúng. Nhưng nếu học vui thì lợi ích rất lớn."
+       },
+       {
+        "speaker": "B",
+        "en": "OK, you've convinced me. The outcome matters most.",
+        "vi": "Được rồi, bạn thuyết phục được mình. Kết quả là quan trọng nhất."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "hero-04",
+     "title": {
+      "vi": "Thuyết trình ngắn",
+      "en": "Giving a short talk"
+     },
+     "topic": "work",
+     "words": [
+      "audience",
+      "slide",
+      "summary",
+      "conclusion",
+      "highlight",
+      "focus",
+      "introduce",
+      {
+       "word": "briefly",
+       "meaningVi": "ngắn gọn",
+       "example": "Let me briefly explain the plan.",
+       "exampleVi": "Cho tôi giải thích ngắn gọn kế hoạch."
+      }
+     ],
+     "tip": "Một bài thuyết trình rõ ràng dẫn đường cho người nghe bằng **signposting** — những câu báo trước mình đang ở đâu:\n\n**Mở đầu:**\n- `Good morning, everyone. Today I'd like to talk about…`\n- `I'll start by…, then I'll move on to…, and finally…`\n\n**Chuyển ý:**\n- `Let's move on to…` / `This brings me to my next point.`\n- `As you can see on this slide, …`\n\n**Nhấn mạnh:**\n- `I'd like to highlight…` / `The key thing to focus on is…`\n\n**Kết thúc:**\n- `To sum up, …` / `In conclusion, …`\n- `Thank you. I'm happy to take any questions.`\n\nMẹo: nói chậm hơn bình thường, ngắt nghỉ sau mỗi ý chính, nhìn khán giả (audience) thay vì đọc slide.",
+     "dialogue": {
+      "title": "A short presentation",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Good morning, everyone. Let me briefly introduce today's topic.",
+        "vi": "Chào buổi sáng mọi người. Cho phép tôi giới thiệu ngắn gọn chủ đề hôm nay."
+       },
+       {
+        "speaker": "A",
+        "en": "I'll focus on three things: costs, customers and next steps.",
+        "vi": "Tôi sẽ tập trung vào ba điều: chi phí, khách hàng và bước tiếp theo."
+       },
+       {
+        "speaker": "A",
+        "en": "As you can see on this slide, costs fell by ten percent.",
+        "vi": "Như các bạn thấy trên slide này, chi phí giảm mười phần trăm."
+       },
+       {
+        "speaker": "A",
+        "en": "I'd like to highlight one point: customers want faster delivery.",
+        "vi": "Tôi muốn nhấn mạnh một điểm: khách hàng muốn giao hàng nhanh hơn."
+       },
+       {
+        "speaker": "A",
+        "en": "To sum up, we're on track. That's my conclusion.",
+        "vi": "Tóm lại, chúng ta đang đúng hướng. Đó là kết luận của tôi."
+       },
+       {
+        "speaker": "B",
+        "en": "Thank you. Could you give a quick summary of the next steps?",
+        "vi": "Cảm ơn. Anh có thể tóm tắt nhanh các bước tiếp theo không?"
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "hero-05",
+     "title": {
+      "vi": "Phỏng vấn xin việc",
+      "en": "The job interview"
+     },
+     "topic": "work",
+     "words": [
+      "strength",
+      "experience",
+      "team",
+      "challenge",
+      "goal",
+      "salary",
+      "skill",
+      "position"
+     ],
+     "tip": "Những câu hỏi gần như chắc chắn gặp, và cách trả lời:\n\n**`Tell me about yourself.`** — 3–4 câu: hiện làm gì, kinh nghiệm chính, vì sao quan tâm vị trí này. Không kể chuyện gia đình.\n\n**`What are your strengths?`** — một điểm mạnh + **ví dụ thật**:\n`I'm good at solving problems. For example, last year I…`\n\n**`What's your biggest weakness?`** — điểm yếu thật nhưng đang khắc phục:\n`I used to find public speaking hard, so I joined a speaking club.`\n\n**`Tell me about a challenge you faced.`** — kể theo **STAR**: Situation, Task, Action, Result.\n\n**`Where do you see yourself in five years?`** — gắn mục tiêu (goal) với công ty.\n\n**Lương:** `I'm looking for a salary in the range of…`\n\nKết thúc bằng một câu hỏi: `What does success look like in this position?`",
+     "dialogue": {
+      "title": "An interview",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "So, tell me about yourself.",
+        "vi": "Vậy, hãy giới thiệu về bản thân bạn."
+       },
+       {
+        "speaker": "B",
+        "en": "I have five years of experience in marketing, mostly in team projects.",
+        "vi": "Tôi có năm năm kinh nghiệm marketing, chủ yếu làm dự án nhóm."
+       },
+       {
+        "speaker": "A",
+        "en": "What would you say is your main strength?",
+        "vi": "Bạn cho rằng điểm mạnh chính của mình là gì?"
+       },
+       {
+        "speaker": "B",
+        "en": "Communication. It's the skill I use most with clients.",
+        "vi": "Giao tiếp. Đó là kỹ năng tôi dùng nhiều nhất với khách hàng."
+       },
+       {
+        "speaker": "A",
+        "en": "Tell me about a challenge you faced.",
+        "vi": "Kể cho tôi về một thử thách bạn từng gặp."
+       },
+       {
+        "speaker": "B",
+        "en": "Last year our budget was cut, so I found cheaper ways to reach customers.",
+        "vi": "Năm ngoái ngân sách bị cắt, nên tôi tìm cách tiếp cận khách hàng rẻ hơn."
+       },
+       {
+        "speaker": "A",
+        "en": "Great. Do you have any questions about the position?",
+        "vi": "Tốt lắm. Bạn có câu hỏi nào về vị trí này không?"
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "hero-06",
+     "title": {
+      "vi": "Trò chuyện xã giao với người bản xứ",
+      "en": "Small talk"
+     },
+     "topic": "people",
+     "words": [
+      "chat",
+      "weather",
+      "recommend",
+      "local",
+      "awesome",
+      "busy",
+      "anyway",
+      "plan"
+     ],
+     "tip": "**Small talk** là những cuộc trò chuyện ngắn, nhẹ nhàng — ở thang máy, quán cà phê, sự kiện. Mục đích là tạo thiện cảm, không phải trao đổi thông tin.\n\n**Chủ đề an toàn:** thời tiết, cuối tuần, đồ ăn, du lịch, công việc nói chung.\n**Tránh:** lương, tuổi, cân nặng, tôn giáo, chính trị, *Are you married?*\n\n**Mở lời:**\n- `Lovely weather today, isn't it?`\n- `How's your week going?`\n- `Have you been here before?`\n\n**Giữ câu chuyện:** trả lời **thêm một ý** rồi hỏi lại:\n`Pretty busy, actually. I've just started a new project. How about you?`\n\n**Kết thúc lịch sự:**\n- `Anyway, it was great to chat with you.`\n- `I'd better get going. See you around!`\n\nNgười Việt hay trả lời quá ngắn (*Yes. / Fine.*) khiến cuộc nói chuyện chết — hãy luôn hỏi ngược lại.",
+     "dialogue": {
+      "title": "A chat at work",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Lovely weather today, isn't it?",
+        "vi": "Hôm nay trời đẹp nhỉ?"
+       },
+       {
+        "speaker": "B",
+        "en": "It's awesome! Much better than last week.",
+        "vi": "Tuyệt luôn! Đẹp hơn tuần trước nhiều."
+       },
+       {
+        "speaker": "A",
+        "en": "How's your week going?",
+        "vi": "Tuần này của bạn thế nào?"
+       },
+       {
+        "speaker": "B",
+        "en": "Pretty busy, actually. How about you? Any plans for the weekend?",
+        "vi": "Khá bận đấy. Còn bạn? Cuối tuần có kế hoạch gì không?"
+       },
+       {
+        "speaker": "A",
+        "en": "I want to try a local restaurant. Can you recommend one?",
+        "vi": "Mình muốn thử một quán ăn địa phương. Bạn gợi ý một quán được không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Try the noodle place on the corner. Anyway, great to chat!",
+        "vi": "Thử quán mì ở góc đường xem. Dù sao thì, nói chuyện vui lắm!"
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      3,
+      4
+     ]
+    }
+   ]
   }
  ]
 }

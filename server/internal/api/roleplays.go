@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/google/uuid"
 
@@ -87,6 +88,9 @@ func (s *Server) askTutorOnce(w http.ResponseWriter, r *http.Request, user uuid.
 // has since gone, or been unpublished, leaves its title to play from.
 func (s *Server) scenarioOf(ctx context.Context, user uuid.UUID, r store.Roleplay) (tutor.Scenario, error) {
 	sc := tutor.Scenario{Kind: r.Scenario, Topic: r.Topic, Title: r.Title}
+	if r.Scenario == tutor.FromLesson {
+		return s.lessonScenario(ctx, user, r, sc)
+	}
 	if r.Scenario != tutor.FromDialogue {
 		return sc, nil
 	}
@@ -140,7 +144,9 @@ func (s *Server) handleStartRoleplay(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		Scenario   string `json:"scenario"`
 		DialogueID string `json:"dialogueId"`
-		Topic      string `json:"topic"`
+		// For a lesson: the learning-path lesson whose conversation is played.
+		LessonID string `json:"lessonId"`
+		Topic    string `json:"topic"`
 		// The side of the dialogue the learner plays; "You", or B, when unsaid.
 		Side string `json:"side"`
 	}
@@ -177,8 +183,27 @@ func (s *Server) handleStartRoleplay(w http.ResponseWriter, r *http.Request) {
 			failCode(w, http.StatusBadRequest, "roleplay.invalid", "the side is A or B")
 			return
 		}
+	case tutor.FromLesson:
+		l, err := s.Store.LessonOf(r.Context(), u.ID, body.LessonID, time.Now())
+		if err != nil {
+			s.pathRefusal(w, err, "find the lesson to play")
+			return
+		}
+		if !lessonTalk(l.Stage) {
+			failCode(w, http.StatusBadRequest, "roleplay.invalid", "this lesson has no conversation with the tutor")
+			return
+		}
+		session.PathLesson, session.Title, session.Topic = &l.ID, l.Dialogue.Title, ""
+		session.OwnSide = body.Side
+		if session.OwnSide == "" {
+			session.OwnSide = "B"
+		}
+		if session.OwnSide != "A" && session.OwnSide != "B" {
+			failCode(w, http.StatusBadRequest, "roleplay.invalid", "the side is A or B")
+			return
+		}
 	default:
-		failCode(w, http.StatusBadRequest, "roleplay.invalid", "the scenario is interview, presentation or dialogue")
+		failCode(w, http.StatusBadRequest, "roleplay.invalid", "the scenario is interview, presentation, dialogue or lesson")
 		return
 	}
 
@@ -341,4 +366,32 @@ func (s *Server) handleDeleteRoleplay(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
+}
+
+// lessonScenario sets a learning-path lesson's conversation as the scene: its
+// lines, the side the learner plays, and the lesson's words to draw them to.
+func (s *Server) lessonScenario(ctx context.Context, user uuid.UUID, r store.Roleplay, sc tutor.Scenario) (tutor.Scenario, error) {
+	sc.TutorRole, sc.OwnRole = "the other person", "the learner's part"
+	if r.PathLesson == nil {
+		return sc, nil
+	}
+	l, err := s.Store.LessonOf(ctx, user, *r.PathLesson, time.Now())
+	if errors.Is(err, store.ErrNotFound) || errors.Is(err, store.ErrPathLocked) {
+		return sc, nil
+	}
+	if err != nil {
+		return sc, err
+	}
+	sc.Situation = fmt.Sprintf("an everyday conversation from the lesson %q (topic: %s), between A and B", l.Title.En, l.Topic)
+	sc.TutorRole, sc.OwnRole = "A", "B"
+	if r.OwnSide == "A" {
+		sc.TutorRole, sc.OwnRole = "B", "A"
+	}
+	for _, line := range l.Dialogue.Lines {
+		sc.Lines = append(sc.Lines, line.Speaker+": "+line.En)
+	}
+	for _, w := range l.Words {
+		sc.Phrases = append(sc.Phrases, w.Word)
+	}
+	return sc, nil
 }

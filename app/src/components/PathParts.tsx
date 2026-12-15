@@ -1,17 +1,65 @@
-import { Fragment, useState, type ReactNode } from 'react'
+import { Fragment, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Say } from './WordCard'
 import { useI18n } from '../i18n'
 import { explain } from '../lib/errors'
 import { useText } from '../lib/pathText'
+import { tipRuns } from '../lib/path'
 import { repository, type LearningPath, type PathStage } from '../repository'
 
-/** The stage's badge: its level in a coloured circle. */
-export function StageBadge({ stage }: { stage: Pick<PathStage, 'level' | 'id' | 'state'> }) {
+/** The stages drawn for the path; any other stage keeps its coloured circle. */
+const DRAWN = new Set(['zero', 'a1', 'a2', 'b1', 'b2', 'hero'])
+
+/** The stage's badge: its emblem with its level, or the level in a coloured
+ *  circle for a stage with no art. */
+export function StageBadge({ stage, size }: { stage: Pick<PathStage, 'level' | 'id' | 'state'>; size?: number }) {
+  const style = size ? ({ '--badge': `${size}px` } as CSSProperties) : undefined
+  if (!DRAWN.has(stage.id)) {
+    return (
+      <span className="path-badge" data-stage={stage.id} data-state={stage.state} style={style} aria-hidden="true">
+        {stage.level}
+      </span>
+    )
+  }
   return (
-    <span className="path-badge" data-stage={stage.id} data-state={stage.state} aria-hidden="true">
-      {stage.level}
+    <span className="path-badge path-badge-art" data-stage={stage.id} data-state={stage.state} style={style} aria-hidden="true">
+      <img src={`/path/stage-${stage.id}.webp`} alt="" width={256} height={256} decoding="async" />
+      <span className="path-badge-level">{stage.level}</span>
     </span>
+  )
+}
+
+/** A stage's landscape, across the top of its card. */
+export function StageBanner({ stage }: { stage: Pick<PathStage, 'id'> }) {
+  if (!DRAWN.has(stage.id)) return null
+  return (
+    <img
+      className="path-banner"
+      src={`/path/banner-${stage.id}.webp`}
+      alt=""
+      aria-hidden="true"
+      width={1200}
+      height={400}
+      loading="lazy"
+      decoding="async"
+    />
+  )
+}
+
+export type KnightPose = 'hello' | 'words' | 'tip' | 'listen' | 'write' | 'cheer' | 'trophy' | 'retry'
+
+/** The Shadowline knight, posed for what the learner is doing. */
+export function Knight({ pose, size = 96 }: { pose: KnightPose; size?: number }) {
+  return (
+    <img
+      className="path-knight"
+      data-pose={pose}
+      src={`/path/knight-${pose}.webp`}
+      alt=""
+      aria-hidden="true"
+      style={{ '--knight': `${size}px` } as CSSProperties}
+      decoding="async"
+    />
   )
 }
 
@@ -50,11 +98,14 @@ export function LevelPicker({ path, onChosen, current }: { path: LearningPath; o
   }
   return (
     <section className="card elev-sm path-picker stack gap-3" aria-labelledby="path-picker-title" data-testid="path-picker">
-      <div>
-        <h2 id="path-picker-title" style={{ margin: 0 }}>
-          {t('path.pick.title')}
-        </h2>
-        <div className="card-meta">{t('path.pick.intro')}</div>
+      <div className="row gap-3 path-picker-head">
+        <div className="stack gap-1" style={{ flex: 1, minWidth: 0 }}>
+          <h2 id="path-picker-title" style={{ margin: 0 }}>
+            {t('path.pick.title')}
+          </h2>
+          <div className="card-meta">{t('path.pick.intro')}</div>
+        </div>
+        <Knight pose="hello" size={104} />
       </div>
       <div className="path-picker-grid" role="list">
         {path.stages.map((s) => (
@@ -69,7 +120,7 @@ export function LevelPicker({ path, onChosen, current }: { path: LearningPath; o
             aria-label={text(s.title)}
           >
             {/* Every stage can be a start: none is shown as locked here. */}
-            <StageBadge stage={{ ...s, state: 'open' }} />
+            <StageBadge stage={{ ...s, state: 'open' }} size={60} />
             <span className="stack gap-1" style={{ minWidth: 0 }}>
               <strong>{text(s.title)}</strong>
               <span className="card-meta">{text(s.about)}</span>
@@ -131,7 +182,7 @@ export function StageRoad({ stage }: { stage: PathStage }) {
         {stage.exam.open ? (
           <Link className="path-node-link" to={`/path/exam/${stage.id}`}>
             <span className="path-node-dot" aria-hidden="true">
-              {stage.exam.passed ? '🏆' : '🎯'}
+              <img className="path-chest" src={`/path/chest-${stage.exam.passed ? 'open' : 'closed'}.webp`} alt="" />
             </span>
             <span className="path-node-text">
               <span className="path-node-title">{t('path.exam.node')}</span>
@@ -141,7 +192,7 @@ export function StageRoad({ stage }: { stage: PathStage }) {
         ) : (
           <span className="path-node-link" aria-disabled="true">
             <span className="path-node-dot" aria-hidden="true">
-              🔒
+              <img className="path-chest" src="/path/chest-closed.webp" alt="" />
             </span>
             <span className="path-node-text">
               <span className="path-node-title">{t('path.exam.node')}</span>
@@ -184,23 +235,45 @@ function inline(line: string, sayLabel: (s: string) => string): ReactNode[] {
 export function Tip({ text }: { text: string }) {
   const { t } = useI18n()
   const say = (s: string) => t('path.say', s)
-  const blocks = text.split(/\n\s*\n/)
   return (
     <div className="path-tip">
-      {blocks.map((block, i) => {
-        const lines = block.split('\n').filter((l) => l.trim())
-        if (lines.length > 0 && lines.every((l) => /^\s*-\s+/.test(l))) {
+      {tipRuns(text).map((run, i) => {
+        if (run.kind === 'ul' || run.kind === 'ol') {
+          const List = run.kind
           return (
-            <ul key={i}>
-              {lines.map((l, j) => (
-                <li key={j}>{inline(l.replace(/^\s*-\s+/, ''), say)}</li>
+            <List key={i}>
+              {run.lines.map((l, j) => (
+                <li key={j}>{inline(l, say)}</li>
               ))}
-            </ul>
+            </List>
+          )
+        }
+        if (run.kind === 'table') {
+          const [head, ...rows] = run.rows
+          return (
+            <table key={i}>
+              <thead>
+                <tr>
+                  {head.map((c, j) => (
+                    <th key={j}>{inline(c, say)}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r, j) => (
+                  <tr key={j}>
+                    {r.map((c, k) => (
+                      <td key={k}>{inline(c, say)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           )
         }
         return (
           <p key={i}>
-            {lines.map((l, j) => (
+            {run.lines.map((l, j) => (
               <Fragment key={j}>
                 {j > 0 && <br />}
                 {inline(l, say)}

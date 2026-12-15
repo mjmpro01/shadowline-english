@@ -5,8 +5,8 @@
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: var(--badge, 44px);
+  height: var(--badge, 44px);
   border-radius: 50%;
   font-weight: 800;
   font-size: 13px;
@@ -56,7 +56,7 @@
   border-radius: 50%;
   background: conic-gradient(#3f9d6f var(--done), color-mix(in srgb, #3f9d6f 15%, transparent) 0);
 }
-.path-hero-ring span {
+.path-hero-ring > span:not(.path-badge) {
   display: grid;
   place-items: center;
   width: 56px;
@@ -300,8 +300,82 @@ a.path-node-link:hover {
   align-items: center;
   text-align: center;
 }
-.path-done-mark {
-  font-size: 40px;
+
+/* The drawn art: stage emblems, landscapes, the knight, the exam chest. */
+.path-badge-art {
+  position: relative;
+  background: none;
+  box-shadow: none;
+}
+.path-badge-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.15));
+}
+.path-badge-level {
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1.5px var(--color-divider);
+}
+.path-hero-ring .path-badge {
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+}
+.path-hero-ring {
+  width: 84px;
+  height: 84px;
+}
+.path-banner {
+  display: block;
+  width: calc(100% + 2 * var(--space-3));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-1);
+}
+.path-stage-card,
+.path-stage {
+  overflow: hidden;
+}
+.path-stage[data-state='locked'] .path-banner {
+  filter: grayscale(0.7);
+}
+.path-knight {
+  display: block;
+  flex: none;
+  width: auto;
+  height: var(--knight, 96px);
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.12));
+}
+.path-lesson-head,
+.path-picker-head {
+  align-items: center;
+}
+.path-done .path-knight {
+  align-self: center;
+}
+.path-node-exam .path-node-dot {
+  width: 48px;
+  height: 48px;
+  background: none;
+}
+.path-chest {
+  width: 44px;
+  height: auto;
+}
+.path-node-exam[data-state='locked'] .path-chest {
+  filter: grayscale(0.8);
 }
 
 @media (max-width: 700px) {
@@ -311,10 +385,16 @@ a.path-node-link:hover {
     padding: var(--space-3);
   }
   .path-hero-ring {
-    width: 60px;
-    height: 60px;
+    width: 68px;
+    height: 68px;
   }
-  .path-hero-ring span {
+  .path-lesson-head .path-knight {
+    --knight: 64px;
+  }
+  .path-picker-head .path-knight {
+    --knight: 76px;
+  }
+  .path-hero-ring > span:not(.path-badge) {
     width: 46px;
     height: 46px;
   }
@@ -342,4 +422,28 @@ a.path-node-link:hover {
 .path-en .daily-say {
   margin-left: 2px;
   vertical-align: middle;
+}
+.path-tip ol {
+  margin: 0 0 0.6em;
+  padding-left: 1.4em;
+}
+.path-tip table {
+  border-collapse: collapse;
+  margin: 0 0 0.8em;
+  font-size: 0.95em;
+}
+.path-tip th,
+.path-tip td {
+  border: 1px solid var(--color-neutral-300);
+  padding: 4px 10px;
+  text-align: left;
+}
+.path-tip th {
+  background: color-mix(in srgb, #3f9d6f 10%, transparent);
+}
+.path-tutor {
+  align-self: stretch;
+  text-align: left;
+  margin-top: var(--space-2);
+  background: color-mix(in srgb, #4fb6c9 10%, var(--color-surface));
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { currentStage, dictationLines, examQuiz, lessonQuiz, lineQuestion, percentRight, starsFor } from '../src/lib/path'
+import { currentStage, dictationLines, examQuiz, lessonQuiz, lineQuestion, percentRight, starsFor, tipRuns } from '../src/lib/path'
 import type { BankWord, PathLine, PathStage } from '../src/repository'
 
 function word(w: string, vi: string): BankWord {
@@ -52,5 +52,26 @@ describe('the path', () => {
 
   it('picks the lines to write down', () => {
     expect(dictationLines({ dialogue: { title: '', lines }, dictation: [0, 4, 9] }).map((l) => l.en)).toEqual(['Hi there.', 'Here you are.'])
+  })
+})
+
+describe('tipRuns', () => {
+  it('splits a block into a lead line and its list', () => {
+    expect(tipRuns('Hai cách:\n- `a`\n- `b`\n\nCuối.')).toEqual([
+      { kind: 'p', lines: ['Hai cách:'] },
+      { kind: 'ul', lines: ['`a`', '`b`'] },
+      { kind: 'p', lines: ['Cuối.'] },
+    ])
+  })
+
+  it('reads numbered lists and tables, dropping the rule row', () => {
+    expect(tipRuns('1. one\n2. two\n\n| A | B |\n| --- | --- |\n| `go` | `went` |')).toEqual([
+      { kind: 'ol', lines: ['one', 'two'] },
+      { kind: 'table', rows: [['A', 'B'], ['`go`', '`went`']] },
+    ])
+  })
+
+  it('keeps paragraph lines together', () => {
+    expect(tipRuns('line one\nline two')).toEqual([{ kind: 'p', lines: ['line one', 'line two'] }])
   })
 })

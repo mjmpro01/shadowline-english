@@ -213,7 +213,7 @@ export interface Repository {
   deleteRoleplay(id: string): Promise<void>
 }
 
-export type RoleplayScenario = 'interview' | 'presentation' | 'dialogue'
+export type RoleplayScenario = 'interview' | 'presentation' | 'dialogue' | 'lesson'
 
 export interface RoleplayStart {
   scenario: RoleplayScenario
@@ -221,6 +221,8 @@ export interface RoleplayStart {
   topic?: string
   /** For a dialogue: its id or slug, and the side the learner plays. */
   dialogueId?: string
+  /** For a lesson: the learning-path lesson whose conversation is played. */
+  lessonId?: string
   side?: 'A' | 'B'
 }
 
@@ -228,6 +230,8 @@ export interface Roleplay {
   id: string
   scenario: RoleplayScenario
   dialogueId: string | null
+  /** The learning-path lesson played, for a lesson. */
+  pathLesson: string | null
   title: string
   topic: string
   ownSide: '' | 'A' | 'B'
@@ -524,6 +528,9 @@ export interface PathLesson {
   stars: number
   best: number
   nextLesson: string
+  /** The lesson ends with a conversation with the tutor (A2 on, when the
+   *  tutor is set up). */
+  talk: boolean
 }
 
 export interface PathExam {

@@ -58,7 +58,18 @@ func (s *Server) handlePathLesson(w http.ResponseWriter, r *http.Request) {
 		s.pathRefusal(w, err, "path lesson")
 		return
 	}
-	writeJSON(w, http.StatusOK, l)
+	writeJSON(w, http.StatusOK, struct {
+		store.PathLessonContent
+		// Talk: the lesson ends with a conversation with the tutor, when the
+		// tutor is set up and the lesson is from A2 on.
+		Talk bool `json:"talk"`
+	}{l, s.Tutor != nil && lessonTalk(l.Stage)})
+}
+
+// lessonTalk says whether a stage's lessons offer a conversation with the
+// tutor: from A2 on, once a learner can hold one.
+func lessonTalk(stage string) bool {
+	return stage != "zero" && stage != "a1"
 }
 
 func (s *Server) handleFinishPathLesson(w http.ResponseWriter, r *http.Request) {
