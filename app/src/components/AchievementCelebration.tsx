@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useT } from '../i18n'
-import { achievementIcon } from '../lib/achievements'
+import { tierOf } from '../lib/achievements'
+import { AchievementBadge } from './Art'
 import { useRemote } from '../lib/remote'
 import { repository } from '../repository'
 import { useApp } from '../store/context'
@@ -80,8 +81,8 @@ export function AchievementCelebration() {
         </div>
       </div>
       <div className="ach-toast" role="status" aria-live="polite" key={current.id}>
-        <span className="ach-toast-icon" aria-hidden="true">
-          {achievementIcon(current.track)}
+        <span className="ach-toast-icon">
+          <AchievementBadge track={current.track} tier={tierOf(current.track, current.target)} size={60} />
         </span>
         <div className="ach-toast-text">
           <span className="card-kicker">{t('ach.new')}</span>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Medal } from './Art'
 import { useNavigate } from 'react-router-dom'
 import { FighterSprite } from './FighterSprite'
 import { useI18n } from '../i18n'
@@ -106,7 +107,7 @@ export function WorldBossSection() {
           <ol className="arena-board" aria-label={t('arena.boss.board')}>
             {boss.board.map((row) => (
               <li key={`${row.rank}-${row.name}`} data-you={row.isYou || undefined}>
-                <span className="mono arena-board-rank">{row.rank <= 3 ? ['🥇', '🥈', '🥉'][row.rank - 1] : row.rank}</span>
+                <span className="mono arena-board-rank">{row.rank <= 3 ? <Medal place={row.rank} size={22} label={`#${row.rank}`} /> : row.rank}</span>
                 <strong>{row.name}</strong>
                 <span />
                 <span className="mono">{t('arena.boss.damage', row.damage.toLocaleString(locale))}</span>

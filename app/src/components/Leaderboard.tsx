@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Medal } from './Art'
 import { useT } from '../i18n'
 import { colorFor } from '../lib/score'
 import type { LeaderboardRow, WeeklyBoard, WeeklyMedals } from '../repository'
@@ -54,7 +55,6 @@ export function LeaderboardSection({ allTime, weekly }: { allTime: LeaderboardRo
 
   const shown = tab === 'week' ? week : all
   const daysLeft = Math.max(1, weekly?.daysLeft ?? 1)
-  const medal = ['🥇', '🥈', '🥉']
 
   return (
     <section aria-labelledby="board-title">
@@ -85,9 +85,13 @@ export function LeaderboardSection({ allTime, weekly }: { allTime: LeaderboardRo
             <>
               {' · '}
               {t('weekly.lastWeek')}{' '}
-              {weekly.lastWeek
-                .map((p) => `${medal[p.place - 1]} ${p.name}${p.isYou ? ` (${t('dash.you')})` : ''}`)
-                .join(' · ')}
+              {weekly.lastWeek.map((p, i) => (
+                <span key={p.place} className="board-podium-name">
+                  {i > 0 && ' · '}
+                  <Medal place={p.place} size={18} /> {p.name}
+                  {p.isYou ? ` (${t('dash.you')})` : ''}
+                </span>
+              ))}
             </>
           )}
         </div>
@@ -109,15 +113,18 @@ export function LeaderboardSection({ allTime, weekly }: { allTime: LeaderboardRo
 
 function Medals({ medals }: { medals?: WeeklyMedals }) {
   if (!medals) return null
-  const parts = [
-    ['🥇', medals.gold],
-    ['🥈', medals.silver],
-    ['🥉', medals.bronze],
-  ].filter(([, n]) => Number(n) > 0)
+  const parts = [medals.gold, medals.silver, medals.bronze]
+    .map((n, i) => ({ place: i + 1, n }))
+    .filter(({ n }) => n > 0)
   if (parts.length === 0) return null
   return (
     <span className="board-medals">
-      {parts.map(([icon, n]) => `${icon}${Number(n) > 1 ? `×${n}` : ''}`).join(' ')}
+      {parts.map(({ place, n }) => (
+        <span key={place}>
+          <Medal place={place} size={16} />
+          {n > 1 ? `×${n}` : ''}
+        </span>
+      ))}
     </span>
   )
 }

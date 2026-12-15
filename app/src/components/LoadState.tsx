@@ -23,7 +23,7 @@ export function LoadFailure() {
   const t = useT()
   return (
     <div className="stack gap-3" style={{ padding: 32, maxWidth: 420, margin: '0 auto' }}>
-      <Mascot whole mood="sad" size={104} />
+      <img src="/ui/knight-offline.webp" alt="" aria-hidden="true" style={{ height: 120, width: 'auto', alignSelf: 'center' }} />
       <h2 style={{ margin: 0 }}>{t('common.cantReach')}</h2>
       <div className="card-meta">{error ?? t('common.somethingWrong')}</div>
       <button type="button" className="btn btn-primary" onClick={() => void reload()}>

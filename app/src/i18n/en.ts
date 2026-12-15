@@ -523,7 +523,11 @@ export const en = {
   'dictation.done': 'Done',
 
   // --- practice, dialogues and the phrasebook --------------------------------
-  'train.intro': 'Two ways to practise at home: write down what you hear, and say real conversations until they are yours.',
+  'train.intro': 'Every way to practise: shadow a line, write down what you hear, learn new words, review them, and talk.',
+  'train.shadowBody': 'Hear a line, say it back, and see how close your voice comes.',
+  'train.dailyBody': 'A handful of new words a day, then a quick check.',
+  'train.cardsTitle': 'Flashcards',
+  'train.cardsBody': 'Review the words that are due today, a card at a time.',
   'train.dictationBody': 'Hear a passage through, write it down phrase by phrase, check it and shadow it.',
   'train.dialoguesBody': 'Everyday conversations to hear, read aloud five times each, and copy phrases from.',
   'dialogue.intro':

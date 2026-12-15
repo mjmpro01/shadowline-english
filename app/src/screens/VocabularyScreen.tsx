@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { KnightNote } from '../components/Art'
 import { dueDeck, daysUntil, nextDue } from '../lib/flashcards'
 import { Link, useNavigate } from 'react-router-dom'
 import { useT } from '../i18n'
@@ -95,10 +96,12 @@ export function VocabularyScreen() {
           empty — so it says when the next word comes round, and leaves the
           door open for anybody who wants to practise anyway. */}
       {data.vocab.length > 0 && due.length === 0 && (
-        <div className="card-meta">
-          {t('vocab.nothingDue')}
-          {next && ` ${t('vocab.nextDue', daysUntil(next))}`}
-        </div>
+        <KnightNote mood="sleep" size={84}>
+          <div className="card-meta">
+            {t('vocab.nothingDue')}
+            {next && ` ${t('vocab.nextDue', daysUntil(next))}`}
+          </div>
+        </KnightNote>
       )}
 
       <div className="row gap-2 wrap">

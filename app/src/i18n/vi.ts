@@ -542,7 +542,11 @@ export const vi: Messages = {
   'dictation.done': 'Xong',
 
   // --- luyện tập, hội thoại và sổ mẫu câu -----------------------------------
-  'train.intro': 'Hai cách tự luyện ở nhà: chép lại những gì nghe được, và nói các hội thoại thật cho tới khi thuộc.',
+  'train.intro': 'Mọi cách tự luyện: nhại theo câu, chép chính tả, học từ mới, ôn từ và luyện nói.',
+  'train.shadowBody': 'Nghe một câu, nói theo, rồi xem giọng bạn giống bản gốc đến đâu.',
+  'train.dailyBody': 'Vài từ mới mỗi ngày, rồi một bài kiểm tra nhanh.',
+  'train.cardsTitle': 'Thẻ từ',
+  'train.cardsBody': 'Ôn những từ đến hạn hôm nay, từng thẻ một.',
   'train.dictationBody': 'Nghe trọn một đoạn, chép từng cụm, đối chiếu rồi đọc nhại theo.',
   'train.dialoguesBody': 'Hội thoại đời thường để nghe, đọc to mỗi câu năm lượt, và chép mẫu câu vào sổ.',
   'dialogue.intro':

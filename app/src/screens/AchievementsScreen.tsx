@@ -1,5 +1,6 @@
 import { useI18n } from '../i18n'
-import { achievementIcon, nextTarget } from '../lib/achievements'
+import { nextTarget, tiersReached } from '../lib/achievements'
+import { AchievementBadge } from '../components/Art'
 import { useRemote } from '../lib/remote'
 import { repository } from '../repository'
 
@@ -33,9 +34,7 @@ export function AchievementsScreen() {
               return (
                 <section className="card elev-sm stack gap-2 ach-track" key={track.track} aria-labelledby={`ach-${track.track}`}>
                   <div className="row gap-2" style={{ alignItems: 'center' }}>
-                    <span className="ach-track-icon" aria-hidden="true">
-                      {achievementIcon(track.track)}
-                    </span>
+                    <AchievementBadge track={track.track} tier={tiersReached(track.track, track.count)} size={44} />
                     <h2 id={`ach-${track.track}`} className="card-title" style={{ margin: 0, fontSize: 17 }}>
                       {t('ach.track', track.track)}
                     </h2>

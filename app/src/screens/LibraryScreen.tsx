@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { KnightNote } from '../components/Art'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Banners } from '../components/Banners'
 import { useT, type Translate } from '../i18n'
@@ -199,7 +200,11 @@ function Found({
 
   const { playlists, episodes, clips } = remote.value
   if (playlists.length + episodes.length + clips.length === 0) {
-    return <div className="card-meta">{t('library.searchNothing', query)}</div>
+    return (
+      <KnightNote mood="search" size={100}>
+        <div className="card-meta">{t('library.searchNothing', query)}</div>
+      </KnightNote>
+    )
   }
 
   return (

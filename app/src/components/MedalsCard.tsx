@@ -1,4 +1,5 @@
 import { useI18n } from '../i18n'
+import { Medal } from './Art'
 import { useRemote } from '../lib/remote'
 import { repository } from '../repository'
 
@@ -10,7 +11,6 @@ export function MedalsCard() {
   if (remote.state !== 'ready') return null
   const m = remote.value
   if (m.gold + m.silver + m.bronze === 0) return null
-  const icon = ['🥇', '🥈', '🥉']
   return (
     <section
       className="card elev-sm stack gap-2"
@@ -21,14 +21,20 @@ export function MedalsCard() {
         {t('weekly.medalsTitle')}
       </h2>
       <div className="row gap-3 medals-counts">
-        <span title={t('weekly.firsts')}>🥇 {m.gold}</span>
-        <span title={t('weekly.seconds')}>🥈 {m.silver}</span>
-        <span title={t('weekly.thirds')}>🥉 {m.bronze}</span>
+        <span title={t('weekly.firsts')}>
+          <Medal place={1} size={24} label={t('weekly.firsts')} /> {m.gold}
+        </span>
+        <span title={t('weekly.seconds')}>
+          <Medal place={2} size={24} label={t('weekly.seconds')} /> {m.silver}
+        </span>
+        <span title={t('weekly.thirds')}>
+          <Medal place={3} size={24} label={t('weekly.thirds')} /> {m.bronze}
+        </span>
       </div>
       <ul className="medals-recent">
         {m.recent.map((r) => (
           <li key={r.week}>
-            {icon[r.place - 1]}{' '}
+            <Medal place={r.place} size={18} />{' '}
             {t('weekly.weekOf', new Date(`${r.week}T00:00:00`).toLocaleDateString(locale, { day: 'numeric', month: 'numeric' }))}
           </li>
         ))}

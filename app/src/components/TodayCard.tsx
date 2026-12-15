@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { UiIconImg } from './Art'
 import { useNavigate } from 'react-router-dom'
 import { useI18n, useT } from '../i18n'
 import { explain } from '../lib/errors'
@@ -71,6 +72,11 @@ export function TodayCard({ today, onChange }: { today: Today; onChange: (next: 
             {t('today.title')}
           </h2>
           <p className="today-status" data-testid="today-status">
+            {today.reached && (
+              <>
+                <UiIconImg name="goal-trophy" size={20} />{' '}
+              </>
+            )}
             {today.reached
               ? today.goalCoins > 0
                 ? t('today.reachedGold', today.goalCoins)
@@ -147,15 +153,22 @@ function Streak({ streak }: { streak: Today['streak'] }) {
   const t = useT()
   return (
     <div className="today-streak" data-lit={streak.today ? '' : undefined} data-testid="today-streak">
-      <Icon name="flame" size={16} />
+      <UiIconImg name="streak-flame" size={20} />
       <span>{t('today.streak', streak.count)}</span>
       {streak.freezes > 0 && (
         <span className="today-freezes" title={t('today.freezes', streak.freezes)}>
-          {'❄'.repeat(streak.freezes)}
+          {Array.from({ length: streak.freezes }, (_, i) => (
+            <UiIconImg key={i} name="streak-freeze" size={18} />
+          ))}
           <span className="visually-hidden">{t('today.freezes', streak.freezes)}</span>
         </span>
       )}
-      {streak.atRisk && <span className="today-risk">{t('today.atRisk')}</span>}
+      {streak.atRisk && (
+        <span className="today-risk">
+          <img src="/ui/knight-hurry.webp" alt="" aria-hidden="true" className="today-risk-knight" />
+          {t('today.atRisk')}
+        </span>
+      )}
     </div>
   )
 }
