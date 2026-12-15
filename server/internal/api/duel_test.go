@@ -444,33 +444,38 @@ func TestADuelAsksAboutTheWordBank(t *testing.T) {
 	}
 	rows.Close()
 
-	// Floor one: everyday words, their Vietnamese meanings on offer.
-	d := h.startDuel(t, c, 1)
+	// Floor one: everyday words, their Vietnamese meanings on offer. Each
+	// question's kind is drawn at random and a duel on floor one can be won in
+	// three or four, so more than one duel is played (within the five energy a
+	// new fighter has) until a meaning or cloze question has come up.
 	kinds := map[string]bool{}
-	for i := 0; i < 12 && d.State == "active"; i++ {
-		var word string
-		if err := h.pool.QueryRow(ctx, `select q_word from duels where id = $1`, d.ID).Scan(&word); err != nil {
-			t.Fatal(err)
-		}
-		if levels[word] != "A1" {
-			t.Fatalf("floor 1 asked about %q (%q)", word, levels[word])
-		}
-		kinds[d.Question.Kind] = true
-		if d.Question.Kind == "meaning" {
-			for _, o := range d.Question.Options {
-				if !meanings[o] {
-					t.Fatalf("%q is not a meaning from the word bank", o)
+	for duel := 0; duel < 5 && !kinds["meaning"] && !kinds["cloze"]; duel++ {
+		d := h.startDuel(t, c, 1)
+		for i := 0; i < 12 && d.State == "active"; i++ {
+			var word string
+			if err := h.pool.QueryRow(ctx, `select q_word from duels where id = $1`, d.ID).Scan(&word); err != nil {
+				t.Fatal(err)
+			}
+			if levels[word] != "A1" {
+				t.Fatalf("floor 1 asked about %q (%q)", word, levels[word])
+			}
+			kinds[d.Question.Kind] = true
+			if d.Question.Kind == "meaning" {
+				for _, o := range d.Question.Options {
+					if !meanings[o] {
+						t.Fatalf("%q is not a meaning from the word bank", o)
+					}
 				}
 			}
+			if d.Question.Kind == "cloze" && !strings.Contains(d.Question.Prompt, arena.Gap) {
+				t.Fatalf("cloze: %+v", d.Question)
+			}
+			turn, next := h.answer(t, c, d, h.key(t, id))
+			if !turn.Right {
+				t.Fatalf("the key was wrong: %+v", turn)
+			}
+			d = next
 		}
-		if d.Question.Kind == "cloze" && !strings.Contains(d.Question.Prompt, arena.Gap) {
-			t.Fatalf("cloze: %+v", d.Question)
-		}
-		turn, next := h.answer(t, c, d, h.key(t, id))
-		if !turn.Right {
-			t.Fatalf("the key was wrong: %+v", turn)
-		}
-		d = next
 	}
 	if !kinds["meaning"] && !kinds["cloze"] {
 		t.Errorf("kinds asked: %v", kinds)
