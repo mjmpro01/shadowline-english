@@ -110,7 +110,7 @@ test('a passage is listened to, written down, checked, shadowed, and heard again
 
   // Not due today…
   await page.goto('/dashboard')
-  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your path', level: 1 })).toBeVisible()
   await expect(page.getByTestId('listen-again')).toHaveCount(0)
 
   // …and there tomorrow, when the last step is done from the dashboard.
@@ -131,7 +131,7 @@ test('a passage is listened to, written down, checked, shadowed, and heard again
   await expect(page.locator('.dict-step')).toHaveCount(1)
   await page.getByRole('button', { name: 'Done' }).click()
   await page.waitForURL('**/dashboard')
-  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your path', level: 1 })).toBeVisible()
   await expect(page.getByTestId('listen-again')).toHaveCount(0)
 })
 

@@ -19,7 +19,7 @@ test('the first sign-in asks for the native language and the app follows it', as
 
   await expect(page.getByRole('heading', { name: 'What is your native language?' })).toBeVisible()
   // Nothing behind it yet: the question comes first.
-  await expect(page.getByRole('heading', { name: 'Dashboard' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Your path', level: 1 })).toHaveCount(0)
 
   // Choosing switches the screen into that language before anything is saved.
   // Clicked where a learner clicks: the card, whose radio is visually hidden.
@@ -28,17 +28,17 @@ test('the first sign-in asks for the native language and the app follows it', as
   await expect(page.getByRole('heading', { name: 'Ngôn ngữ mẹ đẻ của bạn là gì?' })).toBeVisible()
 
   await page.getByRole('button', { name: 'Tiếp tục' }).click()
-  await expect(page.getByRole('heading', { name: 'Tổng quan' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Lộ trình của bạn', level: 1 })).toBeVisible()
 
   // Asked once: loading again goes straight to the app.
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Tổng quan' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Lộ trình của bạn', level: 1 })).toBeVisible()
   await expect(page.getByRole('radio', { name: /Tiếng Việt/ })).toHaveCount(0)
 
   // A browser that has never seen this account opens in the learner's language.
   const fresh = await browser.newContext({ locale: 'en-US' })
   const other = await fresh.newPage()
   await signIn(other, LEARNER_EMAIL, { nativeLanguage: null })
-  await expect(other.getByRole('heading', { name: 'Tổng quan' })).toBeVisible()
+  await expect(other.getByRole('heading', { name: 'Lộ trình của bạn', level: 1 })).toBeVisible()
   await fresh.close()
 })

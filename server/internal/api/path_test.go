@@ -1,0 +1,248 @@
+package api_test
+
+import (
+	"net/http"
+	"sync"
+	"testing"
+)
+
+// The learning path: where a learner starts, lessons opening in order, stars,
+// words into the vocabulary, the stage exam that opens the next stage, and
+// testing out of a stage not yet reached.
+
+type pathLessonJSON struct {
+	ID     string `json:"id"`
+	Done   bool   `json:"done"`
+	Stars  int    `json:"stars"`
+	Locked bool   `json:"locked"`
+}
+
+type pathStageJSON struct {
+	ID      string           `json:"id"`
+	Level   string           `json:"level"`
+	State   string           `json:"state"`
+	Lessons []pathLessonJSON `json:"lessons"`
+	Exam    struct {
+		Open   bool `json:"open"`
+		Best   int  `json:"best"`
+		Passed bool `json:"passed"`
+	} `json:"exam"`
+}
+
+type pathJSON struct {
+	Start  string          `json:"start"`
+	Stages []pathStageJSON `json:"stages"`
+	Next   *struct {
+		Kind     string `json:"kind"`
+		Stage    string `json:"stage"`
+		Lesson   string `json:"lesson"`
+		Position int    `json:"position"`
+	} `json:"next"`
+	Level     string `json:"level"`
+	Done      int    `json:"done"`
+	Total     int    `json:"total"`
+	DoneToday int    `json:"doneToday"`
+}
+
+type lessonFinishJSON struct {
+	Passed bool `json:"passed"`
+	Stars  int  `json:"stars"`
+	Best   int  `json:"best"`
+	First  bool `json:"first"`
+	Added  int  `json:"added"`
+}
+
+func stageOf(p pathJSON, id string) pathStageJSON {
+	for _, s := range p.Stages {
+		if s.ID == id {
+			return s
+		}
+	}
+	return pathStageJSON{}
+}
+
+func finishLesson(t *testing.T, c *client, id string, score int) lessonFinishJSON {
+	t.Helper()
+	return expect[lessonFinishJSON](t, c.json("POST", "/api/path/lessons/"+id+"/finish", map[string]any{"score": score}), http.StatusOK)
+}
+
+func TestTheLearningPathOpensLessonByLesson(t *testing.T) {
+	h := newHarness(t)
+	c := h.login("path@example.com")
+
+	p := expect[pathJSON](t, c.do("GET", "/api/path", "", nil), http.StatusOK)
+	if p.Start != "" || p.Next != nil || len(p.Stages) != 6 || p.Total < 18 {
+		t.Fatalf("before choosing: %+v", p)
+	}
+	expectStatus(t, c.json("PUT", "/api/path/start", map[string]any{"stage": "nowhere"}), http.StatusNotFound)
+	p = expect[pathJSON](t, c.json("PUT", "/api/path/start", map[string]any{"stage": "zero"}), http.StatusOK)
+	zero := stageOf(p, "zero")
+	if zero.State != "current" || zero.Lessons[0].Locked || !zero.Lessons[1].Locked || stageOf(p, "a1").State != "locked" {
+		t.Fatalf("at the start: %+v", zero)
+	}
+	if p.Next == nil || p.Next.Kind != "lesson" || p.Next.Lesson != "zero-01" || p.Next.Position != 1 || p.Level != "A0" {
+		t.Fatalf("next: %+v", p.Next)
+	}
+	// Testing out of A1 is open; A1's lessons are not.
+	if !stageOf(p, "a1").Exam.Open || !stageOf(p, "a1").Lessons[0].Locked || stageOf(p, "a2").Exam.Open {
+		t.Fatalf("a1: %+v", stageOf(p, "a1"))
+	}
+
+	// A lesson to play: its words from the word bank, its dialogue.
+	lesson := expect[struct {
+		ID       string `json:"id"`
+		Position int    `json:"position"`
+		Count    int    `json:"count"`
+		Entries  []struct {
+			Word      string `json:"word"`
+			MeaningVi string `json:"meaningVi"`
+			Example   string `json:"example"`
+		} `json:"entries"`
+		Dialogue struct {
+			Lines []struct{ En, Vi string } `json:"lines"`
+		} `json:"dialogue"`
+		Dictation  []int  `json:"dictation"`
+		NextLesson string `json:"nextLesson"`
+	}](t, c.do("GET", "/api/path/lessons/zero-01", "", nil), http.StatusOK)
+	if lesson.Position != 1 || lesson.Count != 8 || len(lesson.Entries) < 6 || len(lesson.Dialogue.Lines) < 4 || lesson.NextLesson != "zero-02" {
+		t.Fatalf("the lesson: %+v", lesson)
+	}
+	for _, e := range lesson.Entries {
+		if e.MeaningVi == "" || e.Example == "" {
+			t.Fatalf("a word without its meaning: %+v", e)
+		}
+	}
+	expectCode(t, c.do("GET", "/api/path/lessons/zero-02", "", nil), http.StatusForbidden, "path.locked")
+	expectCode(t, c.json("POST", "/api/path/lessons/zero-02/finish", map[string]any{"score": 100}), http.StatusForbidden, "path.locked")
+	expectCode(t, c.json("POST", "/api/path/lessons/zero-01/finish", map[string]any{"score": 101}), http.StatusBadRequest, "path.badScore")
+
+	// Below the pass mark: nothing opens.
+	if got := finishLesson(t, c, "zero-01", 60); got.Passed || got.First {
+		t.Fatalf("a fail: %+v", got)
+	}
+	// Passed, four times at once: counted once.
+	var wg sync.WaitGroup
+	results := make([]lessonFinishJSON, 4)
+	for i := range results {
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			results[i] = finishLesson(t, c, "zero-01", 88)
+		}(i)
+	}
+	wg.Wait()
+	firsts := 0
+	for _, r := range results {
+		if r.First {
+			firsts++
+			if r.Added < 6 {
+				t.Errorf("words added: %+v", r)
+			}
+		}
+		if !r.Passed || r.Stars != 2 {
+			t.Errorf("a pass: %+v", r)
+		}
+	}
+	if firsts != 1 {
+		t.Fatalf("%d first passes", firsts)
+	}
+	// A better try keeps the best.
+	if got := finishLesson(t, c, "zero-01", 97); got.Stars != 3 || got.Best != 97 || got.First {
+		t.Fatalf("a better try: %+v", got)
+	}
+	if got := finishLesson(t, c, "zero-01", 72); got.Stars != 3 || got.Best != 97 {
+		t.Fatalf("a worse try: %+v", got)
+	}
+
+	p = expect[pathJSON](t, c.do("GET", "/api/path", "", nil), http.StatusOK)
+	zero = stageOf(p, "zero")
+	if !zero.Lessons[0].Done || zero.Lessons[0].Stars != 3 || zero.Lessons[1].Locked || p.Next.Lesson != "zero-02" || p.Done != 1 || p.DoneToday != 1 {
+		t.Fatalf("after the first lesson: %+v %+v", zero.Lessons[:2], p.Next)
+	}
+	// The words are in the vocabulary, and the lesson counted toward today.
+	vocab := expect[[]struct {
+		Word string `json:"word"`
+	}](t, c.do("GET", "/api/vocab", "", nil), http.StatusOK)
+	if len(vocab) < 6 {
+		t.Fatalf("vocabulary: %d words", len(vocab))
+	}
+	today := expect[struct {
+		Points int `json:"points"`
+		Path   *struct {
+			Next      struct{ Lesson string } `json:"next"`
+			DoneToday int                     `json:"doneToday"`
+		} `json:"path"`
+	}](t, c.do("GET", "/api/today", "", nil), http.StatusOK)
+	if today.Points < 10 || today.Path == nil || today.Path.Next.Lesson != "zero-02" || today.Path.DoneToday != 1 {
+		t.Fatalf("today: %+v", today)
+	}
+}
+
+func TestAStageExamOpensTheNextAndCanTestOut(t *testing.T) {
+	h := newHarness(t)
+	c := h.login("exam@example.com")
+	expect[pathJSON](t, c.json("PUT", "/api/path/start", map[string]any{"stage": "zero"}), http.StatusOK)
+
+	exam := expect[struct {
+		Stage   string `json:"stage"`
+		Entries []struct {
+			Word string `json:"word"`
+		} `json:"entries"`
+		Lines []struct{ En string } `json:"lines"`
+		Next  string                `json:"next"`
+	}](t, c.do("GET", "/api/path/exams/zero", "", nil), http.StatusOK)
+	if exam.Stage != "zero" || len(exam.Entries) < 40 || len(exam.Lines) < 30 || exam.Next != "a1" {
+		t.Fatalf("the exam: stage %s, %d words, %d lines, next %s", exam.Stage, len(exam.Entries), len(exam.Lines), exam.Next)
+	}
+	expectCode(t, c.do("GET", "/api/path/exams/a2", "", nil), http.StatusForbidden, "path.locked")
+
+	type examFinish struct {
+		Passed, First bool
+		Best          int
+		Next          string
+	}
+	if got := expect[examFinish](t, c.json("POST", "/api/path/exams/zero/finish", map[string]any{"score": 79}), http.StatusOK); got.Passed {
+		t.Fatalf("79 passed: %+v", got)
+	}
+	// Two passes at once: counted once.
+	var wg sync.WaitGroup
+	got := make([]examFinish, 2)
+	for i := range got {
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			got[i] = expect[examFinish](t, c.json("POST", "/api/path/exams/zero/finish", map[string]any{"score": 85}), http.StatusOK)
+		}(i)
+	}
+	wg.Wait()
+	if !got[0].Passed || !got[1].Passed || got[0].First == got[1].First || got[0].Next != "a1" {
+		t.Fatalf("passes: %+v", got)
+	}
+
+	p := expect[pathJSON](t, c.do("GET", "/api/path", "", nil), http.StatusOK)
+	if stageOf(p, "zero").State != "done" || stageOf(p, "a1").State != "current" || stageOf(p, "a1").Lessons[0].Locked {
+		t.Fatalf("after the exam: zero %s, a1 %+v", stageOf(p, "zero").State, stageOf(p, "a1"))
+	}
+	// Zero's lessons stay open to do.
+	if stageOf(p, "zero").Lessons[5].Locked || p.Next.Lesson != "a1-01" || p.Level != "A1" {
+		t.Fatalf("after the exam: %+v", p.Next)
+	}
+
+	// Testing out of A1 from Zero, by another learner: straight to A2.
+	d := h.login("testout@example.com")
+	expect[pathJSON](t, d.json("PUT", "/api/path/start", map[string]any{"stage": "zero"}), http.StatusOK)
+	expect[examFinish](t, d.json("POST", "/api/path/exams/a1/finish", map[string]any{"score": 90}), http.StatusOK)
+	p = expect[pathJSON](t, d.do("GET", "/api/path", "", nil), http.StatusOK)
+	if stageOf(p, "a1").State != "done" || stageOf(p, "zero").State != "current" || stageOf(p, "a2").State != "open" {
+		t.Fatalf("tested out: zero %s, a1 %s, a2 %s", stageOf(p, "zero").State, stageOf(p, "a1").State, stageOf(p, "a2").State)
+	}
+
+	// Starting at A1: Zero is skipped, its lessons all open.
+	e := h.login("a1@example.com")
+	p = expect[pathJSON](t, e.json("PUT", "/api/path/start", map[string]any{"stage": "a1"}), http.StatusOK)
+	if stageOf(p, "zero").State != "skipped" || stageOf(p, "zero").Lessons[7].Locked || stageOf(p, "a1").State != "current" || p.Next.Lesson != "a1-01" {
+		t.Fatalf("from A1: zero %+v, next %+v", stageOf(p, "zero"), p.Next)
+	}
+
+	expectStatus(t, h.anonymous().do("GET", "/api/path", "", nil), http.StatusUnauthorized)
+}

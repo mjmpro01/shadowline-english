@@ -42,7 +42,7 @@ test('the error clears once the learner signs in', async ({ page }) => {
 
   await signIn(page, LEARNER_EMAIL)
 
-  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your path', level: 1 })).toBeVisible()
   await expect(page.getByRole('alert')).toHaveCount(0)
 })
 

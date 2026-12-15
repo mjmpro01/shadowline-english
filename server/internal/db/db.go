@@ -74,6 +74,10 @@ func Migrate(ctx context.Context, pool *pgxpool.Pool) error {
 	if err := seedWordbank(ctx, pool); err != nil {
 		return fmt.Errorf("migration %s: %w", wordbankMigration, err)
 	}
+	// After the word bank, whose words the lessons teach.
+	if err := seedPath(ctx, pool); err != nil {
+		return fmt.Errorf("migration %s: %w", pathMigration, err)
+	}
 	return nil
 }
 

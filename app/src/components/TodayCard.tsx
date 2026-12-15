@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useT } from '../i18n'
+import { useI18n, useT } from '../i18n'
 import { explain } from '../lib/errors'
 import { DAILY_GOALS, repository, type DailyGoal, type Today } from '../repository'
 import { Icon } from './Icon'
@@ -17,10 +17,23 @@ import { ReminderPrompt } from './RemindersCard'
  */
 export function TodayCard({ today, onChange }: { today: Today; onChange: (next: Today) => void }) {
   const t = useT()
+  const { locale } = useI18n()
   const navigate = useNavigate()
   const left = Math.max(0, today.goal - today.points)
 
   const items: { key: string; icon: Parameters<typeof Icon>[0]['name']; label: string; hint: string; done?: boolean; go: () => void }[] = []
+  // The path first: the lesson it has ready is the day's main thing to do.
+  const step = today.path?.next
+  if (step) {
+    const title = locale === 'vi' ? step.title.vi : step.title.en
+    items.push({
+      key: 'path',
+      icon: 'map',
+      label: step.kind === 'exam' ? t('today.pathExam') : t('today.path', title),
+      hint: t('today.points', step.kind === 'exam' ? 20 : 10),
+      go: () => navigate(step.kind === 'exam' ? `/path/exam/${step.stage}` : `/path/lesson/${step.lesson}`),
+    })
+  }
   if (today.nextClip) {
     const clip = today.nextClip
     items.push({

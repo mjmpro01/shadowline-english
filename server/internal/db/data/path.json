@@ -1,0 +1,1136 @@
+{
+ "stages": [
+  {
+   "id": "zero",
+   "level": "A0",
+   "title": {
+    "vi": "Zero: Làm quen",
+    "en": "Zero: First steps"
+   },
+   "about": {
+    "vi": "Chưa biết gì cũng không sao: chào hỏi, đánh vần tên, đếm số, nói về gia đình và đồ ăn bằng những câu thật ngắn.",
+    "en": "Starting from nothing: greetings, spelling your name, numbers, family and food in very short sentences."
+   },
+   "lessons": [
+    {
+     "id": "zero-01",
+     "title": {
+      "vi": "Chào hỏi",
+      "en": "Hello and goodbye"
+     },
+     "topic": "people",
+     "words": [
+      "hello",
+      "hi",
+      "good",
+      "morning",
+      "night",
+      "goodbye",
+      "thanks",
+      "nice"
+     ],
+     "tip": "Người Anh chào nhau theo **thời điểm trong ngày**:\n\n- `Good morning` — buổi sáng (đến khoảng 12 giờ trưa)\n- `Good afternoon` — buổi chiều\n- `Good evening` — buổi tối, khi **gặp** nhau\n- `Good night` — chỉ dùng khi **chia tay** hoặc đi ngủ, không dùng để chào khi gặp\n\nVới bạn bè, chỉ cần `Hi!` hoặc `Hello!`. Khi gặp ai lần đầu, nói `Nice to meet you.` và người kia đáp `Nice to meet you, too.`\n\nMẹo phát âm: `hello` nhấn vào âm sau: he-**LLO**. Chữ *h* đầu từ phải bật hơi nhẹ, đừng nuốt mất.",
+     "dialogue": {
+      "title": "First meeting",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Hi! I'm Lan.",
+        "vi": "Chào! Mình là Lan."
+       },
+       {
+        "speaker": "B",
+        "en": "Hello, Lan. I'm Tom.",
+        "vi": "Chào Lan. Mình là Tom."
+       },
+       {
+        "speaker": "A",
+        "en": "Nice to meet you, Tom.",
+        "vi": "Rất vui được gặp bạn, Tom."
+       },
+       {
+        "speaker": "B",
+        "en": "Nice to meet you, too.",
+        "vi": "Mình cũng rất vui được gặp bạn."
+       },
+       {
+        "speaker": "A",
+        "en": "Good night! See you tomorrow.",
+        "vi": "Chúc ngủ ngon! Mai gặp nhé."
+       },
+       {
+        "speaker": "B",
+        "en": "Thanks. Goodbye!",
+        "vi": "Cảm ơn. Tạm biệt!"
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "zero-02",
+     "title": {
+      "vi": "Bảng chữ cái và đánh vần tên",
+      "en": "The alphabet and your name"
+     },
+     "topic": "communication",
+     "words": [
+      "name",
+      "letter",
+      "word",
+      "spell",
+      "please",
+      "again",
+      "sorry",
+      "yes"
+     ],
+     "tip": "Người bản xứ hay hỏi: `How do you spell that?` (Đánh vần thế nào?) — nhất là với tên tiếng Việt.\n\nNhững chữ cái người Việt hay đọc sai:\n\n- **A** đọc /eɪ/ (*ây*), **E** đọc /iː/ (*i*), **I** đọc /aɪ/ (*ai*)\n- **G** đọc /dʒiː/ (*gi*), **J** đọc /dʒeɪ/ (*giây*) — đừng lẫn hai chữ này\n- **H** đọc /eɪtʃ/ (*ếch*), **R** đọc /ɑːr/ (*a* có uốn lưỡi), **Y** đọc /waɪ/ (*quai*)\n- **W** đọc *đắp-bồ-diu* (double U)\n\nKhi đánh vần, đọc **chậm và tách từng chữ**: `L - A - N`. Hai chữ giống nhau liền nhau thì nói `double`: *Anna* là `A - double N - A`.",
+     "dialogue": {
+      "title": "Spelling a name",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "What's your name, please?",
+        "vi": "Bạn tên gì?"
+       },
+       {
+        "speaker": "B",
+        "en": "My name is Nguyen.",
+        "vi": "Mình tên là Nguyên."
+       },
+       {
+        "speaker": "A",
+        "en": "Sorry, how do you spell that?",
+        "vi": "Xin lỗi, đánh vần thế nào?"
+       },
+       {
+        "speaker": "B",
+        "en": "N - G - U - Y - E - N.",
+        "vi": "N - G - U - Y - E - N."
+       },
+       {
+        "speaker": "A",
+        "en": "Can you say it again, please?",
+        "vi": "Bạn nói lại được không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes. N - G - U - Y - E - N.",
+        "vi": "Được. N - G - U - Y - E - N."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "zero-03",
+     "title": {
+      "vi": "Số đếm 1–20",
+      "en": "Numbers 1 to 20"
+     },
+     "topic": "time",
+     "words": [
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "ten",
+      "number",
+      "phone"
+     ],
+     "tip": "Số 1–10: `one, two, three, four, five, six, seven, eight, nine, ten`.\nSố 11–12 có tên riêng: `eleven, twelve`. Từ 13 đến 19 thêm đuôi **-teen**: `thirteen, fourteen, fifteen…`\n\nCẩn thận cặp dễ nghe nhầm:\n\n- `thirteen` (13) nhấn **sau**: thir-**TEEN**\n- `thirty` (30) nhấn **trước**: **THIR**-ty\n\nĐọc số điện thoại: đọc **từng chữ số**, số 0 thường đọc là `oh`: *0912* → `oh nine one two`. Hai số giống nhau liền nhau có thể nói `double`: *55* → `double five`.",
+     "dialogue": {
+      "title": "Phone numbers",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "What's your phone number?",
+        "vi": "Số điện thoại của bạn là gì?"
+       },
+       {
+        "speaker": "B",
+        "en": "It's oh nine one two, three four five.",
+        "vi": "Là 0912 345."
+       },
+       {
+        "speaker": "A",
+        "en": "Oh nine one two, three four five?",
+        "vi": "0912 345 phải không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes, that's right.",
+        "vi": "Đúng rồi."
+       },
+       {
+        "speaker": "A",
+        "en": "Thanks. My number is two two five, one four.",
+        "vi": "Cảm ơn. Số của mình là 225 14."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "zero-04",
+     "title": {
+      "vi": "Màu sắc và đồ vật",
+      "en": "Colours and things"
+     },
+     "topic": "everyday",
+     "words": [
+      "red",
+      "blue",
+      "green",
+      "black",
+      "white",
+      "big",
+      "small",
+      "book"
+     ],
+     "tip": "Trong tiếng Anh, **tính từ đứng trước danh từ** — ngược với tiếng Việt:\n\n- *cái túi đỏ* → `a red bag` (không nói *a bag red*)\n- *chiếc xe to* → `a big car`\n\nDùng `a` trước danh từ số ít bắt đầu bằng **phụ âm**, `an` trước **nguyên âm** (a, e, i, o, u): `a book`, `an apple`, `an old car`.\n\nHỏi màu: `What colour is it?` — trả lời: `It's blue.`\n`This` dùng cho vật **ở gần**, `that` cho vật **ở xa**: `This book is red. That book is green.`",
+     "dialogue": {
+      "title": "Whose bag?",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "What colour is your bag?",
+        "vi": "Túi của bạn màu gì?"
+       },
+       {
+        "speaker": "B",
+        "en": "It's black. And your bag?",
+        "vi": "Màu đen. Còn túi của bạn?"
+       },
+       {
+        "speaker": "A",
+        "en": "My bag is red. It's very small.",
+        "vi": "Túi của mình màu đỏ. Nó rất nhỏ."
+       },
+       {
+        "speaker": "B",
+        "en": "Is that your book?",
+        "vi": "Kia là sách của bạn à?"
+       },
+       {
+        "speaker": "A",
+        "en": "Yes, the big blue book.",
+        "vi": "Ừ, quyển sách to màu xanh."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "zero-05",
+     "title": {
+      "vi": "Gia đình",
+      "en": "My family"
+     },
+     "topic": "family",
+     "words": [
+      "family",
+      "mother",
+      "father",
+      "brother",
+      "sister",
+      "son",
+      "daughter",
+      "baby"
+     ],
+     "tip": "Nói về người trong nhà, dùng **my** (của tôi), **your** (của bạn), **his** (của anh ấy), **her** (của cô ấy):\n\n- `This is my mother.` — Đây là mẹ tôi.\n- `Her name is Mai.` — Tên cô ấy là Mai.\n\nHỏi số anh chị em: `Do you have any brothers or sisters?`\nTrả lời: `I have one brother and two sisters.` — nhớ thêm **-s** khi nhiều hơn một: `sisters`, `brothers`.\n\nTiếng Anh không phân biệt *anh/em* như tiếng Việt: `brother` là cả anh trai lẫn em trai. Muốn rõ thì nói `older brother` (anh trai) hoặc `younger brother` (em trai).",
+     "dialogue": {
+      "title": "Family photo",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Is this your family?",
+        "vi": "Đây là gia đình bạn à?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes. This is my mother, and this is my father.",
+        "vi": "Ừ. Đây là mẹ mình, còn đây là bố mình."
+       },
+       {
+        "speaker": "A",
+        "en": "Do you have any brothers or sisters?",
+        "vi": "Bạn có anh chị em không?"
+       },
+       {
+        "speaker": "B",
+        "en": "I have one older sister.",
+        "vi": "Mình có một chị gái."
+       },
+       {
+        "speaker": "A",
+        "en": "What's her name?",
+        "vi": "Chị ấy tên gì?"
+       },
+       {
+        "speaker": "B",
+        "en": "Her name is Linh.",
+        "vi": "Chị ấy tên là Linh."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "zero-06",
+     "title": {
+      "vi": "Đồ ăn và đồ uống",
+      "en": "Food and drink"
+     },
+     "topic": "food",
+     "words": [
+      "water",
+      "coffee",
+      "tea",
+      "bread",
+      "rice",
+      "eat",
+      "drink",
+      "want"
+     ],
+     "tip": "Gọi món lịch sự, đừng nói `I want…` mà nói:\n\n- `I'd like a coffee, please.` — Cho tôi một ly cà phê.\n- `Can I have some water, please?` — Cho tôi xin ít nước.\n\n`I'd like` là viết tắt của *I would like*, nghe nhẹ nhàng hơn nhiều so với `I want`.\n\nĐồ uống đếm theo **ly/cốc** nên vẫn dùng `a`: `a coffee`, `a tea`. Còn `water`, `rice`, `bread` thường không đếm được, nên dùng `some`: `some water`, `some bread`.\n\nCuối câu nhờ vả, thêm `please`; khi nhận đồ, nói `Thank you!`",
+     "dialogue": {
+      "title": "At a café",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Hi! What would you like?",
+        "vi": "Chào bạn! Bạn muốn dùng gì?"
+       },
+       {
+        "speaker": "B",
+        "en": "I'd like a coffee, please.",
+        "vi": "Cho mình một ly cà phê."
+       },
+       {
+        "speaker": "A",
+        "en": "Hot or iced?",
+        "vi": "Nóng hay đá?"
+       },
+       {
+        "speaker": "B",
+        "en": "Iced, please. And can I have some water?",
+        "vi": "Đá nhé. Cho mình xin thêm ít nước nữa."
+       },
+       {
+        "speaker": "A",
+        "en": "Sure. Here you are.",
+        "vi": "Vâng. Của bạn đây."
+       },
+       {
+        "speaker": "B",
+        "en": "Thank you!",
+        "vi": "Cảm ơn!"
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "zero-07",
+     "title": {
+      "vi": "Ngày và giờ",
+      "en": "Days and time"
+     },
+     "topic": "time",
+     "words": [
+      "today",
+      "tomorrow",
+      "week",
+      "hour",
+      "minute",
+      "time",
+      "early",
+      "late"
+     ],
+     "tip": "Hỏi giờ: `What time is it?` — trả lời: `It's seven o'clock.` (7 giờ đúng).\n\n- `It's seven thirty.` — 7 giờ 30\n- `It's seven fifteen.` — 7 giờ 15\n\nGiới từ đi với thời gian:\n\n- **at** + giờ: `at 7 o'clock`, `at night`\n- **on** + thứ: `on Monday`, `on Friday`\n- **in** + buổi: `in the morning`, `in the afternoon`\n\nCác thứ trong tuần luôn **viết hoa**: `Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday`.",
+     "dialogue": {
+      "title": "Am I late?",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "What time is it?",
+        "vi": "Mấy giờ rồi?"
+       },
+       {
+        "speaker": "B",
+        "en": "It's eight thirty.",
+        "vi": "Tám giờ rưỡi."
+       },
+       {
+        "speaker": "A",
+        "en": "Oh no, I'm late!",
+        "vi": "Ôi không, mình trễ rồi!"
+       },
+       {
+        "speaker": "B",
+        "en": "Your class is at nine. You have time.",
+        "vi": "Lớp bạn lúc chín giờ mà. Còn kịp."
+       },
+       {
+        "speaker": "A",
+        "en": "Is it today or tomorrow?",
+        "vi": "Hôm nay hay ngày mai?"
+       },
+       {
+        "speaker": "B",
+        "en": "Today. On Monday.",
+        "vi": "Hôm nay. Thứ Hai mà."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "zero-08",
+     "title": {
+      "vi": "Hỏi đường ngắn",
+      "en": "Where is it?"
+     },
+     "topic": "places",
+     "words": [
+      "left",
+      "right",
+      "near",
+      "far",
+      "street",
+      "station",
+      "bank",
+      "excuse"
+     ],
+     "tip": "Mở đầu khi hỏi người lạ: `Excuse me.` (Xin lỗi, cho hỏi.)\n\nHỏi đường: `Where is the station?` hoặc lịch sự hơn: `Can you tell me where the bank is?`\n\nChỉ đường ngắn gọn:\n\n- `Turn left.` — Rẽ trái. `Turn right.` — Rẽ phải.\n- `Go straight.` — Đi thẳng.\n- `It's near here.` — Gần đây thôi. `It's far.` — Xa đấy.\n- `It's on the left.` — Nó ở bên trái.\n\nChú ý: `right` vừa là *bên phải* vừa là *đúng*. Nghe theo ngữ cảnh: `Turn right` (rẽ phải), `That's right` (đúng rồi).",
+     "dialogue": {
+      "title": "To the station",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Excuse me. Where is the station?",
+        "vi": "Xin lỗi. Nhà ga ở đâu ạ?"
+       },
+       {
+        "speaker": "B",
+        "en": "Go straight and turn left.",
+        "vi": "Đi thẳng rồi rẽ trái."
+       },
+       {
+        "speaker": "A",
+        "en": "Is it far?",
+        "vi": "Có xa không ạ?"
+       },
+       {
+        "speaker": "B",
+        "en": "No, it's near. It's on the right.",
+        "vi": "Không, gần thôi. Nó ở bên phải."
+       },
+       {
+        "speaker": "A",
+        "en": "Thank you very much!",
+        "vi": "Cảm ơn rất nhiều!"
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "level": "A1",
+   "title": {
+    "vi": "A1: Sơ cấp",
+    "en": "A1: Beginner"
+   },
+   "about": {
+    "vi": "Nói về bản thân và cuộc sống hằng ngày: thói quen, sở thích, nơi ở, việc đang làm và kế hoạch sắp tới.",
+    "en": "Talking about yourself and everyday life: habits, likes, where things are, what you are doing and plans."
+   },
+   "lessons": [
+    {
+     "id": "a1-01",
+     "title": {
+      "vi": "Động từ to be: tôi là ai",
+      "en": "To be: who I am"
+     },
+     "topic": "people",
+     "words": [
+      "student",
+      "teacher",
+      "doctor",
+      "happy",
+      "tired",
+      "married",
+      "job",
+      "country"
+     ],
+     "tip": "`be` đổi theo chủ ngữ:\n\n- `I am` → `I'm`\n- `you / we / they are` → `you're`, `we're`, `they're`\n- `he / she / it is` → `he's`, `she's`, `it's`\n\nPhủ định thêm **not**: `I'm not tired.` `She isn't a teacher.`\nCâu hỏi đảo `be` lên đầu: `Are you a student?` — `Yes, I am.` / `No, I'm not.`\n\nNgười Việt hay quên `be` trong câu có tính từ: *I happy* là **sai**, phải nói `I'm happy`. Tính từ cần `be` đứng trước.\n\nNói quê quán: `I'm from Vietnam.` — `Where are you from?`",
+     "dialogue": {
+      "title": "Getting to know you",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Are you a student?",
+        "vi": "Bạn là sinh viên à?"
+       },
+       {
+        "speaker": "B",
+        "en": "No, I'm not. I'm a teacher.",
+        "vi": "Không. Mình là giáo viên."
+       },
+       {
+        "speaker": "A",
+        "en": "Where are you from?",
+        "vi": "Bạn đến từ đâu?"
+       },
+       {
+        "speaker": "B",
+        "en": "I'm from Da Nang. And you?",
+        "vi": "Mình đến từ Đà Nẵng. Còn bạn?"
+       },
+       {
+        "speaker": "A",
+        "en": "I'm from Hanoi. Are you married?",
+        "vi": "Mình ở Hà Nội. Bạn có gia đình chưa?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes, I am. My wife is a doctor.",
+        "vi": "Rồi. Vợ mình là bác sĩ."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "a1-02",
+     "title": {
+      "vi": "Thói quen hằng ngày",
+      "en": "My daily routine"
+     },
+     "topic": "everyday",
+     "words": [
+      "usually",
+      "always",
+      {
+       "word": "never",
+       "meaningVi": "không bao giờ",
+       "example": "He never drinks coffee.",
+       "exampleVi": "Anh ấy không bao giờ uống cà phê."
+      },
+      "work",
+      "breakfast",
+      "shower",
+      "lunch",
+      "home"
+     ],
+     "tip": "Thì **hiện tại đơn** nói về thói quen và việc lặp lại: `I get up at six.`\n\nVới **he / she / it**, thêm **-s** vào động từ:\n\n- `I work` → `She works`\n- `I watch` → `He watches` (đuôi *-ch, -sh, -s, -x, -o* thêm **-es**)\n- `I have` → `She has`\n\nTrạng từ tần suất đứng **trước động từ thường**: `I always have breakfast.` `He never drinks coffee.` Nhưng đứng **sau be**: `She is usually late.`\n\nThứ tự từ *luôn* đến *không bao giờ*: `always > usually > often > sometimes > never`.",
+     "dialogue": {
+      "title": "Mornings",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "What time do you get up?",
+        "vi": "Bạn dậy lúc mấy giờ?"
+       },
+       {
+        "speaker": "B",
+        "en": "I usually get up at six.",
+        "vi": "Mình thường dậy lúc sáu giờ."
+       },
+       {
+        "speaker": "A",
+        "en": "Do you have breakfast at home?",
+        "vi": "Bạn ăn sáng ở nhà à?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes, I always have breakfast with my son.",
+        "vi": "Ừ, mình luôn ăn sáng với con trai."
+       },
+       {
+        "speaker": "A",
+        "en": "My husband never eats breakfast.",
+        "vi": "Chồng mình chẳng bao giờ ăn sáng."
+       },
+       {
+        "speaker": "B",
+        "en": "Really? He works too much!",
+        "vi": "Thật à? Anh ấy làm việc nhiều quá!"
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "a1-03",
+     "title": {
+      "vi": "Có thể và không thể",
+      "en": "Can and can't"
+     },
+     "topic": "leisure",
+     "words": [
+      "swim",
+      "drive",
+      "cook",
+      "speak",
+      "play",
+      "guitar",
+      "sing",
+      "help"
+     ],
+     "tip": "`can` + động từ nguyên mẫu, **không thêm -s, không thêm to**:\n\n- `I can swim.` `She can drive.` (không nói *She cans* hay *can to drive*)\n- Phủ định: `can't` = `cannot`: `I can't cook.`\n- Câu hỏi: `Can you speak English?` — `Yes, I can.` / `No, I can't.`\n\nPhát âm phân biệt: trong câu khẳng định `can` đọc nhẹ /kən/, còn `can't` đọc rõ và dài /kɑːnt/ hoặc /kænt/. Nghe kỹ âm **t** cuối để biết là *có thể* hay *không thể*.\n\n`can` cũng dùng để nhờ: `Can you help me?` — Bạn giúp mình được không?",
+     "dialogue": {
+      "title": "Talents",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Can you play the guitar?",
+        "vi": "Bạn biết chơi ghi-ta không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes, I can, but not very well.",
+        "vi": "Biết, nhưng không giỏi lắm."
+       },
+       {
+        "speaker": "A",
+        "en": "Can you sing too?",
+        "vi": "Bạn hát được không?"
+       },
+       {
+        "speaker": "B",
+        "en": "No, I can't! But I can cook.",
+        "vi": "Không! Nhưng mình nấu ăn được."
+       },
+       {
+        "speaker": "A",
+        "en": "Great. Can you help me with dinner?",
+        "vi": "Tuyệt. Bạn giúp mình nấu bữa tối nhé?"
+       },
+       {
+        "speaker": "B",
+        "en": "Sure, I can help.",
+        "vi": "Được thôi, mình giúp."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "a1-04",
+     "title": {
+      "vi": "Có… ở đâu: there is / there are",
+      "en": "There is, there are"
+     },
+     "topic": "home",
+     "words": [
+      "kitchen",
+      "bedroom",
+      "bathroom",
+      "window",
+      "chair",
+      "table",
+      "garden",
+      "next"
+     ],
+     "tip": "Nói **có cái gì ở đâu**, dùng `there is` (số ít) và `there are` (số nhiều):\n\n- `There is a table in the kitchen.` — Có một cái bàn trong bếp.\n- `There are two bedrooms.` — Có hai phòng ngủ.\n\nHỏi: `Is there a garden?` — `Yes, there is.` / `No, there isn't.`\n`Are there any chairs?` — dùng **any** trong câu hỏi và phủ định số nhiều.\n\nĐừng dùng *have* cho nghĩa này: *In my room have a bed* là **sai**, phải nói `There is a bed in my room.`\n\nVị trí: `in` (trong), `on` (trên), `under` (dưới), `next to` (bên cạnh).",
+     "dialogue": {
+      "title": "A new flat",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Tell me about your new flat.",
+        "vi": "Kể mình nghe về căn hộ mới đi."
+       },
+       {
+        "speaker": "B",
+        "en": "There are two bedrooms and one bathroom.",
+        "vi": "Có hai phòng ngủ và một phòng tắm."
+       },
+       {
+        "speaker": "A",
+        "en": "Is there a garden?",
+        "vi": "Có vườn không?"
+       },
+       {
+        "speaker": "B",
+        "en": "No, there isn't. But there's a big window.",
+        "vi": "Không có. Nhưng có một cửa sổ lớn."
+       },
+       {
+        "speaker": "A",
+        "en": "Is the kitchen next to the living room?",
+        "vi": "Bếp có cạnh phòng khách không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes, and there's a table for four people.",
+        "vi": "Có, và có một cái bàn cho bốn người."
+       }
+      ]
+     },
+     "dictation": [
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "a1-05",
+     "title": {
+      "vi": "Sở thích: like + V-ing",
+      "en": "Things I like"
+     },
+     "topic": "leisure",
+     "words": [
+      {
+       "word": "like",
+       "meaningVi": "thích",
+       "example": "I like reading books.",
+       "exampleVi": "Tôi thích đọc sách."
+      },
+      "love",
+      "hate",
+      "music",
+      "movie",
+      "read",
+      "dance",
+      "weekend"
+     ],
+     "tip": "Nói về sở thích: `like / love / hate` + **V-ing**:\n\n- `I like reading.` — Tôi thích đọc sách.\n- `She loves dancing.` — Cô ấy rất thích nhảy.\n- `I don't like cooking.` — Tôi không thích nấu ăn.\n\nVới `he / she`, câu phủ định và câu hỏi dùng `does`: `Does he like music?` — `Yes, he does.` Sau `does` động từ **không thêm -s**: *Does he likes* là sai.\n\nMức độ từ thích nhất đến ghét nhất: `love > really like > like > don't mind > don't like > hate`.\n\nHỏi sở thích: `What do you like doing at the weekend?`",
+     "dialogue": {
+      "title": "Weekends",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "What do you like doing at the weekend?",
+        "vi": "Cuối tuần bạn thích làm gì?"
+       },
+       {
+        "speaker": "B",
+        "en": "I love watching movies.",
+        "vi": "Mình rất thích xem phim."
+       },
+       {
+        "speaker": "A",
+        "en": "Do you like reading?",
+        "vi": "Bạn có thích đọc sách không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Not really. I don't like reading.",
+        "vi": "Không lắm. Mình không thích đọc."
+       },
+       {
+        "speaker": "A",
+        "en": "Does your sister like music?",
+        "vi": "Em gái bạn thích âm nhạc không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes, she does. She loves dancing.",
+        "vi": "Có. Em ấy rất thích nhảy."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "a1-06",
+     "title": {
+      "vi": "Giới từ chỉ nơi chốn",
+      "en": "In, on, under"
+     },
+     "topic": "home",
+     "words": [
+      "under",
+      "behind",
+      "between",
+      "box",
+      "bag",
+      "key",
+      "door",
+      "floor"
+     ],
+     "tip": "Giới từ chỉ vị trí đồ vật:\n\n- `in` — bên trong: `in the box`\n- `on` — bên trên (có chạm): `on the table`\n- `under` — bên dưới: `under the bed`\n- `behind` — phía sau: `behind the door`\n- `next to` — bên cạnh, `between` — ở giữa (hai vật)\n\nHỏi vị trí: `Where is my key?` — `It's on the floor.`\nNhiều đồ: `Where are my keys?` — `They're in your bag.`\n\nTiếng Việt nói *ở trên*, *ở trong*, nhưng tiếng Anh **không thêm *at*** trước các giới từ này: *at on the table* là sai.",
+     "dialogue": {
+      "title": "Lost keys",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Where are my keys?",
+        "vi": "Chìa khoá của mình đâu rồi?"
+       },
+       {
+        "speaker": "B",
+        "en": "Are they in your bag?",
+        "vi": "Có trong túi bạn không?"
+       },
+       {
+        "speaker": "A",
+        "en": "No, they aren't.",
+        "vi": "Không có."
+       },
+       {
+        "speaker": "B",
+        "en": "Look! They're on the floor, behind the door.",
+        "vi": "Nhìn kìa! Ở trên sàn, sau cánh cửa."
+       },
+       {
+        "speaker": "A",
+        "en": "Oh, thank you! I always lose my keys.",
+        "vi": "Ồ, cảm ơn! Mình lúc nào cũng làm mất chìa khoá."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "a1-07",
+     "title": {
+      "vi": "Mua sắm và đếm được, không đếm được",
+      "en": "Shopping: some and any"
+     },
+     "topic": "shopping",
+     "words": [
+      "buy",
+      "price",
+      "cheap",
+      "expensive",
+      "milk",
+      "egg",
+      "apple",
+      "shop"
+     ],
+     "tip": "Danh từ **đếm được** có số nhiều: `an apple → two apples`, `an egg → six eggs`.\nDanh từ **không đếm được** không có số nhiều, không dùng `a`: `milk`, `water`, `rice`, `money`.\n\n- `some` dùng trong câu **khẳng định**: `I need some eggs.` `I need some milk.`\n- `any` dùng trong câu **phủ định** và **câu hỏi**: `Do you have any apples?` `We don't have any milk.`\n\nHỏi giá:\n- Một món: `How much is this?`\n- Nhiều món: `How much are these?`\n\nTrả lời: `It's two dollars.`\n\n`How many` + danh từ đếm được, `How much` + không đếm được: `How many eggs?` `How much milk?`",
+     "dialogue": {
+      "title": "At the market",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Do you have any eggs?",
+        "vi": "Bạn có trứng không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes. How many do you need?",
+        "vi": "Có. Bạn cần bao nhiêu?"
+       },
+       {
+        "speaker": "A",
+        "en": "Six, please. And some milk.",
+        "vi": "Sáu quả nhé. Và một ít sữa."
+       },
+       {
+        "speaker": "B",
+        "en": "Here you are. Anything else?",
+        "vi": "Của bạn đây. Còn gì nữa không?"
+       },
+       {
+        "speaker": "A",
+        "en": "How much are these apples?",
+        "vi": "Táo này bao nhiêu tiền?"
+       },
+       {
+        "speaker": "B",
+        "en": "They're cheap today. One dollar for four.",
+        "vi": "Hôm nay rẻ lắm. Một đô bốn quả."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "a1-08",
+     "title": {
+      "vi": "Việc đang làm: hiện tại tiếp diễn",
+      "en": "What are you doing?"
+     },
+     "topic": "everyday",
+     "words": [
+      {
+       "word": "now",
+       "meaningVi": "bây giờ, ngay lúc này",
+       "example": "I'm busy now.",
+       "exampleVi": "Bây giờ tôi đang bận."
+      },
+      "busy",
+      "wait",
+      "cook",
+      "watch",
+      "listen",
+      "call",
+      "moment"
+     ],
+     "tip": "**Hiện tại tiếp diễn** nói việc **đang diễn ra ngay lúc này**: `be` + **V-ing**.\n\n- `I'm cooking dinner.` — Tôi đang nấu bữa tối.\n- `She's watching TV.` — Cô ấy đang xem TV.\n- `What are you doing?` — Bạn đang làm gì đấy?\n\nSo sánh với hiện tại đơn:\n- `I cook every day.` (thói quen)\n- `I'm cooking now.` (ngay lúc này)\n\nThêm -ing: `make → making` (bỏ *e*), `sit → sitting`, `run → running` (gấp đôi phụ âm cuối).\n\nCâu hay dùng khi bận: `I'm busy at the moment. Can I call you back?`",
+     "dialogue": {
+      "title": "Where are you?",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "Hi! What are you doing?",
+        "vi": "Chào! Bạn đang làm gì đấy?"
+       },
+       {
+        "speaker": "B",
+        "en": "I'm cooking dinner. Why?",
+        "vi": "Mình đang nấu bữa tối. Sao thế?"
+       },
+       {
+        "speaker": "A",
+        "en": "I'm waiting for you at the cinema!",
+        "vi": "Mình đang đợi bạn ở rạp phim nè!"
+       },
+       {
+        "speaker": "B",
+        "en": "Oh no! I'm so sorry. I'm coming now.",
+        "vi": "Ôi không! Xin lỗi nhé. Mình đến ngay."
+       },
+       {
+        "speaker": "A",
+        "en": "OK. I'm listening to music. Don't worry.",
+        "vi": "Được rồi. Mình đang nghe nhạc. Đừng lo."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "a1-09",
+     "title": {
+      "vi": "Hôm qua: was và were",
+      "en": "Yesterday: was and were"
+     },
+     "topic": "time",
+     "words": [
+      "yesterday",
+      "last",
+      "ago",
+      "weather",
+      "rain",
+      "sunny",
+      "cold",
+      "trip"
+     ],
+     "tip": "Quá khứ của `be`:\n\n- `I / he / she / it` → **was**\n- `you / we / they` → **were**\n\nVí dụ: `I was at home yesterday.` `They were tired.`\nPhủ định: `wasn't`, `weren't`. Câu hỏi: `Were you at work?` — `Yes, I was.`\n\nMốc thời gian quá khứ:\n- `yesterday` — hôm qua\n- `last night` / `last week` — tối qua / tuần trước\n- `two days ago` — hai ngày trước\n\nChú ý: **không dùng *the*** trước `last week`. *In the last week* có nghĩa khác (*trong tuần vừa qua*).\n\nHỏi chuyến đi: `How was your trip?` — `It was great!`",
+     "dialogue": {
+      "title": "A trip",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "How was your trip to Da Lat?",
+        "vi": "Chuyến đi Đà Lạt thế nào?"
+       },
+       {
+        "speaker": "B",
+        "en": "It was great, but it was very cold.",
+        "vi": "Tuyệt lắm, nhưng lạnh quá."
+       },
+       {
+        "speaker": "A",
+        "en": "Was the weather sunny?",
+        "vi": "Trời có nắng không?"
+       },
+       {
+        "speaker": "B",
+        "en": "No, it wasn't. It was rainy every day.",
+        "vi": "Không. Ngày nào cũng mưa."
+       },
+       {
+        "speaker": "A",
+        "en": "Were your friends with you?",
+        "vi": "Bạn bè có đi cùng không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Yes, they were. We were there for three days.",
+        "vi": "Có. Bọn mình ở đó ba ngày."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "a1-10",
+     "title": {
+      "vi": "Kế hoạch: be going to",
+      "en": "My plans"
+     },
+     "topic": "travel",
+     "words": [
+      "plan",
+      "visit",
+      "holiday",
+      "next",
+      "beach",
+      "ticket",
+      "stay",
+      "summer"
+     ],
+     "tip": "Nói về **kế hoạch đã định**: `be going to` + động từ nguyên mẫu.\n\n- `I'm going to visit my grandmother.` — Tôi định đi thăm bà.\n- `We're going to stay at a hotel.`\n- Câu hỏi: `What are you going to do next summer?`\n- Phủ định: `I'm not going to work this weekend.`\n\nMốc tương lai: `tomorrow`, `next week`, `next year`, `this weekend`, `in July`.\n\nKhi nói nhanh, người bản xứ đọc `going to` thành **gonna**: *I'm gonna visit…*. Bạn nên nghe hiểu, nhưng khi **viết** thì vẫn viết `going to`.",
+     "dialogue": {
+      "title": "Summer plans",
+      "lines": [
+       {
+        "speaker": "A",
+        "en": "What are you going to do next summer?",
+        "vi": "Hè tới bạn định làm gì?"
+       },
+       {
+        "speaker": "B",
+        "en": "I'm going to visit my cousin in Nha Trang.",
+        "vi": "Mình định đi thăm em họ ở Nha Trang."
+       },
+       {
+        "speaker": "A",
+        "en": "Are you going to stay at a hotel?",
+        "vi": "Bạn định ở khách sạn à?"
+       },
+       {
+        "speaker": "B",
+        "en": "No, I'm going to stay with her family.",
+        "vi": "Không, mình sẽ ở với gia đình em ấy."
+       },
+       {
+        "speaker": "A",
+        "en": "Nice! Are you going to go to the beach?",
+        "vi": "Hay quá! Bạn có định ra biển không?"
+       },
+       {
+        "speaker": "B",
+        "en": "Of course. I already have my ticket.",
+        "vi": "Tất nhiên. Mình mua vé rồi."
+       }
+      ]
+     },
+     "dictation": [
+      0,
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "level": "A2",
+   "title": {
+    "vi": "A2: Cơ bản",
+    "en": "A2: Elementary"
+   },
+   "about": {
+    "vi": "Kể chuyện đã qua, so sánh, đưa lời khuyên, nói về tương lai và trải nghiệm.",
+    "en": "Telling what happened, comparing, giving advice, the future and experiences."
+   },
+   "lessons": []
+  },
+  {
+   "id": "b1",
+   "level": "B1",
+   "title": {
+    "vi": "B1: Trung cấp",
+    "en": "B1: Intermediate"
+   },
+   "about": {
+    "vi": "Diễn đạt ý kiến, kể lại lời người khác, giả định và những câu phức tạp hơn.",
+    "en": "Opinions, reported speech, hypotheses and longer sentences."
+   },
+   "lessons": []
+  },
+  {
+   "id": "b2",
+   "level": "B2",
+   "title": {
+    "vi": "B2: Khá",
+    "en": "B2: Upper intermediate"
+   },
+   "about": {
+    "vi": "Nói tự nhiên và chính xác hơn: câu điều kiện phức, cụm động từ, từ nối, nhấn mạnh.",
+    "en": "Natural, precise English: mixed conditionals, phrasal verbs, linking and emphasis."
+   },
+   "lessons": []
+  },
+  {
+   "id": "hero",
+   "level": "B2+",
+   "title": {
+    "vi": "Hero: Tự tin",
+    "en": "Hero: Confident"
+   },
+   "about": {
+    "vi": "Thành ngữ, kể chuyện, thuyết trình, phỏng vấn và trò chuyện với người bản xứ.",
+    "en": "Idioms, storytelling, presenting, interviews and chatting with native speakers."
+   },
+   "lessons": []
+  }
+ ]
+}

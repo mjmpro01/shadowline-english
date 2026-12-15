@@ -1,0 +1,345 @@
+/* The learning path: the home screen's hero, a stage's winding road of
+   lessons, the level picker, and a lesson's steps. */
+
+.path-badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 13px;
+  color: #fff;
+  background: linear-gradient(135deg, #3f9d6f, #2a7353);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.15);
+}
+.path-badge[data-stage='zero'] { background: linear-gradient(135deg, #8bc34a, #5a9a2a); }
+.path-badge[data-stage='a1'] { background: linear-gradient(135deg, #4fb6c9, #2a82a0); }
+.path-badge[data-stage='a2'] { background: linear-gradient(135deg, #5b8def, #3a5fc4); }
+.path-badge[data-stage='b1'] { background: linear-gradient(135deg, #9b6bea, #6c43c2); }
+.path-badge[data-stage='b2'] { background: linear-gradient(135deg, #ea7b4b, #c2552a); }
+.path-badge[data-stage='hero'] { background: linear-gradient(135deg, #f5c542, #d4921c); color: #3b2a00; }
+.path-badge[data-state='locked'] {
+  filter: grayscale(0.85);
+  opacity: 0.6;
+}
+
+.path-stars {
+  display: inline-flex;
+  gap: 1px;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--color-divider);
+}
+.path-stars [data-on] {
+  color: #f5b800;
+}
+
+/* The hero: the level in a ring of progress, the next lesson, a big button. */
+.path-hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background:
+    radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, #3f9d6f 16%, transparent), transparent 60%),
+    var(--color-surface);
+}
+.path-hero-ring {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: conic-gradient(#3f9d6f var(--done), color-mix(in srgb, #3f9d6f 15%, transparent) 0);
+}
+.path-hero-ring span {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-weight: 800;
+}
+.path-hero-next {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.path-hero-go {
+  flex: none;
+  min-height: 48px;
+  padding-inline: var(--space-5);
+  font-size: 1.05rem;
+}
+
+/* A stage's road: lessons as stones, left and right of a dashed line. */
+.path-road {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+}
+.path-road::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 3px dashed color-mix(in srgb, var(--color-text-muted) 35%, transparent);
+}
+.path-node {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  width: 50%;
+  padding-right: 26px;
+}
+.path-node[data-side='right'] {
+  margin-left: 50%;
+  justify-content: flex-start;
+  padding-right: 0;
+  padding-left: 26px;
+}
+.path-node-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  border: 2px solid var(--color-divider);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  box-shadow: 0 2px 0 var(--color-divider);
+}
+a.path-node-link:hover {
+  border-color: var(--color-accent);
+}
+.path-node-dot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-weight: 800;
+  background: color-mix(in srgb, var(--color-text-muted) 15%, transparent);
+}
+.path-node-text {
+  display: grid;
+  min-width: 0;
+}
+.path-node-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 14px;
+}
+.path-node[data-state='done'] .path-node-dot {
+  background: #3f9d6f;
+  color: #fff;
+}
+.path-node[data-state='next'] .path-node-link {
+  border-color: #3f9d6f;
+  box-shadow: 0 0 0 4px color-mix(in srgb, #3f9d6f 25%, transparent);
+  animation: path-next 1.6s ease-in-out infinite;
+}
+.path-node[data-state='next'] .path-node-dot {
+  background: #3f9d6f;
+  color: #fff;
+}
+.path-node[data-state='locked'] .path-node-link {
+  opacity: 0.55;
+}
+.path-node-exam {
+  width: 100%;
+  margin-left: 0 !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+.path-node-exam .path-node-dot {
+  background: color-mix(in srgb, #f5b800 30%, transparent);
+}
+@keyframes path-next {
+  50% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, #3f9d6f 12%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .path-node[data-state='next'] .path-node-link {
+    animation: none;
+  }
+}
+.path-soon {
+  padding: var(--space-3);
+  text-align: center;
+}
+
+/* Where to start. */
+.path-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-2);
+}
+.path-picker-item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  border: 2px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.path-picker-item:hover:not(:disabled),
+.path-picker-item[data-current] {
+  border-color: #3f9d6f;
+}
+
+.path-stage[data-state='locked'] {
+  opacity: 0.85;
+}
+
+/* A lesson. */
+.path-lesson {
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+.path-steps {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.path-step {
+  flex: 1 1 0;
+  min-width: 60px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-text-muted);
+  background: color-mix(in srgb, var(--color-text-muted) 12%, transparent);
+}
+.path-step[data-state='done'] {
+  background: color-mix(in srgb, #3f9d6f 25%, transparent);
+  color: #2a7353;
+}
+.path-step[data-state='now'] {
+  background: #3f9d6f;
+  color: #fff;
+}
+.path-tip {
+  line-height: 1.6;
+}
+.path-tip p,
+.path-tip ul {
+  margin: 0 0 0.6em;
+}
+.path-tip ul {
+  padding-left: 1.2em;
+}
+.path-en {
+  display: inline;
+  padding: 1px 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  border-radius: 6px;
+  background: color-mix(in srgb, #3f9d6f 12%, transparent);
+  font-weight: 600;
+}
+.path-lines {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.path-line {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-divider);
+}
+.path-line[data-speaker='B'] {
+  background: color-mix(in srgb, #4fb6c9 8%, transparent);
+}
+.path-line[data-said='ok'] {
+  border-color: #3f9d6f;
+}
+.path-line-who {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 13px;
+  background: color-mix(in srgb, var(--color-text-muted) 15%, transparent);
+}
+.path-line-en {
+  font-weight: 600;
+}
+.path-done {
+  align-items: center;
+  text-align: center;
+}
+.path-done-mark {
+  font-size: 40px;
+}
+
+@media (max-width: 700px) {
+  .path-hero {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+  .path-hero-ring {
+    width: 60px;
+    height: 60px;
+  }
+  .path-hero-ring span {
+    width: 46px;
+    height: 46px;
+  }
+  .path-hero-go {
+    width: 100%;
+  }
+  .path-hero-next {
+    font-size: 1.1rem;
+  }
+  .path-node {
+    padding-right: 14px;
+  }
+  .path-node[data-side='right'] {
+    padding-left: 14px;
+  }
+  .path-node-title {
+    font-size: 13px;
+  }
+  .path-step {
+    min-width: 0;
+    font-size: 11px;
+  }
+}
+
+.path-en .daily-say {
+  margin-left: 2px;
+  vertical-align: middle;
+}

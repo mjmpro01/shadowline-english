@@ -41,7 +41,8 @@ func ParseWordbank(raw string) ([]WordbankRow, error) {
 		if len(f) != len(WordbankColumns) {
 			return nil, fmt.Errorf("wordbank line %d: %d columns, want %d", i+1, len(f), len(WordbankColumns))
 		}
-		if f[0] == "word" {
+		// The header, not the word "word", which the bank also has.
+		if f[0] == "word" && f[1] == "pos" {
 			continue
 		}
 		for j := range f {
@@ -68,7 +69,8 @@ func seedWordbank(ctx context.Context, pool *pgxpool.Pool) error {
 // edited. It says whether it loaded anything.
 func SeedWordbank(ctx context.Context, pool *pgxpool.Pool, raw string) (bool, error) {
 	sum := sha256.Sum256([]byte(raw))
-	marker := wordbankMigration + ":" + hex.EncodeToString(sum[:])[:8]
+	// "v2": loaded again once, for the row the header check used to skip.
+	marker := wordbankMigration + ":v2:" + hex.EncodeToString(sum[:])[:8]
 
 	tx, err := pool.Begin(ctx)
 	if err != nil {

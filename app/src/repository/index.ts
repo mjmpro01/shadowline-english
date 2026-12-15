@@ -74,6 +74,13 @@ export interface Repository {
   /** Where the learner left off, or null. */
   continueWatching(): Promise<Continue | null>
   /** Today's new words, drawn the first time they are asked for. */
+  /** The learning path: stages, lessons, what is open and what comes next. */
+  path(): Promise<LearningPath>
+  setPathStart(stage: string): Promise<LearningPath>
+  pathLesson(id: string): Promise<PathLesson>
+  finishPathLesson(id: string, score: number): Promise<{ passed: boolean; stars: number; best: number; first: boolean; added: number }>
+  pathExam(stage: string): Promise<PathExam>
+  finishPathExam(stage: string, score: number): Promise<{ passed: boolean; best: number; first: boolean; next: string }>
   dailyWords(): Promise<DailyWords>
   saveDailyPrefs(perDay: number, level: WordLevel): Promise<DailyPrefs>
   /** Puts the day's words in the vocabulary, scheduled by how the quiz went. */
@@ -394,6 +401,8 @@ export interface Today {
   firstDictation: Dictation | null
   /** Today's new words from the word bank: how many, and whether they are learned. */
   dailyWords: { count: number; finished: boolean }
+  /** The learning path's next step, once a start is chosen. */
+  path: { next: PathNext | null; doneToday: number } | null
   /** Reminders on, with a browser to send to. */
   remindersOn: boolean
   /** The learner said "later" to being asked to turn reminders on. */
@@ -445,6 +454,87 @@ export interface PlaylistPage {
 export type BlogLang = 'vi' | 'en'
 
 export type WordLevel = 'A1' | 'A2' | 'B1' | 'B2'
+
+/** The learning path, zero to hero. */
+export interface PathText {
+  vi: string
+  en: string
+}
+
+export interface PathLessonItem {
+  id: string
+  title: PathText
+  topic: string
+  done: boolean
+  stars: number
+  locked: boolean
+}
+
+export type PathStageState = 'done' | 'skipped' | 'current' | 'open' | 'locked'
+
+export interface PathStage {
+  id: string
+  level: string
+  title: PathText
+  about: PathText
+  state: PathStageState
+  lessons: PathLessonItem[]
+  exam: { open: boolean; best: number; passed: boolean }
+}
+
+export interface PathNext {
+  kind: 'lesson' | 'exam'
+  stage: string
+  lesson?: string
+  title: PathText
+  topic?: string
+  position?: number
+}
+
+export interface LearningPath {
+  /** The stage chosen to start from; '' until chosen. */
+  start: string
+  stages: PathStage[]
+  next: PathNext | null
+  level: string
+  done: number
+  total: number
+  doneToday: number
+}
+
+export interface PathLine {
+  speaker: string
+  en: string
+  vi: string
+}
+
+export interface PathLesson {
+  id: string
+  title: PathText
+  topic: string
+  tip: string
+  dialogue: { title: string; lines: PathLine[] }
+  /** The dialogue's lines to write down, by index. */
+  dictation: number[]
+  stage: string
+  position: number
+  count: number
+  entries: (BankWord & { inline: boolean })[]
+  done: boolean
+  stars: number
+  best: number
+  nextLesson: string
+}
+
+export interface PathExam {
+  stage: string
+  title: PathText
+  entries: (BankWord & { inline: boolean })[]
+  lines: PathLine[]
+  best: number
+  passed: boolean
+  next: string
+}
 export const WORD_LEVELS: WordLevel[] = ['A1', 'A2', 'B1', 'B2']
 export const DAILY_WORD_COUNTS = [5, 10, 20] as const
 
@@ -968,6 +1058,38 @@ class ApiRepository implements Repository {
 
   dismissReminderPrompt() {
     return api.send<void>('POST', '/api/reminders/prompt-dismissed', {})
+  }
+
+  path() {
+    return api.get<LearningPath>('/api/path')
+  }
+
+  setPathStart(stage: string) {
+    return api.send<LearningPath>('PUT', '/api/path/start', { stage })
+  }
+
+  pathLesson(id: string) {
+    return api.get<PathLesson>(`/api/path/lessons/${encodeURIComponent(id)}`)
+  }
+
+  finishPathLesson(id: string, score: number) {
+    return api.send<{ passed: boolean; stars: number; best: number; first: boolean; added: number }>(
+      'POST',
+      `/api/path/lessons/${encodeURIComponent(id)}/finish`,
+      { score },
+    )
+  }
+
+  pathExam(stage: string) {
+    return api.get<PathExam>(`/api/path/exams/${encodeURIComponent(stage)}`)
+  }
+
+  finishPathExam(stage: string, score: number) {
+    return api.send<{ passed: boolean; best: number; first: boolean; next: string }>(
+      'POST',
+      `/api/path/exams/${encodeURIComponent(stage)}/finish`,
+      { score },
+    )
   }
 
   dailyWords() {
