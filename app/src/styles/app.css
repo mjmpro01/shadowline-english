@@ -5037,3 +5037,16 @@ h1.shelf-title.shelf-title {
 .blog-card {
   overflow: hidden;
 }
+/* With covers, two articles a row where there is room. */
+.blog-list {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.blog-list > li {
+  display: flex;
+}
+.blog-list .blog-card {
+  flex: 1;
+}
+.blog-post-cover {
+  max-height: 320px;
+}
