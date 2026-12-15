@@ -45,7 +45,7 @@ test('a banner written in the console reaches a learner, who can close it', asyn
   await learner.getByRole('region', { name: 'IELTS week' }).getByRole('button', { name: 'Close this announcement' }).click()
   await expect(learner.getByRole('region', { name: 'IELTS week' })).toHaveCount(0)
   await learner.reload()
-  await expect(learner.getByText('From zero to confident')).toBeVisible()
+  await expect(learner.getByRole('heading', { name: 'Your path', level: 1 })).toBeVisible()
   await expect(learner.getByRole('region', { name: 'IELTS week' })).toHaveCount(0)
   await theirs.close()
 })
