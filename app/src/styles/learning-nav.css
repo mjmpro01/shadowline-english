@@ -1,0 +1,275 @@
+/* The same destinations and selection cue on the rail and the phone dock.
+   Keep all colours on the authenticated shell, not the public or admin UI. */
+.learn-shell {
+  --learn-leaf: #1e725b;
+  --learn-mint: #d8f3e7;
+  --learn-ink: #145542;
+  --learn-edge: #a6dfc9;
+  --learn-accent: #8a5a06;
+}
+
+:root[data-theme='dark'] .learn-shell {
+  --learn-leaf: #8fe2c2;
+  --learn-mint: #234b40;
+  --learn-ink: #c4f9e4;
+  --learn-edge: #387965;
+  --learn-accent: #ffd686;
+}
+
+.learn-shell :where(.menu-plank, .tabbar-link, .learn-actions button) {
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: 700 16px/1.2 var(--font-heading);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.learn-shell :is(.menu-plank, .tabbar-link, .learn-actions button):focus-visible {
+  outline: 3px solid var(--learn-leaf);
+  outline-offset: -3px;
+}
+
+@media (hover: hover) {
+  .learn-shell :is(.menu-plank, .tabbar-link, .learn-actions button):where(:not([aria-current])):hover {
+    background: var(--color-surface-2);
+    color: var(--color-text);
+  }
+}
+
+.learn-shell :is(.menu-plank, .tabbar-link)[aria-current='page'] {
+  color: var(--learn-ink);
+  background: var(--learn-mint);
+  box-shadow: inset 0 -3px var(--learn-edge);
+}
+
+.learn-shell .learn-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+}
+
+.learn-shell [aria-current='page'] > .learn-icon {
+  color: var(--learn-leaf);
+}
+
+.learn-shell .learn-icon .nav-dot {
+  top: 0;
+  left: auto;
+  right: 0;
+  height: 9px;
+  width: 9px;
+  box-shadow: 0 0 0 2px var(--color-surface);
+}
+
+/* Desktop: keep every destination reachable even on a short laptop. Only
+   the list scrolls, so neither the menu toggle nor sign-out can disappear. */
+.learn-shell .sidebar {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: clamp(220px, 21vw, 246px);
+  height: calc(100vh - 24px);
+  height: calc(100dvh - 24px);
+  margin: 12px 0 12px 12px;
+  padding: 10px;
+  border-radius: 26px;
+  border: 1px solid var(--color-divider);
+  background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--game-rim);
+}
+
+.learn-shell .learn-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--learn-leaf);
+  font: 700 26px/1 var(--font-heading);
+  letter-spacing: -0.03em;
+  padding: 6px 0 14px;
+}
+
+.learn-shell .learn-brand img {
+  object-fit: contain;
+  rotate: -8deg;
+}
+
+.learn-shell .learn-links {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2px, 0.5vh, 6px);
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  margin: 0;
+  padding: 2px 0;
+  list-style: none;
+}
+
+.learn-shell .learn-more {
+  margin-top: 6px;
+  border-top: 1px solid var(--color-divider);
+  padding-top: 8px;
+}
+
+.learn-shell .menu-plank {
+  gap: 9px;
+  min-height: clamp(44px, 6.3vh, 54px);
+  padding: 4px 10px;
+  color: var(--color-text);
+}
+
+.learn-shell .menu-plank .learn-icon {
+  background: var(--color-accent-100);
+  color: var(--learn-accent);
+}
+
+.learn-shell .menu-plank[aria-current='page'] .learn-icon {
+  background: var(--learn-leaf);
+  color: var(--color-surface);
+}
+
+.learn-shell .menu-plank-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.learn-shell .learn-here {
+  margin-left: auto;
+  border-radius: 10px;
+  padding: 4px 6px;
+  background: var(--color-surface);
+  color: var(--learn-ink);
+  font: 700 10px/1 var(--font-body);
+  white-space: nowrap;
+}
+
+.learn-shell .learn-actions {
+  display: flex;
+  border-top: 1px solid var(--color-divider);
+  margin-top: 8px;
+  padding-top: 6px;
+}
+
+.learn-shell .learn-actions button {
+  flex: 1;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 2px;
+  font: 600 13px/1.2 var(--font-body);
+}
+
+/* Keep the current label inside a collapsed rail instead of laying a tooltip
+   over the lesson. Other names are revealed on focus as well as on hover. */
+.learn-shell .sidebar[data-collapsed='true'] {
+  width: 112px;
+  padding-inline: 6px;
+}
+
+.learn-shell [data-collapsed='true'] .menu-plank {
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 2px 6px;
+}
+
+.learn-shell [data-collapsed='true'] .menu-plank-label {
+  font-size: 11px;
+  opacity: 0;
+  text-align: center;
+}
+
+.learn-shell [data-collapsed='true'] .menu-plank:is(:hover, :focus-visible, [aria-current='page']) .menu-plank-label {
+  opacity: 1;
+}
+
+.learn-shell .tabbar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .learn-shell .sidebar {
+    display: none;
+  }
+
+  .learn-shell .tabbar {
+    position: fixed;
+    z-index: 30;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-divider);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -3px 14px rgb(43 33 25 / 6%);
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .learn-shell .tabbar-link {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 52px;
+    padding: 4px 0;
+    text-align: center;
+    font-size: clamp(10.5px, 3vw, 12px);
+    line-height: 1.15;
+  }
+
+  .learn-shell .tabbar-link .learn-icon {
+    height: 27px;
+  }
+
+  .learn-shell .tabbar-label {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .learn-shell .app-content {
+    padding: var(--space-6) var(--space-3) calc(148px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .learn-shell .app-content :focus-visible {
+    scroll-margin-bottom: calc(148px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* During a take or quiz the controls get the whole screen. The tutor and
+     tabs still work, including as tour targets, but follow the last action. */
+  .learn-shell[data-study='true'] {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 100dvh;
+  }
+
+  .learn-shell[data-study='true'] .app-content {
+    width: 100%;
+    padding-bottom: var(--space-4);
+  }
+
+  .learn-shell[data-study='true'] .tutor-launcher {
+    position: static;
+    align-self: flex-end;
+    margin: 0 var(--space-3) var(--space-3);
+    padding: 8px 14px;
+  }
+
+  .learn-shell[data-study='true'] .tutor-launcher-label {
+    display: inline;
+  }
+
+  .learn-shell[data-study='true'] .tabbar {
+    position: static;
+  }
+}

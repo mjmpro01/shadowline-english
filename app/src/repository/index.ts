@@ -1,5 +1,4 @@
 import { api, ApiError } from '../lib/api'
-import { noteFirstToday } from '../lib/landing'
 import type {
   Banner,
   Dub,
@@ -973,8 +972,7 @@ interface SignedURL {
 
 class ApiRepository implements Repository {
   async me() {
-    const { user, firstToday } = await api.get<{ user: Profile | null; firstToday?: boolean }>('/auth/me')
-    noteFirstToday(firstToday)
+    const { user } = await api.get<{ user: Profile | null }>('/auth/me')
     return user
   }
 
