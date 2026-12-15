@@ -91,3 +91,40 @@ export function currentStage(stages: PathStage[]): PathStage | undefined {
 export function dictationLines(lesson: Pick<PathLesson, 'dialogue' | 'dictation'>): PathLine[] {
   return lesson.dictation.flatMap((i) => (lesson.dialogue.lines[i] ? [lesson.dialogue.lines[i]] : []))
 }
+
+/** A run of a tip's lines that render as one thing. */
+export type TipRun =
+  | { kind: 'p' | 'ul' | 'ol'; lines: string[] }
+  | { kind: 'table'; rows: string[][] }
+
+/**
+ * Splits a tip's small Markdown into paragraphs, bullet lists, numbered lists
+ * and tables. Blank lines end a run; inside a block, a change of kind (a lead
+ * line, then its bullets) starts a new one. A table's `| --- |` row is dropped.
+ */
+export function tipRuns(text: string): TipRun[] {
+  const out: TipRun[] = []
+  for (const block of text.split(/\n\s*\n/)) {
+    let cur: TipRun | null = null
+    for (const raw of block.split('\n')) {
+      const line = raw.trim()
+      if (!line) continue
+      let kind: TipRun['kind'] = 'p'
+      let body = line
+      const bullet = /^-\s+(.*)$/.exec(line)
+      const numbered = /^\d+\.\s+(.*)$/.exec(line)
+      if (bullet) [kind, body] = ['ul', bullet[1]]
+      else if (numbered) [kind, body] = ['ol', numbered[1]]
+      else if (line.startsWith('|')) kind = 'table'
+      if (!cur || cur.kind !== kind) {
+        cur = kind === 'table' ? { kind, rows: [] } : { kind, lines: [] }
+        out.push(cur)
+      }
+      if (cur.kind === 'table') {
+        const cells = line.replace(/^\||\|$/g, '').split('|').map((c) => c.trim())
+        if (!cells.every((c) => /^:?-{3,}:?$/.test(c))) cur.rows.push(cells)
+      } else cur.lines.push(body)
+    }
+  }
+  return out.filter((r) => (r.kind === 'table' ? r.rows.length > 0 : r.lines.length > 0))
+}
