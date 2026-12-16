@@ -314,6 +314,10 @@ test('a right answer dashes in and lands a combo', async ({ page }) => {
   await expect(me).toHaveAttribute('data-at', 'home')
   await expect(page.locator('.duel-fighter[data-side="opp"]')).toHaveAttribute('data-at', 'home')
   await expect(page.getByText('Round 2', { exact: true })).toBeVisible()
+  // The recorded sounds the manifest lists are there to be played.
+  const sound = await page.request.get('/arena/sfx/crit.mp3')
+  expect(sound.status()).toBe(200)
+  expect(sound.headers()['content-type']).toContain('audio')
 })
 
 // The Arena's day: a check-in that pays, and quests that count the day's duels.

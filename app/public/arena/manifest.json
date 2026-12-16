@@ -77,5 +77,27 @@
     "temple": "stages/temple.png",
     "tower": "stages/tower.png"
   },
-  "pixel": true
+  "pixel": true,
+  "sounds": [
+    "light",
+    "heavy",
+    "hit",
+    "block",
+    "dash",
+    "slash",
+    "clash",
+    "launch",
+    "land",
+    "special",
+    "crit",
+    "combo",
+    "drain",
+    "heal",
+    "stun",
+    "focus",
+    "ultimate",
+    "ko",
+    "win",
+    "tick"
+  ]
 }
