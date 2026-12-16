@@ -13,10 +13,10 @@ import { reading } from '../lib/dialogue'
 import { align, score as scoreMarks, type Mark } from '../lib/dictation'
 import { explain } from '../lib/errors'
 import { canListen, useListener } from '../lib/listen'
-import { LESSON_PASS, dictationLines, lessonQuiz, percentRight } from '../lib/path'
+import { LESSON_PASS, dictationLines, lessonQuiz, percentRight, wrongAnswer } from '../lib/path'
 import { playSentence } from '../lib/sentenceAudio'
 import { canSpeak, speak, stopSpeaking } from '../lib/speak'
-import { repository, type PathLesson, type PathLine } from '../repository'
+import { repository, type PathLesson, type PathLine, type WrongAnswer } from '../repository'
 import { useApp } from '../store/context'
 import '../styles/arena.css'
 import '../styles/path.css'
@@ -62,6 +62,9 @@ function Lesson({ id }: { id: string }) {
   const [index, setIndex] = useState(0)
   const [right, setRight] = useState(0)
   const [feedback, setFeedback] = useState<{ right: boolean; answer: string } | null>(null)
+  // The questions got wrong, for the review (Ôn lỗi sai).
+  const missed = useRef<WrongAnswer[]>([])
+  const [missedCount, setMissedCount] = useState(0)
   const [result, setResult] = useState<{ score: number; passed: boolean; stars: number; first: boolean; added: number } | null>(null)
   const [cheer, setCheer] = useState(false)
   const finishing = useRef(false)
@@ -93,7 +96,8 @@ function Lesson({ id }: { id: string }) {
       if (finishing.current) return
       finishing.current = true
       try {
-        const got = await repository.finishPathLesson(id, score)
+        setMissedCount(missed.current.length)
+      const got = await repository.finishPathLesson(id, score, missed.current)
         setResult({ score, ...got })
         if (got.passed) setCheer(true)
         if (got.added > 0) void refreshVocab()
@@ -125,6 +129,7 @@ function Lesson({ id }: { id: string }) {
     const ok = chosen === q.answer
     const total = right + (ok ? 1 : 0)
     if (ok) setRight(total)
+    else missed.current.push(wrongAnswer(q))
     setFeedback({ right: ok, answer: q.answer })
     window.setTimeout(() => {
       setFeedback(null)
@@ -138,6 +143,7 @@ function Lesson({ id }: { id: string }) {
 
   const retry = () => {
     finishing.current = false
+    missed.current = []
     setResult(null)
     setRight(0)
     setIndex(0)
@@ -231,6 +237,11 @@ function Lesson({ id }: { id: string }) {
               <strong>{t('path.done.passed')}</strong>
               <Stars n={result.stars} label={t('path.stars', result.stars)} />
               <span>{t('path.done.score', result.score)}</span>
+              {missedCount > 0 && (
+                <Link to="/review" className="card-meta" data-testid="to-review">
+                  {t('path.done.mistakes')}
+                </Link>
+              )}
               {result.first && <span className="tag tag-accent">{t('path.done.points', 10)}</span>}
               {result.added > 0 && <span className="card-meta">{t('path.done.added', result.added)}</span>}
               <div className="row gap-2 wrap">
@@ -254,6 +265,11 @@ function Lesson({ id }: { id: string }) {
               <Knight pose="retry" size={150} />
               <strong>{t('path.done.failed', LESSON_PASS)}</strong>
               <span>{t('path.done.score', result.score)}</span>
+              {missedCount > 0 && (
+                <Link to="/review" className="card-meta" data-testid="to-review">
+                  {t('path.done.mistakes')}
+                </Link>
+              )}
               <div className="row gap-2 wrap">
                 <button type="button" className="btn btn-primary" onClick={retry}>
                   {t('path.done.retry')}

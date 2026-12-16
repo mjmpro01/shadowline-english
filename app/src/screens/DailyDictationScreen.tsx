@@ -4,7 +4,7 @@ import { DictationWord } from '../components/DictationWord'
 import { Loading } from '../components/LoadState'
 import { useT } from '../i18n'
 import { dailyClips } from '../lib/dailyQuiz'
-import { align, score, type Mark } from '../lib/dictation'
+import { align, missedWords, score, type Mark } from '../lib/dictation'
 import { explain } from '../lib/errors'
 import { useRemote } from '../lib/remote'
 import { playSentence, stopSentence } from '../lib/sentenceAudio'
@@ -88,10 +88,10 @@ function Sentences({ words }: { words: BankWord[] }) {
     if (!done || sent.current) return
     sent.current = true
     repository
-      .finishDailyDictation(totals.right, Math.max(totals.total, 1))
+      .finishDailyDictation(totals.right, Math.max(totals.total, 1), missedWords(checked))
       .then(setResult)
       .catch((err: unknown) => setError(explain(err, t, t('common.loadFailed'))))
-  }, [done, totals, t])
+  }, [done, totals, checked, t])
 
   const check = () => {
     if (marks) return

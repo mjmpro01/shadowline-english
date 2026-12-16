@@ -14,12 +14,15 @@ export function QuestionBody({
   busy,
   onAnswer,
   children,
+  ask,
 }: {
   q: DuelQuestion
   busy: boolean
   onAnswer: (answer: string) => void
   /** What goes above the question: the clock. */
   children?: ReactNode
+  /** The question asked, where it is not the usual one for its kind. */
+  ask?: string
 }) {
   const t = useT()
   const [picks, setPicks] = useState<Picks>([])
@@ -64,7 +67,7 @@ export function QuestionBody({
   return (
     <div className="duel-question" data-kind={q.kind}>
       {children}
-      <p className="duel-ask">{t(`arena.ask.${q.kind}`)}</p>
+      <p className="duel-ask">{ask ?? t(`arena.ask.${q.kind}`)}</p>
 
       {q.kind === 'meaning' && <p className="duel-word">{q.prompt}</p>}
       {q.kind === 'ipa' && <p className="duel-word duel-ipa">/{q.prompt}/</p>}

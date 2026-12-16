@@ -510,3 +510,84 @@ a.path-node-link:hover {
 .place-scores li[data-passed] .place-bar > span {
   background: #3f9d6f;
 }
+
+/* --- Ôn lỗi sai: the review of the learner's own mistakes --------------------- */
+.review-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.review-progress {
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--color-neutral-200);
+}
+.review-progress span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 0.3s ease;
+}
+.review-detail {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.review-detail .mono {
+  white-space: nowrap;
+}
+.review-detail strong {
+  color: var(--color-text);
+}
+.review-example {
+  margin-top: 2px;
+  font-style: italic;
+}
+.review-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.review-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+.review-item[data-learned] {
+  opacity: 0.6;
+}
+/* Three dots: right answers in a row, three and it is learned. */
+.review-streak {
+  display: inline-flex;
+  gap: 4px;
+}
+.review-streak i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-neutral-200);
+}
+.review-streak i[data-on] {
+  background: var(--color-accent);
+}
+/* A line put back in order: tiles are whole words. */
+.review .duel-question[data-kind='scramble'] .duel-tile,
+.review .duel-question[data-kind='scramble'] .duel-slot {
+  width: auto;
+  min-width: 38px;
+  padding-inline: 10px;
+  font-family: inherit;
+  font-size: 17px;
+  text-transform: none;
+}
+.review .duel-question[data-kind='scramble'] .duel-spelled,
+.review .duel-question[data-kind='scramble'] .duel-tiles {
+  flex-wrap: wrap;
+}

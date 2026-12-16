@@ -54,6 +54,15 @@ export function TodayCard({ today, onChange }: { today: Today; onChange: (next: 
       go: () => navigate('/vocabulary/today'),
     })
   }
+  if (today.mistakesDue > 0) {
+    items.push({
+      key: 'mistakes',
+      icon: 'rotate-ccw',
+      label: t('today.mistakes', today.mistakesDue),
+      hint: t('today.points', 5),
+      go: () => navigate('/review'),
+    })
+  }
   if (today.vocabDue > 0) {
     items.push({
       key: 'vocab',
