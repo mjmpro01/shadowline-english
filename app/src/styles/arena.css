@@ -209,6 +209,9 @@
 .fighter[data-animation='ko'] .fighter-stack[data-sheet],
 .fighter[data-animation='win'] .fighter-stack[data-sheet],
 .fighter[data-animation='special'] .fighter-stack[data-sheet],
+.fighter[data-animation='dash'] .fighter-stack[data-sheet],
+.fighter[data-animation='walk'] .fighter-stack[data-sheet],
+.fighter[data-animation='air'] .fighter-stack[data-sheet],
 .fighter[data-animation='idle'] .fighter-stack[data-sheet] {
   animation: none;
 }

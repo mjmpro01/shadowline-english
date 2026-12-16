@@ -87,10 +87,11 @@ describe('the frame grid', () => {
   it('names a body frame that is missing, or whose feet are off the line', () => {
     const image = fullSheet()
     // Clear light frame 2, and lift heavy frame 1 by four pixels.
-    const clear = blank(64, 64)
-    for (let y = 0; y < 64; y++) image.rgba.set(clear.rgba.subarray(y * 256, y * 256 + 256), ((64 + y) * image.width + 64) * 4)
-    for (let y = 0; y < 64; y++) image.rgba.fill(0, ((128 + y) * image.width) * 4, ((128 + y) * image.width + 64) * 4)
-    figure(image, 0, 128, ground(64) - 4)
+    const light = SHEET_ANIMATIONS.light.row * 64
+    const heavy = SHEET_ANIMATIONS.heavy.row * 64
+    for (let y = 0; y < 64; y++) image.rgba.fill(0, ((light + y) * image.width + 64) * 4, ((light + y) * image.width + 128) * 4)
+    for (let y = 0; y < 64; y++) image.rgba.fill(0, ((heavy + y) * image.width) * 4, ((heavy + y) * image.width + 64) * 4)
+    figure(image, 0, heavy, ground(64) - 4)
     const errors = checkFrames('characters/beggar.png', image, 64)
     expect(errors.some((e) => e.includes('light frame 2 trống'))).toBe(true)
     expect(errors.some((e) => e.includes('heavy frame 1 chân ở y=56'))).toBe(true)
@@ -101,6 +102,14 @@ describe('the frame grid', () => {
     const row = SHEET_ANIMATIONS.ko.row * 64
     for (let y = 0; y < 64; y++) image.rgba.fill(0, ((row + y) * image.width + 64) * 4, ((row + y) * image.width + 128) * 4)
     figure(image, 64, row, ground(64) - 4)
+    expect(checkFrames('characters/beggar.png', image, 64)).toEqual([])
+  })
+
+  it('lets a fighter thrown into the air leave the ground', () => {
+    const image = fullSheet()
+    const row = SHEET_ANIMATIONS.air.row * 64
+    for (let y = 0; y < 64; y++) image.rgba.fill(0, ((row + y) * image.width) * 4, ((row + y) * image.width + 64) * 4)
+    figure(image, 0, row, ground(64) - 20)
     expect(checkFrames('characters/beggar.png', image, 64)).toEqual([])
   })
 

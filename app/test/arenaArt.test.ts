@@ -40,11 +40,13 @@ describe('the frame clock', () => {
 
   it('borrows a drawn row for moves that have none', () => {
     const manifest = { animations: SHEET }
-    expect(animationOf(manifest, 'walk').row).toBe(SHEET.idle.row)
+    // Moving across the stage is the dash; a guard is the stance.
+    expect(animationOf(manifest, 'walk').row).toBe(SHEET.dash.row)
     expect(animationOf(manifest, 'block').row).toBe(SHEET.idle.row)
-    // A character's skill has its own row, the last.
+    // Thrown up has its own row, and the character's skill is the last, six frames.
+    expect(animationOf(manifest, 'air')).toEqual(SHEET.air)
     expect(animationOf(manifest, 'special')).toEqual(SHEET.special)
-    expect(SHEET.special.row).toBe(6)
+    expect(SHEET.special).toMatchObject({ row: 8, frames: 6 })
     expect(animationOf(manifest, 'ko')).toEqual(SHEET.ko)
   })
 })

@@ -9,23 +9,25 @@
 
 import { deflateSync, inflateSync } from 'node:zlib'
 
-/** Frame sizes accepted: 64 px pixel art (drawn crisp), or 256 px painted art. */
-export const FRAMES = [64, 256]
+/** Frame sizes accepted: 64 or 128 px pixel art (drawn crisp), or 256 px painted art. */
+export const FRAMES = [64, 128, 256]
 
 /**
  * The rows of a sheet, top to bottom; columns are frames. Kept identical to
- * SHEET in app/src/lib/arenaArt.ts. walk and block have no row: they borrow
- * idle and move by CSS. `special` is the character's own skill, drawn as the
- * frames `skill-1` … `skill-4`.
+ * SHEET in app/src/lib/arenaArt.ts. walk borrows dash and block borrows idle.
+ * `air` is being thrown up and falling; `special` is the character's own
+ * skill, drawn as the frames `skill-1` … `skill-6`.
  */
 export const SHEET_ANIMATIONS = {
   idle: { row: 0, frames: 4, fps: 6, loop: true },
-  light: { row: 1, frames: 4, fps: 14, loop: false },
-  heavy: { row: 2, frames: 4, fps: 12, loop: false },
-  hit: { row: 3, frames: 2, fps: 10, loop: false },
-  ko: { row: 4, frames: 4, fps: 8, loop: false },
-  win: { row: 5, frames: 4, fps: 8, loop: true },
-  special: { row: 6, frames: 4, fps: 10, loop: false },
+  dash: { row: 1, frames: 4, fps: 14, loop: true },
+  light: { row: 2, frames: 4, fps: 14, loop: false },
+  heavy: { row: 3, frames: 6, fps: 14, loop: false },
+  hit: { row: 4, frames: 2, fps: 10, loop: false },
+  air: { row: 5, frames: 3, fps: 9, loop: false },
+  ko: { row: 6, frames: 4, fps: 8, loop: false },
+  win: { row: 7, frames: 4, fps: 8, loop: true },
+  special: { row: 8, frames: 6, fps: 12, loop: false },
 }
 /** A frame file's move name, where it differs from the row's. */
 export const FRAME_NAMES = { skill: 'special' }
@@ -33,7 +35,7 @@ const ROWS = Object.entries(SHEET_ANIMATIONS)
 export const SHEET_COLUMNS = Math.max(...ROWS.map(([, a]) => a.frames))
 export const SHEET_ROWS = ROWS.length
 
-/** Where the feet stand in a frame: y = 60 of 64, 240 of 256. */
+/** Where the feet stand in a frame: y = 60 of 64, 120 of 128, 240 of 256. */
 export const ground = (frame) => Math.round((frame * 60) / 64)
 
 /** The characters of server/internal/arena/characters.go. */
@@ -217,9 +219,14 @@ export function checkFrames(path, image, frame) {
         if (bottom >= 0) errors.push(`${path}: ${name} có hình ở frame ${col + 1}, hàng này chỉ có ${frames} frame`)
         continue
       }
-      // A win may jump, a KO falls through the air and a skill may leap:
-      // their feet may leave the ground, never sink below it.
-      const airborne = name === 'win' || name === 'ko' || name === 'special'
+      // A win may jump, a KO falls through the air, a skill may leap and
+      // a dash may bound: their feet may leave the ground, never sink below
+      // it. Thrown into the air, they are off the ground altogether.
+      const airborne = name === 'win' || name === 'ko' || name === 'special' || name === 'dash'
+      if (name === 'air') {
+        if (bottom < 0) errors.push(`${path}: ${where} trống`)
+        continue
+      }
       const off = airborne ? bottom > floor + 1 : Math.abs(bottom - floor) > 1
       if (bottom < 0) errors.push(`${path}: ${where} trống`)
       else if (off) errors.push(`${path}: ${where} chân ở y=${bottom}, phải ở y=${floor} (±1)`)
@@ -323,7 +330,7 @@ export function buildManifest(files) {
   const frame = [...sizes.keys()][0]
   const manifest = { frame, animations: SHEET_ANIMATIONS, layers, sheets, stages }
   // Pixel art is drawn small and enlarged with hard edges, not smoothed.
-  if (frame === 64) manifest.pixel = true
+  if (frame === 64 || frame === 128) manifest.pixel = true
   return { manifest, errors, warnings, missing, missingSheets, missingStages, frame, sheets: Object.keys(sheets).length }
 }
 
