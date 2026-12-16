@@ -364,7 +364,7 @@ export function DuelScreen() {
             {aura && <span className="duel-aura" aria-hidden="true" />}
             <FighterSprite
               character={mine}
-              animation={stand.me.anim}
+              animation={stand.me.air && stand.me.anim === 'hit' ? 'air' : stand.me.anim}
               cue={stand.cueMe}
               skill={mySkill}
               facing={stand.me.at === 'behind' ? 'left' : 'right'}
@@ -397,7 +397,7 @@ export function DuelScreen() {
             <span className="duel-shadow" aria-hidden="true" />
             <FighterSprite
               character={theirs}
-              animation={stand.opp.anim}
+              animation={stand.opp.air && stand.opp.anim === 'hit' ? 'air' : stand.opp.anim}
               cue={stand.cueOpp}
               skill={theirSkillShown}
               facing={stand.opp.at === 'behind' ? 'right' : 'left'}

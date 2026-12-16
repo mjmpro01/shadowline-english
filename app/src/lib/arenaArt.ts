@@ -9,11 +9,11 @@
  * colours — so the Arena works before any art arrives.
  */
 
-export type Animation = 'idle' | 'walk' | 'light' | 'heavy' | 'special' | 'block' | 'hit' | 'ko' | 'win'
+export type Animation = 'idle' | 'walk' | 'dash' | 'light' | 'heavy' | 'special' | 'block' | 'hit' | 'air' | 'ko' | 'win'
 
 /** The moves a sheet has frames for. The others borrow a drawn row (`ALIAS`)
  *  and move by CSS. */
-export type DrawnAnimation = 'idle' | 'light' | 'heavy' | 'hit' | 'ko' | 'win' | 'special'
+export type DrawnAnimation = 'idle' | 'dash' | 'light' | 'heavy' | 'hit' | 'air' | 'ko' | 'win' | 'special'
 
 
 
@@ -26,24 +26,27 @@ export interface AnimSpec {
 }
 
 /**
- * A sheet's rows, top to bottom; its columns are frames. Seven rows of at most
- * four frames, so a 64px sheet is 256 × 448; the last is the character's own
- * skill. Kept identical to the manifest script (app/scripts/arenaManifest.mjs),
- * which writes it into the manifest.
+ * A sheet's rows, top to bottom; its columns are frames. Nine rows of at most
+ * six frames, so a 128px sheet is 768 × 1152: dashing in, a six-frame combo,
+ * thrown into the air, and the character's own six-frame skill last. Kept
+ * identical to the manifest script (app/scripts/arenaManifest.mjs), which
+ * writes it into the manifest.
  */
 export const SHEET: Record<DrawnAnimation, Required<AnimSpec>> = {
   idle: { row: 0, frames: 4, fps: 6, loop: true },
-  light: { row: 1, frames: 4, fps: 14, loop: false },
-  heavy: { row: 2, frames: 4, fps: 12, loop: false },
-  hit: { row: 3, frames: 2, fps: 10, loop: false },
-  ko: { row: 4, frames: 4, fps: 8, loop: false },
-  win: { row: 5, frames: 4, fps: 8, loop: true },
-  special: { row: 6, frames: 4, fps: 10, loop: false },
+  dash: { row: 1, frames: 4, fps: 14, loop: true },
+  light: { row: 2, frames: 4, fps: 14, loop: false },
+  heavy: { row: 3, frames: 6, fps: 14, loop: false },
+  hit: { row: 4, frames: 2, fps: 10, loop: false },
+  air: { row: 5, frames: 3, fps: 9, loop: false },
+  ko: { row: 6, frames: 4, fps: 8, loop: false },
+  win: { row: 7, frames: 4, fps: 8, loop: true },
+  special: { row: 8, frames: 6, fps: 12, loop: false },
 }
 
 /** Moves with no row of their own, and the row they are drawn from. */
 export const ALIAS: Record<Exclude<Animation, DrawnAnimation>, DrawnAnimation> = {
-  walk: 'idle',
+  walk: 'dash',
   block: 'idle',
 }
 
