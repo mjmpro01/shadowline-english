@@ -16,6 +16,8 @@ export const MAX_CLIP_SECONDS = 360
 export interface CaptionLine {
   text: string
   ipa: string
+  /** The line's Vietnamese meaning, for a clip cut from a script that gave one. */
+  vi?: string
 }
 
 /** A learner's voice muxed onto the clip's picture: a file to keep or send.

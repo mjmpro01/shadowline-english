@@ -691,6 +691,8 @@ export const vi: Messages = {
     heard === total
       ? `Nghe được đủ các từ.`
       : `Nghe được ${heard}/${total} từ — những từ được đánh dấu chưa rõ.`,
+  'practice.showMeaning': 'Hiện nghĩa tiếng Việt',
+  'practice.hideMeaning': 'Ẩn nghĩa',
   'practice.tapWord': 'Chạm vào một từ để lưu vào Từ vựng — chạm lần nữa để bỏ',
   'practice.recording': 'Đang ghi — đọc to câu này',
   'practice.secondsLeft': (seconds: string) => `còn ${seconds}s`,

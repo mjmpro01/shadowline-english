@@ -145,7 +145,9 @@ export function Uploads() {
               ? t('uploads.autocutNoLength')
               : err.code === 'upload.noSpeech'
                 ? t('uploads.autocutNoSpeech')
-                : err.message,
+                : err.code === 'upload.scriptDrift'
+                  ? t('uploads.autocutScriptDrift', err.message)
+                  : err.message,
       )
     } finally {
       setCutting(null)

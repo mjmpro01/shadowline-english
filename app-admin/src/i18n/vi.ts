@@ -76,6 +76,8 @@ export const vi: Messages = {
   'uploads.autocutting': 'Đang cắt…',
   'uploads.autocutDone': (clips: number) => `Đã xuất bản ${clips} clip, mỗi câu một clip.`,
   'uploads.autocutDoneWhole': 'Đã xuất bản cả bài hát thành một clip.',
+  'uploads.autocutScriptDrift': (detail: string) =>
+    `Lời trong video lệch kịch bản nên chưa cắt được. Hãy tạo lại video. (${detail})`,
   'uploads.autocutNoSpeech': 'Không tìm thấy lời nói nào, nên không có gì để cắt.',
   'uploads.autocutTooLong': 'Bài hát dài hơn 6 phút, quá giới hạn của một clip.',
   'uploads.autocutNoLength': 'Không biết độ dài bài hát, nên không xuất bản nguyên bài được.',

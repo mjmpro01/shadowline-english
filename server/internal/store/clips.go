@@ -20,6 +20,9 @@ const MaxClipSeconds = 360
 type CaptionLine struct {
 	Text string `json:"text"`
 	IPA  string `json:"ipa"`
+	// Vi is the line's Vietnamese meaning, when the clip was cut from a script
+	// that gave one.
+	Vi string `json:"vi,omitempty"`
 }
 
 type Clip struct {

@@ -672,6 +672,8 @@ export const en = {
     heard === total
       ? `We heard every word.`
       : `We heard ${heard} of ${total} words — the marked ones did not come through.`,
+  'practice.showMeaning': 'Show the meaning',
+  'practice.hideMeaning': 'Hide the meaning',
   'practice.tapWord': 'Tap a word to add it to Vocabulary — tap again to undo',
   'practice.recording': 'Recording — read the line aloud',
   'practice.secondsLeft': (seconds: string) => `${seconds}s left`,

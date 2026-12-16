@@ -268,6 +268,33 @@
   object-fit: contain;
   border-radius: inherit;
 }
+/* An upright clip, filmed for a phone, gets an upright frame instead of a
+   strip between black bars: as tall as the screen allows, never wider than
+   the column. */
+.practice-video[data-portrait] {
+  aspect-ratio: 9 / 16;
+  width: min(100%, calc(min(70vh, 560px) * 9 / 16));
+  align-self: center;
+  margin-inline: auto;
+  background: #000;
+}
+/* A line's Vietnamese meaning, behind a toggle so the line can be tried first. */
+.practice-meaning {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+.practice-meaning-toggle {
+  font-size: 13px;
+  min-height: 32px;
+  padding: 4px 10px;
+}
+.practice-meaning-text {
+  font-size: 15px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
 /* Right after a take, the frame plays it as a dub: the clip's picture with
    the learner's voice, a tag saying whose voice it is, and one play button. */
 .practice-view-switch {

@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
+import { basename } from 'node:path'
 import { API_URL } from './environment'
 import { LESSON, SONG_LINES, VIDEO_CLIP } from './fixtures'
 import { asAdmin } from './session'
@@ -112,10 +113,12 @@ export async function publishVideoLesson(
   page: Page,
   line: (n: number) => string,
   playlist = 'Film night',
+  { video = VIDEO_CLIP, meaning }: { video?: string; meaning?: (n: number) => string } = {},
 ): Promise<void> {
   await asAdmin(page)
 
-  const sourceId = await send(page, VIDEO_CLIP, 'studio-clip.webm', 'video/webm')
+  const name = basename(video)
+  const sourceId = await send(page, video, name, 'video/webm')
 
   // Two cuts inside the fixture's nine seconds, each well under the clip limit.
   const cuts = [
@@ -126,13 +129,13 @@ export async function publishVideoLesson(
     data: {
       clips: cuts.map((cut, index) => ({
         title: `Film clip ${index + 1}`,
-        source: 'studio-clip.webm',
+        source: name,
         playlist,
         categories: ['film'],
         timestamp: `${clock(cut.start)}–${clock(cut.end)}`,
         durationSeconds: cut.end - cut.start,
         summary: 'No takes recorded yet — practice this clip to see your pitch analysis.',
-        captions: [{ text: line(index + 1), ipa: '' }],
+        captions: [{ text: line(index + 1), ipa: '', ...(meaning ? { vi: meaning(index + 1) } : {}) }],
         sourceId,
         startSeconds: cut.start,
         endSeconds: cut.end,
