@@ -8,8 +8,8 @@ import { QuestionBody } from '../components/QuestionBody'
 import { useI18n } from '../i18n'
 import type { QuizQuestion } from '../lib/dailyQuiz'
 import { explain } from '../lib/errors'
-import { EXAM_PASS, examQuiz, percentRight } from '../lib/path'
-import { repository, type PathExam } from '../repository'
+import { EXAM_PASS, examQuiz, percentRight, wrongAnswer } from '../lib/path'
+import { repository, type PathExam, type WrongAnswer } from '../repository'
 import '../styles/arena.css'
 import '../styles/path.css'
 
@@ -35,6 +35,9 @@ function Exam({ stage }: { stage: string }) {
   const [index, setIndex] = useState(0)
   const [right, setRight] = useState(0)
   const [feedback, setFeedback] = useState<{ right: boolean; answer: string } | null>(null)
+  // The questions got wrong, for the review (Ôn lỗi sai).
+  const missed = useRef<WrongAnswer[]>([])
+  const [missedCount, setMissedCount] = useState(0)
   const [result, setResult] = useState<{ score: number; passed: boolean; first: boolean; next: string } | null>(null)
   const sending = useRef(false)
   const [cheer, setCheer] = useState(false)
@@ -73,7 +76,8 @@ function Exam({ stage }: { stage: string }) {
     if (sending.current) return
     sending.current = true
     try {
-      const got = await repository.finishPathExam(stage, score)
+      setMissedCount(missed.current.length)
+      const got = await repository.finishPathExam(stage, score, missed.current)
       setResult({ score, ...got })
       if (got.passed) setCheer(true)
     } catch (err) {
@@ -85,6 +89,7 @@ function Exam({ stage }: { stage: string }) {
     const ok = chosen === q.answer
     const total = right + (ok ? 1 : 0)
     if (ok) setRight(total)
+    else missed.current.push(wrongAnswer(q))
     setFeedback({ right: ok, answer: q.answer })
     window.setTimeout(() => {
       setFeedback(null)
@@ -98,6 +103,7 @@ function Exam({ stage }: { stage: string }) {
 
   const again = () => {
     sending.current = false
+    missed.current = []
     setResult(null)
     setRight(0)
     setIndex(0)
@@ -142,6 +148,11 @@ function Exam({ stage }: { stage: string }) {
               <Knight pose="trophy" size={160} />
               <strong>{t('path.exam.passed')}</strong>
               <span>{t('path.done.score', result.score)}</span>
+              {missedCount > 0 && (
+                <Link to="/review" className="card-meta" data-testid="to-review">
+                  {t('path.done.mistakes')}
+                </Link>
+              )}
               {result.first && <span className="tag tag-accent">{t('path.done.points', 20)}</span>}
               <div className="row gap-2 wrap">
                 <button type="button" className="btn btn-primary" onClick={() => navigate('/dashboard')}>
@@ -157,6 +168,11 @@ function Exam({ stage }: { stage: string }) {
               <Knight pose="retry" size={150} />
               <strong>{t('path.exam.failed', EXAM_PASS)}</strong>
               <span>{t('path.done.score', result.score)}</span>
+              {missedCount > 0 && (
+                <Link to="/review" className="card-meta" data-testid="to-review">
+                  {t('path.done.mistakes')}
+                </Link>
+              )}
               <div className="row gap-2 wrap">
                 <button type="button" className="btn btn-primary" onClick={again}>
                   {t('path.done.retry')}

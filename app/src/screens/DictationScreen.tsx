@@ -9,6 +9,7 @@ import {
   align,
   autoKind,
   countErrors,
+  missedWords,
   markKey,
   score,
   type ErrorKind,
@@ -452,6 +453,7 @@ function Check({
         total: totals.total,
         right: totals.right,
         errors: counts,
+        missed: missedWords(marks),
       })
       onSaved(d.id)
     } catch (err) {

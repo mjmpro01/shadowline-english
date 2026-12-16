@@ -273,6 +273,8 @@ type NewDictation struct {
 	Total       int             `json:"total"`
 	Right       int             `json:"right"`
 	Errors      DictationErrors `json:"errors"`
+	// Missed is the words written wrong or left out, for the review.
+	Missed []string `json:"missed"`
 }
 
 // Dictation is one done, and when it is to be listened to again.
@@ -316,10 +318,16 @@ func (s *Store) SaveDictation(ctx context.Context, user uuid.UUID, in NewDictati
 	_, _, end := VietnamDay(now)
 	tomorrow, _, _ := VietnamDay(end.Add(time.Hour))
 	var id uuid.UUID
-	if err := s.pool.QueryRow(ctx, `
-		insert into dictations (user_id, episode_id, first_clip_id, clip_ids, total, "right", errors, review_on)
-		values ($1, $2, $3, $4, $5, $6, $7, $8::date) returning id`,
-		user, *first.SourceID, first.ID, in.ClipIDs, in.Total, in.Right, errs, tomorrow).Scan(&id); err != nil {
+	err = s.inTx(ctx, func(tx pgx.Tx) error {
+		if err := tx.QueryRow(ctx, `
+			insert into dictations (user_id, episode_id, first_clip_id, clip_ids, total, "right", errors, review_on)
+			values ($1, $2, $3, $4, $5, $6, $7, $8::date) returning id`,
+			user, *first.SourceID, first.ID, in.ClipIDs, in.Total, in.Right, errs, tomorrow).Scan(&id); err != nil {
+			return err
+		}
+		return recordMistakes(ctx, tx, user, spellMistakes(in.Missed, &first.ID), now)
+	})
+	if err != nil {
 		return out, err
 	}
 	all, err := s.dictations(ctx, user, `d.id = $2`, id)
@@ -398,4 +406,18 @@ func (s *Store) MakeDictationsDue(ctx context.Context, user uuid.UUID, now time.
 	today, _, _ := VietnamDay(now)
 	_, err := s.pool.Exec(ctx, `update dictations set review_on = $2::date where user_id = $1`, user, today)
 	return err
+}
+
+// spellMistakes is the words of a dictation written wrong, as spelling to
+// review: real words only, and not the little ones everybody can spell.
+func spellMistakes(missed []string, clip *uuid.UUID) []NewMistake {
+	out := []NewMistake{}
+	for _, w := range missed {
+		w = SpellWord(w)
+		if w == "" || len(w) < 3 {
+			continue
+		}
+		out = append(out, NewMistake{Kind: MistakeSpell, Item: w, Source: FromDictation, Detail: MistakeDetail{ClipID: clip}})
+	}
+	return out
 }

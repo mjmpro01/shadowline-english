@@ -580,6 +580,18 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 			d.right++
 		} else {
 			d.wrong++
+			// A word missed in a duel goes to the review.
+			if q.Word != "" {
+				m, err := wordMistake(ctx, tx, q.Word, FromDuel, MistakeDetail{})
+				if err != nil {
+					return err
+				}
+				if m.Detail.MeaningVi != "" {
+					if err := recordMistakes(ctx, tx, user, []NewMistake{m}, now); err != nil {
+						return err
+					}
+				}
+			}
 		}
 		if !slices.Contains(d.reviewed, q.Word) {
 			if err := duelReview(ctx, tx, user, q.Word, out.Right, now); err != nil {

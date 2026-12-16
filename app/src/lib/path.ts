@@ -1,5 +1,5 @@
 import { buildQuiz, type QuizQuestion } from './dailyQuiz'
-import type { BankWord, PathExam, PathLesson, PathLine, PathStage, PlacementStage } from '../repository'
+import type { BankWord, PathExam, PathLesson, PathLine, PathStage, PlacementStage, WrongAnswer } from '../repository'
 
 /** A lesson's pass mark and an exam's, kept equal to the server's. */
 export const LESSON_PASS = 70
@@ -38,9 +38,15 @@ export function lineQuestion(line: PathLine, others: PathLine[], rand: () => num
     kind: 'meaning',
     prompt: line.en,
     word: line.en,
+    line: true,
     answer: line.vi,
     options: shuffle([line.vi, ...wrong.slice(0, 3)], rand),
   }
+}
+
+/** A question got wrong, as the review keeps it: the word, or the line. */
+export function wrongAnswer(q: QuizQuestion): WrongAnswer {
+  return q.line ? { kind: 'line', item: q.word } : { kind: 'meaning', item: q.word }
 }
 
 /** A word list as the daily-words quiz takes it. */

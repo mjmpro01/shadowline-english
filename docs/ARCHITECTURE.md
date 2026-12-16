@@ -556,6 +556,7 @@ Giới hạn mặc định:
 | `00059_path` | Lộ trình Zero → Hero: `path_stages`, `path_lessons` (nạp từ `data/path.json`), `path_learners` (chặng bắt đầu), `path_done` (bài đã qua, sao, điểm cao nhất), `path_exams` (bài thi cuối chặng) — xem `docs/path.md` |
 | `00060_path_roleplay` | Nhập vai với gia sư theo hội thoại của một bài lộ trình: scenario `lesson`, cột `roleplays.path_lesson` |
 | `00061_path_placement` | Bài kiểm tra xếp trình độ: `path_placements` (điểm từng chặng, chặng gợi ý) — xem `docs/path.md` |
+| `00062_mistakes` | Ôn lỗi sai: `mistakes` (lỗi từ bài học, bài thi, từ mới, đấu trường, chính tả, shadowing; lịch ôn 1/3/7 ngày) — xem `docs/review.md` |
 | `00051_wordbank` | Bộ từ vựng chuẩn: `wordbank` (~3.000 từ A1–B2, chủ đề, nghĩa tiếng Việt, câu ví dụ và bản dịch), nạp từ `server/internal/db/data/wordbank.tsv` mỗi khi file đổi — xem `docs/wordbank.md` |
 | `00050_writer` | Agent viết bài: `writer_settings` (bật/tắt, số bài mỗi tuần, ngày và giờ đăng, tự đăng), `writer_runs` (mỗi lượt viết: đề tài, kết quả, lỗi cần sửa, token); mỗi khung giờ chỉ viết một lần — xem `docs/blog.md` |
 | `00049_questions` | Câu hỏi của người học cho blog: `question_topics` (đề tài đã gom và xếp hạng), `questions` (chỉ chữ và số liệu, không lưu người hỏi), `question_runs`; dịch vụ `writer` thu thập mỗi ngày — xem `docs/blog.md` |

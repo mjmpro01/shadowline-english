@@ -419,3 +419,44 @@ def test_a_take_is_marked_on_the_generous_scale_and_keeps_what_was_measured(db, 
     assert scores == ease_scores(raw["scores"])
     version = db.execute("select scoring_version from takes where id = %s", (take_id,)).fetchone()[0]
     assert version == SCORING_VERSION
+
+
+# Ôn lỗi sai: the words of a line a take left out go to the learner's review,
+# but only from a take that said most of it, and not the little words.
+
+
+def mistakes(conn):
+    return conn.execute(
+        "select kind, item, source, misses, detail from mistakes order by item"
+    ).fetchall()
+
+
+def test_words_left_out_of_a_take_go_to_the_review(db, blobs, tmp_path):
+    store, root = blobs
+    seed(db, root, line="We were absolutely on a terrible break yesterday")
+    run_once(Queue(db), store, WordCheck(FakeTranscriber("we were on a break yesterday"), tmp_path))
+    got = mistakes(db)
+    assert [(k, i, s, m) for k, i, s, m, _ in got] == [
+        ("say", "absolutely", "take", 1),
+        ("say", "terrible", "take", 1),
+    ]
+    assert got[0][4]["clipId"] and "absolutely" in got[0][4]["example"]
+
+
+def test_a_take_that_said_little_of_the_line_adds_nothing(db, blobs, tmp_path):
+    store, root = blobs
+    seed(db, root, line="We were absolutely on a terrible break yesterday")
+    run_once(Queue(db), store, WordCheck(FakeTranscriber("break"), tmp_path))
+    assert mistakes(db) == []
+
+
+def test_missed_words_are_few_and_worth_saying():
+    from shadowline.queue import missed_words
+
+    line = [{"text": t, "heard": h} for t, h in [
+        ("the", False), ("Remarkable,", False), ("cat", True), ("is", False), ("enormously", False),
+        ("fluffy", False), ("and", True), ("extraordinarily", False), ("calm", True), ("remarkable", False),
+    ]]
+    assert missed_words({"words": {"accuracy": 0.6, "line": line}}) == ["remarkable", "enormously", "fluffy"]
+    assert missed_words({"words": {"accuracy": 0.4, "line": line}}) == []
+    assert missed_words({}) == []

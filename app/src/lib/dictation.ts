@@ -161,3 +161,16 @@ export function countErrors(marks: Mark[][], tags: Record<string, ErrorKind>): E
 export function markKey(chunk: number, mark: number): string {
   return `${chunk}:${mark}`
 }
+
+/** The words written wrong or left out, once each, for the review: the
+ *  words as said, at most thirty. */
+export function missedWords(marks: Mark[][]): string[] {
+  const out: string[] = []
+  for (const line of marks) {
+    for (const m of line) {
+      if ((m.kind === 'wrong' || m.kind === 'missing') && !out.includes(m.expected.word)) out.push(m.expected.word)
+      if (out.length === 30) return out
+    }
+  }
+  return out
+}

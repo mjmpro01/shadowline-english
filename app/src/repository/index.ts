@@ -81,14 +81,22 @@ export interface Repository {
   /** A placement test taken: the stage it recommends. It does not set the start. */
   finishPlacement(scores: Record<string, number>): Promise<{ recommended: string }>
   pathLesson(id: string): Promise<PathLesson>
-  finishPathLesson(id: string, score: number): Promise<{ passed: boolean; stars: number; best: number; first: boolean; added: number }>
+  finishPathLesson(id: string, score: number, wrong?: WrongAnswer[]): Promise<{ passed: boolean; stars: number; best: number; first: boolean; added: number }>
   pathExam(stage: string): Promise<PathExam>
-  finishPathExam(stage: string, score: number): Promise<{ passed: boolean; best: number; first: boolean; next: string }>
+  finishPathExam(stage: string, score: number, wrong?: WrongAnswer[]): Promise<{ passed: boolean; best: number; first: boolean; next: string }>
   dailyWords(): Promise<DailyWords>
   saveDailyPrefs(perDay: number, level: WordLevel): Promise<DailyPrefs>
   /** Puts the day's words in the vocabulary, scheduled by how the quiz went. */
   finishDailyWords(results: DailyResult[]): Promise<{ added: number; first: boolean }>
-  finishDailyDictation(right: number, total: number): Promise<{ first: boolean }>
+  finishDailyDictation(right: number, total: number, missed?: string[]): Promise<{ first: boolean }>
+  /** The day's review of the learner's mistakes: what is due, and words for wrong options. */
+  mistakeReview(): Promise<MistakeReview>
+  /** A review answered. */
+  finishMistakeReview(results: { id: number; right: boolean }[]): Promise<MistakeReviewDone>
+  /** The learner's mistakes, those to learn first. */
+  mistakes(page: number): Promise<{ items: Mistake[]; more: boolean }>
+  /** Sets a mistake aside as learned. */
+  dismissMistake(id: number): Promise<void>
   /** A page of the blog's published articles in one language, newest first. */
   blogPosts(lang: BlogLang, page: number): Promise<BlogList>
   /** One published article, its body already rendered by the server. */
@@ -354,12 +362,53 @@ export interface DictationErrors {
   other: number
 }
 
+/** A quiz answer got wrong: a word's meaning, or a line. */
+export interface WrongAnswer {
+  kind: 'meaning' | 'line'
+  item: string
+}
+
+/** What kind of review question a mistake makes. */
+export type MistakeKind = 'meaning' | 'line' | 'spell' | 'say'
+
+/** One of the learner's mistakes, to review until learned. */
+export interface Mistake {
+  id: number
+  kind: MistakeKind
+  item: string
+  source: 'path' | 'exam' | 'daily' | 'duel' | 'dictation' | 'take'
+  detail: { meaningVi?: string; ipa?: string; example?: string; exampleVi?: string; vi?: string; clipId?: string }
+  misses: number
+  streak: number
+  dueAt: string
+  lastWrongAt: string
+  resolvedAt: string | null
+}
+
+export interface MistakeReview {
+  items: Mistake[]
+  extras: { word: string; meaningVi: string }[]
+  due: number
+  open: number
+  learnedWeek: number
+}
+
+export interface MistakeReviewDone {
+  learned: number
+  right: number
+  total: number
+  due: number
+  first: boolean
+}
+
 export interface NewDictation {
   firstClipId: string
   clipIds: string[]
   total: number
   right: number
   errors: DictationErrors
+  /** The words written wrong or left out, for the review. */
+  missed?: string[]
 }
 
 export interface Dictation {
@@ -404,6 +453,8 @@ export interface Today {
   }
   nextClip: Video | null
   vocabDue: number
+  /** The learner's mistakes due for review now. */
+  mistakesDue: number
   dictationsDue: number
   firstDictation: Dictation | null
   /** Today's new words from the word bank: how many, and whether they are learned. */
@@ -1105,11 +1156,11 @@ class ApiRepository implements Repository {
     return api.get<PathLesson>(`/api/path/lessons/${encodeURIComponent(id)}`)
   }
 
-  finishPathLesson(id: string, score: number) {
+  finishPathLesson(id: string, score: number, wrong: WrongAnswer[] = []) {
     return api.send<{ passed: boolean; stars: number; best: number; first: boolean; added: number }>(
       'POST',
       `/api/path/lessons/${encodeURIComponent(id)}/finish`,
-      { score },
+      { score, wrong },
     )
   }
 
@@ -1117,11 +1168,11 @@ class ApiRepository implements Repository {
     return api.get<PathExam>(`/api/path/exams/${encodeURIComponent(stage)}`)
   }
 
-  finishPathExam(stage: string, score: number) {
+  finishPathExam(stage: string, score: number, wrong: WrongAnswer[] = []) {
     return api.send<{ passed: boolean; best: number; first: boolean; next: string }>(
       'POST',
       `/api/path/exams/${encodeURIComponent(stage)}/finish`,
-      { score },
+      { score, wrong },
     )
   }
 
@@ -1137,8 +1188,24 @@ class ApiRepository implements Repository {
     return api.send<{ added: number; first: boolean }>('POST', '/api/daily-words/finish', { results })
   }
 
-  finishDailyDictation(right: number, total: number) {
-    return api.send<{ first: boolean }>('POST', '/api/daily-words/dictation', { right, total })
+  finishDailyDictation(right: number, total: number, missed: string[] = []) {
+    return api.send<{ first: boolean }>('POST', '/api/daily-words/dictation', { right, total, missed })
+  }
+
+  mistakeReview() {
+    return api.get<MistakeReview>('/api/mistakes/review')
+  }
+
+  finishMistakeReview(results: { id: number; right: boolean }[]) {
+    return api.send<MistakeReviewDone>('POST', '/api/mistakes/review', { results })
+  }
+
+  mistakes(page: number) {
+    return api.get<{ items: Mistake[]; more: boolean }>(`/api/mistakes?page=${page}`)
+  }
+
+  async dismissMistake(id: number) {
+    await api.send<void>('DELETE', `/api/mistakes/${id}`, {})
   }
 
   blogPosts(lang: BlogLang, page: number) {

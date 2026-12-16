@@ -4,6 +4,8 @@ import type { BankWord, DailyWords, DuelQuestion } from '../repository'
 export interface QuizQuestion extends DuelQuestion {
   word: string
   answer: string
+  /** A question about what a whole line means, not a word. */
+  line?: boolean
 }
 
 /** The gap a cloze sentence has where its word was. */

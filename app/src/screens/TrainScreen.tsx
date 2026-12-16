@@ -7,6 +7,8 @@ import { useTutorEnabled } from '../lib/roleplay'
 interface Choice {
   to: string
   art: string
+  /** A picture other than the art's own. */
+  img?: string
   title: MessageKey
   body: MessageKey
 }
@@ -16,6 +18,7 @@ const CHOICES: Choice[] = [
   { to: '/dictation', art: 'dictation', title: 'nav.dictation', body: 'train.dictationBody' },
   { to: '/vocabulary/today', art: 'daily', title: 'daily.title', body: 'train.dailyBody' },
   { to: '/vocabulary/practice', art: 'flashcards', title: 'train.cardsTitle', body: 'train.cardsBody' },
+  { to: '/review', art: 'review', img: '/ui/train-flashcards.webp', title: 'review.title', body: 'train.reviewBody' },
   { to: '/dialogues', art: 'dialogue', title: 'nav.dialogues', body: 'train.dialoguesBody' },
 ]
 
@@ -38,7 +41,7 @@ export function TrainScreen() {
       <div className="train-grid">
         {choices.map((c) => (
           <Link key={c.to} to={c.to} className="card elev-sm train-choice" data-art={c.art}>
-            <img src={`/ui/train-${c.art}.webp`} alt="" aria-hidden="true" width={720} height={480} loading="lazy" decoding="async" />
+            <img src={c.img ?? `/ui/train-${c.art}.webp`} alt="" aria-hidden="true" width={720} height={480} loading="lazy" decoding="async" />
             <span className="stack train-choice-text" style={{ gap: 2 }}>
               <span className="card-title">{t(c.title)}</span>
               <span className="card-meta">{t(c.body)}</span>
