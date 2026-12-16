@@ -132,10 +132,11 @@ export function loadRecorded(names: readonly string[], base = '/arena/sfx/'): Pr
   return loading
 }
 
-/** For tests: forget what was loaded. */
+/** For tests: forget what was loaded, and the audio context it was loaded for. */
 export function forgetRecorded(): void {
   recorded.clear()
   loading = null
+  ctx = null
 }
 
 /** Plays the recorded sound when there is one; false when there is none. */

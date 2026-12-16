@@ -50,6 +50,24 @@ describe('recorded sounds', () => {
     expect(fileFor('dash')).toBe('dash')
   })
 
+  it('are fetched later when there was no sound to fetch them for at first', async () => {
+    let fetched = 0
+    vi.stubGlobal('fetch', async () => {
+      fetched++
+      return { ok: false }
+    })
+    await loadRecorded(['crit'])
+    expect(fetched).toBe(0)
+    vi.stubGlobal('window', {
+      AudioContext: class {
+        state = 'running'
+        resume() {}
+      },
+    })
+    await loadRecorded(['crit'])
+    expect(fetched).toBe(1)
+  })
+
   it('play from their file when delivered, and are made when not', async () => {
     const started: string[] = []
     const made: string[] = []

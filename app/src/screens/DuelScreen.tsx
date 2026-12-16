@@ -311,7 +311,11 @@ export function DuelScreen() {
             onClick={() => {
               setSoundOn(!sound)
               setSound(!sound)
-              if (!sound) unlockSound()
+              if (!sound) {
+                unlockSound()
+                // Sound off until now: the recorded sounds were never fetched.
+                if (art?.sounds?.length) void loadRecorded(art.sounds)
+              }
             }}
           >
             {sound ? '🔊' : '🔇'}
