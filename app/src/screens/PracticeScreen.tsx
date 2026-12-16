@@ -41,6 +41,7 @@ import { nextClipAfter } from '../lib/clips'
 import { nextDailyClip } from '../lib/dailyQuiz'
 import { repository } from '../repository'
 import { explain, takeProblem } from '../lib/errors'
+import { meaningShown, setMeaningShown } from '../lib/meaning'
 
 const POPUP_LABEL = {
   added: 'practice.added',
@@ -73,6 +74,10 @@ function Practice() {
   const { data, state, addTake, toggleVocabWord, ensureClips } = useApp()
 
   const [lineIndex, setLineIndex] = useState(0)
+  // An upright (9:16) clip gets an upright frame; Practice is remounted per
+  // clip, so this starts again for each.
+  const [portrait, setPortrait] = useState(false)
+  const [showMeaning, setShowMeaning] = useState(meaningShown)
   const [take, setTake] = useState<Take | null>(null)
   const [popup, setPopup] = useState<Popup | null>(null)
   const [analysing, setAnalysing] = useState(false)
@@ -317,11 +322,20 @@ function Practice() {
               ]}
             />
           )}
-          <div className="practice-video" data-view={showingDub ? 'dub' : 'original'}>
+          <div
+            className="practice-video"
+            data-view={showingDub ? 'dub' : 'original'}
+            data-portrait={portrait || undefined}
+          >
             {/* Kept mounted under the dub, so "Watch clip again" always has
                 the original to play, and switching back keeps its place. */}
             <div className="practice-original" hidden={showingDub}>
-              <ClipPlayer attach={attachSource} videoUrl={sourceVideoUrl} audioUrl={sourceUrl} />
+              <ClipPlayer
+                attach={attachSource}
+                videoUrl={sourceVideoUrl}
+                audioUrl={sourceUrl}
+                onShape={setPortrait}
+              />
             </div>
             {showingDub && <DubInline videoUrl={sourceVideoUrl} takeUrl={takeUrl} attach={setDubElement} />}
             {/* The same tint the library card gives this clip, so it looks like
@@ -362,6 +376,27 @@ function Practice() {
           <div className="mono" style={{ fontSize: 14, textAlign: 'center', color: 'var(--color-text-muted)' }}>
             {line.ipa}
           </div>
+          {line.vi && (
+            <div className="practice-meaning">
+              <button
+                type="button"
+                className="btn btn-ghost practice-meaning-toggle"
+                aria-pressed={showMeaning}
+                onClick={() => {
+                  setShowMeaning(!showMeaning)
+                  setMeaningShown(!showMeaning)
+                }}
+              >
+                <Icon name="eye" size={14} />
+                {showMeaning ? t('practice.hideMeaning') : t('practice.showMeaning')}
+              </button>
+              {showMeaning && (
+                <div className="practice-meaning-text" lang="vi" data-testid="line-meaning">
+                  {line.vi}
+                </div>
+              )}
+            </div>
+          )}
 
           {popup && (
             <div className="card elev-md" style={{ position: 'relative', alignSelf: 'center', width: 'min(280px, 100%)' }}>

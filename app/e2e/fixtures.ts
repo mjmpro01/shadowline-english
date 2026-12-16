@@ -55,6 +55,8 @@ export const USER_TAKE = join(FIXTURE_DIR, 'user-take.wav')
  * committed: nothing writes it at startup.
  */
 export const VIDEO_CLIP = join(import.meta.dirname, 'fixtures', 'studio-clip.webm')
+/** The same clip cropped upright (9:16), as a video made for a phone is. */
+export const PORTRAIT_CLIP = join(import.meta.dirname, 'fixtures', 'portrait-clip.webm')
 
 export function writeAudioFixtures(): void {
   writeWav(SOURCE_CLIP, tone({ melody: MELODIES.wide }))

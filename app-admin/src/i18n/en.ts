@@ -81,6 +81,8 @@ export const en = {
   'uploads.autocutting': 'Cutting…',
   'uploads.autocutDone': (clips: number) => `Published ${clips} clip${clips === 1 ? '' : 's'}, a line each.`,
   'uploads.autocutDoneWhole': 'Published the whole song as one clip.',
+  'uploads.autocutScriptDrift': (detail: string) =>
+    `The speech does not follow the script closely enough to cut by it. Make the video again. (${detail})`,
   'uploads.autocutNoSpeech': 'No speech was found in it, so there is nothing to cut.',
   'uploads.autocutTooLong': 'The song is longer than 6 minutes, the longest a clip can be.',
   'uploads.autocutNoLength': 'The length of the song is not known, so it cannot be published whole.',

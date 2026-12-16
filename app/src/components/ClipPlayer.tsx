@@ -1,3 +1,5 @@
+import { isPortrait } from '../lib/meaning'
+
 /**
  * Plays the clip being shadowed — as video when a cut of the original exists,
  * and as audio otherwise.
@@ -15,10 +17,13 @@ export function ClipPlayer({
   attach,
   videoUrl,
   audioUrl,
+  onShape,
 }: {
   attach: (element: HTMLMediaElement | null) => void
   videoUrl: string | null
   audioUrl: string | null
+  /** Told once the picture's size is known: whether it is upright, for a phone. */
+  onShape?: (portrait: boolean) => void
 }) {
   if (videoUrl) {
     return (
@@ -29,6 +34,7 @@ export function ClipPlayer({
         controls
         playsInline
         preload="metadata"
+        onLoadedMetadata={(e) => onShape?.(isPortrait(e.currentTarget.videoWidth, e.currentTarget.videoHeight))}
       />
     )
   }
