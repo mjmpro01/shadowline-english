@@ -76,6 +76,10 @@ export interface Repository {
   /** The learning path: stages, lessons, what is open and what comes next. */
   path(): Promise<LearningPath>
   setPathStart(stage: string): Promise<LearningPath>
+  /** The placement test's material: a few words and lines of each stage. */
+  placement(): Promise<Placement>
+  /** A placement test taken: the stage it recommends. It does not set the start. */
+  finishPlacement(scores: Record<string, number>): Promise<{ recommended: string }>
   pathLesson(id: string): Promise<PathLesson>
   finishPathLesson(id: string, score: number): Promise<{ passed: boolean; stars: number; best: number; first: boolean; added: number }>
   pathExam(stage: string): Promise<PathExam>
@@ -530,6 +534,20 @@ export interface PathLesson {
   /** The lesson ends with a conversation with the tutor (A2 on, when the
    *  tutor is set up). */
   talk: boolean
+}
+
+/** One stage's material for the placement test. */
+export interface PlacementStage {
+  id: string
+  level: string
+  title: PathText
+  entries: (BankWord & { inline: boolean })[]
+  lines: PathLine[]
+}
+
+export interface Placement {
+  stages: PlacementStage[]
+  pass: number
 }
 
 export interface PathExam {
@@ -1073,6 +1091,14 @@ class ApiRepository implements Repository {
 
   setPathStart(stage: string) {
     return api.send<LearningPath>('PUT', '/api/path/start', { stage })
+  }
+
+  placement() {
+    return api.get<Placement>('/api/path/placement')
+  }
+
+  finishPlacement(scores: Record<string, number>) {
+    return api.send<{ recommended: string }>('POST', '/api/path/placement', { scores })
   }
 
   pathLesson(id: string) {

@@ -183,3 +183,46 @@ test('on a phone, the tab bar steps out of the way during a lesson', async ({ pa
   await page.getByRole('link', { name: /Back to my path/ }).click()
   await expect(page.locator('.tabbar')).toBeVisible()
 })
+
+test('a placement test stops at the first stage not yet sure, and starts the path there', async ({ page }) => {
+  await page.goto('/dashboard')
+  // The material is drawn afresh on every request (and a dev build may ask
+  // twice), so every answer the screen could be using is gathered.
+  const entries: Entry[] = []
+  const lines: Line[] = []
+  page.on('response', async (r) => {
+    if (!r.url().endsWith('/api/path/placement') || r.request().method() !== 'GET') return
+    const test = (await r.json()) as { stages: { entries: Entry[]; lines: Line[] }[] }
+    for (const st of test.stages) {
+      entries.push(...st.entries)
+      lines.push(...st.lines)
+    }
+  })
+  await page.getByTestId('placement-link').first().click()
+  await expect(page).toHaveURL(/\/path\/placement$/)
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  // Zero and A1 known; A2 not.
+  const feedback = page.locator('.daily-feedback')
+  for (let i = 0; i < 8; i++) {
+    await answerRight(page, entries, lines)
+    await expect(feedback).toHaveCount(0)
+  }
+  for (let i = 0; i < 4; i++) {
+    await page.getByRole('button', { name: "I don't know" }).click()
+    await expect(feedback).toBeVisible()
+    if (i < 3) await expect(feedback).toHaveCount(0)
+  }
+  const result = page.getByTestId('placement-result')
+  await expect(result).toContainText('Start at A2: Elementary')
+  await expect(result.getByRole('list', { name: 'Score per stage' }).getByRole('listitem')).toHaveCount(3)
+  await result.getByRole('button', { name: 'Start from A2' }).click()
+  await expect(page).toHaveURL(/\/dashboard$/)
+  await expect(page.getByTestId('path-home')).toContainText('Lesson 1: Last weekend')
+})
+
+test('a complete beginner can skip the test and start at Zero', async ({ page }) => {
+  await page.goto('/path/placement')
+  await page.getByRole('button', { name: "I'm a complete beginner" }).click()
+  await expect(page).toHaveURL(/\/dashboard$/)
+  await expect(page.getByTestId('path-home')).toContainText('Lesson 1: Hello and goodbye')
+})

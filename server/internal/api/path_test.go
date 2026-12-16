@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"context"
 	"net/http"
 	"strings"
 	"sync"
@@ -302,4 +303,63 @@ func TestALessonsConversationIsPlayedWithTheTutor(t *testing.T) {
 		http.StatusForbidden, "path.locked")
 	expectStatus(t, learner.json("POST", "/api/roleplays", map[string]string{"scenario": "lesson", "lessonId": "no-such"}),
 		http.StatusNotFound)
+}
+
+// The placement test: a few words and lines of every stage to ask about, and
+// the stage it recommends once taken. Taking it does not move the start.
+func TestAPlacementTestRecommendsWhereToStart(t *testing.T) {
+	h := newHarness(t)
+	c := h.login("placed@example.com")
+
+	type stageJSON struct {
+		ID      string `json:"id"`
+		Level   string `json:"level"`
+		Entries []struct {
+			Word      string `json:"word"`
+			MeaningVi string `json:"meaningVi"`
+		} `json:"entries"`
+		Lines []struct {
+			En string `json:"en"`
+			Vi string `json:"vi"`
+		} `json:"lines"`
+	}
+	got := expect[struct {
+		Stages []stageJSON `json:"stages"`
+		Pass   int         `json:"pass"`
+	}](t, c.do("GET", "/api/path/placement", "", nil), http.StatusOK)
+	if len(got.Stages) != 6 || got.Stages[0].ID != "zero" || got.Stages[5].ID != "hero" || got.Pass != 75 {
+		t.Fatalf("got %+v", got)
+	}
+	for _, st := range got.Stages {
+		if len(st.Entries) == 0 || len(st.Entries) > 8 || len(st.Lines) == 0 || len(st.Lines) > 4 {
+			t.Fatalf("%s: %d words, %d lines", st.ID, len(st.Entries), len(st.Lines))
+		}
+		for _, e := range st.Entries {
+			if e.MeaningVi == "" {
+				t.Fatalf("%s: %q has no meaning", st.ID, e.Word)
+			}
+		}
+	}
+
+	placed := expect[struct {
+		Recommended string `json:"recommended"`
+	}](t, c.json("POST", "/api/path/placement", map[string]any{"scores": map[string]int{"zero": 100, "a1": 75, "a2": 50}}), http.StatusOK)
+	if placed.Recommended != "a2" {
+		t.Fatalf("recommended %q", placed.Recommended)
+	}
+	var n int
+	if err := h.pool.QueryRow(context.Background(), `select count(*) from path_placements where recommended = 'a2'`).Scan(&n); err != nil || n != 1 {
+		t.Fatalf("%d placements kept (%v)", n, err)
+	}
+	// The start is still the learner's to choose.
+	if p := expect[pathJSON](t, c.do("GET", "/api/path", "", nil), http.StatusOK); p.Start != "" {
+		t.Fatalf("the test set the start: %q", p.Start)
+	}
+
+	for _, bad := range []map[string]int{{"zero": 101}, {"zero": 100, "a2": 25}, {"nowhere": 25}} {
+		expectCode(t, c.json("POST", "/api/path/placement", map[string]any{"scores": bad}), http.StatusBadRequest, "path.badScore")
+	}
+	anon := h.anonymous()
+	expectStatus(t, anon.do("GET", "/api/path/placement", "", nil), http.StatusUnauthorized)
+	expectStatus(t, anon.json("POST", "/api/path/placement", map[string]any{"scores": map[string]int{"zero": 0}}), http.StatusUnauthorized)
 }

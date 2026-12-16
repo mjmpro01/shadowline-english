@@ -1,5 +1,5 @@
 import { buildQuiz, type QuizQuestion } from './dailyQuiz'
-import type { BankWord, PathExam, PathLesson, PathLine, PathStage } from '../repository'
+import type { BankWord, PathExam, PathLesson, PathLine, PathStage, PlacementStage } from '../repository'
 
 /** A lesson's pass mark and an exam's, kept equal to the server's. */
 export const LESSON_PASS = 70
@@ -127,4 +127,42 @@ export function tipRuns(text: string): TipRun[] {
     }
   }
   return out.filter((r) => (r.kind === 'table' ? r.rows.length > 0 : r.lines.length > 0))
+}
+
+/** The placement test: questions per stage, and the share of them that moves
+ *  it on to the next stage. Kept equal to the server's. */
+export const PLACE_BLOCK = 4
+export const PLACE_PASS = 75
+
+/**
+ * One stage's block of the placement test: three of its words (their meaning,
+ * sound or gap, turn about) and what one of its lines means.
+ */
+export function placementBlock(stage: Pick<PlacementStage, 'entries' | 'lines'>, rand: () => number = Math.random): QuizQuestion[] {
+  const pool = shuffle(stage.entries, rand)
+  const words = buildQuiz(asDay(pool.slice(0, PLACE_BLOCK - 1), pool.slice(PLACE_BLOCK - 1)), new Set(), rand)
+  const lines = shuffle(stage.lines, rand)
+  const about = lines.flatMap((l) => {
+    const q = lineQuestion(l, lines, rand)
+    return q ? [q] : []
+  })
+  return [...words, ...about].slice(0, PLACE_BLOCK)
+}
+
+/** Whether a block's score moves the test on to the next stage. */
+export function placementGoesOn(score: number): boolean {
+  return score >= PLACE_PASS
+}
+
+/**
+ * The stage a test recommends, as the server works it out: the first stage
+ * whose block scored below the mark, or the last when every one passed.
+ */
+export function recommendedStage(order: string[], scores: Record<string, number>): string | undefined {
+  for (const id of order) {
+    const score = scores[id]
+    if (score === undefined) return undefined
+    if (!placementGoesOn(score)) return id
+  }
+  return order[order.length - 1]
 }

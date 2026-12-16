@@ -22,6 +22,7 @@ import { FlashcardsScreen } from './screens/FlashcardsScreen'
 import { GuideScreen } from './screens/GuideScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { LessonScreen } from './screens/LessonScreen'
+import { PlacementScreen } from './screens/PlacementScreen'
 import { LibraryScreen } from './screens/LibraryScreen'
 import { LegalScreen } from './screens/LegalScreen'
 import { LoginScreen } from './screens/LoginScreen'
@@ -56,6 +57,7 @@ export const router = createBrowserRouter([
     children: [
       { path: 'dashboard', element: <DashboardScreen /> },
       { path: 'path', element: <PathScreen /> },
+      { path: 'path/placement', element: <PlacementScreen /> },
       { path: 'path/lesson/:id', element: <LessonScreen /> },
       { path: 'path/exam/:stage', element: <ExamScreen /> },
       { path: 'library', element: <LibraryScreen /> },

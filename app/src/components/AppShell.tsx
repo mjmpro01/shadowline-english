@@ -43,6 +43,7 @@ const DESKTOP_TABS: Tab[] = [
 const PHONE_TABS = [PATH, LIBRARY, TRAIN, WORDS, ARENA, PROFILE]
 
 const STUDY_ROUTES = [
+  '/path/placement',
   '/path/lesson/:id',
   '/path/exam/:stage',
   '/library/:videoId/practice',

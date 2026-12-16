@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { currentStage, dictationLines, examQuiz, lessonQuiz, lineQuestion, percentRight, starsFor, tipRuns } from '../src/lib/path'
+import { currentStage, dictationLines, examQuiz, lessonQuiz, lineQuestion, percentRight, starsFor, tipRuns, placementBlock, recommendedStage, PLACE_BLOCK } from '../src/lib/path'
 import type { BankWord, PathLine, PathStage } from '../src/repository'
 
 function word(w: string, vi: string): BankWord {
@@ -73,5 +73,23 @@ describe('tipRuns', () => {
 
   it('keeps paragraph lines together', () => {
     expect(tipRuns('line one\nline two')).toEqual([{ kind: 'p', lines: ['line one', 'line two'] }])
+  })
+})
+
+describe('the placement test', () => {
+  it('asks four questions a stage, each answer among its options', () => {
+    let seed = 1
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+    const block = placementBlock({ entries: words.map((w) => ({ ...w, inline: false })), lines }, rand)
+    expect(block).toHaveLength(PLACE_BLOCK)
+    for (const q of block) expect(q.options).toContain(q.answer)
+  })
+
+  it('recommends the first stage below the mark, as the server does', () => {
+    const order = ['zero', 'a1', 'a2', 'b1', 'b2', 'hero']
+    expect(recommendedStage(order, { zero: 50 })).toBe('zero')
+    expect(recommendedStage(order, { zero: 100, a1: 75, a2: 50 })).toBe('a2')
+    expect(recommendedStage(order, { zero: 100, a1: 100, a2: 100, b1: 75, b2: 100, hero: 25 })).toBe('hero')
+    expect(recommendedStage(order, { zero: 100, a1: 100 })).toBeUndefined()
   })
 })

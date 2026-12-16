@@ -39,6 +39,19 @@ bộ từ và hội thoại của chặng, **đạt 80%** thì mở chặng sau 
 
 ## Điểm xuất phát
 
+### Bài kiểm tra xếp trình độ (`/path/placement`)
+
+Chưa chắc mình ở đâu thì làm bài kiểm tra khoảng 5 phút (nút ở bộ chọn trình độ và trên trang
+chính lần đầu vào):
+
+- Mỗi chặng 4 câu, từ Zero lên Hero: 3 câu về từ của chặng (nghĩa, nghe, điền chỗ trống) và 1 câu
+  về nghĩa một câu hội thoại. Câu hỏi rút ngẫu nhiên mỗi lần làm.
+- Trả lời đúng **từ 75%** (3/4) thì sang chặng sau; dưới mức đó thì **dừng** — chặng đó là chặng
+  gợi ý bắt đầu. Qua hết thì gợi ý Hero. Tối đa 24 câu.
+- Có nút "Mình không biết" (tính là sai) và "Tôi mới bắt đầu" (vào thẳng Zero).
+- Không tính điểm, không mở khoá gì; người học bấm "Bắt đầu từ …" để chọn, hoặc chọn chặng khác.
+- Mỗi lần làm được lưu ở `path_placements` (điểm từng chặng, chặng gợi ý) để sau này thống kê.
+
 Lần đầu vào, người học **tự chọn chặng bắt đầu**. Các chặng trước đó hiện là "Bỏ qua"
 nhưng vẫn mở để ôn. Đổi lại được bất cứ lúc nào (Lộ trình → Đổi điểm xuất phát).
 Biết rồi thì có thể **thi vượt chặng**: bài thi của chặng ngay sau chặng đang học luôn mở,

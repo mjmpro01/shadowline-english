@@ -121,3 +121,37 @@ func (s *Server) handleFinishPathExam(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, http.StatusOK, done)
 }
+
+// handlePlacement is the placement test's material: a few words and lines of
+// each stage, for the app to make questions from.
+func (s *Server) handlePlacement(w http.ResponseWriter, r *http.Request) {
+	stages, err := s.Store.Placement(r.Context())
+	if err != nil {
+		s.failErr(w, err, "placement test")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"stages": stages, "pass": store.PlacementPass})
+}
+
+// handleFinishPlacement records a placement test and answers with the stage it
+// recommends. Where the learner starts is theirs to confirm.
+func (s *Server) handleFinishPlacement(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	var body struct {
+		Scores map[string]int `json:"scores"`
+	}
+	if err := decodeJSON(r, &body); err != nil {
+		fail(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	stage, err := s.Store.SavePlacement(r.Context(), u.ID, body.Scores, time.Now())
+	if errors.Is(err, store.ErrBadPlacement) {
+		failCode(w, http.StatusBadRequest, "path.badScore", err.Error())
+		return
+	}
+	if err != nil {
+		s.failErr(w, err, "save a placement test")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]string{"recommended": stage})
+}
