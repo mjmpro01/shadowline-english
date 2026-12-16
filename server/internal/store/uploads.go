@@ -62,6 +62,9 @@ type Upload struct {
 	// tells a slow transcript from one going round in circles.
 	TranscribeAttempts int    `json:"transcribeAttempts"`
 	TranscribeError    string `json:"transcribeError"`
+	// Script is the dialogue the recording was made from, one line a row
+	// ("Speaker: English | Vietnamese"); empty when it has none.
+	Script string `json:"script"`
 
 	PlaylistID    *uuid.UUID `json:"playlistId"`
 	PlaylistTitle string     `json:"playlistTitle"`
@@ -207,7 +210,8 @@ const uploadColumns = `
 	exists (select 1 from transcribe_jobs t where t.source_id = s.id and t.state <> 'failed'),
 	exists (select 1 from transcripts t where t.source_id = s.id),
 	coalesce((select t.attempts from transcribe_jobs t where t.source_id = s.id), 0),
-	coalesce((select t.error from transcribe_jobs t where t.source_id = s.id), '')`
+	coalesce((select t.error from transcribe_jobs t where t.source_id = s.id), ''),
+	coalesce(s.script, '')`
 
 func scanUpload(row pgx.Row) (Upload, error) {
 	var u Upload
@@ -218,6 +222,7 @@ func scanUpload(row pgx.Row) (Upload, error) {
 		&u.PlaylistID, &u.PlaylistTitle,
 		&u.Clips, &u.ClipsWithoutAudio, &u.CutsLeft, &u.CutsFailed, &u.CutError,
 		&queued, &transcribed, &u.TranscribeAttempts, &u.TranscribeError,
+		&u.Script,
 	); err != nil {
 		return Upload{}, err
 	}
@@ -385,4 +390,32 @@ func (s *Store) RetryUpload(ctx context.Context, id uuid.UUID) (transcribe, cuts
 		return nil
 	})
 	return transcribe, cuts, mapErr(err)
+}
+
+// MaxScriptBytes is the longest script kept with a recording: a short
+// dialogue's worth, many times over.
+const MaxScriptBytes = 20 << 10
+
+// ErrScriptTooLong is a script longer than MaxScriptBytes.
+var ErrScriptTooLong = errors.New("the script is too long")
+
+// SetUploadScript keeps the script a recording was made from; an empty one
+// takes it away. It changes clips cut from then on, not ones already made.
+func (s *Store) SetUploadScript(ctx context.Context, id uuid.UUID, script string) error {
+	script = strings.TrimSpace(strings.ReplaceAll(script, "\r\n", "\n"))
+	if len(script) > MaxScriptBytes {
+		return ErrScriptTooLong
+	}
+	var value any
+	if script != "" {
+		value = script
+	}
+	tag, err := s.pool.Exec(ctx, `update clip_sources set script = $2 where id = $1`, id, value)
+	if err != nil {
+		return err
+	}
+	if tag.RowsAffected() == 0 {
+		return ErrNotFound
+	}
+	return nil
 }

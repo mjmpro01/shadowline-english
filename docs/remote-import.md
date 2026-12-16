@@ -97,6 +97,38 @@ clip of the whole video** instead of a clip per line.
 **Cut automatically** in the console follows the same rule for a recording
 imported from the music folder.
 
+## A script beside the video
+
+A video made from a written dialogue (such as the
+[Giao tiếp đời sống](conversation-video-prompts.md) videos generated in
+ChatGPT) can bring its script along: a text file with the same name, ending in
+`.txt`, in the same folder.
+
+```
+/inbox/Giao tiếp - Quán cà phê/01 Gọi đồ uống.mp4
+/inbox/Giao tiếp - Quán cà phê/01 Gọi đồ uống.txt
+```
+
+- **The format:** UTF-8, one spoken line a row,
+  `Speaker: English line | Vietnamese meaning`. The speaker and the meaning are
+  optional. Blank rows and rows starting with `#` are skipped. At most 20 KB.
+- **What changes:** the script goes with its video to processing, done or
+  failed. It is kept with the recording (`clip_sources.script`), and the video
+  is cut **one clip per line of the script**. Each caption is the script's own
+  wording, with its meaning (`vi`), which learners can show under the line in
+  Practice. The transcript is used only to find where each line is said.
+- **When the voice drifts:** a generated voice sometimes drops or changes a
+  word. The video is cut only when at least 85% of the script's words are
+  heard, and at least 60% of each line. Otherwise it goes to `failed`, and the
+  note names the lines that drifted, such as
+  `line 4 heard 40%: "Can I get it to go?"`. Make that video again and drop it
+  back in the inbox.
+- **Matching:** case and punctuation are ignored. Short forms count as their
+  long forms ("it's" and "it is", "gonna" and "going to"). Numbers written as
+  digits count as words ("$4.50" and "four … fifty", "305" and "three oh
+  five"). Long words get a letter's slack.
+- **Without a script:** a video is cut from its transcript, as before.
+
 ## When the file server is down
 
 Cutting needs only the database, so the importer cuts and publishes whatever

@@ -23,10 +23,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"path"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/google/uuid"
 
@@ -187,6 +189,9 @@ type candidate struct {
 	episode string
 	name    string
 	size    int64
+	// script is whether the video has its script beside it: the same name
+	// ending in .txt.
+	script bool
 	// orphan is a file found in processing with no import working on it:
 	// taken by an importer that stopped before it could record it.
 	orphan bool
@@ -249,15 +254,21 @@ func (p *pass) list(root string) ([]candidate, error) {
 		return nil, err
 	}
 	var out []candidate
-	add := func(e remote.Entry, series string) {
+	add := func(e remote.Entry, series string, folder []remote.Entry) {
 		if e.Dir || strings.HasPrefix(e.Name, ".") || !IsVideo(e.Name) {
 			return
 		}
-		out = append(out, candidate{path: e.Path, series: series, episode: EpisodeTitle(e.Name), name: e.Name, size: e.Size})
+		script := false
+		for _, f := range folder {
+			if !f.Dir && f.Name == ScriptName(e.Name) {
+				script = true
+			}
+		}
+		out = append(out, candidate{path: e.Path, series: series, episode: EpisodeTitle(e.Name), name: e.Name, size: e.Size, script: script})
 	}
 	for _, e := range entries {
 		if !e.Dir {
-			add(e, p.s.DefaultSeries)
+			add(e, p.s.DefaultSeries, entries)
 			continue
 		}
 		if strings.HasPrefix(e.Name, ".") {
@@ -269,7 +280,7 @@ func (p *pass) list(root string) ([]candidate, error) {
 			continue
 		}
 		for _, f := range inner {
-			add(f, e.Name)
+			add(f, e.Name, inner)
 		}
 	}
 	return out, nil
@@ -289,6 +300,13 @@ func (p *pass) take(ctx context.Context, c candidate) {
 		if err := p.r.Rename(c.path, working); err != nil {
 			p.im.Log.Warn("cannot take a file from the inbox", "file", c.path, "error", err)
 			return
+		}
+		if c.script {
+			// Its script goes with it; without it the video is cut from its
+			// transcript, which is still a cut.
+			if err := p.r.Rename(ScriptName(c.path), ScriptName(working)); err != nil {
+				p.im.Log.Warn("cannot take a script from the inbox", "file", ScriptName(c.path), "error", err)
+			}
 		}
 	}
 	recorded, err := p.im.Store.StartRemoteImport(ctx, imp)
@@ -336,6 +354,15 @@ func (p *pass) download(ctx context.Context, imp store.RemoteImport) {
 	if err := p.im.Store.MarkImported(ctx, source.ID, imp.RemotePath, imp.Episode); err != nil {
 		failUpload(err.Error())
 		return
+	}
+	if script, found, err := p.readScript(imp.ProcessingPath); err != nil {
+		failUpload(err.Error())
+		return
+	} else if found {
+		if err := p.im.Store.SetUploadScript(ctx, source.ID, script); err != nil {
+			failUpload("could not keep its script: " + err.Error())
+			return
+		}
 	}
 	if err := p.im.Store.UploadStored(ctx, source.ID, key); err != nil {
 		failUpload(err.Error())
@@ -393,7 +420,7 @@ func (p *pass) cutWhenTranscribed(ctx context.Context, imp store.RemoteImport) {
 	}
 	made, err := Publish(ctx, p.im.Store, *imp.SourceID, imp.Series, path.Base(imp.ProcessingPath), imp.Episode)
 	switch {
-	case errors.Is(err, ErrNoSpeech), errors.Is(err, ErrTooLong), errors.Is(err, ErrNoLength):
+	case errors.Is(err, ErrNoSpeech), errors.Is(err, ErrTooLong), errors.Is(err, ErrNoLength), errors.Is(err, ErrScriptDrift):
 		// Nothing was made, and cutting again will not change that: the file
 		// goes to failed saying why, once the file server is reached.
 		_ = p.im.Store.ReleaseImportClaim(ctx, imp.ID)
@@ -417,6 +444,11 @@ func (p *pass) cutWhenTranscribed(ctx context.Context, imp store.RemoteImport) {
 // ErrNoSpeech is a recording whose transcript has no line to make a clip of.
 var ErrNoSpeech = errors.New("no speech was found in the recording")
 
+// ErrScriptDrift is a recording made from a script that does not say what the
+// script does closely enough to be cut by it: a generated voice that dropped
+// or changed words. Its note says which lines, so the video can be made again.
+var ErrScriptDrift = errors.New("the recording does not follow its script")
+
 // ErrTooLong is a song longer than a clip can be, so it cannot be published
 // whole.
 var ErrTooLong = fmt.Errorf("the video is longer than %d minutes, the longest a clip can be", store.MaxClipSeconds/60)
@@ -438,7 +470,22 @@ func Publish(ctx context.Context, st *store.Store, source uuid.UUID, series, sou
 	if IsMusic(series) {
 		return publishWhole(ctx, st, source, series, sourceName, episode, transcript.Words)
 	}
-	lines := autocut.Lines(transcript.Words, 0)
+	upload, err := st.UploadByID(ctx, source)
+	if err != nil {
+		return 0, fmt.Errorf("read the recording: %w", err)
+	}
+	var lines []autocut.Line
+	if script := autocut.ParseScript(upload.Script); len(script) > 0 {
+		// Made from a script: a clip a line of it, in its own words, but only
+		// when the recording says them.
+		placed, match := autocut.FromScript(script, transcript.Words, upload.Seconds)
+		if !match.OK() {
+			return 0, fmt.Errorf("%w: %s", ErrScriptDrift, match.Drift())
+		}
+		lines = placed
+	} else {
+		lines = autocut.Lines(transcript.Words, 0)
+	}
 	if len(lines) == 0 {
 		return 0, ErrNoSpeech
 	}
@@ -454,7 +501,7 @@ func Publish(ctx context.Context, st *store.Store, source uuid.UUID, series, sou
 			Playlist:        series,
 			TimestampLabel:  Timestamp(line.Start, line.End),
 			DurationSeconds: line.Duration(),
-			Captions:        []store.CaptionLine{{Text: line.Text, IPA: line.IPA}},
+			Captions:        []store.CaptionLine{{Text: line.Text, IPA: line.IPA, Vi: line.Vi}},
 			SourceID:        &source,
 			StartSeconds:    line.Start,
 			EndSeconds:      line.End,
@@ -572,7 +619,38 @@ func (p *pass) moveTo(ctx context.Context, imp store.RemoteImport, folder string
 		p.im.Log.Warn("cannot move a file", "from", imp.ProcessingPath, "to", to, "error", err)
 		return ""
 	}
+	// Its script, when it came with one, goes the same way; most videos have
+	// none, so not finding one is no news.
+	_ = p.r.Rename(ScriptName(imp.ProcessingPath), ScriptName(to))
 	return to
+}
+
+// ScriptName is where a video's script sits beside it: the same name, ending
+// in .txt instead.
+func ScriptName(video string) string {
+	return strings.TrimSuffix(video, path.Ext(video)) + ".txt"
+}
+
+// readScript reads the script beside a video in processing, if there is one.
+// A script that is too long, or not text, is a reason to stop: cut from the
+// transcript instead, its captions would not be the ones it was made for.
+func (p *pass) readScript(video string) (string, bool, error) {
+	file, err := p.r.Open(ScriptName(video))
+	if err != nil {
+		return "", false, nil
+	}
+	defer file.Close()
+	data, err := io.ReadAll(io.LimitReader(file, store.MaxScriptBytes+1))
+	if err != nil {
+		return "", false, fmt.Errorf("could not read its script: %w", err)
+	}
+	switch {
+	case len(data) > store.MaxScriptBytes:
+		return "", false, fmt.Errorf("its script %s is longer than %d KB", path.Base(ScriptName(video)), store.MaxScriptBytes>>10)
+	case !utf8.Valid(data):
+		return "", false, fmt.Errorf("its script %s is not UTF-8 text", path.Base(ScriptName(video)))
+	}
+	return string(data), true, nil
 }
 
 // Run imports every poll interval until the context ends, beating for the

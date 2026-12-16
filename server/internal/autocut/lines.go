@@ -36,6 +36,8 @@ type Line struct {
 	End   float64
 	Text  string
 	IPA   string
+	// Vi is the line's Vietnamese meaning, when it came from a script.
+	Vi string
 }
 
 // Duration is how long the line runs.

@@ -696,3 +696,99 @@ func TestIsMusic(t *testing.T) {
 		}
 	}
 }
+
+const hiScript = "Jake: Hello everyone. | Chào mọi người.\nLinh: Welcome to class. | Chào mừng đến lớp học.\n"
+
+func TestAVideoWithItsScriptIsCutByTheScript(t *testing.T) {
+	mem := newMem(map[string]string{
+		"/inbox/Giao tiếp/01 Chào.mp4": "a video",
+		"/inbox/Giao tiếp/01 Chào.txt": hiScript,
+	})
+	f := newFixture(t, mem)
+	ctx := context.Background()
+
+	f.run(t)
+	if !mem.has("/processing/Giao tiếp/01 Chào.txt") || mem.has("/inbox/Giao tiếp/01 Chào.txt") {
+		t.Fatalf("the script did not go with its video: %v", mem.files)
+	}
+	if n := len(f.imports(t)); n != 1 {
+		t.Fatalf("the script was taken as a video: %d imports", n)
+	}
+	var script string
+	if err := f.pool.QueryRow(ctx, `select coalesce(script, '') from clip_sources`).Scan(&script); err != nil || !strings.Contains(script, "Welcome to class.") {
+		t.Fatalf("the script was not kept: %q %v", script, err)
+	}
+
+	// The voice ran the two lines together: the script still makes two clips,
+	// in its own spelling, each with its meaning.
+	f.transcribe(t, `[
+		{"start": 0.2, "end": 0.5, "text": "hello", "ipa": "həˈloʊ"},
+		{"start": 0.6, "end": 1.0, "text": "everyone", "ipa": "ˈɛvriwʌn"},
+		{"start": 1.1, "end": 1.4, "text": "welcome", "ipa": "ˈwɛlkəm"},
+		{"start": 1.5, "end": 1.6, "text": "to", "ipa": "tu"},
+		{"start": 1.7, "end": 2.1, "text": "class", "ipa": "klæs"}
+	]`)
+	f.run(t)
+	rows, err := f.pool.Query(ctx, `select captions->0->>'text', captions->0->>'vi' from clips
+		where playlist = 'Giao tiếp' order by start_seconds`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for rows.Next() {
+		var text, vi string
+		if err := rows.Scan(&text, &vi); err != nil {
+			t.Fatal(err)
+		}
+		got = append(got, text+" | "+vi)
+	}
+	rows.Close()
+	if strings.Join(got, "\n") != "Hello everyone. | Chào mọi người.\nWelcome to class. | Chào mừng đến lớp học." {
+		t.Fatalf("clips: %q", got)
+	}
+
+	f.cut(t)
+	f.run(t)
+	if !mem.has("/done/Giao tiếp/01 Chào.mp4") || !mem.has("/done/Giao tiếp/01 Chào.txt") {
+		t.Fatalf("not both moved to done: %v", mem.files)
+	}
+}
+
+func TestAVideoThatDriftsFromItsScriptGoesToFailedSayingWhichLine(t *testing.T) {
+	mem := newMem(map[string]string{
+		"/inbox/Giao tiếp/02 Lệch.mp4": "a video",
+		"/inbox/Giao tiếp/02 Lệch.txt": hiScript,
+	})
+	f := newFixture(t, mem)
+	f.run(t)
+	f.transcribe(t, `[
+		{"start": 0.2, "end": 0.5, "text": "Hello", "ipa": ""},
+		{"start": 0.6, "end": 1.0, "text": "everyone.", "ipa": ""},
+		{"start": 1.5, "end": 1.8, "text": "Goodbye", "ipa": ""},
+		{"start": 1.9, "end": 2.3, "text": "now.", "ipa": ""}
+	]`)
+	f.run(t)
+	if !mem.has("/failed/Giao tiếp/02 Lệch.mp4") || !mem.has("/failed/Giao tiếp/02 Lệch.txt") {
+		t.Fatalf("not moved to failed: %v", mem.files)
+	}
+	note := mem.read("/failed/Giao tiếp/02 Lệch.mp4.txt")
+	if !strings.Contains(note, "does not follow its script") || !strings.Contains(note, `line 2 heard 0%: "Welcome to class."`) {
+		t.Fatalf("the note: %s", note)
+	}
+	var clips int
+	if err := f.pool.QueryRow(context.Background(), `select count(*)::int from clips where playlist = 'Giao tiếp'`).Scan(&clips); err != nil || clips != 0 {
+		t.Fatalf("%d clips published from a drifting video", clips)
+	}
+}
+
+func TestAScriptTooLongStopsTheImport(t *testing.T) {
+	mem := newMem(map[string]string{
+		"/inbox/Talks/long.mp4": "a video",
+		"/inbox/Talks/long.txt": strings.Repeat("Hello there. | Xin chào.\n", 1500),
+	})
+	f := newFixture(t, mem)
+	f.run(t)
+	if got := f.imports(t); len(got) != 1 || got[0].State != store.ImportFailed || !strings.Contains(got[0].Error, "longer than 20 KB") {
+		t.Fatalf("imports: %+v", got)
+	}
+}
