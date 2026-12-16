@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { play, setSoundOn, soundOn, unlockSound } from '../src/lib/sfx'
+import { fileFor, forgetRecorded, loadRecorded, play, setSoundOn, soundOn, unlockSound } from '../src/lib/sfx'
 
 describe('the duel’s sounds', () => {
   afterEach(() => vi.unstubAllGlobals())
@@ -36,5 +36,62 @@ describe('the duel’s sounds', () => {
     })
     expect(soundOn()).toBe(true)
     expect(() => setSoundOn(false)).not.toThrow()
+  })
+})
+
+describe('recorded sounds', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    forgetRecorded()
+  })
+
+  it('are named after their file: a skill by the skill', () => {
+    expect(fileFor('special:crit')).toBe('crit')
+    expect(fileFor('dash')).toBe('dash')
+  })
+
+  it('play from their file when delivered, and are made when not', async () => {
+    const started: string[] = []
+    const made: string[] = []
+    const node = () => ({ connect: (n: unknown) => n ?? node(), gain: { value: 1, setValueAtTime() {}, exponentialRampToValueAtTime() {} } })
+    class FakeAudio {
+      state = 'running'
+      currentTime = 0
+      sampleRate = 8000
+      destination = {}
+      resume() {}
+      decodeAudioData(buf: ArrayBuffer) {
+        return Promise.resolve({ name: new TextDecoder().decode(buf) })
+      }
+      createBufferSource() {
+        const src = { buffer: null as { name: string } | null, connect: () => node(), start: () => started.push(src.buffer!.name) }
+        return src
+      }
+      createGain = node
+      createBiquadFilter = () => ({ ...node(), type: '', frequency: { value: 0 } })
+      createBuffer = () => ({ getChannelData: () => new Float32Array(4) })
+      createOscillator() {
+        return {
+          type: '',
+          frequency: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+          connect: () => node(),
+          start: () => made.push('tone'),
+          stop() {},
+        }
+      }
+    }
+    vi.stubGlobal('window', { AudioContext: FakeAudio })
+    vi.stubGlobal('fetch', async (url: string) => {
+      const name = url.split('/').pop()!.replace('.mp3', '')
+      if (name === 'missing') return { ok: false }
+      return { ok: true, arrayBuffer: async () => new TextEncoder().encode(name).buffer }
+    })
+    await loadRecorded(['crit', 'dash', 'missing'])
+    play('special:crit')
+    play('dash')
+    expect(started).toEqual(['crit', 'dash'])
+    expect(made).toEqual([])
+    play('clash')
+    expect(made.length).toBeGreaterThan(0)
   })
 })

@@ -1270,6 +1270,7 @@ export const en = {
   'arena.duel.fast': (x: string) => `Quick ×${x}`,
   'arena.duel.slow': (x: string) => `Slow ×${x}`,
   'arena.duel.countered': (n: number) => `Hit back −${n}`,
+  'arena.duel.hits': 'HITS',
   'arena.duel.crit': 'CRITICAL!',
   'arena.duel.bonus': (n: number) => `Boss bonus +${n} coins`,
   'arena.duel.focused': (n: number) => `+4s on ${n} questions`,

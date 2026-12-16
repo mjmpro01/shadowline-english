@@ -326,3 +326,40 @@ export function buildManifest(files) {
   if (frame === 64) manifest.pixel = true
   return { manifest, errors, warnings, missing, missingSheets, missingStages, frame, sheets: Object.keys(sheets).length }
 }
+
+/**
+ * The duel's recorded sounds, by file name: docs/arena-sound-prompts.md says
+ * what each one is. A sound with no file is made by the app (src/lib/sfx.ts).
+ */
+export const SOUNDS = [
+  'light',
+  'heavy',
+  'hit',
+  'block',
+  'dash',
+  'slash',
+  'clash',
+  'launch',
+  'land',
+  'special',
+  'crit',
+  'combo',
+  'drain',
+  'heal',
+  'stun',
+  'focus',
+  'ultimate',
+  'ko',
+  'win',
+  'tick',
+]
+
+/** The sounds delivered, from the files in public/arena/sfx/: known names
+ *  only, in the list's order, and the files that are not one of them. */
+export function soundNames(files) {
+  const names = new Set(files.filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)))
+  return {
+    sounds: SOUNDS.filter((s) => names.has(s)),
+    unknown: [...names].filter((n) => !SOUNDS.includes(n)).sort(),
+  }
+}

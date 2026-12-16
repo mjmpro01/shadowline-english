@@ -59,6 +59,8 @@ export interface ArtManifest {
   sheets?: Record<string, string>
   /** A duel background's id ("market") to its file, for those drawn. */
   stages?: Record<string, string>
+  /** The duel's recorded sounds delivered, by name (public/arena/sfx/{name}.mp3). */
+  sounds?: string[]
 }
 
 /** The duel backgrounds. Kept identical to STAGES in scripts/arenaManifest.mjs. */

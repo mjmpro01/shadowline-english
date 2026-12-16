@@ -1265,6 +1265,7 @@ export const vi: Messages = {
   'arena.duel.fast': (x: string) => `Nhanh ×${x}`,
   'arena.duel.slow': (x: string) => `Chậm ×${x}`,
   'arena.duel.countered': (n: number) => `Bị phản đòn −${n}`,
+  'arena.duel.hits': 'ĐÒN',
   'arena.duel.crit': 'CHÍ MẠNG!',
   'arena.duel.bonus': (n: number) => `Thưởng trùm +${n} xu`,
   'arena.duel.focused': (n: number) => `+4 giây × ${n} câu`,
