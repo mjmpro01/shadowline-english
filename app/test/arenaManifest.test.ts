@@ -13,6 +13,8 @@ import {
   encodePng,
   ground,
   layerName,
+  SOUNDS,
+  soundNames,
   parseLayer,
   parseStage,
   pngInfo,
@@ -237,5 +239,17 @@ describe('the duel backgrounds', () => {
     const { missingStages, warnings } = buildManifest([pose('characters/beggar.png'), stage('stages/market.png'), stage('stages/moon.png')])
     expect(missingStages).toEqual(['temple', 'tower', 'arena'])
     expect(warnings.some((w) => w.includes('stages/moon.png'))).toBe(true)
+  })
+})
+
+describe('the duel’s recorded sounds', () => {
+  it('lists the sounds delivered, in order, and the files that are none of them', () => {
+    expect(soundNames(['dash.mp3', 'crit.mp3', 'notes.txt', 'boom.mp3'])).toEqual({ sounds: ['dash', 'crit'], unknown: ['boom'] })
+    expect(soundNames([])).toEqual({ sounds: [], unknown: [] })
+  })
+
+  it('has a file name for every sound the app makes', () => {
+    for (const s of ['light', 'heavy', 'hit', 'block', 'dash', 'slash', 'clash', 'launch', 'land', 'ultimate', 'crit', 'focus', 'ko', 'win', 'tick'])
+      expect(SOUNDS).toContain(s)
   })
 })

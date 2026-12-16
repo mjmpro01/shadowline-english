@@ -10,7 +10,7 @@
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { buildManifest, decodePng, pngInfo } from './arenaManifest.mjs'
+import { buildManifest, decodePng, pngInfo, soundNames } from './arenaManifest.mjs'
 
 const ROOT = 'public/arena'
 const files = []
@@ -53,7 +53,13 @@ if (!manifest) {
   writeFileSync(join(ROOT, 'manifest.json'), JSON.stringify({ frame: 64, pixel: true, animations: {}, layers: {}, sheets: {}, stages: {} }, null, 2) + '\n')
   process.exit(process.exitCode ?? 0)
 }
+// The recorded sounds delivered so far; the app makes the others.
+const sfxDir = join(ROOT, 'sfx')
+const { sounds, unknown } = soundNames(existsSync(sfxDir) ? readdirSync(sfxDir) : [])
+for (const name of unknown) console.warn(`! sfx/${name}.mp3: không phải âm nào trong danh sách, bỏ qua`)
+if (sounds.length) manifest.sounds = sounds
 writeFileSync(join(ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
+console.log(`Âm thanh thu sẵn: ${sounds.length} file${sounds.length ? ` (${sounds.join(', ')})` : ' — app tự tạo mọi âm'}.`)
 const poses = Object.keys(manifest.layers).length
 console.log(`✓ ${ROOT}/manifest.json: ${poses} hình một tư thế, ${sheets} sheet động, khung ${frame} px${manifest.pixel ? ' (pixel art)' : ''}.`)
 if (missing.length) {

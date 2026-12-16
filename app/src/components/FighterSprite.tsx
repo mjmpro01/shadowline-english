@@ -26,6 +26,8 @@ export interface SpriteProps {
   facing?: 'right' | 'left'
   size?: number
   label?: string
+  /** Changed to play the same move again from its first frame (two jabs). */
+  cue?: number
 }
 
 /**
@@ -53,7 +55,7 @@ export function FighterSprite(props: SpriteProps) {
       data-facing={facing}
       data-animation={animation}
       data-character={character.id}
-      data-skill={animation === 'special' ? props.skill : undefined}
+      data-skill={props.skill}
       style={{ width: size, height: size }}
       role="img"
       aria-label={label}
@@ -61,7 +63,7 @@ export function FighterSprite(props: SpriteProps) {
       {art && stack ? (
         <ArtLayers
           // A new move starts its frames from the first.
-          key={animation}
+          key={`${animation}-${props.cue ?? 0}`}
           manifest={art}
           files={stack.files}
           spec={stack.sheet ? animationOf(art, animation) : null}

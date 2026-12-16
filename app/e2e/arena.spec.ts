@@ -296,6 +296,26 @@ test('a late right answer is hit back', async ({ page }) => {
   await expect(verdict).toContainText('Hit back −')
 })
 
+// Fought up close: a right answer dashes in, lands a string of blows with a
+// combo counter, and both fighters are back on their marks for the next question.
+test('a right answer dashes in and lands a combo', async ({ page }) => {
+  await beggar(page, 'Giang')
+  await page.getByRole('listitem', { name: 'Floor 1: Porter' }).getByRole('button', { name: 'Fight' }).click()
+  await page.waitForURL('**/arena/duel')
+  const stage = page.locator('.duel-stage')
+  const me = page.locator('.duel-fighter[data-side="me"]')
+  await expect(me).toHaveAttribute('data-at', 'home')
+  await answer(page, true)
+  await expect(stage).toHaveAttribute('data-choreo', /^(light|heavy)$/)
+  await expect(me).toHaveAttribute('data-at', 'close')
+  await expect(page.getByTestId('combo-hits')).toContainText('HITS')
+  // Back on their marks, and the next question.
+  await expect(stage).not.toHaveAttribute('data-choreo', /.+/)
+  await expect(me).toHaveAttribute('data-at', 'home')
+  await expect(page.locator('.duel-fighter[data-side="opp"]')).toHaveAttribute('data-at', 'home')
+  await expect(page.getByText('Round 2', { exact: true })).toBeVisible()
+})
+
 // The Arena's day: a check-in that pays, and quests that count the day's duels.
 test('a day in the Arena: check in, then quests count a won duel', async ({ page }) => {
   await beggar(page, 'Dao')

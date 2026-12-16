@@ -24,6 +24,7 @@ export interface Built {
     layers: Record<string, string>
     sheets: Record<string, string>
     stages: Record<string, string>
+    sounds?: string[]
   } | null
   errors: string[]
   warnings: string[]
@@ -56,3 +57,5 @@ export function assembleSheet(
   frame: number,
 ): { width: number; height: number; rgba: Uint8Array; errors: string[]; warnings: string[] }
 export function buildManifest(files: ArtFile[]): Built
+export const SOUNDS: string[]
+export function soundNames(files: string[]): { sounds: string[]; unknown: string[] }

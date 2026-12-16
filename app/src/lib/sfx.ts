@@ -25,6 +25,13 @@ export type Sfx =
   | 'special:focus'
   // The ultimate's cut-in: a rising chord, then a boom.
   | 'ultimate'
+  // Fighting up close: a dash, a blade, two blows meeting, a body thrown up
+  // and landing.
+  | 'dash'
+  | 'slash'
+  | 'clash'
+  | 'launch'
+  | 'land'
 
 /** Whether the duel makes sound: on unless the learner turned it off. */
 export function soundOn(): boolean {
@@ -94,13 +101,86 @@ function noise(a: AudioContext, at: number, seconds: number, volume: number, cut
   src.start(at)
 }
 
+/**
+ * Recorded sounds, when they have been delivered: the manifest names the files
+ * in public/arena/sfx/, each decoded once, on the first tap. A sound with no
+ * file is made here as before.
+ */
+const recorded = new Map<string, AudioBuffer>()
+let loading: Promise<void> | null = null
+
+/** The file a sound is recorded in: 'special:crit' is crit.mp3. */
+export function fileFor(sfx: Sfx): string {
+  return sfx.startsWith('special:') ? sfx.slice('special:'.length) : sfx
+}
+
+/** Fetches and decodes the recorded sounds the manifest lists. */
+export function loadRecorded(names: readonly string[], base = '/arena/sfx/'): Promise<void> {
+  const a = audio()
+  if (!a || loading) return loading ?? Promise.resolve()
+  loading = Promise.all(
+    names.map(async (name) => {
+      try {
+        const res = await fetch(`${base}${name}.mp3`)
+        if (!res.ok) return
+        recorded.set(name, await a.decodeAudioData(await res.arrayBuffer()))
+      } catch {
+        // A sound that will not load is made instead.
+      }
+    }),
+  ).then(() => undefined)
+  return loading
+}
+
+/** For tests: forget what was loaded. */
+export function forgetRecorded(): void {
+  recorded.clear()
+  loading = null
+}
+
+/** Plays the recorded sound when there is one; false when there is none. */
+function playRecorded(a: AudioContext, sfx: Sfx): boolean {
+  const buffer = recorded.get(fileFor(sfx))
+  if (!buffer) return false
+  const src = a.createBufferSource()
+  src.buffer = buffer
+  const gain = a.createGain()
+  gain.gain.value = 0.8
+  src.connect(gain).connect(a.destination)
+  src.start()
+  return true
+}
+
 /** Plays one of the duel's sounds. */
 export function play(sfx: Sfx): void {
   const a = audio()
   if (!a) return
   const t = a.currentTime + 0.01
   try {
+    if (playRecorded(a, sfx)) return
     switch (sfx) {
+      case 'dash':
+        noise(a, t, 0.18, 0.3, 5000)
+        tone(a, t, 600, 1500, 0.15, 'sine', 0.05)
+        break
+      case 'slash':
+        noise(a, t, 0.12, 0.45, 7000)
+        tone(a, t, 2400, 600, 0.14, 'sawtooth', 0.08)
+        tone(a, t + 0.05, 110, 40, 0.25, 'sine', 0.7)
+        break
+      case 'clash':
+        tone(a, t, 1600, 1500, 0.25, 'square', 0.1)
+        tone(a, t, 2350, 2200, 0.3, 'triangle', 0.14)
+        noise(a, t, 0.06, 0.4, 8000)
+        break
+      case 'launch':
+        tone(a, t, 120, 380, 0.25, 'sine', 0.35)
+        noise(a, t, 0.2, 0.3, 3000)
+        break
+      case 'land':
+        tone(a, t, 90, 35, 0.3, 'sine', 0.7)
+        noise(a, t, 0.25, 0.35, 600)
+        break
       case 'light':
         noise(a, t, 0.08, 0.35, 2500)
         tone(a, t, 140, 70, 0.1, 'sine', 0.5)
