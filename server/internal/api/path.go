@@ -75,13 +75,14 @@ func lessonTalk(stage string) bool {
 func (s *Server) handleFinishPathLesson(w http.ResponseWriter, r *http.Request) {
 	u, _ := auth.UserFrom(r.Context())
 	var body struct {
-		Score int `json:"score"`
+		Score int                 `json:"score"`
+		Wrong []store.WrongAnswer `json:"wrong"`
 	}
 	if err := decodeJSON(r, &body); err != nil {
 		fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	done, err := s.Store.FinishLesson(r.Context(), u.ID, chi.URLParam(r, "id"), body.Score, time.Now())
+	done, err := s.Store.FinishLesson(r.Context(), u.ID, chi.URLParam(r, "id"), body.Score, body.Wrong, time.Now())
 	if err != nil {
 		s.pathRefusal(w, err, "finish path lesson")
 		return
@@ -105,13 +106,14 @@ func (s *Server) handlePathExam(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleFinishPathExam(w http.ResponseWriter, r *http.Request) {
 	u, _ := auth.UserFrom(r.Context())
 	var body struct {
-		Score int `json:"score"`
+		Score int                 `json:"score"`
+		Wrong []store.WrongAnswer `json:"wrong"`
 	}
 	if err := decodeJSON(r, &body); err != nil {
 		fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	done, err := s.Store.FinishExam(r.Context(), u.ID, chi.URLParam(r, "stage"), body.Score, time.Now())
+	done, err := s.Store.FinishExam(r.Context(), u.ID, chi.URLParam(r, "stage"), body.Score, body.Wrong, time.Now())
 	if err != nil {
 		s.pathRefusal(w, err, "finish path exam")
 		return

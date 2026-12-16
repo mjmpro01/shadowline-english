@@ -138,6 +138,19 @@ class Queue:
                 (score, json.dumps(scores), json.dumps(analysis), SCORING_VERSION, job.take_id),
             )
             cur.execute("delete from scoring_jobs where id = %s", (job.id,))
+            # Words the learner did not say go to their review ("Ôn lỗi sai").
+            for word in missed_words(analysis):
+                cur.execute(
+                    """
+                    insert into mistakes (user_id, kind, item, detail, source, due_at, first_at, last_wrong_at)
+                    select user_id, 'say', %s, %s, 'take', now(), now(), now() from takes where id = %s
+                    on conflict (user_id, kind, item) do update set
+                      misses = mistakes.misses + 1, streak = 0,
+                      detail = mistakes.detail || excluded.detail, source = excluded.source,
+                      due_at = excluded.due_at, last_wrong_at = excluded.last_wrong_at, resolved_at = null
+                    """,
+                    (word, json.dumps({"clipId": job.clip_id, "example": job.line}), job.take_id),
+                )
 
     def fail(self, job: Job, reason: str) -> None:
         """Put the job back, or give up once it has had its attempts.
@@ -161,3 +174,37 @@ class Queue:
                     """,
                     (reason[:500], job.id),
                 )
+
+
+# Little words everybody says, not worth a review of their own.
+_COMMON = frozenset(
+    "a an the and or but to of in on at for with from by is am are was were be been "
+    "i you he she it we they me him her us them my your his its our their this that "
+    "do does did not no yes so if as".split()
+)
+
+# Most words of a take to send to the review: the ones that matter, not a list.
+MAX_MISSED = 3
+
+
+def missed_words(analysis: dict) -> list[str]:
+    """The words of the line a take did not say, worth saying again.
+
+    Only from a take that said at least half the line: a silent or failed
+    take is not a list of words the learner cannot say.
+    """
+    words = analysis.get("words") or {}
+    line = words.get("line") or []
+    if not line or float(words.get("accuracy", 0)) < 0.5:
+        return []
+    out: list[str] = []
+    for entry in line:
+        if entry.get("heard"):
+            continue
+        w = "".join(ch for ch in str(entry.get("text", "")).lower() if ch.isalpha() or ch in "'-").strip("'-")
+        if len(w) < 3 or w in _COMMON or w in out:
+            continue
+        out.append(w)
+        if len(out) == MAX_MISSED:
+            break
+    return out

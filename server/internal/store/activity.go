@@ -28,6 +28,7 @@ const (
 	ActDailyDictation  = "daily_dictation"
 	ActPathLesson      = "path_lesson"
 	ActPathExam        = "path_exam"
+	ActMistakeReview   = "mistake_review"
 )
 
 var activityPoints = map[string]int{
@@ -41,6 +42,7 @@ var activityPoints = map[string]int{
 	ActDailyDictation:  3,
 	ActPathLesson:      10,
 	ActPathExam:        20,
+	ActMistakeReview:   5,
 }
 
 // Goals a learner can choose, in points a day.
@@ -302,8 +304,10 @@ type Today struct {
 	GoalCoins int         `json:"goalCoins"`
 	Streak    TodayStreak `json:"streak"`
 	// NextClip is the clip to practise next; nil for an empty library.
-	NextClip       *Clip      `json:"nextClip"`
-	VocabDue       int        `json:"vocabDue"`
+	NextClip *Clip `json:"nextClip"`
+	VocabDue int   `json:"vocabDue"`
+	// MistakesDue is the learner's mistakes due for review now.
+	MistakesDue    int        `json:"mistakesDue"`
 	DictationsDue  int        `json:"dictationsDue"`
 	FirstDictation *Dictation `json:"firstDictation"`
 	// DailyWords is today's new words from the word bank.
@@ -341,9 +345,14 @@ func (s *Store) Today(ctx context.Context, user uuid.UUID, now time.Time) (Today
 			return err
 		}
 		out.Reached = out.Points >= goal
-		return tx.QueryRow(ctx, `
+		if err := tx.QueryRow(ctx, `
 			select count(*)::int from vocab_words
-			where user_id = $1 and due_at <= $2`, user, now).Scan(&out.VocabDue)
+			where user_id = $1 and due_at <= $2`, user, now).Scan(&out.VocabDue); err != nil {
+			return err
+		}
+		return tx.QueryRow(ctx, `
+			select count(*)::int from mistakes
+			where user_id = $1 and resolved_at is null and due_at <= $2`, user, now).Scan(&out.MistakesDue)
 	})
 	if err != nil {
 		return out, err

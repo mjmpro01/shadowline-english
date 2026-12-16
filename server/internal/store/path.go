@@ -388,7 +388,7 @@ type LessonFinish struct {
 // FinishLesson records a lesson played to the end with a score. A pass keeps
 // the best score and stars, and on the first pass puts the lesson's words in
 // the learner's vocabulary, due tomorrow.
-func (s *Store) FinishLesson(ctx context.Context, user uuid.UUID, id string, score int, now time.Time) (LessonFinish, error) {
+func (s *Store) FinishLesson(ctx context.Context, user uuid.UUID, id string, score int, wrong []WrongAnswer, now time.Time) (LessonFinish, error) {
 	var out LessonFinish
 	if score < 0 || score > 100 {
 		return out, ErrBadScore
@@ -397,12 +397,21 @@ func (s *Store) FinishLesson(ctx context.Context, user uuid.UUID, id string, sco
 	if err != nil {
 		return out, err
 	}
+	// The questions missed go to the review, passed or not.
+	lines := make([]PathLineLike, 0, len(content.Dialogue.Lines))
+	for _, l := range content.Dialogue.Lines {
+		lines = append(lines, PathLineLike{En: l.En, Vi: l.Vi})
+	}
+	missed := lessonMistakes(wrong, content.Entries, lines, FromPath)
 	if score < LessonPass {
 		out.Best = content.Best
-		return out, nil
+		return out, s.RecordMistakes(ctx, user, missed, now)
 	}
 	out.Passed, out.Stars = true, LessonStars(score)
 	err = s.inTx(ctx, func(tx pgx.Tx) error {
+		if err := recordMistakes(ctx, tx, user, missed, now); err != nil {
+			return err
+		}
 		var inserted bool
 		if err := tx.QueryRow(ctx, `
 			insert into path_done (user_id, lesson_id, stars, best_score, first_at, last_at)
@@ -519,7 +528,7 @@ type ExamFinish struct {
 
 // FinishExam records a stage exam taken; ExamPass or more passes it, which
 // opens the stage after.
-func (s *Store) FinishExam(ctx context.Context, user uuid.UUID, stage string, score int, now time.Time) (ExamFinish, error) {
+func (s *Store) FinishExam(ctx context.Context, user uuid.UUID, stage string, score int, wrong []WrongAnswer, now time.Time) (ExamFinish, error) {
 	var out ExamFinish
 	if score < 0 || score > 100 {
 		return out, ErrBadScore
@@ -530,7 +539,15 @@ func (s *Store) FinishExam(ctx context.Context, user uuid.UUID, stage string, sc
 	}
 	out.Next = exam.Next
 	pass := score >= ExamPass
+	lines := make([]PathLineLike, 0, len(exam.Lines))
+	for _, l := range exam.Lines {
+		lines = append(lines, PathLineLike{En: l.En, Vi: l.Vi})
+	}
+	missed := lessonMistakes(wrong, exam.Entries, lines, FromExam)
 	err = s.inTx(ctx, func(tx pgx.Tx) error {
+		if err := recordMistakes(ctx, tx, user, missed, now); err != nil {
+			return err
+		}
 		// One exam result at a time per learner and stage, so a first pass is
 		// counted once.
 		if _, err := tx.Exec(ctx, `select pg_advisory_xact_lock(hashtext('shadowline.path.exam.' || $1::text || $2::text))`,

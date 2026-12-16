@@ -76,18 +76,19 @@ func (s *Server) handleFinishDailyWords(w http.ResponseWriter, r *http.Request) 
 func (s *Server) handleDailyDictation(w http.ResponseWriter, r *http.Request) {
 	u, _ := auth.UserFrom(r.Context())
 	var body struct {
-		Right int `json:"right"`
-		Total int `json:"total"`
+		Right  int      `json:"right"`
+		Total  int      `json:"total"`
+		Missed []string `json:"missed"`
 	}
 	if err := decodeJSON(r, &body); err != nil {
 		fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	if body.Total < 1 || body.Total > 1000 || body.Right < 0 || body.Right > body.Total {
+	if body.Total < 1 || body.Total > 1000 || body.Right < 0 || body.Right > body.Total || len(body.Missed) > 100 {
 		failCode(w, http.StatusBadRequest, "daily.invalid", "right is 0 to total, total 1 to 1000")
 		return
 	}
-	first, err := s.Store.FinishDailyDictation(r.Context(), u.ID, time.Now())
+	first, err := s.Store.FinishDailyDictation(r.Context(), u.ID, body.Missed, time.Now())
 	if errors.Is(err, store.ErrNotFinished) {
 		failCode(w, http.StatusConflict, "daily.notFinished", err.Error())
 		return

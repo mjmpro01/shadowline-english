@@ -243,6 +243,15 @@ func (s *Store) FinishDailyWords(ctx context.Context, user uuid.UUID, results []
 				return err
 			}
 			out.Added++
+			if !r.Known && !r.Right {
+				m, err := wordMistake(ctx, tx, r.Word, FromDaily, MistakeDetail{MeaningVi: e.meaning, IPA: e.ipa})
+				if err != nil {
+					return err
+				}
+				if err := recordMistakes(ctx, tx, user, []NewMistake{m}, now); err != nil {
+					return err
+				}
+			}
 		}
 		tag, err := tx.Exec(ctx, `insert into daily_word_days (user_id, day, finished_at) values ($1, $2, $3)
 			on conflict do nothing`, user, day, now)
@@ -258,7 +267,7 @@ func (s *Store) FinishDailyWords(ctx context.Context, user uuid.UUID, results []
 // FinishDailyDictation notes that the learner wrote the day's example
 // sentences down from hearing them. First is true the first time today, which
 // is the only time it counts.
-func (s *Store) FinishDailyDictation(ctx context.Context, user uuid.UUID, now time.Time) (first bool, err error) {
+func (s *Store) FinishDailyDictation(ctx context.Context, user uuid.UUID, missed []string, now time.Time) (first bool, err error) {
 	day, _, _ := VietnamDay(now)
 	tag, err := s.pool.Exec(ctx, `update daily_word_days set dictated_at = $3
 		where user_id = $1 and day = $2 and dictated_at is null`, user, day, now)
@@ -266,7 +275,7 @@ func (s *Store) FinishDailyDictation(ctx context.Context, user uuid.UUID, now ti
 		return false, err
 	}
 	if tag.RowsAffected() == 1 {
-		return true, nil
+		return true, s.RecordMistakes(ctx, user, spellMistakes(missed, nil), now)
 	}
 	var finished bool
 	if err := s.pool.QueryRow(ctx, `select exists (select 1 from daily_word_days where user_id = $1 and day = $2)`,
@@ -276,7 +285,7 @@ func (s *Store) FinishDailyDictation(ctx context.Context, user uuid.UUID, now ti
 	if !finished {
 		return false, ErrNotFinished
 	}
-	return false, nil
+	return false, s.RecordMistakes(ctx, user, spellMistakes(missed, nil), now)
 }
 
 // dailyToday is how many words today holds, or would on being opened, and
