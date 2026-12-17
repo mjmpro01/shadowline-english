@@ -577,6 +577,8 @@ export const vi: Messages = {
   'dialogue.showVi': 'Nghĩa tiếng Việt',
   'dialogue.myRole': 'Che câu của',
   'dialogue.noRole': 'Không che',
+  'dialogue.video': 'Có video',
+  'dialogue.dubYourLine': 'Câu của bạn: nói theo video',
   'dialogue.yourTurn': 'Đến lượt bạn: nói câu này',
   'dialogue.reveal': 'Hé câu',
   'dialogue.listen': 'Nghe',

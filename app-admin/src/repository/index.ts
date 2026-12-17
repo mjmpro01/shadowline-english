@@ -156,6 +156,8 @@ export interface DialogueLine {
   text: string
   /** What it means in Vietnamese. */
   vi: string
+  /** The clip of the video this line is said in, for a video dialogue. */
+  clipId?: string
 }
 
 export interface DialoguePhrase {

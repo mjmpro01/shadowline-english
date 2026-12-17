@@ -558,6 +558,8 @@ export const en = {
   'dialogue.showVi': 'Vietnamese',
   'dialogue.myRole': 'Hide the lines of',
   'dialogue.noRole': 'Nobody',
+  'dialogue.video': 'Video',
+  'dialogue.dubYourLine': 'Your line: say it over the video',
   'dialogue.yourTurn': 'Your turn: say it',
   'dialogue.reveal': 'Show the line',
   'dialogue.listen': 'Listen',

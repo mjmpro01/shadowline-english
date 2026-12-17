@@ -10,6 +10,8 @@ import { canListen, useListener } from '../lib/listen'
 import { useRemote } from '../lib/remote'
 import { useTutorEnabled } from '../lib/roleplay'
 import { canSpeak, speak, stopSpeaking } from '../lib/speak'
+import { DUB_GRACE_MS, hasVideo, mutedFor } from '../lib/dialogueVideo'
+import { isPortrait } from '../lib/meaning'
 import {
   repository,
   type DialogueLine,
@@ -85,6 +87,75 @@ function Lesson({ dialogue: d, t }: { dialogue: LearnerDialogue; t: Translate })
   // API but no service behind it — fails until the page is reloaded.
   const listens = canListen() && listener.failed === null
   const knownLines = passes.filter((p) => known(p, d.goal)).length
+  // A video dialogue plays each line from its clip in the frame at the top.
+  const video = hasVideo(d.lines)
+  const frame = useRef<HTMLVideoElement>(null)
+  const urls = useRef(new Map<string, Promise<string | null>>())
+  const [shown, setShown] = useState<number | null>(null)
+  const [muted, setMuted] = useState(false)
+  const [upright, setUpright] = useState(true)
+
+  const clipURL = (clipId: string) => {
+    let url = urls.current.get(clipId)
+    if (!url) {
+      url = repository.clipVideoURL(clipId).catch(() => null)
+      urls.current.set(clipId, url)
+    }
+    return url
+  }
+
+  // The first line's picture waits in the frame before anything is played.
+  useEffect(() => {
+    const first = d.lines.find((line) => line.clipId)?.clipId
+    if (!first) return
+    let wanted = true
+    void clipURL(first).then((url) => {
+      if (wanted && url && frame.current && !frame.current.src) frame.current.src = url
+    })
+    return () => {
+      wanted = false
+    }
+    // Once per dialogue: the lesson is remounted for another.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  /** Plays line i's clip in the frame, resolving once it ends or play is
+   *  stopped; false when the line has no clip that will play. */
+  const playClip = async (i: number, quiet: boolean, token: number): Promise<boolean> => {
+    const clipId = d.lines[i].clipId
+    const el = frame.current
+    if (!clipId || !el) return false
+    const url = await clipURL(clipId)
+    if (!url) return false
+    if (run.current !== token) return true
+    setShown(i)
+    setMuted(quiet)
+    el.muted = quiet
+    if (el.src !== url) el.src = url
+    el.currentTime = 0
+    return new Promise<boolean>((resolve) => {
+      let settled = false
+      const finish = (ok: boolean) => {
+        if (settled) return
+        settled = true
+        window.clearInterval(watch)
+        el.removeEventListener('ended', ended)
+        el.removeEventListener('error', failed)
+        resolve(ok)
+      }
+      const ended = () => finish(true)
+      const failed = () => finish(false)
+      // Stopped from elsewhere: a new line, Stop, leaving the page. `stop`
+      // has paused the frame already; pausing here too could pause the line
+      // that replaced this one.
+      const watch = window.setInterval(() => {
+        if (run.current !== token) finish(true)
+      }, 150)
+      el.addEventListener('ended', ended)
+      el.addEventListener('error', failed)
+      el.play().catch(() => finish(false))
+    })
+  }
 
   useEffect(() => {
     let wanted = true
@@ -104,6 +175,8 @@ function Lesson({ dialogue: d, t }: { dialogue: LearnerDialogue; t: Translate })
     run.current++
     window.clearTimeout(pause.current)
     stopSpeaking()
+    frame.current?.pause()
+    setMuted(false)
     setPlaying(null)
     setPlayingAll(false)
     setTurn(null)
@@ -111,10 +184,15 @@ function Lesson({ dialogue: d, t }: { dialogue: LearnerDialogue; t: Translate })
 
   const voiceOf = (line: DialogueLine) => (line.speaker === 'A' ? 0 : 1)
 
-  const hear = (i: number) => {
+  const hear = async (i: number) => {
     stop()
     const token = run.current
     setPlaying(i)
+    if (await playClip(i, false, token)) {
+      if (run.current === token) setPlaying(null)
+      return
+    }
+    if (run.current !== token) return
     speak(d.lines[i].text, {
       voice: voiceOf(d.lines[i]),
       onEnd: () => run.current === token && setPlaying(null),
@@ -127,16 +205,43 @@ function Lesson({ dialogue: d, t }: { dialogue: LearnerDialogue; t: Translate })
     stop()
     const token = run.current
     setPlayingAll(true)
-    const step = (i: number) => {
+    const step = async (i: number) => {
       if (run.current !== token) return
       if (i >= d.lines.length) {
         setPlaying(null)
         setPlayingAll(false)
         setTurn(null)
+        setMuted(false)
         return
       }
       const line = d.lines[i]
       setPlaying(i)
+      if (mutedFor(line, role) && line.clipId) {
+        // The learner's line: the character's lips move without a sound,
+        // and the learner says it over them while the app listens.
+        setTurn(i)
+        const heard = listens ? listener.listen() : null
+        if (heard) setAttempt({ line: i, result: null, silent: false })
+        const played = await playClip(i, true, token)
+        if (!played) await new Promise((wait) => window.setTimeout(wait, turnMillis(line.text)))
+        if (heard) {
+          await Promise.race([heard, new Promise((wait) => window.setTimeout(wait, DUB_GRACE_MS))])
+          listener.stop()
+          const said = await heard
+          if (run.current !== token) return
+          if (said.trim() === '') {
+            setAttempt({ line: i, result: null, silent: true })
+          } else {
+            const result = reading(said, line.text)
+            setAttempt({ line: i, result, silent: false })
+            if (result.heard > 0) void count(i, result.heard, result.total)
+          }
+        }
+        if (run.current !== token) return
+        setTurn(null)
+        void step(i + 1)
+        return
+      }
       if (role !== '' && line.speaker === role) {
         setTurn(i)
         pause.current = window.setTimeout(() => {
@@ -146,9 +251,14 @@ function Lesson({ dialogue: d, t }: { dialogue: LearnerDialogue; t: Translate })
         return
       }
       setTurn(null)
-      speak(line.text, { voice: voiceOf(line), onEnd: () => step(i + 1) })
+      if (await playClip(i, false, token)) {
+        void step(i + 1)
+        return
+      }
+      if (run.current !== token) return
+      speak(line.text, { voice: voiceOf(line), onEnd: () => void step(i + 1) })
     }
-    step(0)
+    void step(0)
   }
 
   const count = async (line: number, heard: number, total: number) => {
@@ -229,8 +339,32 @@ function Lesson({ dialogue: d, t }: { dialogue: LearnerDialogue; t: Translate })
         <PlayThis dialogueId={d.id} side={role || undefined} t={t} />
       </div>
 
+      {video && (
+        <div
+          className="practice-video dialogue-video"
+          data-portrait={upright || undefined}
+          data-muted={muted || undefined}
+          data-line={shown ?? undefined}
+        >
+          <video
+            ref={frame}
+            className="clip-video"
+            playsInline
+            preload="metadata"
+            data-testid="dialogue-video"
+            onLoadedMetadata={(e) => setUpright(isPortrait(e.currentTarget.videoWidth, e.currentTarget.videoHeight))}
+          />
+          {turn !== null && muted && (
+            <div className="dialogue-video-turn" role="status">
+              <Icon name="mic" size={16} />
+              {t('dialogue.dubYourLine')}
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="dialogue-tools">
-        {voices && (
+        {(voices || video) && (
           <button type="button" className="btn btn-primary" onClick={playingAll ? stop : playAll}>
             <Icon name={playingAll ? 'square' : 'play'} size={16} />
             {playingAll ? t('dialogue.stop') : t('dialogue.playAll')}
@@ -319,8 +453,8 @@ function Lesson({ dialogue: d, t }: { dialogue: LearnerDialogue; t: Translate })
                 )}
 
                 <div className="dialogue-actions">
-                  {voices && (
-                    <button type="button" className="btn btn-ghost" onClick={() => hear(i)}>
+                  {(voices || line.clipId) && (
+                    <button type="button" className="btn btn-ghost" onClick={() => void hear(i)}>
                       <Icon name="volume" size={14} />
                       {t('dialogue.listen')}
                     </button>

@@ -588,6 +588,8 @@ export const en = {
   'dialogues.text': 'English',
   'dialogues.vi': 'Vietnamese',
   'dialogues.addLine': 'Add a line',
+  'dialogues.video': 'Video',
+  'dialogues.videoLines': 'A video dialogue: each line is a clip of its video, so its words can be corrected but lines cannot be added, removed or moved.',
   'dialogues.up': 'Move up',
   'dialogues.down': 'Move down',
   'dialogues.remove': 'Remove',

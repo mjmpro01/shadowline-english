@@ -1,6 +1,6 @@
 # "Giao tiếp đời sống": conversation videos made with ChatGPT
 
-Thirty short vertical videos (9:16, 20–40 s) of everyday conversations, A1–B1: six topics of five situations. Each is generated in ChatGPT from the prompt below, then imported with its script beside it, so its captions are the script's own words and their Vietnamese translation (see [Script beside the video](remote-import.md#a-script-beside-the-video)).
+Thirty short vertical videos (9:16, 20–40 s) of everyday conversations, A1–B1: six topics of five situations. Each is generated in ChatGPT from the prompt below, then imported with its script beside it, and becomes a video dialogue in Hội thoại: each line a clip of the video, in the script's own words with their Vietnamese translation (see [Script beside the video](remote-import.md#a-script-beside-the-video)).
 
 ## How to make one
 
@@ -8,7 +8,7 @@ Thirty short vertical videos (9:16, 20–40 s) of everyday conversations, A1–B
 2. Paste the situation's prompt. Generate two or three and keep the one that says every word of the script, slowly and clearly, with no text on screen.
 3. Save it as `Giao tiếp - <Chủ đề>/<NN> <Tên>.mp4`, and its script as the same name with `.txt`, one spoken line a row: `Speaker: English | Vietnamese`.
 4. Drop the folder in the Auto import inbox: the importer takes each video with the script beside it.
-5. Put the six series on a shelf "Giao tiếp đời sống" (console → Shelves).
+5. Each becomes a video dialogue in Hội thoại once its clips are cut: the topic is the folder name after "Giao tiếp - ", the title the file name after its number.
 
 Rules: no real people, brands or logos; no on-screen text; check that the ChatGPT plan allows commercial use of what it makes.
 
