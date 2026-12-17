@@ -26,6 +26,9 @@ type DialogueLine struct {
 	Text string `json:"text"`
 	// Vi is what it means in Vietnamese.
 	Vi string `json:"vi"`
+	// ClipID is the clip of the video this line is said in, for a dialogue
+	// imported as a video; none for one heard in the browser's voices.
+	ClipID *uuid.UUID `json:"clipId,omitempty"`
 }
 
 // DialoguePhrase is a phrase worth copying down, with why.
@@ -151,7 +154,7 @@ func (s *Store) AllDialogues(ctx context.Context) ([]Dialogue, error) {
 
 // slugOf is slugify's rule, falling back to a word of its own.
 func slugOf(title string) string {
-	s := strings.Trim(notSlug.ReplaceAllString(strings.ToLower(title), "-"), "-")
+	s := foldedSlug(title)
 	if s == "" {
 		s = "dialogue"
 	}
@@ -191,10 +194,32 @@ func (s *Store) CreateDialogue(ctx context.Context, in DialogueInput) (Dialogue,
 	return Dialogue{}, errors.New("could not find a free slug for " + in.Title)
 }
 
-// UpdateDialogue replaces what an admin wrote about a dialogue.
+// UpdateDialogue replaces what an admin wrote about a dialogue. A video
+// dialogue keeps its lines, one to a clip of the video: their words and
+// meanings can be edited, but a line cannot be added or taken out, and each
+// keeps its clip whether or not the edit sent it back.
 func (s *Store) UpdateDialogue(ctx context.Context, id uuid.UUID, in DialogueInput) (Dialogue, error) {
 	if err := in.Clean(); err != nil {
 		return Dialogue{}, err
+	}
+	var stored []byte
+	switch err := s.pool.QueryRow(ctx, `select lines from dialogues where id = $1`, id).Scan(&stored); {
+	case errors.Is(err, pgx.ErrNoRows):
+		return Dialogue{}, ErrNotFound
+	case err != nil:
+		return Dialogue{}, err
+	}
+	var was []DialogueLine
+	if err := json.Unmarshal(stored, &was); err != nil {
+		return Dialogue{}, err
+	}
+	if videoLines(was) {
+		if len(in.Lines) != len(was) {
+			return Dialogue{}, ErrBadDialogue{"a video dialogue keeps its lines: each one is a clip of the video"}
+		}
+		for i := range in.Lines {
+			in.Lines[i].ClipID = was[i].ClipID
+		}
 	}
 	lines, _ := json.Marshal(in.Lines)
 	phrases, _ := json.Marshal(in.Phrases)
@@ -216,6 +241,54 @@ func (s *Store) UpdateDialogue(ctx context.Context, id uuid.UUID, in DialogueInp
 		return Dialogue{}, err
 	}
 	return got[0], nil
+}
+
+// videoLines is whether a dialogue's lines are played from a video.
+func videoLines(lines []DialogueLine) bool {
+	for _, l := range lines {
+		if l.ClipID != nil {
+			return true
+		}
+	}
+	return false
+}
+
+// UpsertSourceDialogue keeps the dialogue made from an imported recording,
+// unpublished until its clips are cut: a new one, or the one an earlier import
+// of the same recording made, rewritten.
+func (s *Store) UpsertSourceDialogue(ctx context.Context, source uuid.UUID, in DialogueInput) (Dialogue, error) {
+	in.Published = false
+	if err := in.Clean(); err != nil {
+		return Dialogue{}, err
+	}
+	lines, _ := json.Marshal(in.Lines)
+	phrases, _ := json.Marshal(in.Phrases)
+	got, err := s.dialogues(ctx, `
+		update dialogues set title = $2, situation = $3, topic = $4, level = $5, lines = $6, phrases = $7,
+		       position = $8, published = false, updated_at = now()
+		where source_id = $1 returning `+dialogueColumns,
+		source, in.Title, in.Situation, in.Topic, in.Level, lines, phrases, in.Position)
+	if err != nil {
+		return Dialogue{}, err
+	}
+	if len(got) == 1 {
+		return got[0], nil
+	}
+	made, err := s.CreateDialogue(ctx, in)
+	if err != nil {
+		return Dialogue{}, err
+	}
+	if _, err := s.pool.Exec(ctx, `update dialogues set source_id = $2 where id = $1`, made.ID, source); err != nil {
+		return Dialogue{}, err
+	}
+	return made, nil
+}
+
+// PublishSourceDialogue publishes the dialogue made from a recording, once its
+// clips are cut. A recording with none is no error.
+func (s *Store) PublishSourceDialogue(ctx context.Context, source uuid.UUID) error {
+	_, err := s.pool.Exec(ctx, `update dialogues set published = true, updated_at = now() where source_id = $1`, source)
+	return err
 }
 
 // DeleteDialogue removes a dialogue; phrases copied from it stay in their
@@ -248,6 +321,8 @@ type DialogueSummary struct {
 	Lines     int       `json:"lines"`
 	// Known is how many lines have been read aloud the goal's number of times.
 	Known int `json:"known"`
+	// Video is whether its lines are played from a video.
+	Video bool `json:"video"`
 }
 
 // PublishedDialogues is the list a learner chooses from.
@@ -255,7 +330,8 @@ func (s *Store) PublishedDialogues(ctx context.Context, user uuid.UUID) ([]Dialo
 	rows, err := s.pool.Query(ctx, `
 		select d.id, d.slug, d.title, d.situation, d.topic, d.level, jsonb_array_length(d.lines),
 		       (select count(*)::int from dialogue_passes p
-		        where p.dialogue_id = d.id and p.user_id = $1 and p.passes >= $2)
+		        where p.dialogue_id = d.id and p.user_id = $1 and p.passes >= $2),
+		       jsonb_path_exists(d.lines, '$[*].clipId')
 		from dialogues d where d.published
 		order by d.position, d.created_at`, user, DialoguePassesGoal)
 	if err != nil {
@@ -265,7 +341,7 @@ func (s *Store) PublishedDialogues(ctx context.Context, user uuid.UUID) ([]Dialo
 	out := []DialogueSummary{}
 	for rows.Next() {
 		var d DialogueSummary
-		if err := rows.Scan(&d.ID, &d.Slug, &d.Title, &d.Situation, &d.Topic, &d.Level, &d.Lines, &d.Known); err != nil {
+		if err := rows.Scan(&d.ID, &d.Slug, &d.Title, &d.Situation, &d.Topic, &d.Level, &d.Lines, &d.Known, &d.Video); err != nil {
 			return nil, err
 		}
 		out = append(out, d)

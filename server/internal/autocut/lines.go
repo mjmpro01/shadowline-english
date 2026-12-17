@@ -36,8 +36,10 @@ type Line struct {
 	End   float64
 	Text  string
 	IPA   string
-	// Vi is the line's Vietnamese meaning, when it came from a script.
-	Vi string
+	// Vi is the line's Vietnamese meaning, and Speaker who says it, when it
+	// came from a script.
+	Vi      string
+	Speaker string
 }
 
 // Duration is how long the line runs.

@@ -5,6 +5,10 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+
+	"github.com/google/uuid"
+
+	"github.com/shadowline/server/internal/store"
 )
 
 // Dialogues: short conversations a learner hears, reads aloud line by line
@@ -15,6 +19,7 @@ type dialogueLineJSON struct {
 	Name    string `json:"name"`
 	Text    string `json:"text"`
 	Vi      string `json:"vi"`
+	ClipID  string `json:"clipId,omitempty"`
 }
 
 type dialogueJSON struct {
@@ -37,6 +42,7 @@ type dialogueSummaryJSON struct {
 	Title string `json:"title"`
 	Lines int    `json:"lines"`
 	Known int    `json:"known"`
+	Video bool   `json:"video"`
 }
 
 type phraseJSON struct {
@@ -298,4 +304,61 @@ func TestTheTutorDraftsADialogue(t *testing.T) {
 		http.StatusBadRequest, "dialogue.invalid")
 	expectCode(t, admin.json("POST", "/api/admin/dialogues/draft", map[string]string{"situation": "x", "level": "C2"}),
 		http.StatusBadRequest, "dialogue.invalid")
+}
+
+// A conversation video imported with its script is a dialogue whose lines are
+// played from their clips: hidden until the clips are cut, its lines' words
+// editable in the console, but not their number, and never their clips.
+func TestAVideoDialogueKeepsItsClips(t *testing.T) {
+	h := newHarness(t)
+	ctx := context.Background()
+	admin := h.login("admin@example.com")
+	learner := h.login("learner@example.com")
+
+	source, err := h.store.CreateUpload(ctx, "01 Chào.mp4", "video/mp4", true, 10, 0, uuid.Nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	clips := []uuid.UUID{uuid.New(), uuid.New()}
+	in := store.DialogueInput{Title: "Chào", Topic: "Lớp học", Level: "A1", Lines: []store.DialogueLine{
+		{Speaker: "A", Name: "Jake", Text: "Hello everyone.", Vi: "Chào mọi người.", ClipID: &clips[0]},
+		{Speaker: "B", Name: "Linh", Text: "Welcome to class.", Vi: "Chào mừng đến lớp học.", ClipID: &clips[1]},
+	}}
+	made, err := h.store.UpsertSourceDialogue(ctx, source.ID, in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Importing the same recording again rewrites the one dialogue.
+	in.Title = "Chào cả lớp"
+	again, err := h.store.UpsertSourceDialogue(ctx, source.ID, in)
+	if err != nil || again.ID != made.ID || again.Title != "Chào cả lớp" {
+		t.Fatalf("again: %+v %v", again, err)
+	}
+	if list := expect[[]dialogueSummaryJSON](t, learner.do("GET", "/api/dialogues", "", nil), http.StatusOK); len(list) != 0 {
+		t.Fatalf("shown before its clips are cut: %+v", list)
+	}
+
+	if err := h.store.PublishSourceDialogue(ctx, source.ID); err != nil {
+		t.Fatal(err)
+	}
+	list := expect[[]dialogueSummaryJSON](t, learner.do("GET", "/api/dialogues", "", nil), http.StatusOK)
+	if len(list) != 1 || !list[0].Video {
+		t.Fatalf("the list: %+v", list)
+	}
+	d := expect[dialogueJSON](t, learner.do("GET", "/api/dialogues/"+made.ID.String(), "", nil), http.StatusOK)
+	if d.Lines[0].ClipID != clips[0].String() || d.Lines[1].ClipID != clips[1].String() {
+		t.Fatalf("its lines: %+v", d.Lines)
+	}
+
+	// The console sends the lines back without their clips: they stay.
+	edit := aDialogue(map[string]any{"title": "Chào", "lines": []map[string]string{
+		{"speaker": "A", "name": "Jake", "text": "Hello, everyone!", "vi": "Chào mọi người!"},
+		{"speaker": "B", "name": "Linh", "text": "Welcome to class.", "vi": "Chào mừng đến lớp."},
+	}})
+	got := expect[dialogueJSON](t, admin.json("PUT", "/api/admin/dialogues/"+made.ID.String(), edit), http.StatusOK)
+	if got.Lines[0].Text != "Hello, everyone!" || got.Lines[0].ClipID != clips[0].String() || got.Lines[1].ClipID != clips[1].String() {
+		t.Fatalf("after an edit: %+v", got.Lines)
+	}
+	// A line added has no clip to play from.
+	expectCode(t, admin.json("PUT", "/api/admin/dialogues/"+made.ID.String(), aDialogue(nil)), http.StatusBadRequest, "dialogue.invalid")
 }
