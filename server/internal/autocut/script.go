@@ -238,7 +238,7 @@ func FromScript(script []ScriptLine, words []store.Word, duration float64) ([]Li
 			start = 0
 		}
 		out = append(out, Line{
-			Start: round(start), End: round(end), Text: l.Text, Vi: l.Vi,
+			Start: round(start), End: round(end), Text: l.Text, Vi: l.Vi, Speaker: l.Speaker,
 			IPA: ipaOf(said[s.first : s.last+1]),
 		})
 	}
@@ -408,4 +408,41 @@ func edits(a, b string) int {
 		prev = cur
 	}
 	return prev[len(b)]
+}
+
+// ScriptMeta is what a script's header says about the dialogue it is:
+// optional "# level: A1", "# situation: …" and "# phrases: a · b" rows.
+type ScriptMeta struct {
+	Level     string
+	Situation string
+	Phrases   []string
+}
+
+// ParseScriptMeta reads a script's header rows; any other "#" row is a comment.
+func ParseScriptMeta(text string) ScriptMeta {
+	var m ScriptMeta
+	for _, row := range strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n") {
+		row = strings.TrimSpace(strings.TrimPrefix(row, "\uFEFF"))
+		if !strings.HasPrefix(row, "#") {
+			continue
+		}
+		key, value, ok := strings.Cut(strings.TrimSpace(strings.TrimPrefix(row, "#")), ":")
+		if !ok {
+			continue
+		}
+		value = strings.TrimSpace(value)
+		switch strings.ToLower(strings.TrimSpace(key)) {
+		case "level":
+			m.Level = strings.ToUpper(value)
+		case "situation":
+			m.Situation = value
+		case "phrases":
+			for _, p := range strings.FieldsFunc(value, func(r rune) bool { return r == '·' || r == ';' }) {
+				if p = strings.TrimSpace(p); p != "" {
+					m.Phrases = append(m.Phrases, p)
+				}
+			}
+		}
+	}
+	return m
 }

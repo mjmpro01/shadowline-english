@@ -697,18 +697,19 @@ func TestIsMusic(t *testing.T) {
 	}
 }
 
-const hiScript = "Jake: Hello everyone. | Chào mọi người.\nLinh: Welcome to class. | Chào mừng đến lớp học.\n"
+const hiScript = "# level: A1\n# situation: Chào cả lớp.\n# phrases: Hello everyone · Welcome to class\n" +
+	"Jake: Hello everyone. | Chào mọi người.\nLinh: Welcome to class. | Chào mừng đến lớp học.\n"
 
-func TestAVideoWithItsScriptIsCutByTheScript(t *testing.T) {
+func TestAVideoWithItsScriptBecomesAVideoDialogue(t *testing.T) {
 	mem := newMem(map[string]string{
-		"/inbox/Giao tiếp/01 Chào.mp4": "a video",
-		"/inbox/Giao tiếp/01 Chào.txt": hiScript,
+		"/inbox/Giao tiếp - Lớp học/01 Chào.mp4": "a video",
+		"/inbox/Giao tiếp - Lớp học/01 Chào.txt": hiScript,
 	})
 	f := newFixture(t, mem)
 	ctx := context.Background()
 
 	f.run(t)
-	if !mem.has("/processing/Giao tiếp/01 Chào.txt") || mem.has("/inbox/Giao tiếp/01 Chào.txt") {
+	if !mem.has("/processing/Giao tiếp - Lớp học/01 Chào.txt") || mem.has("/inbox/Giao tiếp - Lớp học/01 Chào.txt") {
 		t.Fatalf("the script did not go with its video: %v", mem.files)
 	}
 	if n := len(f.imports(t)); n != 1 {
@@ -729,28 +730,72 @@ func TestAVideoWithItsScriptIsCutByTheScript(t *testing.T) {
 		{"start": 1.7, "end": 2.1, "text": "class", "ipa": "klæs"}
 	]`)
 	f.run(t)
-	rows, err := f.pool.Query(ctx, `select captions->0->>'text', captions->0->>'vi' from clips
-		where playlist = 'Giao tiếp' order by start_seconds`)
-	if err != nil {
+
+	// Clips of the dialogue, not of the library: no series, no episode.
+	var clips, playlists, library int
+	var published bool
+	if err := f.pool.QueryRow(ctx, `select count(*)::int, count(playlist_id)::int,
+		count(*) filter (where kind = 'library')::int from clips`).Scan(&clips, &playlists, &library); err != nil {
 		t.Fatal(err)
 	}
-	var got []string
-	for rows.Next() {
-		var text, vi string
-		if err := rows.Scan(&text, &vi); err != nil {
-			t.Fatal(err)
-		}
-		got = append(got, text+" | "+vi)
+	if err := f.pool.QueryRow(ctx, `select published from clip_sources`).Scan(&published); err != nil {
+		t.Fatal(err)
 	}
-	rows.Close()
-	if strings.Join(got, "\n") != "Hello everyone. | Chào mọi người.\nWelcome to class. | Chào mừng đến lớp học." {
-		t.Fatalf("clips: %q", got)
+	if clips != 2 || playlists != 0 || library != 0 || published {
+		t.Fatalf("in the library: %d clips, %d in a series, %d library, episode published %v", clips, playlists, library, published)
+	}
+	if found, err := f.st.Search(ctx, "welcome"); err != nil || len(found.Clips) != 0 {
+		t.Fatalf("a dialogue line turns up in search: %+v %v", found, err)
 	}
 
+	all, err := f.st.AllDialogues(ctx)
+	if err != nil || len(all) != 1 {
+		t.Fatalf("dialogues: %d %v", len(all), err)
+	}
+	d := all[0]
+	if d.Published || d.Title != "Chào" || d.Topic != "Lớp học" || d.Level != "A1" || d.Situation != "Chào cả lớp." ||
+		d.Slug != "chao" || d.Position != 1 || len(d.Phrases) != 2 || d.Phrases[1].Phrase != "Welcome to class" {
+		t.Fatalf("the dialogue: %+v", d)
+	}
+	if len(d.Lines) != 2 || d.Lines[0].Speaker != "A" || d.Lines[0].Name != "Jake" || d.Lines[1].Speaker != "B" ||
+		d.Lines[1].Name != "Linh" || d.Lines[1].Text != "Welcome to class." || d.Lines[1].Vi != "Chào mừng đến lớp học." ||
+		d.Lines[0].ClipID == nil || d.Lines[1].ClipID == nil {
+		t.Fatalf("its lines: %+v", d.Lines)
+	}
+	var caption string
+	if err := f.pool.QueryRow(ctx, `select captions->0->>'vi' from clips where id = $1`, *d.Lines[1].ClipID).Scan(&caption); err != nil || caption != "Chào mừng đến lớp học." {
+		t.Fatalf("the line's clip: %q %v", caption, err)
+	}
+
+	// Published in Hội thoại once every line can be played.
 	f.cut(t)
 	f.run(t)
-	if !mem.has("/done/Giao tiếp/01 Chào.mp4") || !mem.has("/done/Giao tiếp/01 Chào.txt") {
+	if !mem.has("/done/Giao tiếp - Lớp học/01 Chào.mp4") || !mem.has("/done/Giao tiếp - Lớp học/01 Chào.txt") {
 		t.Fatalf("not both moved to done: %v", mem.files)
+	}
+	if all, _ = f.st.AllDialogues(ctx); !all[0].Published {
+		t.Fatal("the dialogue was not published once cut")
+	}
+}
+
+func TestAScriptWithOnePersonTalkingIsNoDialogue(t *testing.T) {
+	mem := newMem(map[string]string{
+		"/inbox/Talks/solo.mp4": "a video",
+		"/inbox/Talks/solo.txt": "Jake: Hello everyone.\nJake: Welcome to class.\n",
+	})
+	f := newFixture(t, mem)
+	f.run(t)
+	f.transcribe(t, twoSentences)
+	f.run(t)
+	if !mem.has("/failed/Talks/solo.mp4") {
+		t.Fatalf("not moved to failed: %v", mem.files)
+	}
+	if note := mem.read("/failed/Talks/solo.mp4.txt"); !strings.Contains(note, "does not make a dialogue") || !strings.Contains(note, "A and B") {
+		t.Fatalf("the note: %s", note)
+	}
+	var clips int
+	if err := f.pool.QueryRow(context.Background(), `select count(*)::int from clips`).Scan(&clips); err != nil || clips != 0 {
+		t.Fatalf("%d clips left behind", clips)
 	}
 }
 
@@ -775,9 +820,9 @@ func TestAVideoThatDriftsFromItsScriptGoesToFailedSayingWhichLine(t *testing.T) 
 	if !strings.Contains(note, "does not follow its script") || !strings.Contains(note, `line 2 heard 0%: "Welcome to class."`) {
 		t.Fatalf("the note: %s", note)
 	}
-	var clips int
-	if err := f.pool.QueryRow(context.Background(), `select count(*)::int from clips where playlist = 'Giao tiếp'`).Scan(&clips); err != nil || clips != 0 {
-		t.Fatalf("%d clips published from a drifting video", clips)
+	var clips, dialogues int
+	if err := f.pool.QueryRow(context.Background(), `select (select count(*)::int from clips), (select count(*)::int from dialogues where source_id is not null)`).Scan(&clips, &dialogues); err != nil || clips != 0 || dialogues != 0 {
+		t.Fatalf("%d clips, %d dialogues made from a drifting video", clips, dialogues)
 	}
 }
 

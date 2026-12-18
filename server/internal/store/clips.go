@@ -179,6 +179,11 @@ type NewClip struct {
 	SourceID     *uuid.UUID `json:"sourceId"`
 	StartSeconds float64    `json:"startSeconds"`
 	EndSeconds   float64    `json:"endSeconds"`
+
+	// Kind is "library" (the default, empty) or "dialogue": a line of a
+	// video dialogue, played in Hội thoại and kept out of the library. Not
+	// read from the studio's JSON.
+	Kind string `json:"-"`
 }
 
 // CreateClip records a clip. createdBy may be uuid.Nil, which stores NULL: the
@@ -195,6 +200,10 @@ func (s *Store) CreateClip(ctx context.Context, in NewClip, createdBy uuid.UUID)
 	// The clip and its cut job are written together, for the same reason a take
 	// and its scoring job are: there must be no moment where a clip promises a
 	// picture with nothing scheduled to produce one.
+	kind := in.Kind
+	if kind == "" {
+		kind = "library"
+	}
 	var clip Clip
 	err = s.inTx(ctx, func(tx pgx.Tx) error {
 		// The studio still publishes a playlist by typing its name, so the row
@@ -223,17 +232,24 @@ func (s *Store) CreateClip(ctx context.Context, in NewClip, createdBy uuid.UUID)
 		clip, err = scanClip(tx.QueryRow(ctx, `
 			insert into clips (title, source, playlist, categories, featured, timestamp_label,
 			                   duration_seconds, summary, captions, created_by,
-			                   source_id, playlist_id, start_seconds, end_seconds)
-			values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+			                   source_id, playlist_id, start_seconds, end_seconds, kind)
+			values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
 			returning `+clipColumns,
 			in.Title, in.Source, in.Playlist, orEmpty(in.Categories), in.Featured, in.TimestampLabel,
 			in.DurationSeconds, in.Summary, captions, author,
-			episodeID, playlistID, in.StartSeconds, in.EndSeconds))
+			episodeID, playlistID, in.StartSeconds, in.EndSeconds, kind))
 		if err != nil {
 			return err
 		}
 		if in.SourceID == nil {
 			return nil
+		}
+		if kind != "library" {
+			// Not an episode of the library: only its cut is owed.
+			queued, picture, err := s.EnqueueCut(ctx, tx, clip.ID)
+			clip.VideoPending = queued && picture && clip.VideoKey == nil
+			clip.AudioPending = queued && clip.AudioKey == nil
+			return err
 		}
 		// Publishing a clip out of an upload is what turns that upload into an
 		// episode the library shows. Until then it is a file an admin is still

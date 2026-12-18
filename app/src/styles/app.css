@@ -278,6 +278,28 @@
   margin-inline: auto;
   background: #000;
 }
+/* A video dialogue's frame: the line being played, the learner's own muted
+   while they say it, with a note on top so the silence reads as their cue. */
+.dialogue-video {
+  overflow: hidden;
+}
+.dialogue-video-turn {
+  position: absolute;
+  left: 50%;
+  bottom: 56px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
 /* A line's Vietnamese meaning, behind a toggle so the line can be tried first. */
 .practice-meaning {
   display: flex;

@@ -579,6 +579,8 @@ export const vi: Messages = {
   'dialogues.name': 'Tên',
   'dialogues.text': 'Tiếng Anh',
   'dialogues.vi': 'Tiếng Việt',
+  'dialogues.video': 'Có video',
+  'dialogues.videoLines': 'Hội thoại có video: mỗi câu là một clip của video, nên chỉ sửa được chữ, không thêm, xóa hay đổi thứ tự câu.',
   'dialogues.addLine': 'Thêm câu',
   'dialogues.up': 'Lên trên',
   'dialogues.down': 'Xuống dưới',

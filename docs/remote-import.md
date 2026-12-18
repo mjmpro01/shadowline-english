@@ -102,7 +102,8 @@ imported from the music folder.
 A video made from a written dialogue (such as the
 [Giao tiếp đời sống](conversation-video-prompts.md) videos generated in
 ChatGPT) can bring its script along: a text file with the same name, ending in
-`.txt`, in the same folder.
+`.txt`, in the same folder. The video then becomes a **video dialogue in Hội
+thoại**, not a series in the Library.
 
 ```
 /inbox/Giao tiếp - Quán cà phê/01 Gọi đồ uống.mp4
@@ -110,13 +111,32 @@ ChatGPT) can bring its script along: a text file with the same name, ending in
 ```
 
 - **The format:** UTF-8, one spoken line a row,
-  `Speaker: English line | Vietnamese meaning`. The speaker and the meaning are
-  optional. Blank rows and rows starting with `#` are skipped. At most 20 KB.
-- **What changes:** the script goes with its video to processing, done or
-  failed. It is kept with the recording (`clip_sources.script`), and the video
-  is cut **one clip per line of the script**. Each caption is the script's own
-  wording, with its meaning (`vi`), which learners can show under the line in
-  Practice. The transcript is used only to find where each line is said.
+  `Speaker: English line | Vietnamese meaning` (the meaning is optional).
+  Header rows describe the dialogue: `# level: A1` (A1–B2, A2 when left out),
+  `# situation: …` (in Vietnamese) and `# phrases: a · b · c` (the phrases to
+  copy into a phrasebook). Other rows starting with `#`, and blank rows, are
+  skipped. At most 20 KB.
+- **The dialogue:**
+  - the title is the file name after its number ("01 Gọi đồ uống" is "Gọi đồ
+    uống", listed first);
+  - the topic is the folder name after "Giao tiếp - ";
+  - the first person to speak is side A and everyone else side B, each line
+    keeping its speaker's name.
+  - A script that is not a dialogue (one person only, or more than 20 lines)
+    goes to `failed`, saying why.
+- **The clips:** the video is cut **one clip per line of the script**, in the
+  script's own words with their meaning. The transcript is used only to find
+  where each line is said. The clips are of kind `dialogue`: they are not in
+  the Library, the search or the studio, and the recording is not published as
+  an episode.
+- **Published once cut:** the dialogue stays a draft until every clip has its
+  sound and picture, then it is published and the file moves to `done`.
+  Importing the same recording again rewrites the same dialogue.
+- **For the learner:** each line plays from its clip in an upright frame. When
+  the learner plays one side, their lines play muted while they say them over
+  the character, and the app counts the words it heard.
+- **In the console:** a video dialogue's words and meanings can be corrected,
+  but its lines cannot be added, removed or moved, since each is a clip.
 - **When the voice drifts:** a generated voice sometimes drops or changes a
   word. The video is cut only when at least 85% of the script's words are
   heard, and at least 60% of each line. Otherwise it goes to `failed`, and the
@@ -127,7 +147,8 @@ ChatGPT) can bring its script along: a text file with the same name, ending in
   long forms ("it's" and "it is", "gonna" and "going to"). Numbers written as
   digits count as words ("$4.50" and "four … fifty", "305" and "three oh
   five"). Long words get a letter's slack.
-- **Without a script:** a video is cut from its transcript, as before.
+- **Without a script:** a video is cut from its transcript into the Library,
+  as before.
 
 ## When the file server is down
 

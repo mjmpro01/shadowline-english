@@ -80,6 +80,19 @@ var reservedSlugs = map[string]bool{"en": true, "vi": true, "page": true, "rss-x
 // ArticleSlug is a URL slug from a title, Vietnamese included: "Phân biệt
 // since và for" → "phan-biet-since-va-for".
 func ArticleSlug(title string) string {
+	s := foldedSlug(title)
+	if len(s) > ArticleSlugMax {
+		s = strings.Trim(s[:ArticleSlugMax], "-")
+	}
+	if s == "" {
+		s = "bai-viet"
+	}
+	return s
+}
+
+// foldedSlug is a title as a slug with its Vietnamese marks taken off, so
+// "Gọi đồ uống" is "goi-do-uong" rather than the letters left without them.
+func foldedSlug(title string) string {
 	var b strings.Builder
 	for _, r := range norm.NFD.String(strings.ToLower(title)) {
 		switch {
@@ -91,14 +104,7 @@ func ArticleSlug(title string) string {
 			b.WriteRune(r)
 		}
 	}
-	s := strings.Trim(notSlug.ReplaceAllString(b.String(), "-"), "-")
-	if len(s) > ArticleSlugMax {
-		s = strings.Trim(s[:ArticleSlugMax], "-")
-	}
-	if s == "" {
-		s = "bai-viet"
-	}
-	return s
+	return strings.Trim(notSlug.ReplaceAllString(b.String(), "-"), "-")
 }
 
 // Clean trims an article and says what is wrong with it, if anything.

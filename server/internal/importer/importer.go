@@ -26,6 +26,7 @@ import (
 	"io"
 	"log/slog"
 	"path"
+	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -420,7 +421,8 @@ func (p *pass) cutWhenTranscribed(ctx context.Context, imp store.RemoteImport) {
 	}
 	made, err := Publish(ctx, p.im.Store, *imp.SourceID, imp.Series, path.Base(imp.ProcessingPath), imp.Episode)
 	switch {
-	case errors.Is(err, ErrNoSpeech), errors.Is(err, ErrTooLong), errors.Is(err, ErrNoLength), errors.Is(err, ErrScriptDrift):
+	case errors.Is(err, ErrNoSpeech), errors.Is(err, ErrTooLong), errors.Is(err, ErrNoLength),
+		errors.Is(err, ErrScriptDrift), errors.Is(err, ErrBadScript):
 		// Nothing was made, and cutting again will not change that: the file
 		// goes to failed saying why, once the file server is reached.
 		_ = p.im.Store.ReleaseImportClaim(ctx, imp.ID)
@@ -474,18 +476,16 @@ func Publish(ctx context.Context, st *store.Store, source uuid.UUID, series, sou
 	if err != nil {
 		return 0, fmt.Errorf("read the recording: %w", err)
 	}
-	var lines []autocut.Line
 	if script := autocut.ParseScript(upload.Script); len(script) > 0 {
-		// Made from a script: a clip a line of it, in its own words, but only
-		// when the recording says them.
+		// Made from a script: a video dialogue, a clip a line of it in its
+		// own words, but only when the recording says them.
 		placed, match := autocut.FromScript(script, transcript.Words, upload.Seconds)
 		if !match.OK() {
 			return 0, fmt.Errorf("%w: %s", ErrScriptDrift, match.Drift())
 		}
-		lines = placed
-	} else {
-		lines = autocut.Lines(transcript.Words, 0)
+		return publishDialogue(ctx, st, source, series, sourceName, episode, upload.Script, placed)
 	}
+	lines := autocut.Lines(transcript.Words, 0)
 	if len(lines) == 0 {
 		return 0, ErrNoSpeech
 	}
@@ -512,6 +512,97 @@ func Publish(ctx context.Context, st *store.Store, source uuid.UUID, series, sou
 		made++
 	}
 	return made, nil
+}
+
+// ErrBadScript is a script that cuts but does not make a dialogue: one person
+// talking, or more lines than a dialogue holds. The note says which.
+var ErrBadScript = errors.New("the script does not make a dialogue")
+
+// publishDialogue makes a video dialogue of a recording cut by its script: a
+// clip a line, kept out of the library, and the dialogue in Hội thoại that
+// plays them, unpublished until the clips are cut. The first person to speak
+// is side A and everyone else side B, each line keeping the speaker's name.
+func publishDialogue(ctx context.Context, st *store.Store, source uuid.UUID, series, sourceName, episode, script string, lines []autocut.Line) (int, error) {
+	meta := autocut.ParseScriptMeta(script)
+	title, position := dialogueTitle(episode)
+	if title == "" {
+		title = EpisodeTitle(sourceName)
+	}
+	in := store.DialogueInput{
+		Title:     title,
+		Situation: meta.Situation,
+		Topic:     DialogueTopic(series),
+		Level:     meta.Level,
+		Position:  position,
+	}
+	for _, p := range meta.Phrases {
+		in.Phrases = append(in.Phrases, store.DialoguePhrase{Phrase: p})
+	}
+	first := ""
+	for _, line := range lines {
+		if first == "" {
+			first = line.Speaker
+		}
+		side := "B"
+		if line.Speaker == first {
+			side = "A"
+		}
+		in.Lines = append(in.Lines, store.DialogueLine{Speaker: side, Name: line.Speaker, Text: line.Text, Vi: line.Vi})
+	}
+	// Checked before any clip is made, so a script that is no dialogue leaves
+	// nothing behind.
+	check := in
+	check.Lines = append([]store.DialogueLine(nil), in.Lines...)
+	if err := check.Clean(); err != nil {
+		return 0, fmt.Errorf("%w: %v", ErrBadScript, err)
+	}
+	made := 0
+	for i, line := range lines {
+		clip, err := st.CreateClip(ctx, store.NewClip{
+			Title:           line.Text,
+			Source:          sourceName,
+			TimestampLabel:  Timestamp(line.Start, line.End),
+			DurationSeconds: line.Duration(),
+			Captions:        []store.CaptionLine{{Text: line.Text, IPA: line.IPA, Vi: line.Vi}},
+			SourceID:        &source,
+			StartSeconds:    line.Start,
+			EndSeconds:      line.End,
+			Kind:            "dialogue",
+		}, uuid.Nil)
+		if err != nil {
+			return made, fmt.Errorf("line %d of %d: %w", i+1, len(lines), err)
+		}
+		id := clip.ID
+		in.Lines[i].ClipID = &id
+		made++
+	}
+	if _, err := st.UpsertSourceDialogue(ctx, source, in); err != nil {
+		return made, fmt.Errorf("the dialogue: %w", err)
+	}
+	return made, nil
+}
+
+// DialogueTopic is a series folder as a dialogue's topic: "Giao tiếp - Quán
+// cà phê" is "Quán cà phê".
+func DialogueTopic(series string) string {
+	topic := strings.TrimSpace(series)
+	for _, sep := range []string{" - ", " – ", ": "} {
+		if _, after, ok := strings.Cut(topic, sep); ok {
+			return strings.TrimSpace(after)
+		}
+	}
+	return topic
+}
+
+// dialogueTitle is an episode as a dialogue's title and place in the list:
+// "01 Gọi đồ uống" is "Gọi đồ uống", first.
+func dialogueTitle(episode string) (string, int) {
+	episode = strings.TrimSpace(episode)
+	number, rest, ok := strings.Cut(episode, " ")
+	if n, err := strconv.Atoi(number); ok && err == nil && strings.TrimSpace(rest) != "" {
+		return strings.TrimSpace(rest), n
+	}
+	return episode, 0
 }
 
 // publishWhole publishes a song as one clip from its start to its end, as the
@@ -581,6 +672,11 @@ func (p *pass) finishWhenCut(ctx context.Context, imp store.RemoteImport) {
 			reason += ": " + upload.CutError
 		}
 		p.fail(ctx, imp, reason)
+		return
+	}
+	// A video dialogue goes into Hội thoại now its every line can be played.
+	if err := p.im.Store.PublishSourceDialogue(ctx, *imp.SourceID); err != nil {
+		p.im.Log.Warn("cannot publish a video dialogue", "file", imp.ProcessingPath, "error", err)
 		return
 	}
 	p.moveTo(ctx, imp, p.s.Done)

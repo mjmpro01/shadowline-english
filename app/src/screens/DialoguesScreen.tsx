@@ -64,7 +64,15 @@ export function DialoguesScreen() {
                 <Link key={d.id} to={`/dialogues/${d.slug}`} className="card elev-sm dialogue-card">
                   <span className="row between gap-2">
                     <span className="card-kicker">{d.topic}</span>
-                    <span className="tag tag-outline">{d.level}</span>
+                    <span className="row gap-1">
+                      {d.video && (
+                        <span className="tag tag-accent row gap-1" data-testid="dialogue-video-tag">
+                          <Icon name="play" size={12} />
+                          {t('dialogue.video')}
+                        </span>
+                      )}
+                      <span className="tag tag-outline">{d.level}</span>
+                    </span>
                   </span>
                   <span className="card-title">{d.title}</span>
                   <span className="card-meta clamp-2">{d.situation}</span>

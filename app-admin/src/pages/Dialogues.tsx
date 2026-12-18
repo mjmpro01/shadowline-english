@@ -134,6 +134,7 @@ export function Dialogues() {
               <span className={dialogue.published ? 'tag tag-good' : 'tag tag-outline'}>
                 {dialogue.published ? t('dialogues.published') : t('dialogues.draft')}
               </span>
+              {dialogue.lines.some((line) => line.clipId) && <span className="tag tag-accent">{t('dialogues.video')}</span>}
             </div>
             {dialogue.situation && <div className="card-meta">{dialogue.situation}</div>}
             <div className="card-meta mono">
@@ -193,6 +194,9 @@ function DialogueEditor({
   const set = <K extends keyof DialogueInput>(key: K, value: DialogueInput[K]) =>
     setInput((current) => ({ ...current, [key]: value }))
 
+  // A video dialogue's lines are clips of its video: their words can change,
+  // not their number or order.
+  const video = input.lines.some((line) => line.clipId)
   const setLine = (i: number, patch: Partial<DialogueLine>) =>
     set(
       'lines',
@@ -374,6 +378,7 @@ function DialogueEditor({
               <span className="card-kicker">{t('dialogues.vi')}</span>
               <input className="input" maxLength={300} value={line.vi} onChange={(e) => setLine(i, { vi: e.target.value })} />
             </label>
+            {!video && (
             <div className="row gap-1 dialogue-edit-moves">
               <button
                 type="button"
@@ -406,11 +411,16 @@ function DialogueEditor({
                 <Icon name="x" size={14} />
               </button>
             </div>
+            )}
           </div>
         ))}
-        <button type="button" className="btn btn-secondary" style={{ alignSelf: 'flex-start' }} onClick={addLine}>
-          {t('dialogues.addLine')}
-        </button>
+        {video ? (
+          <div className="card-meta">{t('dialogues.videoLines')}</div>
+        ) : (
+          <button type="button" className="btn btn-secondary" style={{ alignSelf: 'flex-start' }} onClick={addLine}>
+            {t('dialogues.addLine')}
+          </button>
+        )}
       </section>
 
       <section className="stack gap-2" aria-labelledby="dialogue-phrases">

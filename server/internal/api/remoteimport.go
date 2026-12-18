@@ -296,6 +296,7 @@ func (s *Server) handleAutocutUpload(w http.ResponseWriter, r *http.Request) {
 		{importer.ErrTooLong, "upload.tooLong"},
 		{importer.ErrNoLength, "upload.noLength"},
 		{importer.ErrScriptDrift, "upload.scriptDrift"},
+		{importer.ErrBadScript, "upload.badScript"},
 	} {
 		if errors.Is(err, refused.err) {
 			_ = s.Store.ReleaseImportClaim(context.WithoutCancel(ctx), imp.ID)
