@@ -411,10 +411,13 @@ export interface Mistake {
 
 export type BankLevel = 'A1' | 'A2' | 'B1' | 'B2'
 
+/** A test's level, or TOEIC for the TOEIC mini tests. */
+export type BankTestLevel = BankLevel | 'TOEIC'
+
 /** A test in the list, with how the learner has done on it. */
 export interface BankTestCard {
   id: string
-  level: BankLevel
+  level: BankTestLevel
   title: string
   minutes: number
   attempts: number
@@ -434,10 +437,36 @@ export interface BankLine {
   text: string
 }
 
-/** A test to take: its four sections, nothing marked. */
+/** A TOEIC item as it is asked. What is heard is not shown: a part 1 or 2
+ *  item's options are only their letters, and a script's lines come only
+ *  while its audio is being made, for the browser to read them aloud. */
+export interface BankToeicItem {
+  id: string
+  type: 'p1' | 'p2' | 'listening' | 'gv' | 'p6' | 'reading'
+  part: number
+  title?: string
+  kind?: string
+  text?: string
+  stem?: string
+  image?: string
+  scene?: string
+  options?: string[]
+  clipId?: string
+  lines?: BankLine[]
+  questions?: BankQuestion[]
+}
+
+/** One of a TOEIC mini test's seven parts. */
+export interface BankPart {
+  part: number
+  listening: boolean
+  items: BankToeicItem[]
+}
+
+/** A test to take: a level's four sections, or a TOEIC mini test's parts. */
 export interface BankTest {
   id: string
-  level: BankLevel
+  level: BankTestLevel
   title: string
   minutes: number
   gv: { id: string; skill: 'grammar' | 'vocab'; tag: string; stem: string; options: string[] }[]
@@ -445,6 +474,7 @@ export interface BankTest {
   /** Heard from its clip; read by the browser from its lines while the clip is being made. */
   listening: { id: string; title: string; clipId?: string; lines?: BankLine[]; questions: BankQuestion[] }
   speaking: { id: string; mode: 'read' | 'answer'; text: string; vi: string; keywords?: string[] }[]
+  parts?: BankPart[]
 }
 
 export interface BankSpoken {
@@ -462,7 +492,8 @@ export interface BankSheet {
 export type BankSectionName = 'gv' | 'reading' | 'listening' | 'speaking'
 
 export interface BankSection {
-  name: BankSectionName
+  /** A level test's section, or a TOEIC part: p1 to p7. */
+  name: BankSectionName | `p${number}`
   right: number
   total: number
   percent: number
@@ -472,7 +503,10 @@ export interface BankSection {
 /** An item in full, as a finished test shows it: answers and why. */
 export interface BankItem {
   id: string
-  type: 'gv' | 'reading' | 'listening' | 'speaking'
+  type: 'gv' | 'reading' | 'listening' | 'speaking' | 'p1' | 'p2' | 'p6'
+  part?: number
+  image?: string
+  scene?: string
   skill?: string
   tag?: string
   stem?: string
@@ -490,11 +524,26 @@ export interface BankItem {
   keywords?: string[]
 }
 
+export interface BankToeicScore {
+  listening: number
+  reading: number
+  listeningRight: number
+  readingRight: number
+  out: number
+}
+
 export interface BankResult {
   attemptId: number
   testId: string
-  level: BankLevel
-  marked: { sections: BankSection[]; total: number; wrong: string[]; tags: Record<string, number> }
+  level: BankTestLevel
+  marked: {
+    sections: BankSection[]
+    total: number
+    wrong: string[]
+    tags: Record<string, number>
+    /** A TOEIC mini test's estimated score; total is then their sum, 10 to 990. */
+    score?: BankToeicScore
+  }
   sheet: { answers: Record<string, number>; spoken: Record<string, BankSpoken> }
   items: BankItem[]
   first?: boolean

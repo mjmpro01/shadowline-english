@@ -88,3 +88,26 @@ def test_the_second_voice_is_chosen_from_the_environment(monkeypatch, tmp_path):
     monkeypatch.delenv("TTS_ENGINE")
     monkeypatch.setenv("TTS_VOICE_B", str(tmp_path / "missing.onnx"))
     assert second_speaker_from_env() is None
+
+
+@needs_ffmpeg
+def test_toeic_photos_and_questions_are_read_with_their_letters(db, blobs):
+    store, _ = blobs
+    statements = ["She's operating a copy machine.", "She's sitting at her desk."]
+    p1 = {"id": "toeic-p1-01", "type": "p1", "part": 1, "options": statements,
+          "lines": [{"speaker": "A", "name": "Narrator", "text": f"{'AB'[i]}. {s}"} for i, s in enumerate(statements)]}
+    p2 = {"id": "toeic-p2-01", "type": "p2", "part": 2, "text": "When does it start?",
+          "lines": [{"speaker": "A", "name": "Question", "text": "When does it start?"},
+                    {"speaker": "B", "name": "Reply", "text": "A. At ten."}]}
+    p5 = {"id": "toeic-p5-001", "type": "gv", "part": 5, "stem": "It ___ late."}
+    for position, item in enumerate((p1, p2, p5), 1):
+        db.execute(
+            "insert into bank_items (id, level, type, content, position) values (%s, 'TOEIC', %s, %s, %s)",
+            (item["id"], item["type"], json.dumps(item), position),
+        )
+    assert synthesize_bank(db, store, two_voices(), limit=5) == 2
+    captions = audio_of(db, "toeic-p1-01")[4]
+    assert [c["text"] for c in captions] == ["A. She's operating a copy machine.", "B. She's sitting at her desk."]
+    assert audio_of(db, "toeic-p2-01") is not None
+    # Part 5 is read, not heard.
+    assert audio_of(db, "toeic-p5-001") is None

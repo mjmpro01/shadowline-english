@@ -85,6 +85,10 @@ export interface Progress {
   spoken: Record<string, BankSpoken>
   section: number
   listens: number
+  /** TOEIC: how often each recording was played, by item id. */
+  heard?: Record<string, number>
+  /** TOEIC: practice, with replays, rather than the real test's one hearing. */
+  practice?: boolean
 }
 
 const progressKey = (id: string) => `shadowline.test.${id}`
