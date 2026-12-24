@@ -100,8 +100,8 @@ That is 25 questions to listen to and 25 to read. Ids are `toeic-p<part>-<n>`;
   replies in the second voice), and the result shows them.
 - **Each recording plays once**, unless the learner ticks "luyện tập" before
   starting, which allows replays.
-- **Photos** are `app/public/toeic/p1/<item id>.webp` (4:3, about 1024 px
-  wide). Until a photo is there, its scene is shown in words. Prompts to make
+- **Photos** are `app/public/toeic/p1/<item id>.webp` (4:3, 640 × 480 or
+  larger). Until a photo is there, its scene is shown in words. Prompts to make
   them are in `docs/toeic-photo-prompts.md`: an original scene, no text, logos
   or real people.
 - **The score is an estimate** (`bank.MarkTOEIC`): each half's right answers

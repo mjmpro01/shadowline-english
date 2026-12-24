@@ -6,8 +6,7 @@ import { startFresh } from './session'
  * Luyện đề TOEIC: a mini test in the seven parts, each recording heard once
  * as in the real test, marked as an estimated score on the server, its part 5
  * mistakes sent to Ôn lỗi sai. The answers come from a test-only route; the
- * recordings are the worker's tone voice; the photos are not there yet, so
- * part 1 shows its scene in words.
+ * recordings are the worker's tone voice.
  */
 
 interface ToeicJSON {
@@ -34,9 +33,10 @@ test('a TOEIC mini test is heard once, marked as an estimated score, and its mis
   await page.getByRole('button', { name: 'Start the test' }).click()
   await expect(page.getByRole('timer')).toHaveText(/^(30:00|29:5\d)$/)
 
-  // Part 1: the scene in words, its recording heard once.
+  // Part 1: the photo, its recording heard once.
   const photo = page.getByTestId(`toeic-${sheet.parts[0].items[0].id}`)
-  await expect(photo.getByTestId('toeic-scene')).toBeVisible()
+  await expect(photo.locator('img.toeic-photo')).toBeVisible()
+  await expect.poll(() => photo.locator('img.toeic-photo').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(640)
   await expect(photo.getByTestId('test-listens')).toHaveText('1 play left')
   await photo.getByRole('button', { name: 'Play the recording' }).click()
   await expect(photo.getByTestId('test-listens')).toHaveText('0 plays left')
