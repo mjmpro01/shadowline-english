@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"slices"
 	"strings"
@@ -9,6 +10,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"github.com/shadowline/server/internal/bank"
 )
 
 // "Từ mới hôm nay": a few new words from the word bank each day.
@@ -52,6 +55,9 @@ type DailyWordsDay struct {
 	Extras   []DailyExtra    `json:"extras"`
 	// Left is how many words of the bank this learner has not been given.
 	Left int `json:"left"`
+	// Bank is a vocabulary question from the question bank whose answer is
+	// one of today's words, when there is one.
+	Bank []PathBank `json:"bank"`
 }
 
 // DailyResult is how one of the day's words went.
@@ -104,7 +110,7 @@ func (s *Store) SetDailyPrefs(ctx context.Context, user uuid.UUID, perDay int, l
 // neither been given before nor collected themselves.
 func (s *Store) DailyWords(ctx context.Context, user uuid.UUID, now time.Time) (DailyWordsDay, error) {
 	day, _, _ := VietnamDay(now)
-	out := DailyWordsDay{Day: day, Words: []WordbankEntry{}, Extras: []DailyExtra{}}
+	out := DailyWordsDay{Day: day, Words: []WordbankEntry{}, Extras: []DailyExtra{}, Bank: []PathBank{}}
 	err := s.inTx(ctx, func(tx pgx.Tx) error {
 		prefs, err := lockDailyPrefs(ctx, tx, user)
 		if err != nil {
@@ -175,9 +181,39 @@ func (s *Store) DailyWords(ctx context.Context, user uuid.UUID, now time.Time) (
 			var e DailyExtra
 			return e, r.Scan(&e.Word, &e.MeaningVi)
 		})
+		if err != nil {
+			return err
+		}
+		out.Bank, err = dailyWordsBank(ctx, tx, wordsOf(out.Words))
 		return err
 	})
 	return out, err
+}
+
+// dailyWordsBank is a vocabulary question of the bank whose answer is one of
+// the words, drawn at random; none when no question has one.
+func dailyWordsBank(ctx context.Context, tx pgx.Tx, words []string) ([]PathBank, error) {
+	out := []PathBank{}
+	var raw []byte
+	err := tx.QueryRow(ctx, `
+		select content from bank_items
+		where type = $1 and skill = 'vocab' and level in ('A1', 'A2', 'B1', 'B2')
+		  and lower(content->'options'->>((content->>'answer')::int)) = any($2)
+		order by random() limit 1`, bank.TypeGV, words).Scan(&raw)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return out, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var it bank.Item
+	if err := json.Unmarshal(raw, &it); err != nil {
+		return nil, err
+	}
+	if it.Answer < 0 || it.Answer >= len(it.Options) {
+		return out, nil
+	}
+	return append(out, PathBank{ID: it.ID, Tag: it.Tag, Stem: it.Stem, Options: it.Options, Answer: it.Options[it.Answer], Explain: it.Explain}), nil
 }
 
 func wordsOf(entries []WordbankEntry) []string {
@@ -308,4 +344,14 @@ type TodayDailyWords struct {
 	Count    int  `json:"count"`
 	PerDay   int  `json:"-"`
 	Finished bool `json:"finished"`
+}
+
+// RecordDailyBankMistakes keeps the day's bank questions answered wrong, for
+// the review: only the bank's grammar and vocabulary questions.
+func (s *Store) RecordDailyBankMistakes(ctx context.Context, user uuid.UUID, wrong []WrongAnswer, now time.Time) error {
+	missed, err := bankMistakes(ctx, s.pool, wrong, "", FromDaily)
+	if err != nil {
+		return err
+	}
+	return s.RecordMistakes(ctx, user, missed, now)
 }

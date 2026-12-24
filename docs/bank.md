@@ -96,6 +96,26 @@ each with its answer and explanation.
   `bank` mistake in Ôn lỗi sai. The server keeps only ids of `gv` questions at
   the stage's level.
 
+## In the Arena and the day
+
+- **Arena duels** ask a `grammar` question: one of the bank's `gv` questions at
+  the floor's (or the rating's) levels, with the stem's gap shown and 4
+  options. It is marked on the server like the other kinds and gets 4 seconds
+  more (`arena.GrammarExtra`). Floors 1–2 never ask one; floors 26 and up ask it
+  twice as often. A wrong answer shows the explanation and becomes a `bank`
+  mistake from `duel`.
+- **Câu hỏi hôm nay** (`GET`/`POST /api/today/question`, table
+  `daily_questions`, migration `00067`): one bank question a day on the Today
+  card, at the path's level (A1 before a path is chosen; B2 for Hero), never one
+  asked in the last 60 days while others are left. It is answered once: the
+  answer and the explanation come back only then. Right is 1 point
+  (`daily_question`); wrong is a `bank` mistake from `daily`. A question removed
+  from the bank by a reseed is drawn again if it was not answered.
+- **Từ mới hôm nay** ends its quiz with one `vocab` question of the bank whose
+  answer is one of the day's words, when one is (`bank` in `GET
+  /api/daily-words`). A wrong one is sent with the finish (`wrong`) and becomes a
+  `bank` mistake from `daily`.
+
 ## Luyện đề TOEIC (`toeic.json`)
 
 Six **mini tests of 50 questions**, 30 minutes each, in the seven parts of the

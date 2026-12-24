@@ -75,6 +75,10 @@ type duelTurnJSON struct {
 	Countered bool   `json:"countered"`
 	Speed     int    `json:"speed"`
 	Wasted    bool   `json:"wasted"`
+	Explain   string `json:"explain"`
+	Entry     struct {
+		Word string `json:"word"`
+	} `json:"entry"`
 }
 
 type towerJSON struct {
@@ -564,5 +568,55 @@ func TestTheSecondChapterOpensAboveTheFirst(t *testing.T) {
 	}
 	if level != "B2" {
 		t.Fatalf("floor 16 asked an %s word", level)
+	}
+}
+
+// From floor 3, some questions are the bank's grammar at the floor's level:
+// a sentence with a gap and four options, a little more time, and a wrong one
+// shows the sentence filled in and why, and goes to the review as itself.
+func TestADuelAsksTheBanksGrammar(t *testing.T) {
+	h := newHarness(t)
+	c, id := h.fighter(t, "grammar-duel@example.com")
+	ctx := context.Background()
+	expectStatus(t, c.json("POST", "/api/test/arena/floor", map[string]any{"floor": 10}), http.StatusNoContent)
+
+	var missed string
+	for duel := 0; duel < 5 && missed == ""; duel++ {
+		d := h.startDuel(t, c, 10)
+		for i := 0; i < 16 && d.State == "active" && missed == ""; i++ {
+			if d.Question.Kind != "grammar" {
+				_, d = h.answer(t, c, d, h.key(t, id))
+				continue
+			}
+			var item, level string
+			if err := h.pool.QueryRow(ctx, `
+				select d.q_word, b.level from duels d join bank_items b on b.id = d.q_word where d.id = $1`, d.ID).Scan(&item, &level); err != nil {
+				t.Fatal(err)
+			}
+			if (level != "A2" && level != "B1") || !strings.Contains(d.Question.Prompt, "___") || len(d.Question.Options) != 4 {
+				t.Fatalf("floor 10 asked %s (%s): %+v", item, level, d.Question)
+			}
+			key := h.key(t, id)
+			wrong := ""
+			for _, o := range d.Question.Options {
+				if o != key {
+					wrong = o
+				}
+			}
+			turn, _ := h.answer(t, c, d, wrong)
+			if turn.Right || turn.Answer != key || turn.Explain == "" ||
+				turn.Entry.Word != strings.Replace(d.Question.Prompt, "___", key, 1) {
+				t.Fatalf("a wrong answer: %+v", turn)
+			}
+			missed = item
+		}
+	}
+	if missed == "" {
+		t.Fatal("no grammar question in five duels on floor 10")
+	}
+	var source, prompt string
+	if err := h.pool.QueryRow(ctx, `select source, detail->>'prompt' from mistakes where kind = 'bank' and item = $1`, missed).
+		Scan(&source, &prompt); err != nil || source != "duel" || !strings.Contains(prompt, "___") {
+		t.Fatalf("the review: %q %q (%v)", source, prompt, err)
 	}
 }

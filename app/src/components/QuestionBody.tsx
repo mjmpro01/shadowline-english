@@ -77,6 +77,7 @@ export function QuestionBody({
         </button>
       )}
       {q.kind === 'scramble' && <p className="duel-hint">{q.prompt}</p>}
+      {q.kind === 'grammar' && <p className="duel-word duel-cloze">{q.prompt}</p>}
       {q.kind === 'cloze' && (
         <>
           <p className="duel-word duel-cloze">{q.prompt}</p>

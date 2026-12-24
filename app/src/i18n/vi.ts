@@ -417,6 +417,10 @@ export const vi: Messages = {
 
   // --- today ----------------------------------------------------------------
   'today.title': 'Hôm nay',
+  'today.question': 'Câu hỏi hôm nay',
+  'today.questionHint': 'Một câu mỗi ngày, trả lời một lần. Đúng được 1 điểm.',
+  'today.questionRight': 'Đúng rồi! +1 điểm',
+  'today.questionWrong': (answer: string) => `Chưa đúng. Đáp án: ${answer}`,
   'today.left': (n: number) => `Còn ${n} điểm nữa là đạt mục tiêu hôm nay.`,
   'today.reached': 'Đã đạt mục tiêu hôm nay — giỏi lắm!',
   'today.reachedGold': (gold: number) => `Đã đạt mục tiêu hôm nay — +${gold} xu!`,
@@ -1395,6 +1399,7 @@ export const vi: Messages = {
   'arena.ask.scramble': 'Xếp các chữ cái cho đúng thứ tự.',
   'arena.ask.ipa': 'Từ nào đọc như thế này?',
   'arena.ask.cloze': 'Từ nào điền vào chỗ trống?',
+  'arena.ask.grammar': 'Chọn đáp án đúng điền vào chỗ trống',
   'arena.ask.hearAgain': 'Nghe lại',
   'arena.ask.clear': 'Xoá',
   'arena.ask.keys': 'Phím 1–4 để chọn',

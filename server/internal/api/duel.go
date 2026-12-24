@@ -147,6 +147,17 @@ func (s *Server) handleTestDuelHP(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
+// handleTestDuelGrammar asks a grammar question from the bank in the duel
+// under way, for a browser test. AUTH_FAKE=1 only.
+func (s *Server) handleTestDuelGrammar(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	if err := s.Store.SetDuelGrammar(r.Context(), u.ID); err != nil {
+		s.duelRefusal(w, err, "test duel grammar")
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
 // handleTestFloor opens the tower up to a floor, for a browser test of the
 // second chapter. AUTH_FAKE=1 only.
 func (s *Server) handleTestFloor(w http.ResponseWriter, r *http.Request) {

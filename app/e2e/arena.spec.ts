@@ -441,3 +441,30 @@ test('the week’s boss is fought together, ten questions a fight', async ({ pag
     `Minh${dealt.toLocaleString('en')} damage`,
   ])
 })
+
+// A grammar question from the bank: the sentence with its gap and four
+// options; answered wrong, it shows why and goes to the review.
+test('a grammar question in a duel shows why when it is wrong', async ({ page }) => {
+  await beggar(page, 'Lan')
+  await page.getByRole('listitem', { name: 'Floor 1: Porter' }).getByRole('button', { name: 'Fight' }).click()
+  await page.waitForURL('**/arena/duel')
+  await expect(page.locator('.duel-option').or(page.locator('.duel-tile')).first()).toBeVisible()
+  expect((await page.request.post(`${API_URL}/api/test/arena/duel/grammar`)).status()).toBe(204)
+  await page.reload()
+
+  const question = page.locator('.duel-question[data-kind="grammar"]')
+  await expect(question).toBeVisible()
+  await expect(question.getByText('What fills the gap?')).toBeVisible()
+  await expect(question.locator('.duel-cloze')).toContainText('___')
+  await expect(page.locator('.duel-option')).toHaveCount(4)
+  expect(await answer(page, false)).toBe(true)
+  const key = await page.locator('.duel-explain').textContent()
+  await expect(page.locator('.duel-explain')).toBeVisible()
+  expect(key?.trim()).toBeTruthy()
+
+  // The review asks it again.
+  const review = (await (await page.request.get(`${API_URL}/api/mistakes/review`)).json()) as {
+    items: { kind: string; source: string }[]
+  }
+  expect(review.items.some((m) => m.kind === 'bank' && m.source === 'duel')).toBe(true)
+})

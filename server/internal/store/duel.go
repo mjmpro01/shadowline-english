@@ -7,12 +7,14 @@ import (
 	"math"
 	"math/rand"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
 	"github.com/shadowline/server/internal/arena"
+	"github.com/shadowline/server/internal/bank"
 )
 
 // Word duels against the tower. The server keeps the duel and decides every
@@ -86,6 +88,8 @@ type DuelTurn struct {
 	Late   bool        `json:"late"`
 	Answer string      `json:"answer"`
 	Entry  arena.Entry `json:"entry"`
+	// Explain is why a grammar question's answer is right, in Vietnamese.
+	Explain string `json:"explain,omitempty"`
 }
 
 type duelRow struct {
@@ -320,6 +324,18 @@ func duelAsk(ctx context.Context, tx pgx.Tx, user uuid.UUID, o arena.Opponent, a
 	if block {
 		kinds = []string{arena.AskListen}
 	}
+	// A grammar question is drawn from the bank, as often as the floor's
+	// kinds say; the rest are about a word.
+	if len(kinds) > 0 && kinds[r.Intn(len(kinds))] == arena.AskGrammar {
+		q, ok, err := duelGrammar(ctx, tx, o.Levels, asked, r)
+		if err != nil || ok {
+			return q, err
+		}
+	}
+	kinds = slices.DeleteFunc(slices.Clone(kinds), func(k string) bool { return k == arena.AskGrammar })
+	if len(kinds) == 0 {
+		kinds = []string{arena.AskMeaning}
+	}
 	for try := 0; try < 6; try++ {
 		target, ok, err := duelWord(ctx, tx, user, o, asked, turn)
 		if err != nil {
@@ -342,6 +358,34 @@ func duelAsk(ctx context.Context, tx pgx.Tx, user uuid.UUID, o arena.Opponent, a
 		asked = append(asked, target.Word)
 	}
 	return arena.Question{}, errors.New("no word to ask about")
+}
+
+// duelGrammar is a grammar question from the bank at one of the levels, not
+// one asked already in this duel: its word is the bank question's id.
+func duelGrammar(ctx context.Context, tx pgx.Tx, levels, asked []string, r *rand.Rand) (arena.Question, bool, error) {
+	if asked == nil {
+		asked = []string{}
+	}
+	var raw []byte
+	err := tx.QueryRow(ctx, `
+		select content from bank_items where level = any($1) and type = $2 and not (id = any($3))
+		order by random() limit 1`, levels, bank.TypeGV, asked).Scan(&raw)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return arena.Question{}, false, nil
+	}
+	if err != nil {
+		return arena.Question{}, false, err
+	}
+	var it bank.Item
+	if err := json.Unmarshal(raw, &it); err != nil {
+		return arena.Question{}, false, err
+	}
+	if it.Answer < 0 || it.Answer >= len(it.Options) {
+		return arena.Question{}, false, nil
+	}
+	options := slices.Clone(it.Options)
+	r.Shuffle(len(options), func(a, b int) { options[a], options[b] = options[b], options[a] })
+	return arena.Question{Kind: arena.AskGrammar, Prompt: it.Stem, Options: options, Word: it.ID, Answer: it.Options[it.Answer]}, true, nil
 }
 
 // duelReview moves a word's flashcard schedule for an answer, the way the
@@ -532,14 +576,27 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 		out.Right = !out.Late && q.Right(answer)
 		out.Answer = q.Answer
 		out.Entry = arena.Entry{Word: q.Word}
-		_ = tx.QueryRow(ctx, `
+		var grammar []NewMistake
+		if q.Kind == arena.AskGrammar {
+			// The sentence filled in, and why: not a word to look up.
+			if grammar, err = bankMistakes(ctx, tx, []WrongAnswer{{Kind: MistakeBank, Item: q.Word}}, "", FromDuel); err != nil {
+				return err
+			}
+			out.Entry = arena.Entry{}
+			if len(grammar) == 1 {
+				out.Entry.Word = strings.Replace(grammar[0].Detail.Prompt, "___", q.Answer, 1)
+				out.Explain = grammar[0].Detail.Explain
+			}
+		} else {
+			_ = tx.QueryRow(ctx, `
 			select coalesce(nullif(g.ipa, ''), v.ipa, ''),
 			       coalesce(b.meaning_vi, nullif(g.meaning, ''), v.meaning, '')
 			from (select $2::text as word) w
 			left join wordbank b on b.word = w.word
 			left join glosses g on g.word = w.word
 			left join vocab_words v on v.user_id = $1 and v.word = w.word`, user, q.Word).
-			Scan(&out.Entry.IPA, &out.Entry.Meaning)
+				Scan(&out.Entry.IPA, &out.Entry.Meaning)
+		}
 
 		// The big moves fire by themselves on a right answer: the ultimate
 		// once it is ready, otherwise the skill once rage is full (a big
@@ -580,8 +637,13 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 			d.right++
 		} else {
 			d.wrong++
-			// A word missed in a duel goes to the review.
-			if q.Word != "" {
+			// A word missed in a duel goes to the review; a grammar question
+			// as itself.
+			if len(grammar) > 0 {
+				if err := recordMistakes(ctx, tx, user, grammar, now); err != nil {
+					return err
+				}
+			} else if q.Word != "" && q.Kind != arena.AskGrammar {
 				m, err := wordMistake(ctx, tx, q.Word, FromDuel, MistakeDetail{})
 				if err != nil {
 					return err
@@ -593,7 +655,7 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 				}
 			}
 		}
-		if !slices.Contains(d.reviewed, q.Word) {
+		if q.Kind != arena.AskGrammar && !slices.Contains(d.reviewed, q.Word) {
 			if err := duelReview(ctx, tx, user, q.Word, out.Right, now); err != nil {
 				return err
 			}
@@ -771,6 +833,30 @@ func (s *Store) SetDuelHP(ctx context.Context, user uuid.UUID, hp int) error {
 		return ErrDuelOver
 	}
 	return err
+}
+
+// SetDuelGrammar puts a grammar question from the bank on a learner's duel
+// under way, with a minute to answer it. Tests only: a browser test cannot
+// wait for the dice to ask one.
+func (s *Store) SetDuelGrammar(ctx context.Context, user uuid.UUID) error {
+	return s.inTx(ctx, func(tx pgx.Tx) error {
+		q, ok, err := duelGrammar(ctx, tx, []string{"A1", "A2", "B1", "B2"}, nil, rand.New(rand.NewSource(time.Now().UnixNano())))
+		if err != nil || !ok {
+			return errors.Join(err, errors.New("the bank has no grammar questions"))
+		}
+		raw, err := json.Marshal(q)
+		if err != nil {
+			return err
+		}
+		tag, err := tx.Exec(ctx, `
+			update duels set question = $2, q_word = $3, q_answer = $4, q_block = false,
+			       issued_at = now(), deadline = now() + interval '60 seconds', asked = array_append(asked, $3)
+			where user_id = $1 and state = 'active'`, user, raw, q.Word, q.Answer)
+		if err == nil && tag.RowsAffected() == 0 {
+			return ErrDuelOver
+		}
+		return err
+	})
 }
 
 // SetFighterFloor opens the tower up to a floor. Tests only: a browser test

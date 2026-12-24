@@ -241,6 +241,8 @@ func (s *Server) Routes() http.Handler {
 			r.Get("/blog/{lang}/{slug}", s.handleBlogPost)
 
 			r.Get("/today", s.handleToday)
+			r.Get("/today/question", s.handleTodaysQuestion)
+			r.Post("/today/question", s.handleAnswerTodaysQuestion)
 			r.Get("/push/key", s.handlePushKey)
 			r.Post("/push/subscribe", s.handleSubscribe)
 			r.Delete("/push/subscribe", s.handleUnsubscribe)
@@ -294,6 +296,7 @@ func (s *Server) Routes() http.Handler {
 				r.Get("/test/arena/duel/answer", s.handleTestDuelAnswer)
 				r.Post("/test/arena/energy", s.handleTestEnergy)
 				r.Post("/test/arena/duel/hp", s.handleTestDuelHP)
+				r.Post("/test/arena/duel/grammar", s.handleTestDuelGrammar)
 				r.Post("/test/arena/floor", s.handleTestFloor)
 				r.Post("/test/dictations/due", s.handleTestDictationsDue)
 				r.Post("/test/activity", s.handleTestActivity)

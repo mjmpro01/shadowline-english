@@ -79,3 +79,37 @@ func (s *Server) handleGrowth(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, http.StatusOK, growth)
 }
+
+func (s *Server) handleTodaysQuestion(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	q, err := s.Store.TodaysQuestion(r.Context(), u.ID, time.Now())
+	if err != nil {
+		s.failErr(w, err, "today's question")
+		return
+	}
+	writeJSON(w, http.StatusOK, q)
+}
+
+func (s *Server) handleAnswerTodaysQuestion(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	var body struct {
+		Choice *int `json:"choice"`
+	}
+	if err := decodeJSON(r, &body); err != nil || body.Choice == nil {
+		failCode(w, http.StatusBadRequest, "question.badChoice", "choose one of the options")
+		return
+	}
+	q, err := s.Store.AnswerTodaysQuestion(r.Context(), u.ID, *body.Choice, time.Now())
+	if errors.Is(err, store.ErrBadChoice) {
+		failCode(w, http.StatusBadRequest, "question.badChoice", err.Error())
+		return
+	}
+	if err != nil {
+		s.failErr(w, err, "answer today's question")
+		return
+	}
+	if q.First {
+		s.logActivity(r.Context(), u.ID, store.ActDailyQuestion)
+	}
+	writeJSON(w, http.StatusOK, q)
+}

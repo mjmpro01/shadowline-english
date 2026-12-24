@@ -17,6 +17,9 @@ const (
 	ScrambleExtra = 6
 	// ClozeExtra is the time added for reading a sentence to fill in.
 	ClozeExtra = 3
+	// GrammarExtra is the time added for a grammar question: a sentence and
+	// four phrases to read.
+	GrammarExtra = 4
 	// HeavyWithin is how early, as a share of the time, a right answer has
 	// to come to be drawn as a heavy hit. The damage itself falls with every
 	// second taken (see Resolve).
@@ -67,6 +70,8 @@ func AnswerSeconds(fighterTime int, o Opponent, kind string, block, focused bool
 		s += ScrambleExtra
 	case AskCloze:
 		s += ClozeExtra
+	case AskGrammar:
+		s += GrammarExtra
 	}
 	if block {
 		s = max(MinSeconds-1, s*7/10)

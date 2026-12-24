@@ -65,7 +65,7 @@ func BossOpponent(c Character, week string) Opponent {
 		// enough that a few mistakes end the fight early.
 		Atk: 14, Def: 0, HP: BossDuelHP,
 		TimeDelta: 2, Telegraph: 3,
-		Kinds:  []string{AskMeaning, AskListen, AskIPA, AskScramble, AskCloze},
+		Kinds:  []string{AskMeaning, AskListen, AskIPA, AskScramble, AskCloze, AskGrammar},
 		Levels: []string{"B1", "B2"},
 		XP:     BossXP,
 	}

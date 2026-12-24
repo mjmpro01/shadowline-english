@@ -47,6 +47,8 @@ func (s *Server) handleFinishDailyWords(w http.ResponseWriter, r *http.Request) 
 	u, _ := auth.UserFrom(r.Context())
 	var body struct {
 		Results []store.DailyResult `json:"results"`
+		// Wrong are the bank questions the quiz got wrong.
+		Wrong []store.WrongAnswer `json:"wrong"`
 	}
 	if err := decodeJSON(r, &body); err != nil {
 		fail(w, http.StatusBadRequest, err.Error())
@@ -67,6 +69,11 @@ func (s *Server) handleFinishDailyWords(w http.ResponseWriter, r *http.Request) 
 	}
 	if done.First {
 		s.logActivity(r.Context(), u.ID, store.ActDailyWords)
+	}
+	if len(body.Wrong) > 0 && len(body.Wrong) <= 5 {
+		if err := s.Store.RecordDailyBankMistakes(r.Context(), u.ID, body.Wrong, time.Now()); err != nil {
+			s.Log.Warn("daily words: bank mistakes", "err", err)
+		}
 	}
 	writeJSON(w, http.StatusOK, done)
 }

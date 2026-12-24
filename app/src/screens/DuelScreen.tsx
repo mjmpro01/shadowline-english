@@ -436,6 +436,7 @@ export function DuelScreen() {
                     : t(`arena.duel.move.${turn.move}`)}
               </strong>
               {!turn.right && <span>{t('arena.duel.wasAnswer', turn.answer)}</span>}
+              {!turn.right && turn.explain && <span className="duel-explain">{turn.explain}</span>}
               {turn.right && (turn.move === 'light' || turn.move === 'heavy') && (
                 <span className="duel-speed" data-fast={turn.speed >= 50}>
                   {turn.speed >= 50

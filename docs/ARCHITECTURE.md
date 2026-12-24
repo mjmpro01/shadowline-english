@@ -561,6 +561,7 @@ Giới hạn mặc định:
 | `00064_video_dialogues` | Hội thoại có video: `clips.kind` thêm `dialogue` (không vào Thư viện), `dialogues.source_id`; video kèm kịch bản thành bài hội thoại, mỗi câu một clip — xem `docs/remote-import.md` |
 | `00065_bank` | Ngân hàng đề: `bank_items`, `bank_tests`, `bank_audio`, `bank_attempts`; `clips.kind` thêm `bank`, `mistakes` thêm kind `bank` và nguồn `test` — xem `docs/bank.md` |
 | `00066_bank_toeic` | Luyện đề TOEIC: `bank_items`/`bank_tests` thêm level `TOEIC` và loại `p1`, `p2`, `p6` — xem `docs/bank.md` |
+| `00067_daily_question` | Câu hỏi hôm nay: `daily_questions` (user, ngày, câu của ngân hàng đề, lựa chọn) — xem `docs/bank.md` |
 | `00051_wordbank` | Bộ từ vựng chuẩn: `wordbank` (~3.000 từ A1–B2, chủ đề, nghĩa tiếng Việt, câu ví dụ và bản dịch), nạp từ `server/internal/db/data/wordbank.tsv` mỗi khi file đổi — xem `docs/wordbank.md` |
 | `00050_writer` | Agent viết bài: `writer_settings` (bật/tắt, số bài mỗi tuần, ngày và giờ đăng, tự đăng), `writer_runs` (mỗi lượt viết: đề tài, kết quả, lỗi cần sửa, token); mỗi khung giờ chỉ viết một lần — xem `docs/blog.md` |
 | `00049_questions` | Câu hỏi của người học cho blog: `question_topics` (đề tài đã gom và xếp hạng), `questions` (chỉ chữ và số liệu, không lưu người hỏi), `question_runs`; dịch vụ `writer` thu thập mỗi ngày — xem `docs/blog.md` |
