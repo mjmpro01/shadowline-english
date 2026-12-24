@@ -376,7 +376,8 @@ export interface DictationErrors {
 
 /** A quiz answer got wrong: a word's meaning, or a line. */
 export interface WrongAnswer {
-  kind: 'meaning' | 'line'
+  /** A word's meaning, a line's, or a bank question (its id). */
+  kind: 'meaning' | 'line' | 'bank'
   item: string
 }
 
@@ -730,10 +731,25 @@ export interface PathLine {
   vi: string
 }
 
+/** A grammar or vocabulary question from the bank, as the path asks it:
+ *  the stem with its gap, four options, the right one and why. */
+export interface PathBank {
+  id: string
+  tag: string
+  stem: string
+  options: string[]
+  answer: string
+  explain: string
+}
+
 export interface PathLesson {
   id: string
   title: PathText
   topic: string
+  /** The bank's grammar tags the lesson teaches. */
+  tags?: string[]
+  /** Its grammar questions from the bank; none before A1. */
+  bank: PathBank[]
   tip: string
   dialogue: { title: string; lines: PathLine[] }
   /** The dialogue's lines to write down, by index. */
@@ -758,6 +774,7 @@ export interface PlacementStage {
   title: PathText
   entries: (BankWord & { inline: boolean })[]
   lines: PathLine[]
+  bank: PathBank[]
 }
 
 export interface Placement {
@@ -770,6 +787,7 @@ export interface PathExam {
   title: PathText
   entries: (BankWord & { inline: boolean })[]
   lines: PathLine[]
+  bank: PathBank[]
   best: number
   passed: boolean
   next: string

@@ -14,6 +14,8 @@ import '../styles/arena.css'
 import '../styles/path.css'
 
 const FEEDBACK_MS = 900
+/** How long a wrong grammar question's explanation stays up. */
+const EXPLAIN_MS = 3600
 
 /**
  * A stage's exam: twenty questions over every lesson of the stage. 80% passes
@@ -34,7 +36,7 @@ function Exam({ stage }: { stage: string }) {
   const [started, setStarted] = useState(false)
   const [index, setIndex] = useState(0)
   const [right, setRight] = useState(0)
-  const [feedback, setFeedback] = useState<{ right: boolean; answer: string } | null>(null)
+  const [feedback, setFeedback] = useState<{ right: boolean; answer: string; explain?: string } | null>(null)
   // The questions got wrong, for the review (Ôn lỗi sai).
   const missed = useRef<WrongAnswer[]>([])
   const [missedCount, setMissedCount] = useState(0)
@@ -90,15 +92,20 @@ function Exam({ stage }: { stage: string }) {
     const total = right + (ok ? 1 : 0)
     if (ok) setRight(total)
     else missed.current.push(wrongAnswer(q))
-    setFeedback({ right: ok, answer: q.answer })
-    window.setTimeout(() => {
-      setFeedback(null)
-      if (index + 1 < quiz.length) setIndex(index + 1)
-      else {
-        setIndex(quiz.length)
-        void send(percentRight(total, quiz.length))
-      }
-    }, FEEDBACK_MS)
+    // A wrong grammar question shows why, and stays up long enough to read it.
+    const why = ok ? undefined : q.explain
+    setFeedback({ right: ok, answer: q.answer, explain: why })
+    window.setTimeout(
+      () => {
+        setFeedback(null)
+        if (index + 1 < quiz.length) setIndex(index + 1)
+        else {
+          setIndex(quiz.length)
+          void send(percentRight(total, quiz.length))
+        }
+      },
+      why ? EXPLAIN_MS : FEEDBACK_MS,
+    )
   }
 
   const again = () => {
@@ -135,6 +142,11 @@ function Exam({ stage }: { stage: string }) {
           {feedback && (
             <p className="daily-feedback" role="status" data-right={feedback.right ? '' : undefined}>
               {feedback.right ? t('daily.right') : t('daily.wrong', feedback.answer)}
+            </p>
+          )}
+          {feedback?.explain && (
+            <p className="path-explain" data-testid="path-explain">
+              {feedback.explain}
             </p>
           )}
         </section>

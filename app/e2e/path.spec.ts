@@ -17,8 +17,26 @@ interface Line {
   en: string
   vi: string
 }
+interface Grammar {
+  id: string
+  stem: string
+  answer: string
+  options: string[]
+  explain: string
+}
+
+/** Every bank question the screens were sent, by page: they are drawn afresh
+ *  on each request, so the test learns them as the screen does. */
+const sent = new WeakMap<Page, Grammar[]>()
 
 test.beforeEach(async ({ page }) => {
+  const bank: Grammar[] = []
+  sent.set(page, bank)
+  page.on('response', async (r) => {
+    if (r.request().method() !== 'GET' || !/\/api\/path\/(lessons|exams)\/[^/]+$|\/api\/path\/placement$/.test(r.url())) return
+    const body = (await r.json().catch(() => ({}))) as { bank?: Grammar[]; stages?: { bank?: Grammar[] }[] }
+    bank.push(...(body.bank ?? []), ...(body.stages ?? []).flatMap((st) => st.bank ?? []))
+  })
   await startFresh(page)
   // What the browser was last asked to say: a listening question's word.
   await page.addInitScript(() => {
@@ -32,13 +50,26 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const option = (page: Page, text: string) =>
   page.locator('.duel-option').filter({ has: page.locator('span', { hasText: new RegExp(`^${escape(text)}$`) }) })
 
-/** Answers the question on screen rightly, from the words and lines it was made of. */
+/** The bank's grammar question on screen, if it is one. */
+async function grammarOnScreen(page: Page, bank: Grammar[]) {
+  const q = page.locator('.duel-question')
+  await expect(q).toBeVisible()
+  if ((await q.getAttribute('data-kind')) !== 'cloze') return undefined
+  const prompt = (await page.locator('.duel-cloze').textContent())?.trim()
+  return bank.find((b) => b.stem === prompt)
+}
+
+/** Answers the question on screen rightly, from the words, lines and grammar
+ *  questions it was made of. */
 async function answerRight(page: Page, entries: Entry[], lines: Line[]) {
   const q = page.locator('.duel-question')
   await expect(q).toBeVisible()
   const kind = await q.getAttribute('data-kind')
   let answer = ''
-  if (kind === 'listen') {
+  const grammar = await grammarOnScreen(page, sent.get(page) ?? [])
+  if (grammar) {
+    answer = grammar.answer
+  } else if (kind === 'listen') {
     answer = await page.evaluate(() => (window as unknown as { said: string }).said)
   } else if (kind === 'cloze') {
     const hint = (await page.locator('.duel-hint').textContent())?.trim()
@@ -58,6 +89,7 @@ async function playLesson(page: Page, id: string, tipSays?: string) {
     entries: Entry[]
     dialogue: { lines: Line[] }
     dictation: number[]
+    bank: Grammar[]
   }
   // The words, one card each.
   for (const [i, e] of lesson.entries.entries()) {
@@ -83,7 +115,7 @@ async function playLesson(page: Page, id: string, tipSays?: string) {
   await page.getByRole('button', { name: 'Skip' }).click()
 
   // The check: every question right.
-  const total = lesson.entries.length + 2
+  const total = lesson.entries.length + 2 + Math.min(lesson.bank.length, 2)
   for (let i = 1; i <= total; i++) {
     await expect(page.getByText(`Question ${i}/${total}`)).toBeVisible()
     await answerRight(page, lesson.entries, lesson.dialogue.lines)
@@ -225,4 +257,46 @@ test('a complete beginner can skip the test and start at Zero', async ({ page })
   await page.getByRole('button', { name: "I'm a complete beginner" }).click()
   await expect(page).toHaveURL(/\/dashboard$/)
   await expect(page.getByTestId('path-home')).toContainText('Lesson 1: Hello and goodbye')
+})
+
+test("a stage exam asks the bank's grammar, explains a wrong answer, and keeps it to review", async ({ page }) => {
+  await page.goto('/dashboard')
+  expect((await page.request.put(`${API_URL}/api/path/start`, { data: { stage: 'a1' } })).ok()).toBe(true)
+  // The grammar questions are drawn afresh on each request: the screen's own are gathered.
+  let exam: { entries: Entry[]; lines: Line[]; bank: Grammar[] } | undefined
+  page.on('response', async (r) => {
+    if (r.url().endsWith('/api/path/exams/a1') && r.request().method() === 'GET') exam = await r.json()
+  })
+  await page.goto('/path/exam/a1')
+  await expect(page.getByText(/questions on the stage's words, dialogues and grammar/)).toBeVisible()
+  await page.getByRole('button', { name: 'Start the exam' }).click()
+  await expect.poll(() => exam?.bank.length).toBe(8)
+
+  let missed: Grammar | undefined
+  for (let i = 1; i <= 20; i++) {
+    await expect(page.getByText(`Question ${i}/20`)).toBeVisible()
+    const grammar = await grammarOnScreen(page, exam!.bank)
+    if (grammar && !missed) {
+      // One grammar question wrong: its explanation shows.
+      missed = grammar
+      await option(
+        page,
+        grammar.options.find((o) => o !== grammar.answer)!,
+      )
+        .first()
+        .click()
+      await expect(page.locator('.daily-feedback')).toHaveText(`Not quite. The answer: ${grammar.answer}`)
+      await expect(page.getByTestId('path-explain')).toHaveText(grammar.explain)
+      await expect(page.getByTestId('path-explain')).toHaveCount(0, { timeout: 6000 })
+      continue
+    }
+    await answerRight(page, exam!.entries, exam!.lines)
+  }
+  expect(missed, 'a grammar question was asked').toBeDefined()
+  await expect(page.getByTestId('exam-done')).toContainText('Stage passed!')
+
+  const kept = (await (await page.request.get(`${API_URL}/api/mistakes?page=0`)).json()) as {
+    items: { kind: string; item: string; source: string }[]
+  }
+  expect(kept.items).toContainEqual(expect.objectContaining({ kind: 'bank', item: missed!.id, source: 'exam' }))
 })

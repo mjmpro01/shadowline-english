@@ -251,7 +251,7 @@ export const en = {
   'path.place.short': 'Placement test',
   'path.exam.node': 'Stage exam',
   'path.exam.title': (stage: string) => `Stage exam · ${stage}`,
-  'path.exam.intro': (n: number, pass: number) => `${n} questions on every word and dialogue of the stage. ${pass}% opens the next stage.`,
+  'path.exam.intro': (n: number, pass: number) => `${n} questions on the stage's words, dialogues and grammar. ${pass}% opens the next stage.`,
   'path.exam.best': (n: number) => `Best: ${n}%`,
   'path.exam.alreadyPassed': 'You passed this stage',
   'path.exam.start': 'Start the exam',

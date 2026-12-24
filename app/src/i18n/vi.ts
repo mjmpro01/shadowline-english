@@ -275,7 +275,7 @@ export const vi: Messages = {
   'path.place.short': 'Kiểm tra trình độ',
   'path.exam.node': 'Thi cuối chặng',
   'path.exam.title': (stage: string) => `Thi cuối chặng · ${stage}`,
-  'path.exam.intro': (n: number, pass: number) => `${n} câu về toàn bộ từ và hội thoại của chặng. Đạt ${pass}% là mở chặng tiếp theo.`,
+  'path.exam.intro': (n: number, pass: number) => `${n} câu về từ vựng, hội thoại và ngữ pháp của chặng. Đạt ${pass}% là mở chặng tiếp theo.`,
   'path.exam.best': (n: number) => `Điểm cao nhất: ${n}%`,
   'path.exam.alreadyPassed': 'Bạn đã qua chặng này',
   'path.exam.start': 'Bắt đầu thi',

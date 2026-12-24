@@ -25,8 +25,10 @@ Mỗi bài 10–15 phút, gồm 5 bước:
 3. **Nghe & nói**: hội thoại 4–8 câu. Nghe từng câu (hoặc cả đoạn), bấm 🎙 nói lại;
    trình duyệt nghe và đánh dấu. Không có micro thì đọc to theo, vẫn đi tiếp được.
 4. **Chép chính tả**: 3 câu của hội thoại, chấm từng từ.
-5. **Kiểm tra**: một câu cho mỗi từ (nghĩa, nghe, điền vào chỗ trống) và hai câu về
-   nghĩa của câu hội thoại. **Đạt 70% là qua bài**: 1 sao từ 70%, 2 sao từ 85%, 3 sao từ
+5. **Kiểm tra**: một câu cho mỗi từ (nghĩa, nghe, điền vào chỗ trống), hai câu về
+   nghĩa của câu hội thoại, và từ A1 trở lên thêm **2 câu ngữ pháp** từ ngân hàng đề
+   (`docs/bank.md`) đúng điểm ngữ pháp của bài. Sai câu ngữ pháp thì hiện lời giải thích
+   tiếng Việt, và câu đó vào Ôn lỗi sai. **Đạt 70% là qua bài**: 1 sao từ 70%, 2 sao từ 85%, 3 sao từ
    95%. Lần qua đầu tiên được **10 điểm** (và xu), và các từ của bài vào mục Từ vựng để ôn.
 
 Từ chặng A2, khi máy chủ có gia sư, bài đã qua có thêm **Nói với gia sư** (không bắt
@@ -34,8 +36,9 @@ buộc, không tính điểm): gia sư đóng một vai trong hội thoại củ
 kia, mỗi câu được sửa cho tự nhiên hơn, cuối buổi có nhận xét. Buổi này lưu như mọi buổi
 nhập vai (scenario `lesson`, migration `00060`).
 
-Bài trong một chặng mở lần lượt. Hết bài thì đến **bài thi cuối chặng**: 20 câu về toàn
-bộ từ và hội thoại của chặng, **đạt 80%** thì mở chặng sau và được **20 điểm**.
+Bài trong một chặng mở lần lượt. Hết bài thì đến **bài thi cuối chặng**: 20 câu, trong đó
+8 câu ngữ pháp từ ngân hàng đề (theo điểm ngữ pháp của các bài trong chặng; Zero không có)
+và phần còn lại về từ và hội thoại của chặng, **đạt 80%** thì mở chặng sau và được **20 điểm**.
 
 ## Điểm xuất phát
 
@@ -44,8 +47,9 @@ bộ từ và hội thoại của chặng, **đạt 80%** thì mở chặng sau 
 Chưa chắc mình ở đâu thì làm bài kiểm tra khoảng 5 phút (nút ở bộ chọn trình độ và trên trang
 chính lần đầu vào):
 
-- Mỗi chặng 4 câu, từ Zero lên Hero: 3 câu về từ của chặng (nghĩa, nghe, điền chỗ trống) và 1 câu
-  về nghĩa một câu hội thoại. Câu hỏi rút ngẫu nhiên mỗi lần làm.
+- Mỗi chặng 4 câu, từ Zero lên Hero: 2 câu về từ của chặng (nghĩa, nghe, điền chỗ trống) và 2 câu
+  ngữ pháp đúng trình độ từ ngân hàng đề (Hero dùng câu B2). Zero không có câu ngữ pháp: 3 câu về
+  từ và 1 câu về nghĩa một câu hội thoại. Câu hỏi rút ngẫu nhiên mỗi lần làm.
 - Trả lời đúng **từ 75%** (3/4) thì sang chặng sau; dưới mức đó thì **dừng** — chặng đó là chặng
   gợi ý bắt đầu. Qua hết thì gợi ý Hero. Tối đa 24 câu.
 - Có nút "Mình không biết" (tính là sai) và "Tôi mới bắt đầu" (vào thẳng Zero).
@@ -66,6 +70,7 @@ File này là toàn bộ lộ trình, đọc được trên GitHub:
     "about": {"vi": "…", "en": "…"},
     "lessons": [ { "id": "zero-01", "title": {"vi": "Chào hỏi", "en": "Hello and goodbye"},
         "topic": "people",
+        "tags": ["to-be"],
         "words": ["hello", "hi", {"word": "never", "meaningVi": "…", "example": "…", "exampleVi": "…"}],
         "tip": "Markdown tiếng Việt: **đậm**, *nghiêng*, `câu tiếng Anh`, - danh sách",
         "dialogue": { "title": "First meeting", "lines": [ {"speaker": "A", "en": "…", "vi": "…"} ] },
@@ -76,6 +81,11 @@ File này là toàn bộ lộ trình, đọc được trên GitHub:
 - Từ ghi bằng chữ phải có trong `wordbank.tsv`; từ ghi đầy đủ (`meaningVi`, ví dụ) chỉ
   dùng cho từ bộ từ không có.
 - `dictation` là số thứ tự (từ 0) của 3 câu hội thoại để chép.
+- `tags` (không bắt buộc) là tag ngữ pháp của ngân hàng đề mà bài dạy. Câu ngữ pháp của bài
+  và của bài thi chặng rút theo các tag này: trước hết là câu không nằm trong đề thi nào, rồi
+  câu có trong đề, rồi các câu khác cùng trình độ nếu thiếu. Mỗi tag phải có ít nhất 3 câu `gv`
+  ở trình độ của chặng (Hero là B2); Zero không có tag. Test
+  `TestThePathTagsAreInTheBank` kiểm tra điều này.
 
 Khi API khởi động, file được nạp vào `path_stages` và `path_lessons` nếu nội dung đổi
 (so bằng mã băm). Test `internal/db/path_test.go` kiểm tra các quy tắc trên.
