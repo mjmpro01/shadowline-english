@@ -275,9 +275,12 @@ type PathLessonContent struct {
 	Position int              `json:"position"`
 	Count    int              `json:"count"`
 	Entries  []PathLessonWord `json:"entries"`
-	Done     bool             `json:"done"`
-	Stars    int              `json:"stars"`
-	Best     int              `json:"best"`
+	// Bank are grammar questions on what the lesson teaches.
+	Bank  []PathBank `json:"bank"`
+	Level string     `json:"level"`
+	Done  bool       `json:"done"`
+	Stars int        `json:"stars"`
+	Best  int        `json:"best"`
 	// Next is the lesson after this one in the stage; empty for the last.
 	NextLesson string `json:"nextLesson"`
 }
@@ -322,7 +325,11 @@ func (s *Store) LessonOf(ctx context.Context, user uuid.UUID, id string, now tim
 	}
 	_ = s.pool.QueryRow(ctx, `select coalesce((select best_score from path_done where user_id = $1 and lesson_id = $2), 0)`,
 		user, id).Scan(&out.Best)
-	out.Entries, err = s.lessonEntries(ctx, out.Words)
+	out.Level = st.Level
+	if out.Entries, err = s.lessonEntries(ctx, out.Words); err != nil {
+		return out, err
+	}
+	out.Bank, err = s.BankPick(ctx, BankPickQuery{Level: BankLevel(st.Level), Tags: out.Tags, N: lessonBank})
 	return out, err
 }
 
@@ -403,6 +410,11 @@ func (s *Store) FinishLesson(ctx context.Context, user uuid.UUID, id string, sco
 		lines = append(lines, PathLineLike{En: l.En, Vi: l.Vi})
 	}
 	missed := lessonMistakes(wrong, content.Entries, lines, FromPath)
+	fromBank, err := s.bankMistakes(ctx, wrong, BankLevel(content.Level), FromPath)
+	if err != nil {
+		return out, err
+	}
+	missed = append(missed, fromBank...)
 	if score < LessonPass {
 		out.Best = content.Best
 		return out, s.RecordMistakes(ctx, user, missed, now)
@@ -450,8 +462,11 @@ type PathExamContent struct {
 	Title   db.PathText      `json:"title"`
 	Entries []PathLessonWord `json:"entries"`
 	Lines   []db.PathLine    `json:"lines"`
-	Best    int              `json:"best"`
-	Passed  bool             `json:"passed"`
+	// Bank are grammar questions on what the stage's lessons teach.
+	Bank   []PathBank `json:"bank"`
+	Level  string     `json:"level"`
+	Best   int        `json:"best"`
+	Passed bool       `json:"passed"`
 	// Next is the stage a pass opens; empty after the last.
 	Next string `json:"next"`
 }
@@ -481,39 +496,46 @@ func (s *Store) ExamOf(ctx context.Context, user uuid.UUID, stage string, now ti
 	if at+1 < len(p.Stages) {
 		out.Next = p.Stages[at+1].ID
 	}
-	out.Entries, out.Lines, err = s.stageMaterial(ctx, stage)
+	out.Level = st.Level
+	var tags []string
+	if out.Entries, out.Lines, tags, err = s.stageMaterial(ctx, stage); err != nil {
+		return out, err
+	}
+	out.Bank, err = s.BankPick(ctx, BankPickQuery{Level: BankLevel(st.Level), Tags: tags, N: examBank})
 	return out, err
 }
 
-// stageMaterial is every word (from the word bank, or the lesson's own) and
-// every dialogue line of a stage's lessons, in order.
-func (s *Store) stageMaterial(ctx context.Context, stage string) ([]PathLessonWord, []db.PathLine, error) {
+// stageMaterial is every word (from the word bank, or the lesson's own),
+// every dialogue line and every bank tag of a stage's lessons, in order.
+func (s *Store) stageMaterial(ctx context.Context, stage string) ([]PathLessonWord, []db.PathLine, []string, error) {
 	rows, err := s.pool.Query(ctx, `select content from path_lessons where stage_id = $1 order by position`, stage)
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	var words []db.PathWord
 	var lines []db.PathLine
+	var tags []string
 	for rows.Next() {
 		var raw []byte
 		if err := rows.Scan(&raw); err != nil {
 			rows.Close()
-			return nil, nil, err
+			return nil, nil, nil, err
 		}
 		var l db.PathLesson
 		if err := json.Unmarshal(raw, &l); err != nil {
 			rows.Close()
-			return nil, nil, err
+			return nil, nil, nil, err
 		}
 		words = append(words, l.Words...)
 		lines = append(lines, l.Dialogue.Lines...)
+		tags = append(tags, l.Tags...)
 	}
 	rows.Close()
 	if err := rows.Err(); err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	entries, err := s.lessonEntries(ctx, words)
-	return entries, lines, err
+	return entries, lines, tags, err
 }
 
 // ExamFinish is what an exam did.
@@ -544,6 +566,11 @@ func (s *Store) FinishExam(ctx context.Context, user uuid.UUID, stage string, sc
 		lines = append(lines, PathLineLike{En: l.En, Vi: l.Vi})
 	}
 	missed := lessonMistakes(wrong, exam.Entries, lines, FromExam)
+	fromBank, err := s.bankMistakes(ctx, wrong, BankLevel(exam.Level), FromExam)
+	if err != nil {
+		return out, err
+	}
+	missed = append(missed, fromBank...)
 	err = s.inTx(ctx, func(tx pgx.Tx) error {
 		if err := recordMistakes(ctx, tx, user, missed, now); err != nil {
 			return err

@@ -9,8 +9,51 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/shadowline/server/internal/bank"
 	"github.com/shadowline/server/internal/db"
+	"github.com/shadowline/server/internal/store"
 )
+
+// A lesson's tags are the bank's: each one has at least three grammar and
+// vocabulary questions at the stage's level, for the lesson to ask.
+func TestThePathTagsAreInTheBank(t *testing.T) {
+	f, err := db.ParsePath(db.PathContent())
+	if err != nil {
+		t.Fatal(err)
+	}
+	count := map[string]int{} // level/tag
+	for _, raw := range db.BankContent() {
+		bf, err := bank.Parse(raw)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, it := range bf.Items {
+			if it.Type == bank.TypeGV {
+				count[bf.Level+"/"+it.Tag]++
+			}
+		}
+	}
+	tagged := 0
+	for _, s := range f.Stages {
+		level := store.BankLevel(s.Level)
+		for _, l := range s.Lessons {
+			if len(l.Tags) > 0 {
+				tagged++
+			}
+			if level == "" && len(l.Tags) > 0 {
+				t.Errorf("%s has tags, but the bank has nothing at %s", l.ID, s.Level)
+			}
+			for _, tag := range l.Tags {
+				if n := count[level+"/"+tag]; n < 3 {
+					t.Errorf("%s: the bank has %d %s questions on %q", l.ID, n, level, tag)
+				}
+			}
+		}
+	}
+	if tagged < 40 {
+		t.Errorf("only %d lessons have tags", tagged)
+	}
+}
 
 // The path file is written by hand: these are its rules.
 func TestThePathFileFollowsItsRules(t *testing.T) {

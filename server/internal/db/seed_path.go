@@ -60,9 +60,12 @@ type PathLine struct {
 // PathLesson is one lesson: words, a short note, a dialogue to hear and say,
 // lines to write down, then a quiz made from all of it.
 type PathLesson struct {
-	ID    string     `json:"id"`
-	Title PathText   `json:"title"`
-	Topic string     `json:"topic"`
+	ID    string   `json:"id"`
+	Title PathText `json:"title"`
+	Topic string   `json:"topic"`
+	// Tags are the bank's grammar tags the lesson teaches, for its bank
+	// questions; none for a lesson about how something is said.
+	Tags  []string   `json:"tags,omitempty"`
 	Words []PathWord `json:"words"`
 	// Tip is a short note in Vietnamese, in Markdown: grammar, or how
 	// something is said.
