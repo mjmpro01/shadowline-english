@@ -5099,3 +5099,85 @@ h1.shelf-title.shelf-title {
 .blog-post-cover {
   max-height: 320px;
 }
+
+/* Câu hỏi hôm nay, at the foot of the Today card. */
+.today-question {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-divider);
+  display: grid;
+  gap: var(--space-2);
+}
+.today-question-title {
+  margin: 0;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.today-question-level {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--color-accent-100);
+  color: var(--color-accent-700);
+}
+.today-question-stem {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.today-question-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.today-question-option {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md, 10px);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.today-question-option:hover:not(:disabled) {
+  border-color: var(--color-accent-400);
+}
+.today-question-option:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.today-question-option:disabled {
+  cursor: default;
+}
+.today-question-option[data-state='right'] {
+  border-color: var(--score-good);
+  background: color-mix(in srgb, var(--score-good) 14%, var(--color-surface));
+  font-weight: 700;
+}
+.today-question-option[data-state='wrong'] {
+  border-color: var(--score-attention);
+  background: color-mix(in srgb, var(--score-attention) 12%, var(--color-surface));
+}
+.today-question-after p,
+.today-question-hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+.today-question-after p {
+  margin-top: var(--space-1);
+}
+@media (max-width: 480px) {
+  .today-question-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Why a duel's grammar question has the answer it has. */
+.duel-explain {
+  font-weight: 400;
+}

@@ -6,6 +6,7 @@ import { explain } from '../lib/errors'
 import { DAILY_GOALS, repository, type DailyGoal, type Today } from '../repository'
 import { Icon } from './Icon'
 import { ReminderPrompt } from './RemindersCard'
+import { TodaysQuestion } from './TodaysQuestion'
 
 /**
  * The top of the dashboard: how today is going and what to do next.
@@ -119,6 +120,8 @@ export function TodayCard({ today, onChange }: { today: Today; onChange: (next: 
           ))}
         </ul>
       )}
+
+      <TodaysQuestion onAnswered={() => void repository.today().then(onChange, () => {})} />
     </section>
   )
 }

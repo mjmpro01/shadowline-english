@@ -59,3 +59,37 @@ test('the next clip on the list leads straight into practice', async ({ page }) 
   await page.locator('.today-card').getByRole('button', { name: /^Practise next:/ }).click()
   await expect(page).toHaveURL(/\/library\/[^/]+\/practice$/)
 })
+
+// Câu hỏi hôm nay: one bank question a day on the Today card, answered once;
+// the answer and why show after, and a right one is a point.
+test("today's question is answered once, with why", async ({ page }) => {
+  await publishLesson(page)
+  await asLearner(page)
+  await recordATake(page)
+  await page.goto('/dashboard')
+  const box = page.getByTestId('todays-question')
+  await expect(box.getByRole('heading', { name: /Today's question/ })).toBeVisible()
+  await expect(box).toContainText('A1')
+  await expect(box.locator('.today-question-stem')).toContainText('___')
+  const options = box.locator('.today-question-option')
+  await expect(options).toHaveCount(4)
+
+  const answered = page.waitForResponse((r) => r.url().endsWith('/api/today/question') && r.request().method() === 'POST')
+  await options.first().click()
+  const got = (await (await answered).json()) as { answer: number; explain: string; first: boolean }
+  const after = box.getByRole('status')
+  if (got.first) {
+    await expect(after).toContainText('Right! +1 point')
+    await expect(page.locator('.today-card').getByRole('progressbar', { name: '3 of 20 points today' })).toBeVisible()
+  } else {
+    await expect(after).toContainText('Not quite. The answer:')
+    await expect(options.first()).toHaveAttribute('data-state', 'wrong')
+  }
+  await expect(after).toContainText(got.explain)
+  await expect(options.nth(got.answer)).toHaveAttribute('data-state', 'right')
+
+  // Once a day: still answered after a reload, the options shut.
+  await page.reload()
+  await expect(page.getByTestId('todays-question').getByRole('status')).toContainText(got.explain)
+  await expect(page.getByTestId('todays-question').locator('.today-question-option').first()).toBeDisabled()
+})

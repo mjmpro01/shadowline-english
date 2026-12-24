@@ -87,7 +87,7 @@ export interface Repository {
   dailyWords(): Promise<DailyWords>
   saveDailyPrefs(perDay: number, level: WordLevel): Promise<DailyPrefs>
   /** Puts the day's words in the vocabulary, scheduled by how the quiz went. */
-  finishDailyWords(results: DailyResult[]): Promise<{ added: number; first: boolean }>
+  finishDailyWords(results: DailyResult[], wrong?: WrongAnswer[]): Promise<{ added: number; first: boolean }>
   finishDailyDictation(right: number, total: number, missed?: string[]): Promise<{ first: boolean }>
   /** The day's review of the learner's mistakes: what is due, and words for wrong options. */
   mistakeReview(): Promise<MistakeReview>
@@ -119,6 +119,10 @@ export interface Repository {
   today(): Promise<Today>
   /** Chooses the daily goal, in points, and answers with today after it. */
   setGoal(points: DailyGoal): Promise<Today>
+  /** Câu hỏi hôm nay: one bank question a day, at the learner's level. */
+  todaysQuestion(): Promise<TodaysQuestion>
+  /** Answers it, once: the answer and why come back. */
+  answerTodaysQuestion(choice: number): Promise<TodaysQuestion>
   /** What to practise next — a clip never tried, or the one that went worst.
    *  A question about the whole library, so the server answers it. */
   nextUp(): Promise<Video | null>
@@ -599,6 +603,21 @@ export interface Dictation {
 export const DAILY_GOALS = [10, 20, 40] as const
 export type DailyGoal = (typeof DAILY_GOALS)[number]
 
+/** The day's question from the bank. Its answer and why come once answered. */
+export interface TodaysQuestion {
+  day: string
+  id: string
+  level: string
+  stem: string
+  options: string[]
+  /** The option chosen; null before answering. */
+  chosen: number | null
+  answer?: number
+  explain?: string
+  /** The answer counted: the day's first, and right. */
+  first?: boolean
+}
+
 export interface Today {
   day: string
   goal: number
@@ -825,6 +844,8 @@ export interface DailyWords extends DailyPrefs {
   extras: { word: string; meaningVi: string }[]
   /** Words of the bank this learner has not been given yet. */
   left: number
+  /** A question from the question bank about one of the day's words, if any. */
+  bank?: PathBank[]
 }
 
 export interface DailyResult {
@@ -1046,7 +1067,7 @@ export interface Tower {
   pvpLosses: number
 }
 
-export type QuestionKind = 'meaning' | 'listen' | 'scramble' | 'ipa' | 'cloze'
+export type QuestionKind = 'meaning' | 'listen' | 'scramble' | 'ipa' | 'cloze' | 'grammar'
 
 export interface DuelQuestion {
   kind: QuestionKind
@@ -1164,7 +1185,10 @@ export interface DuelTurn {
   right: boolean
   late: boolean
   answer: string
+  /** The word asked about; for a grammar question, the sentence filled in. */
   entry: { word: string; ipa: string; meaning: string }
+  /** Why a grammar question's answer is right, in Vietnamese. */
+  explain?: string
   /** What a skill did besides the hit. */
   skill?: SkillKind
   healed?: number
@@ -1279,6 +1303,14 @@ class ApiRepository implements Repository {
     return api.get<Video[]>('/api/clips/featured')
   }
 
+  todaysQuestion() {
+    return api.get<TodaysQuestion>('/api/today/question')
+  }
+
+  answerTodaysQuestion(choice: number) {
+    return api.send<TodaysQuestion>('POST', '/api/today/question', { choice })
+  }
+
   today() {
     return api.get<Today>('/api/today')
   }
@@ -1366,8 +1398,8 @@ class ApiRepository implements Repository {
     return api.send<DailyPrefs>('PUT', '/api/daily-words/prefs', { perDay, level })
   }
 
-  finishDailyWords(results: DailyResult[]) {
-    return api.send<{ added: number; first: boolean }>('POST', '/api/daily-words/finish', { results })
+  finishDailyWords(results: DailyResult[], wrong: WrongAnswer[] = []) {
+    return api.send<{ added: number; first: boolean }>('POST', '/api/daily-words/finish', { results, wrong })
   }
 
   finishDailyDictation(right: number, total: number, missed: string[] = []) {

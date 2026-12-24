@@ -394,6 +394,10 @@ export const en = {
 
   // --- today ----------------------------------------------------------------
   'today.title': 'Today',
+  'today.question': "Today's question",
+  'today.questionHint': 'One a day, answered once. Right is a point.',
+  'today.questionRight': 'Right! +1 point',
+  'today.questionWrong': (answer: string) => `Not quite. The answer: ${answer}`,
   'today.left': (n: number) => `${n} more ${n === 1 ? 'point' : 'points'} to reach today's goal.`,
   'today.reached': 'Goal reached for today — well done!',
   'today.reachedGold': (gold: number) => `Goal reached for today — +${gold} coins!`,
@@ -1400,6 +1404,7 @@ export const en = {
   'arena.ask.scramble': 'Put the letters in order.',
   'arena.ask.ipa': 'Which word sounds like this?',
   'arena.ask.cloze': 'Which word fills the gap?',
+  'arena.ask.grammar': 'What fills the gap?',
   'arena.ask.hearAgain': 'Hear it again',
   'arena.ask.clear': 'Clear',
   'arena.ask.keys': 'Keys 1–4 to choose',

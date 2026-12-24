@@ -9,6 +9,7 @@ import { QuestionBody } from '../components/QuestionBody'
 import { Say, WordCard } from '../components/WordCard'
 import { useT } from '../i18n'
 import { buildQuiz, type QuizQuestion } from '../lib/dailyQuiz'
+import { bankQuestion } from '../lib/path'
 import { explain } from '../lib/errors'
 import { repository, type DailyResult, type DailyWords } from '../repository'
 import { useApp } from '../store/context'
@@ -17,6 +18,8 @@ type Stage = 'setup' | 'learn' | 'quiz' | 'done'
 
 /** How long a quiz answer stays on screen before the next question. */
 const FEEDBACK_MS = 1100
+/** How long a wrong bank question's explanation stays up. */
+const EXPLAIN_MS = 3600
 
 /**
  * "Từ mới hôm nay": the day's new words from the word bank, one card each,
@@ -35,7 +38,7 @@ export function DailyWordsScreen() {
   const [known, setKnown] = useState<Set<string>>(new Set())
   const [quiz, setQuiz] = useState<QuizQuestion[]>([])
   const [answers, setAnswers] = useState<Record<string, boolean>>({})
-  const [feedback, setFeedback] = useState<{ right: boolean; answer: string } | null>(null)
+  const [feedback, setFeedback] = useState<{ right: boolean; answer: string; explain?: string } | null>(null)
   const [finish, setFinish] = useState<{ first: boolean } | null>(null)
   const finishing = useRef(false)
 
@@ -60,7 +63,10 @@ export function DailyWordsScreen() {
 
   const startQuiz = () => {
     if (!day) return
+    // The words' questions, then the bank's about one of them, if any.
+    const grammar = (day.bank ?? []).slice(0, 1).flatMap((b) => bankQuestion(b, Math.random) ?? [])
     const questions = buildQuiz(day, known)
+    if (questions.length > 0) questions.push(...grammar)
     setQuiz(questions)
     setIndex(0)
     setStage(questions.length > 0 ? 'quiz' : 'done')
@@ -69,12 +75,16 @@ export function DailyWordsScreen() {
   const answer = (q: QuizQuestion, chosen: string) => {
     const right = chosen === q.answer
     setAnswers((a) => ({ ...a, [q.word]: right }))
-    setFeedback({ right, answer: q.answer })
-    window.setTimeout(() => {
-      setFeedback(null)
-      if (index + 1 < quiz.length) setIndex(index + 1)
-      else setStage('done')
-    }, FEEDBACK_MS)
+    const why = right ? undefined : q.explain
+    setFeedback({ right, answer: q.answer, explain: why })
+    window.setTimeout(
+      () => {
+        setFeedback(null)
+        if (index + 1 < quiz.length) setIndex(index + 1)
+        else setStage('done')
+      },
+      why ? EXPLAIN_MS : FEEDBACK_MS,
+    )
   }
 
   // Each new step starts at the top, the card or question in view.
@@ -91,8 +101,9 @@ export function DailyWordsScreen() {
       known: known.has(w.word),
       right: known.has(w.word) || answers[w.word] === true,
     }))
+    const wrong = quiz.filter((q) => q.bank && answers[q.word] === false).map((q) => ({ kind: 'bank' as const, item: q.bank! }))
     repository
-      .finishDailyWords(results)
+      .finishDailyWords(results, wrong)
       .then((done) => {
         setFinish(done)
         void refreshVocab()
@@ -242,6 +253,11 @@ export function DailyWordsScreen() {
           {feedback && (
             <p className="daily-feedback" role="status" data-right={feedback.right ? '' : undefined}>
               {feedback.right ? t('daily.right') : t('daily.wrong', feedback.answer)}
+            </p>
+          )}
+          {feedback?.explain && (
+            <p className="path-explain" data-testid="daily-explain">
+              {feedback.explain}
             </p>
           )}
         </div>
