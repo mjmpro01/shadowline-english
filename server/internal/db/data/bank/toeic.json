@@ -8,14 +8,36 @@
    "image": "toeic-p1-01",
    "scene": "Một người phụ nữ đang dùng máy photocopy trong văn phòng.",
    "photo": "A woman in business clothes standing at an office photocopier, pressing a button, a stack of paper on top of the machine",
-   "statements": [
+   "options": [
     "She's operating a copy machine.",
     "She's sitting at her desk.",
     "She's putting paper into a drawer.",
     "She's talking on the phone."
    ],
    "answer": 0,
-   "explain": "Người phụ nữ đứng ở máy photocopy và bấm nút: 'operating a copy machine'. Các câu còn lại không khớp với ảnh."
+   "explain": "Người phụ nữ đứng ở máy photocopy và bấm nút: 'operating a copy machine'. Các câu còn lại không khớp với ảnh.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. She's operating a copy machine."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. She's sitting at her desk."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. She's putting paper into a drawer."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. She's talking on the phone."
+    }
+   ]
   },
   {
    "id": "toeic-p1-02",
@@ -24,14 +46,36 @@
    "image": "toeic-p1-02",
    "scene": "Hai người đàn ông đang chất hộp lên một chiếc xe tải nhỏ.",
    "photo": "Two workers loading cardboard boxes into the back of a small delivery van parked on a street",
-   "statements": [
+   "options": [
     "The boxes are stacked on a shelf.",
     "A van is being repaired.",
     "Some boxes are being loaded into a vehicle.",
     "The men are opening a store."
    ],
    "answer": 2,
-   "explain": "Thể bị động tiếp diễn 'are being loaded': hộp đang được chất lên xe. Không có ai sửa xe hay mở cửa hàng."
+   "explain": "Thể bị động tiếp diễn 'are being loaded': hộp đang được chất lên xe. Không có ai sửa xe hay mở cửa hàng.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. The boxes are stacked on a shelf."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. A van is being repaired."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. Some boxes are being loaded into a vehicle."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. The men are opening a store."
+    }
+   ]
   },
   {
    "id": "toeic-p1-03",
@@ -40,105 +84,281 @@
    "image": "toeic-p1-03",
    "scene": "Một nhà hàng ngoài trời, bàn ghế trống, ô che nắng đang mở.",
    "photo": "An empty outdoor café terrace with round tables, chairs and open sun umbrellas, no people",
-   "statements": [
+   "options": [
     "A waiter is clearing the tables.",
     "Umbrellas have been set up over the tables.",
     "The chairs are stacked against the wall.",
     "People are eating lunch outside."
    ],
    "answer": 1,
-   "explain": "Ảnh không có người, ô đã được dựng sẵn: 'have been set up'. Câu có người đang làm gì đều sai."
+   "explain": "Ảnh không có người, ô đã được dựng sẵn: 'have been set up'. Câu có người đang làm gì đều sai.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. A waiter is clearing the tables."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. Umbrellas have been set up over the tables."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. The chairs are stacked against the wall."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. People are eating lunch outside."
+    }
+   ]
   },
   {
    "id": "toeic-p2-01",
    "type": "p2",
    "part": 2,
-   "prompt": "When does the quarterly meeting start?",
-   "responses": [
+   "text": "When does the quarterly meeting start?",
+   "options": [
     "In the conference room.",
     "At ten o'clock tomorrow.",
     "Yes, I met him yesterday."
    ],
    "answer": 1,
-   "explain": "Câu hỏi 'When' cần thời gian: 'At ten o'clock tomorrow'. 'In the conference room' trả lời Where."
+   "explain": "Câu hỏi 'When' cần thời gian: 'At ten o'clock tomorrow'. 'In the conference room' trả lời Where.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "When does the quarterly meeting start?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. In the conference room."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. At ten o'clock tomorrow."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Yes, I met him yesterday."
+    }
+   ]
   },
   {
    "id": "toeic-p2-02",
    "type": "p2",
    "part": 2,
-   "prompt": "Who's in charge of the new marketing project?",
-   "responses": [
+   "text": "Who's in charge of the new marketing project?",
+   "options": [
     "It's on the third floor.",
     "Ms. Tanaka is leading it.",
     "About two months ago."
    ],
    "answer": 1,
-   "explain": "'Who' hỏi người: 'Ms. Tanaka is leading it'."
+   "explain": "'Who' hỏi người: 'Ms. Tanaka is leading it'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Who's in charge of the new marketing project?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It's on the third floor."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Ms. Tanaka is leading it."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. About two months ago."
+    }
+   ]
   },
   {
    "id": "toeic-p2-03",
    "type": "p2",
    "part": 2,
-   "prompt": "Would you like me to print the report for you?",
-   "responses": [
+   "text": "Would you like me to print the report for you?",
+   "options": [
     "The printer is new.",
     "Thanks, that would be helpful.",
     "It was a long report."
    ],
    "answer": 1,
-   "explain": "Lời đề nghị giúp đỡ 'Would you like me to…' thường đáp bằng cảm ơn và đồng ý."
+   "explain": "Lời đề nghị giúp đỡ 'Would you like me to…' thường đáp bằng cảm ơn và đồng ý.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Would you like me to print the report for you?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. The printer is new."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Thanks, that would be helpful."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. It was a long report."
+    }
+   ]
   },
   {
    "id": "toeic-p2-04",
    "type": "p2",
    "part": 2,
-   "prompt": "Why was the flight to Singapore delayed?",
-   "responses": [
+   "text": "Why was the flight to Singapore delayed?",
+   "options": [
     "I prefer the window seat.",
     "Gate number twelve.",
     "Because of the bad weather."
    ],
    "answer": 2,
-   "explain": "'Why' hỏi lý do: 'Because of the bad weather'."
+   "explain": "'Why' hỏi lý do: 'Because of the bad weather'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Why was the flight to Singapore delayed?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. I prefer the window seat."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Gate number twelve."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Because of the bad weather."
+    }
+   ]
   },
   {
    "id": "toeic-p2-05",
    "type": "p2",
    "part": 2,
-   "prompt": "Isn't the store open on Sundays?",
-   "responses": [
+   "text": "Isn't the store open on Sundays?",
+   "options": [
     "It's next to the bank.",
     "I bought a new jacket.",
     "Only in the afternoon."
    ],
    "answer": 2,
-   "explain": "Câu hỏi phủ định về giờ mở cửa; đáp 'Only in the afternoon' (chỉ mở buổi chiều) là hợp lý."
+   "explain": "Câu hỏi phủ định về giờ mở cửa; đáp 'Only in the afternoon' (chỉ mở buổi chiều) là hợp lý.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Isn't the store open on Sundays?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It's next to the bank."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. I bought a new jacket."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Only in the afternoon."
+    }
+   ]
   },
   {
    "id": "toeic-p2-06",
    "type": "p2",
    "part": 2,
-   "prompt": "Where should I put these invoices?",
-   "responses": [
+   "text": "Where should I put these invoices?",
+   "options": [
     "In the top drawer, please.",
     "They were sent last week.",
     "About five hundred dollars."
    ],
    "answer": 0,
-   "explain": "'Where' hỏi nơi chốn: 'In the top drawer'."
+   "explain": "'Where' hỏi nơi chốn: 'In the top drawer'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Where should I put these invoices?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. In the top drawer, please."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. They were sent last week."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. About five hundred dollars."
+    }
+   ]
   },
   {
    "id": "toeic-p2-07",
    "type": "p2",
    "part": 2,
-   "prompt": "Have you finished the sales figures yet?",
-   "responses": [
+   "text": "Have you finished the sales figures yet?",
+   "options": [
     "I'm still working on them.",
     "Yes, the figure is tall.",
     "The sale ends on Friday."
    ],
    "answer": 0,
-   "explain": "Câu hỏi về tiến độ; 'I'm still working on them' (vẫn đang làm) là câu trả lời tự nhiên. Các đáp án khác lặp từ gây nhiễu."
+   "explain": "Câu hỏi về tiến độ; 'I'm still working on them' (vẫn đang làm) là câu trả lời tự nhiên. Các đáp án khác lặp từ gây nhiễu.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Have you finished the sales figures yet?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. I'm still working on them."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Yes, the figure is tall."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. The sale ends on Friday."
+    }
+   ]
   },
   {
    "id": "toeic-p3-01",
@@ -898,14 +1118,36 @@
    "image": "toeic-p1-04",
    "scene": "Một người đàn ông đang tưới cây trong vườn.",
    "photo": "A middle-aged man watering plants in a small garden with a green watering can, sunny morning",
-   "statements": [
+   "options": [
     "He's washing a car.",
     "He's watering some plants.",
     "He's planting a tree.",
     "He's cutting the grass."
    ],
    "answer": 1,
-   "explain": "Người đàn ông cầm bình tưới nước cho cây: 'watering some plants'."
+   "explain": "Người đàn ông cầm bình tưới nước cho cây: 'watering some plants'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. He's washing a car."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. He's watering some plants."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. He's planting a tree."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. He's cutting the grass."
+    }
+   ]
   },
   {
    "id": "toeic-p1-05",
@@ -914,14 +1156,36 @@
    "image": "toeic-p1-05",
    "scene": "Nhiều xe đạp được dựng thành hàng trước một tòa nhà.",
    "photo": "A row of parked bicycles lined up on a bike rack in front of a modern building, no people",
-   "statements": [
+   "options": [
     "People are riding bicycles.",
     "A bicycle is being repaired.",
     "The building is under construction.",
     "Bicycles are parked in a row."
    ],
    "answer": 3,
-   "explain": "Ảnh chỉ có xe đạp đỗ thành hàng, không có người: 'parked in a row'."
+   "explain": "Ảnh chỉ có xe đạp đỗ thành hàng, không có người: 'parked in a row'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. People are riding bicycles."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. A bicycle is being repaired."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. The building is under construction."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. Bicycles are parked in a row."
+    }
+   ]
   },
   {
    "id": "toeic-p1-06",
@@ -930,105 +1194,281 @@
    "image": "toeic-p1-06",
    "scene": "Hai đồng nghiệp đang xem tài liệu trên màn hình máy tính.",
    "photo": "Two colleagues, a man and a woman, looking together at a laptop screen on an office desk",
-   "statements": [
+   "options": [
     "They're writing on a whiteboard.",
     "They're shaking hands.",
     "They're looking at a computer screen.",
     "They're carrying a monitor."
    ],
    "answer": 2,
-   "explain": "Hai người cùng nhìn màn hình máy tính xách tay."
+   "explain": "Hai người cùng nhìn màn hình máy tính xách tay.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. They're writing on a whiteboard."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. They're shaking hands."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. They're looking at a computer screen."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. They're carrying a monitor."
+    }
+   ]
   },
   {
    "id": "toeic-p2-08",
    "type": "p2",
    "part": 2,
-   "prompt": "How long will the training session last?",
-   "responses": [
+   "text": "How long will the training session last?",
+   "options": [
     "Yes, it was very useful.",
     "In room 204.",
     "About two hours."
    ],
    "answer": 2,
-   "explain": "'How long' hỏi khoảng thời gian: 'About two hours'."
+   "explain": "'How long' hỏi khoảng thời gian: 'About two hours'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "How long will the training session last?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. Yes, it was very useful."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. In room 204."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. About two hours."
+    }
+   ]
   },
   {
    "id": "toeic-p2-09",
    "type": "p2",
    "part": 2,
-   "prompt": "Could you help me move this table?",
-   "responses": [
+   "text": "Could you help me move this table?",
+   "options": [
     "It's a wooden table.",
     "I moved last year.",
     "Sure, where do you want it?"
    ],
    "answer": 2,
-   "explain": "Lời nhờ vả; đáp đồng ý và hỏi lại vị trí là tự nhiên."
+   "explain": "Lời nhờ vả; đáp đồng ý và hỏi lại vị trí là tự nhiên.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Could you help me move this table?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It's a wooden table."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. I moved last year."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Sure, where do you want it?"
+    }
+   ]
   },
   {
    "id": "toeic-p2-10",
    "type": "p2",
    "part": 2,
-   "prompt": "Which supplier did we choose?",
-   "responses": [
+   "text": "Which supplier did we choose?",
+   "options": [
     "The one from Osaka.",
     "It's quite cheap here.",
     "On Monday morning."
    ],
    "answer": 0,
-   "explain": "'Which' hỏi lựa chọn: 'The one from Osaka'."
+   "explain": "'Which' hỏi lựa chọn: 'The one from Osaka'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Which supplier did we choose?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. The one from Osaka."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. It's quite cheap here."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. On Monday morning."
+    }
+   ]
   },
   {
    "id": "toeic-p2-11",
    "type": "p2",
    "part": 2,
-   "prompt": "Didn't you order lunch for the visitors?",
-   "responses": [
+   "text": "Didn't you order lunch for the visitors?",
+   "options": [
     "They visited the factory.",
     "Yes, it'll arrive at noon.",
     "I'm not hungry, thanks."
    ],
    "answer": 1,
-   "explain": "Câu hỏi xác nhận; 'Yes, it'll arrive at noon' trả lời đúng ý."
+   "explain": "Câu hỏi xác nhận; 'Yes, it'll arrive at noon' trả lời đúng ý.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Didn't you order lunch for the visitors?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. They visited the factory."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Yes, it'll arrive at noon."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. I'm not hungry, thanks."
+    }
+   ]
   },
   {
    "id": "toeic-p2-12",
    "type": "p2",
    "part": 2,
-   "prompt": "Do you want to take the train or drive to the conference?",
-   "responses": [
+   "text": "Do you want to take the train or drive to the conference?",
+   "options": [
     "The train is faster.",
     "I don't have a ticket office.",
     "The conference is in May."
    ],
    "answer": 0,
-   "explain": "Câu hỏi lựa chọn A hay B; chọn một và nêu lý do."
+   "explain": "Câu hỏi lựa chọn A hay B; chọn một và nêu lý do.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Do you want to take the train or drive to the conference?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. The train is faster."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. I don't have a ticket office."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. The conference is in May."
+    }
+   ]
   },
   {
    "id": "toeic-p2-13",
    "type": "p2",
    "part": 2,
-   "prompt": "Why don't we review the budget tomorrow?",
-   "responses": [
+   "text": "Why don't we review the budget tomorrow?",
+   "options": [
     "That works for me.",
     "Because it's too expensive.",
     "I reviewed the book."
    ],
    "answer": 0,
-   "explain": "'Why don't we…' là lời đề nghị; đáp đồng ý: 'That works for me'."
+   "explain": "'Why don't we…' là lời đề nghị; đáp đồng ý: 'That works for me'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Why don't we review the budget tomorrow?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. That works for me."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Because it's too expensive."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. I reviewed the book."
+    }
+   ]
   },
   {
    "id": "toeic-p2-14",
    "type": "p2",
    "part": 2,
-   "prompt": "Who left this umbrella in the lobby?",
-   "responses": [
+   "text": "Who left this umbrella in the lobby?",
+   "options": [
     "On the second floor.",
     "It's raining outside.",
     "I think it's Mr. Ford's."
    ],
    "answer": 2,
-   "explain": "'Who' hỏi người: 'I think it's Mr. Ford's'."
+   "explain": "'Who' hỏi người: 'I think it's Mr. Ford's'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Who left this umbrella in the lobby?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. On the second floor."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. It's raining outside."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. I think it's Mr. Ford's."
+    }
+   ]
   },
   {
    "id": "toeic-p3-04",
@@ -1783,14 +2223,36 @@
    "image": "toeic-p1-07",
    "scene": "Một người phụ nữ đang thanh toán ở quầy thu ngân siêu thị.",
    "photo": "A woman paying at a supermarket checkout counter, handing a card to a cashier, groceries on the belt",
-   "statements": [
+   "options": [
     "She's paying at a counter.",
     "She's stocking shelves.",
     "She's reading a menu.",
     "She's pushing an empty cart."
    ],
    "answer": 0,
-   "explain": "Người phụ nữ đưa thẻ cho thu ngân: 'paying at a counter'."
+   "explain": "Người phụ nữ đưa thẻ cho thu ngân: 'paying at a counter'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. She's paying at a counter."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. She's stocking shelves."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. She's reading a menu."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. She's pushing an empty cart."
+    }
+   ]
   },
   {
    "id": "toeic-p1-08",
@@ -1799,14 +2261,36 @@
    "image": "toeic-p1-08",
    "scene": "Một phòng họp có bàn dài, ghế xếp gọn, màn chiếu đang bật.",
    "photo": "An empty meeting room with a long table, neatly arranged chairs and a projector screen showing a chart",
-   "statements": [
+   "options": [
     "A man is cleaning the table.",
     "People are leaving the meeting.",
     "A screen has been set up at the front of the room.",
     "Chairs are piled in a corner."
    ],
    "answer": 2,
-   "explain": "Phòng trống, màn chiếu đã được dựng ở đầu phòng."
+   "explain": "Phòng trống, màn chiếu đã được dựng ở đầu phòng.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. A man is cleaning the table."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. People are leaving the meeting."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. A screen has been set up at the front of the room."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. Chairs are piled in a corner."
+    }
+   ]
   },
   {
    "id": "toeic-p1-09",
@@ -1815,105 +2299,281 @@
    "image": "toeic-p1-09",
    "scene": "Một công nhân đội mũ bảo hộ đang leo thang.",
    "photo": "A construction worker in a yellow hard hat climbing a ladder against a brick wall",
-   "statements": [
+   "options": [
     "A worker is taking off his helmet.",
     "A worker is climbing a ladder.",
     "A worker is painting a fence.",
     "A ladder is lying on the ground."
    ],
    "answer": 1,
-   "explain": "Công nhân đang leo thang: 'climbing a ladder'."
+   "explain": "Công nhân đang leo thang: 'climbing a ladder'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. A worker is taking off his helmet."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. A worker is climbing a ladder."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. A worker is painting a fence."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. A ladder is lying on the ground."
+    }
+   ]
   },
   {
    "id": "toeic-p2-15",
    "type": "p2",
    "part": 2,
-   "prompt": "Where can I find the staff kitchen?",
-   "responses": [
+   "text": "Where can I find the staff kitchen?",
+   "options": [
     "I usually cook at home.",
     "It's at the end of the hall.",
     "At lunchtime."
    ],
    "answer": 1,
-   "explain": "'Where' hỏi nơi chốn: 'at the end of the hall'."
+   "explain": "'Where' hỏi nơi chốn: 'at the end of the hall'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Where can I find the staff kitchen?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. I usually cook at home."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. It's at the end of the hall."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. At lunchtime."
+    }
+   ]
   },
   {
    "id": "toeic-p2-16",
    "type": "p2",
    "part": 2,
-   "prompt": "When are the new laptops arriving?",
-   "responses": [
+   "text": "When are the new laptops arriving?",
+   "options": [
     "Sometime next week.",
     "They're very light.",
     "From our main supplier."
    ],
    "answer": 0,
-   "explain": "'When' hỏi thời gian: 'Sometime next week'."
+   "explain": "'When' hỏi thời gian: 'Sometime next week'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "When are the new laptops arriving?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. Sometime next week."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. They're very light."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. From our main supplier."
+    }
+   ]
   },
   {
    "id": "toeic-p2-17",
    "type": "p2",
    "part": 2,
-   "prompt": "Shall I book a taxi for your trip to the airport?",
-   "responses": [
+   "text": "Shall I book a taxi for your trip to the airport?",
+   "options": [
     "I booked it last year.",
     "No thanks, my colleague is driving me.",
     "The airport is very big."
    ],
    "answer": 1,
-   "explain": "Lời đề nghị 'Shall I…'; từ chối lịch sự kèm lý do."
+   "explain": "Lời đề nghị 'Shall I…'; từ chối lịch sự kèm lý do.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Shall I book a taxi for your trip to the airport?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. I booked it last year."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. No thanks, my colleague is driving me."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. The airport is very big."
+    }
+   ]
   },
   {
    "id": "toeic-p2-18",
    "type": "p2",
    "part": 2,
-   "prompt": "How much does the monthly parking pass cost?",
-   "responses": [
+   "text": "How much does the monthly parking pass cost?",
+   "options": [
     "It's near the entrance.",
     "Sixty dollars.",
     "Every month."
    ],
    "answer": 1,
-   "explain": "'How much' hỏi giá: 'Sixty dollars'."
+   "explain": "'How much' hỏi giá: 'Sixty dollars'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "How much does the monthly parking pass cost?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It's near the entrance."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Sixty dollars."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Every month."
+    }
+   ]
   },
   {
    "id": "toeic-p2-19",
    "type": "p2",
    "part": 2,
-   "prompt": "Why hasn't the report been sent yet?",
-   "responses": [
+   "text": "Why hasn't the report been sent yet?",
+   "options": [
     "It's a monthly report.",
     "We're waiting for the final figures.",
     "Send it to Mr. Kim."
    ],
    "answer": 1,
-   "explain": "'Why' hỏi lý do: đang chờ số liệu cuối cùng."
+   "explain": "'Why' hỏi lý do: đang chờ số liệu cuối cùng.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Why hasn't the report been sent yet?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It's a monthly report."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. We're waiting for the final figures."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Send it to Mr. Kim."
+    }
+   ]
   },
   {
    "id": "toeic-p2-20",
    "type": "p2",
    "part": 2,
-   "prompt": "You've met our new accountant, haven't you?",
-   "responses": [
+   "text": "You've met our new accountant, haven't you?",
+   "options": [
     "The account is closed.",
     "Yes, at yesterday's meeting.",
     "She counts very well."
    ],
    "answer": 1,
-   "explain": "Câu hỏi đuôi xác nhận; trả lời 'Yes, at yesterday's meeting'."
+   "explain": "Câu hỏi đuôi xác nhận; trả lời 'Yes, at yesterday's meeting'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "You've met our new accountant, haven't you?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. The account is closed."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Yes, at yesterday's meeting."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. She counts very well."
+    }
+   ]
   },
   {
    "id": "toeic-p2-21",
    "type": "p2",
    "part": 2,
-   "prompt": "Which training course did you sign up for?",
-   "responses": [
+   "text": "Which training course did you sign up for?",
+   "options": [
     "It starts at nine.",
     "The one on project management.",
     "I signed the contract."
    ],
    "answer": 1,
-   "explain": "'Which' hỏi lựa chọn: 'The one on project management'."
+   "explain": "'Which' hỏi lựa chọn: 'The one on project management'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Which training course did you sign up for?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It starts at nine."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. The one on project management."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. I signed the contract."
+    }
+   ]
   },
   {
    "id": "toeic-p3-07",
@@ -2663,14 +3323,36 @@
    "image": "toeic-p1-10",
    "scene": "Một người đàn ông đang xếp sách lên kệ trong thư viện.",
    "photo": "A man arranging books on a tall wooden bookshelf in a library",
-   "statements": [
+   "options": [
     "He's arranging books on a shelf.",
     "He's carrying a box outside.",
     "He's reading at a table.",
     "He's using a computer."
    ],
    "answer": 0,
-   "explain": "Người đàn ông đang xếp sách lên kệ."
+   "explain": "Người đàn ông đang xếp sách lên kệ.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. He's arranging books on a shelf."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. He's carrying a box outside."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. He's reading at a table."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. He's using a computer."
+    }
+   ]
   },
   {
    "id": "toeic-p1-11",
@@ -2679,14 +3361,36 @@
    "image": "toeic-p1-11",
    "scene": "Một chiếc thuyền đang neo đậu cạnh bến, không có người.",
    "photo": "A small boat tied up next to a wooden pier on a calm lake, no people",
-   "statements": [
+   "options": [
     "A boat is sailing on the sea.",
     "A boat is tied up at a dock.",
     "A man is fishing from a boat.",
     "People are swimming in the lake."
    ],
    "answer": 1,
-   "explain": "Thuyền được buộc ở bến, không có ai."
+   "explain": "Thuyền được buộc ở bến, không có ai.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. A boat is sailing on the sea."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. A boat is tied up at a dock."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. A man is fishing from a boat."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. People are swimming in the lake."
+    }
+   ]
   },
   {
    "id": "toeic-p1-12",
@@ -2695,105 +3399,281 @@
    "image": "toeic-p1-12",
    "scene": "Một nhân viên phục vụ đang rót nước cho khách trong nhà hàng.",
    "photo": "A waiter pouring water into a glass for a customer sitting at a restaurant table",
-   "statements": [
+   "options": [
     "A waiter is pouring water.",
     "A chef is cooking in the kitchen.",
     "The tables are being cleaned.",
     "A customer is paying the bill."
    ],
    "answer": 0,
-   "explain": "Người phục vụ đang rót nước: 'pouring water'."
+   "explain": "Người phục vụ đang rót nước: 'pouring water'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. A waiter is pouring water."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. A chef is cooking in the kitchen."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. The tables are being cleaned."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. A customer is paying the bill."
+    }
+   ]
   },
   {
    "id": "toeic-p2-22",
    "type": "p2",
    "part": 2,
-   "prompt": "Who will be leading the training session?",
-   "responses": [
+   "text": "Who will be leading the training session?",
+   "options": [
     "For about an hour.",
     "It'll be in room three.",
     "Someone from the head office."
    ],
    "answer": 2,
-   "explain": "'Who' hỏi người: 'Someone from the head office'."
+   "explain": "'Who' hỏi người: 'Someone from the head office'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Who will be leading the training session?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. For about an hour."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. It'll be in room three."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Someone from the head office."
+    }
+   ]
   },
   {
    "id": "toeic-p2-23",
    "type": "p2",
    "part": 2,
-   "prompt": "How did the client meeting go?",
-   "responses": [
+   "text": "How did the client meeting go?",
+   "options": [
     "At two o'clock.",
     "Very well, they signed the contract.",
     "By taxi."
    ],
    "answer": 1,
-   "explain": "Hỏi kết quả cuộc họp; trả lời 'Very well…'."
+   "explain": "Hỏi kết quả cuộc họp; trả lời 'Very well…'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "How did the client meeting go?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. At two o'clock."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Very well, they signed the contract."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. By taxi."
+    }
+   ]
   },
   {
    "id": "toeic-p2-24",
    "type": "p2",
    "part": 2,
-   "prompt": "Can I borrow your stapler for a minute?",
-   "responses": [
+   "text": "Can I borrow your stapler for a minute?",
+   "options": [
     "Of course, here you are.",
     "It's a new staple.",
     "I'll be back in a minute."
    ],
    "answer": 0,
-   "explain": "Lời mượn đồ; đồng ý và đưa: 'here you are'."
+   "explain": "Lời mượn đồ; đồng ý và đưa: 'here you are'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Can I borrow your stapler for a minute?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. Of course, here you are."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. It's a new staple."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. I'll be back in a minute."
+    }
+   ]
   },
   {
    "id": "toeic-p2-25",
    "type": "p2",
    "part": 2,
-   "prompt": "When is the deadline for the proposal?",
-   "responses": [
+   "text": "When is the deadline for the proposal?",
+   "options": [
     "Mr. Brown wrote it.",
     "The end of the month.",
     "Yes, I proposed it."
    ],
    "answer": 1,
-   "explain": "'When' hỏi thời hạn: 'The end of the month'."
+   "explain": "'When' hỏi thời hạn: 'The end of the month'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "When is the deadline for the proposal?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. Mr. Brown wrote it."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. The end of the month."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Yes, I proposed it."
+    }
+   ]
   },
   {
    "id": "toeic-p2-26",
    "type": "p2",
    "part": 2,
-   "prompt": "Would you prefer a meeting in the morning or the afternoon?",
-   "responses": [
+   "text": "Would you prefer a meeting in the morning or the afternoon?",
+   "options": [
     "It was a long meeting.",
     "The afternoon is better for me.",
     "I met him this morning."
    ],
    "answer": 1,
-   "explain": "Câu hỏi lựa chọn; chọn một phương án."
+   "explain": "Câu hỏi lựa chọn; chọn một phương án.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Would you prefer a meeting in the morning or the afternoon?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It was a long meeting."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. The afternoon is better for me."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. I met him this morning."
+    }
+   ]
   },
   {
    "id": "toeic-p2-27",
    "type": "p2",
    "part": 2,
-   "prompt": "Why is the elevator out of service?",
-   "responses": [
+   "text": "Why is the elevator out of service?",
+   "options": [
     "It's being inspected today.",
     "On the fifth floor.",
     "I'll take the stairs."
    ],
    "answer": 0,
-   "explain": "'Why' hỏi lý do: đang được kiểm tra. 'I'll take the stairs' không trả lời lý do."
+   "explain": "'Why' hỏi lý do: đang được kiểm tra. 'I'll take the stairs' không trả lời lý do.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Why is the elevator out of service?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It's being inspected today."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. On the fifth floor."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. I'll take the stairs."
+    }
+   ]
   },
   {
    "id": "toeic-p2-28",
    "type": "p2",
    "part": 2,
-   "prompt": "Doesn't the bus stop near the office?",
-   "responses": [
+   "text": "Doesn't the bus stop near the office?",
+   "options": [
     "Yes, right across the street.",
     "The bus is red.",
     "It's a big office."
    ],
    "answer": 0,
-   "explain": "Câu hỏi phủ định; 'Yes, right across the street' xác nhận và chỉ vị trí."
+   "explain": "Câu hỏi phủ định; 'Yes, right across the street' xác nhận và chỉ vị trí.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Doesn't the bus stop near the office?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. Yes, right across the street."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. The bus is red."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. It's a big office."
+    }
+   ]
   },
   {
    "id": "toeic-p3-10",
@@ -3548,14 +4428,36 @@
    "image": "toeic-p1-13",
    "scene": "Một người phụ nữ đang thử áo khoác trước gương trong cửa hàng.",
    "photo": "A woman trying on a jacket in front of a full-length mirror in a clothing store",
-   "statements": [
+   "options": [
     "She's paying for a dress.",
     "She's trying on a jacket.",
     "She's folding some shirts.",
     "She's hanging a coat on a hook."
    ],
    "answer": 1,
-   "explain": "Cô ấy đang thử áo khoác trước gương: 'trying on a jacket'."
+   "explain": "Cô ấy đang thử áo khoác trước gương: 'trying on a jacket'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. She's paying for a dress."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. She's trying on a jacket."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. She's folding some shirts."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. She's hanging a coat on a hook."
+    }
+   ]
   },
   {
    "id": "toeic-p1-14",
@@ -3564,14 +4466,36 @@
    "image": "toeic-p1-14",
    "scene": "Các hộp hàng được xếp chồng trên kệ trong nhà kho.",
    "photo": "Cardboard boxes stacked neatly on tall metal shelves in a warehouse, no people",
-   "statements": [
+   "options": [
     "The shelves are empty.",
     "Boxes have been stacked on shelves.",
     "Boxes are being opened.",
     "A worker is driving a forklift."
    ],
    "answer": 1,
-   "explain": "Không có người; hộp đã được xếp lên kệ: 'have been stacked'."
+   "explain": "Không có người; hộp đã được xếp lên kệ: 'have been stacked'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. The shelves are empty."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. Boxes have been stacked on shelves."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. Boxes are being opened."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. A worker is driving a forklift."
+    }
+   ]
   },
   {
    "id": "toeic-p1-15",
@@ -3580,105 +4504,281 @@
    "image": "toeic-p1-15",
    "scene": "Một nhóm người đang đợi ở trạm xe buýt dưới mái che.",
    "photo": "A group of commuters waiting at a covered bus stop on a city street",
-   "statements": [
+   "options": [
     "People are crossing a bridge.",
     "A bus is being washed.",
     "People are getting off a train.",
     "People are waiting at a bus stop."
    ],
    "answer": 3,
-   "explain": "Mọi người đứng chờ ở trạm xe buýt."
+   "explain": "Mọi người đứng chờ ở trạm xe buýt.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. People are crossing a bridge."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. A bus is being washed."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. People are getting off a train."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. People are waiting at a bus stop."
+    }
+   ]
   },
   {
    "id": "toeic-p2-29",
    "type": "p2",
    "part": 2,
-   "prompt": "Where's the nearest post office?",
-   "responses": [
+   "text": "Where's the nearest post office?",
+   "options": [
     "It opens at eight.",
     "I posted it yesterday.",
     "Two blocks down this street."
    ],
    "answer": 2,
-   "explain": "'Where' hỏi nơi chốn: 'Two blocks down this street'."
+   "explain": "'Where' hỏi nơi chốn: 'Two blocks down this street'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Where's the nearest post office?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It opens at eight."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. I posted it yesterday."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Two blocks down this street."
+    }
+   ]
   },
   {
    "id": "toeic-p2-30",
    "type": "p2",
    "part": 2,
-   "prompt": "How often do you visit your clients overseas?",
-   "responses": [
+   "text": "How often do you visit your clients overseas?",
+   "options": [
     "By plane, usually.",
     "In Singapore and Tokyo.",
     "About twice a year."
    ],
    "answer": 2,
-   "explain": "'How often' hỏi tần suất: 'About twice a year'."
+   "explain": "'How often' hỏi tần suất: 'About twice a year'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "How often do you visit your clients overseas?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. By plane, usually."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. In Singapore and Tokyo."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. About twice a year."
+    }
+   ]
   },
   {
    "id": "toeic-p2-31",
    "type": "p2",
    "part": 2,
-   "prompt": "Why don't you take a break?",
-   "responses": [
+   "text": "Why don't you take a break?",
+   "options": [
     "Good idea, I'll get a coffee.",
     "Because it broke.",
     "Last Tuesday."
    ],
    "answer": 0,
-   "explain": "Lời gợi ý 'Why don't you…'; đáp đồng ý."
+   "explain": "Lời gợi ý 'Why don't you…'; đáp đồng ý.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Why don't you take a break?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. Good idea, I'll get a coffee."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Because it broke."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Last Tuesday."
+    }
+   ]
   },
   {
    "id": "toeic-p2-32",
    "type": "p2",
    "part": 2,
-   "prompt": "Who should I send the invoice to?",
-   "responses": [
+   "text": "Who should I send the invoice to?",
+   "options": [
     "It's for fifty dollars.",
     "To the accounts department.",
     "Yes, I sent it."
    ],
    "answer": 1,
-   "explain": "Hỏi gửi cho ai: 'To the accounts department'."
+   "explain": "Hỏi gửi cho ai: 'To the accounts department'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Who should I send the invoice to?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It's for fifty dollars."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. To the accounts department."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Yes, I sent it."
+    }
+   ]
   },
   {
    "id": "toeic-p2-33",
    "type": "p2",
    "part": 2,
-   "prompt": "Is the conference room free this afternoon?",
-   "responses": [
+   "text": "Is the conference room free this afternoon?",
+   "options": [
     "Yes, I'm free tomorrow.",
     "It's booked until four.",
     "The coffee is free."
    ],
    "answer": 1,
-   "explain": "Hỏi phòng họp còn trống không; đáp đã được đặt đến 4 giờ."
+   "explain": "Hỏi phòng họp còn trống không; đáp đã được đặt đến 4 giờ.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Is the conference room free this afternoon?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. Yes, I'm free tomorrow."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. It's booked until four."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. The coffee is free."
+    }
+   ]
   },
   {
    "id": "toeic-p2-34",
    "type": "p2",
    "part": 2,
-   "prompt": "When will the repairs be finished?",
-   "responses": [
+   "text": "When will the repairs be finished?",
+   "options": [
     "By the end of the week.",
     "The repairman is here.",
     "About two hundred dollars."
    ],
    "answer": 0,
-   "explain": "'When' hỏi thời gian hoàn thành."
+   "explain": "'When' hỏi thời gian hoàn thành.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "When will the repairs be finished?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. By the end of the week."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. The repairman is here."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. About two hundred dollars."
+    }
+   ]
   },
   {
    "id": "toeic-p2-35",
    "type": "p2",
    "part": 2,
-   "prompt": "Do you know if Mr. Chen has arrived?",
-   "responses": [
+   "text": "Do you know if Mr. Chen has arrived?",
+   "options": [
     "He arrives by train.",
     "I saw him in the lobby.",
     "No, I don't know Mr. Chan."
    ],
    "answer": 1,
-   "explain": "Câu hỏi gián tiếp có/không; 'I saw him in the lobby' cho biết ông đã đến."
+   "explain": "Câu hỏi gián tiếp có/không; 'I saw him in the lobby' cho biết ông đã đến.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Do you know if Mr. Chen has arrived?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. He arrives by train."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. I saw him in the lobby."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. No, I don't know Mr. Chan."
+    }
+   ]
   },
   {
    "id": "toeic-p3-13",
@@ -4433,14 +5533,36 @@
    "image": "toeic-p1-16",
    "scene": "Một người đàn ông đang gõ bàn phím, có tách cà phê bên cạnh.",
    "photo": "A young man typing on a keyboard at a desk with a coffee cup next to the computer",
-   "statements": [
+   "options": [
     "He's fixing a monitor.",
     "He's drinking from a bottle.",
     "He's typing on a keyboard.",
     "He's talking to a colleague."
    ],
    "answer": 2,
-   "explain": "Người đàn ông đang gõ phím: 'typing on a keyboard'."
+   "explain": "Người đàn ông đang gõ phím: 'typing on a keyboard'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. He's fixing a monitor."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. He's drinking from a bottle."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. He's typing on a keyboard."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. He's talking to a colleague."
+    }
+   ]
   },
   {
    "id": "toeic-p1-17",
@@ -4449,14 +5571,36 @@
    "image": "toeic-p1-17",
    "scene": "Một chiếc xe buýt đang đỗ ở trạm, cửa mở, có hành khách lên xe.",
    "photo": "A city bus stopped at a bus stop with its doors open and passengers getting on",
-   "statements": [
+   "options": [
     "A bus is being repaired.",
     "Passengers are boarding a bus.",
     "The bus is parked in a garage.",
     "People are waiting for a train."
    ],
    "answer": 1,
-   "explain": "Hành khách đang lên xe buýt: 'boarding a bus'."
+   "explain": "Hành khách đang lên xe buýt: 'boarding a bus'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. A bus is being repaired."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. Passengers are boarding a bus."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. The bus is parked in a garage."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. People are waiting for a train."
+    }
+   ]
   },
   {
    "id": "toeic-p1-18",
@@ -4465,105 +5609,281 @@
    "image": "toeic-p1-18",
    "scene": "Một quầy bán hoa quả ngoài chợ, có nhiều giỏ trái cây.",
    "photo": "An outdoor market stall with baskets full of fruit such as oranges, apples and bananas, a vendor in the background",
-   "statements": [
+   "options": [
     "Fruit is being loaded onto a truck.",
     "A woman is cooking food.",
     "Fruit is displayed in baskets.",
     "The stall is closed."
    ],
    "answer": 2,
-   "explain": "Trái cây được bày trong giỏ."
+   "explain": "Trái cây được bày trong giỏ.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. Fruit is being loaded onto a truck."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. A woman is cooking food."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. Fruit is displayed in baskets."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. The stall is closed."
+    }
+   ]
   },
   {
    "id": "toeic-p2-36",
    "type": "p2",
    "part": 2,
-   "prompt": "When does the new manager start?",
-   "responses": [
+   "text": "When does the new manager start?",
+   "options": [
     "Next Monday.",
     "In the sales department.",
     "She's very experienced."
    ],
    "answer": 0,
-   "explain": "'When' hỏi thời gian: 'Next Monday'."
+   "explain": "'When' hỏi thời gian: 'Next Monday'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "When does the new manager start?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. Next Monday."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. In the sales department."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. She's very experienced."
+    }
+   ]
   },
   {
    "id": "toeic-p2-37",
    "type": "p2",
    "part": 2,
-   "prompt": "Who's responsible for ordering supplies?",
-   "responses": [
+   "text": "Who's responsible for ordering supplies?",
+   "options": [
     "We need more paper.",
     "Jenny in the front office.",
     "Every month."
    ],
    "answer": 1,
-   "explain": "'Who' hỏi người: 'Jenny in the front office'."
+   "explain": "'Who' hỏi người: 'Jenny in the front office'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Who's responsible for ordering supplies?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. We need more paper."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Jenny in the front office."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Every month."
+    }
+   ]
   },
   {
    "id": "toeic-p2-38",
    "type": "p2",
    "part": 2,
-   "prompt": "Can you send me the meeting notes?",
-   "responses": [
+   "text": "Can you send me the meeting notes?",
+   "options": [
     "I don't have a note.",
     "I'll email them right away.",
     "It was a short meeting."
    ],
    "answer": 1,
-   "explain": "Lời nhờ; đáp đồng ý: 'I'll email them right away'."
+   "explain": "Lời nhờ; đáp đồng ý: 'I'll email them right away'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Can you send me the meeting notes?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. I don't have a note."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. I'll email them right away."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. It was a short meeting."
+    }
+   ]
   },
   {
    "id": "toeic-p2-39",
    "type": "p2",
    "part": 2,
-   "prompt": "Why are the lights off in the lab?",
-   "responses": [
+   "text": "Why are the lights off in the lab?",
+   "options": [
     "Turn left at the lab.",
     "Everyone has gone home.",
     "It's a new laboratory."
    ],
    "answer": 1,
-   "explain": "'Why' hỏi lý do: mọi người đã về."
+   "explain": "'Why' hỏi lý do: mọi người đã về.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Why are the lights off in the lab?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. Turn left at the lab."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Everyone has gone home."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. It's a new laboratory."
+    }
+   ]
   },
   {
    "id": "toeic-p2-40",
    "type": "p2",
    "part": 2,
-   "prompt": "How do I get to the train station from here?",
-   "responses": [
+   "text": "How do I get to the train station from here?",
+   "options": [
     "At 6:15.",
     "Take the number 5 bus.",
     "It's a big station."
    ],
    "answer": 1,
-   "explain": "'How' hỏi cách đi: 'Take the number 5 bus'."
+   "explain": "'How' hỏi cách đi: 'Take the number 5 bus'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "How do I get to the train station from here?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. At 6:15."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Take the number 5 bus."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. It's a big station."
+    }
+   ]
   },
   {
    "id": "toeic-p2-41",
    "type": "p2",
    "part": 2,
-   "prompt": "Should we hire more staff for the holiday season?",
-   "responses": [
+   "text": "Should we hire more staff for the holiday season?",
+   "options": [
     "She was hired in May.",
     "The holiday was great.",
     "Yes, I think we'll be very busy."
    ],
    "answer": 2,
-   "explain": "Câu hỏi xin ý kiến; đáp đồng ý kèm lý do."
+   "explain": "Câu hỏi xin ý kiến; đáp đồng ý kèm lý do.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Should we hire more staff for the holiday season?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. She was hired in May."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. The holiday was great."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Yes, I think we'll be very busy."
+    }
+   ]
   },
   {
    "id": "toeic-p2-42",
    "type": "p2",
    "part": 2,
-   "prompt": "Is this seat taken?",
-   "responses": [
+   "text": "Is this seat taken?",
+   "options": [
     "It's a comfortable seat.",
     "No, go ahead.",
     "I'll take the train."
    ],
    "answer": 1,
-   "explain": "Hỏi chỗ có ai ngồi chưa; 'No, go ahead' (chưa, bạn cứ ngồi)."
+   "explain": "Hỏi chỗ có ai ngồi chưa; 'No, go ahead' (chưa, bạn cứ ngồi).",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Is this seat taken?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It's a comfortable seat."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. No, go ahead."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. I'll take the train."
+    }
+   ]
   },
   {
    "id": "toeic-p3-16",

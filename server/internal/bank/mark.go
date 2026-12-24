@@ -1,6 +1,9 @@
 package bank
 
-import "math"
+import (
+	"math"
+	"strconv"
+)
 
 // Sections of a test, in the order they are taken.
 const (
@@ -47,11 +50,26 @@ type Marked struct {
 	Wrong []string `json:"wrong"`
 	// Tags is how many wrong answers each grammar point or topic had.
 	Tags map[string]int `json:"tags"`
+	// Score is a TOEIC mini test's estimated score; Total is then its sum.
+	Score *Score `json:"score,omitempty"`
+}
+
+// Score is a TOEIC mini test's estimated score: each half's right answers
+// turned into the real test's 5 to 495, and their sum, 10 to 990.
+type Score struct {
+	Listening      int `json:"listening"`
+	Reading        int `json:"reading"`
+	ListeningRight int `json:"listeningRight"`
+	ReadingRight   int `json:"readingRight"`
+	Out            int `json:"out"` // questions in each half
 }
 
 // Mark marks a sheet against a test, its items looked up by id. Every section
 // is worth the same in the total, as in a level exam.
 func Mark(t Test, items map[string]Item, sheet Sheet) Marked {
+	if t.IsTOEIC() {
+		return MarkTOEIC(t, items, sheet)
+	}
 	m := Marked{Wrong: []string{}, Tags: map[string]int{}}
 	choose := func(id string, answer int) bool {
 		got, ok := sheet.Answers[id]
@@ -110,5 +128,77 @@ func Mark(t Test, items map[string]Item, sheet Sheet) Marked {
 	if counted > 0 {
 		m.Total = int(math.Round(sum / float64(counted)))
 	}
+	return m
+}
+
+// The TOEIC halves' estimated scores, by right answers out of 25. They are an
+// estimate, not ETS's conversion (which is not published, and changes with
+// each form): read off the real test's proportions, a little more generous in
+// listening, as it is.
+var (
+	toeicListening = []int{5, 15, 25, 40, 55, 70, 85, 100, 120, 140, 160, 180, 200,
+		220, 245, 270, 295, 320, 345, 370, 395, 420, 445, 470, 485, 495}
+	toeicReading = []int{5, 10, 15, 25, 35, 50, 65, 80, 95, 115, 135, 155, 175,
+		195, 215, 240, 265, 290, 315, 340, 365, 390, 415, 440, 465, 495}
+)
+
+// ToeicScaled is a half's estimated score for right answers out of out.
+func ToeicScaled(right, out int, listening bool) int {
+	table := toeicReading
+	if listening {
+		table = toeicListening
+	}
+	if out <= 0 {
+		return table[0]
+	}
+	right = max(0, min(right, out))
+	return table[int(math.Round(float64(right)*float64(len(table)-1)/float64(out)))]
+}
+
+// MarkTOEIC marks a TOEIC mini test: right answers by part, each half's
+// estimated score, and the part 5 sentences answered wrong for Ôn lỗi sai.
+func MarkTOEIC(t Test, items map[string]Item, sheet Sheet) Marked {
+	m := Marked{Wrong: []string{}, Tags: map[string]int{}}
+	parts := map[int]*Section{}
+	for _, p := range ToeicParts {
+		parts[p.Part] = &Section{Name: "p" + strconv.Itoa(p.Part), Counted: true}
+	}
+	score := Score{}
+	listenOut, readOut := 0, 0
+	for _, q := range AskedIn(t, items) {
+		s := parts[q.Part]
+		s.Total++
+		listening := ToeicParts[q.Part-1].Listening
+		if listening {
+			listenOut++
+		} else {
+			readOut++
+		}
+		if got, ok := sheet.Answers[q.ID]; ok && got == q.Answer {
+			s.Right++
+			if listening {
+				score.ListeningRight++
+			} else {
+				score.ReadingRight++
+			}
+			continue
+		}
+		if q.Part == 5 {
+			m.Wrong = append(m.Wrong, q.ID)
+			m.Tags[items[q.ID].Tag]++
+		}
+	}
+	for _, p := range ToeicParts {
+		s := parts[p.Part]
+		if s.Total > 0 {
+			s.Percent = int(math.Round(100 * float64(s.Right) / float64(s.Total)))
+		}
+		m.Sections = append(m.Sections, *s)
+	}
+	score.Out = max(listenOut, readOut)
+	score.Listening = ToeicScaled(score.ListeningRight, listenOut, true)
+	score.Reading = ToeicScaled(score.ReadingRight, readOut, false)
+	m.Score = &score
+	m.Total = score.Listening + score.Reading
 	return m
 }

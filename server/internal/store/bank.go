@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"strconv"
 	"time"
 
 	"github.com/google/uuid"
@@ -100,7 +101,8 @@ type BankSpeaking struct {
 	Keywords []string `json:"keywords,omitempty"`
 }
 
-// BankTest is a test to take.
+// BankTest is a test to take: a level's in its four sections, or a TOEIC
+// mini test in its parts.
 type BankTest struct {
 	ID        string         `json:"id"`
 	Level     string         `json:"level"`
@@ -110,6 +112,87 @@ type BankTest struct {
 	Reading   BankPassage    `json:"reading"`
 	Listening BankPassage    `json:"listening"`
 	Speaking  []BankSpeaking `json:"speaking"`
+	Parts     []BankPart     `json:"parts,omitempty"`
+}
+
+// BankPart is one part of a TOEIC mini test.
+type BankPart struct {
+	Part      int             `json:"part"`
+	Listening bool            `json:"listening"`
+	Items     []BankToeicItem `json:"items"`
+}
+
+// BankToeicItem is a TOEIC item as it is asked. What is heard is not shown:
+// a part 1 or 2 item's options are only their letters, and a script's words
+// are sent only while its audio is still being made, for the browser to read
+// them aloud instead.
+type BankToeicItem struct {
+	ID        string         `json:"id"`
+	Type      string         `json:"type"`
+	Part      int            `json:"part"`
+	Title     string         `json:"title,omitempty"`
+	Kind      string         `json:"kind,omitempty"`
+	Text      string         `json:"text,omitempty"`
+	Stem      string         `json:"stem,omitempty"`
+	Image     string         `json:"image,omitempty"`
+	Scene     string         `json:"scene,omitempty"`
+	Options   []string       `json:"options,omitempty"`
+	ClipID    *uuid.UUID     `json:"clipId,omitempty"`
+	Lines     []bank.Line    `json:"lines,omitempty"`
+	Questions []BankQuestion `json:"questions,omitempty"`
+}
+
+var letters = []string{"A", "B", "C", "D"}
+
+// toeicToTake is a TOEIC mini test's parts as they are asked.
+func (s *Store) toeicToTake(ctx context.Context, t bank.Test, items map[string]bank.Item) ([]BankPart, error) {
+	clips := map[string]uuid.UUID{}
+	rows, err := s.pool.Query(ctx, `select item_id, clip_id from bank_audio where item_id = any($1)`, t.ItemIDs())
+	if err != nil {
+		return nil, err
+	}
+	for rows.Next() {
+		var id string
+		var clip uuid.UUID
+		if err := rows.Scan(&id, &clip); err != nil {
+			rows.Close()
+			return nil, err
+		}
+		clips[id] = clip
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	var out []BankPart
+	for _, spec := range bank.ToeicParts {
+		part := BankPart{Part: spec.Part, Listening: spec.Listening}
+		for _, id := range t.Parts[strconv.Itoa(spec.Part)] {
+			it := items[id]
+			a := BankToeicItem{ID: it.ID, Type: it.Type, Part: it.Part, Title: it.Title, Kind: it.Kind,
+				Questions: asked(it.Questions)}
+			switch it.Type {
+			case bank.TypeP1:
+				a.Image, a.Scene, a.Options = it.Image, it.Scene, letters[:len(it.Options)]
+			case bank.TypeP2:
+				a.Options = letters[:len(it.Options)]
+			case bank.TypeGV:
+				a.Stem, a.Options = it.Stem, it.Options
+			case bank.TypeReading, bank.TypeP6:
+				a.Text = it.Text
+			}
+			if spec.Listening {
+				if clip, ok := clips[id]; ok {
+					a.ClipID = &clip
+				} else {
+					a.Lines = it.Lines
+				}
+			}
+			part.Items = append(part.Items, a)
+		}
+		out = append(out, part)
+	}
+	return out, nil
 }
 
 // bankQuerier is the pool or a transaction: what loadBankTest reads with.
@@ -132,8 +215,7 @@ func loadBankTest(ctx context.Context, q bankQuerier, id string) (bank.Test, str
 	if err := json.Unmarshal(raw, &t); err != nil {
 		return t, "", nil, err
 	}
-	ids := append(append([]string{t.Reading, t.Listening}, t.GV...), t.Speaking...)
-	rows, err := q.Query(ctx, `select content from bank_items where id = any($1)`, ids)
+	rows, err := q.Query(ctx, `select content from bank_items where id = any($1)`, t.ItemIDs())
 	if err != nil {
 		return t, "", nil, err
 	}
@@ -173,6 +255,10 @@ func (s *Store) BankTestToTake(ctx context.Context, id string) (BankTest, error)
 		return BankTest{}, err
 	}
 	out := BankTest{ID: id, Level: level, Title: title, Minutes: minutes}
+	if t.IsTOEIC() {
+		out.Parts, err = s.toeicToTake(ctx, t, items)
+		return out, err
+	}
 	for _, gid := range t.GV {
 		it := items[gid]
 		out.GV = append(out.GV, BankGV{ID: it.ID, Skill: it.Skill, Tag: it.Tag, Stem: it.Stem, Options: it.Options})
@@ -205,13 +291,8 @@ func (s *Store) BankAnswerKey(ctx context.Context, id string) (map[string]int, e
 		return nil, err
 	}
 	key := map[string]int{}
-	for _, gid := range t.GV {
-		key[gid] = items[gid].Answer
-	}
-	for _, pid := range []string{t.Reading, t.Listening} {
-		for _, q := range items[pid].Questions {
-			key[q.ID] = q.Answer
-		}
+	for _, q := range bank.AskedIn(t, items) {
+		key[q.ID] = q.Answer
 	}
 	return key, nil
 }
@@ -231,7 +312,7 @@ type BankResult struct {
 }
 
 func resultItems(t bank.Test, items map[string]bank.Item) []bank.Item {
-	ids := append(append(append([]string{}, t.GV...), t.Reading, t.Listening), t.Speaking...)
+	ids := t.ItemIDs()
 	out := make([]bank.Item, 0, len(ids))
 	for _, id := range ids {
 		out = append(out, items[id])
@@ -253,13 +334,8 @@ func (s *Store) FinishBankTest(ctx context.Context, user uuid.UUID, testID strin
 		}
 		out.Level = level
 		known := map[string]bool{}
-		for _, id := range t.GV {
-			known[id] = true
-		}
-		for _, pid := range []string{t.Reading, t.Listening} {
-			for _, q := range items[pid].Questions {
-				known[q.ID] = true
-			}
+		for _, q := range bank.AskedIn(t, items) {
+			known[q.ID] = true
 		}
 		for id := range sheet.Answers {
 			if !known[id] {

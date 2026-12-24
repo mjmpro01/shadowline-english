@@ -61,7 +61,7 @@ func TestABankTestIsTakenMarkedAndRemembered(t *testing.T) {
 		Tests []store.BankTestCard `json:"tests"`
 		Pass  int                  `json:"pass"`
 	}](t, learner.do("GET", "/api/bank/tests", "", nil), http.StatusOK)
-	if len(list.Tests) != 12 || list.Tests[0].ID != "a1-t1" || list.Tests[0].Best != nil || list.Pass != 70 {
+	if len(list.Tests) != 18 || list.Tests[0].ID != "a1-t1" || list.Tests[12].Level != "TOEIC" || list.Tests[0].Best != nil || list.Pass != 70 {
 		t.Fatalf("the list: %+v", list)
 	}
 
