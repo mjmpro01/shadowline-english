@@ -835,6 +835,30 @@ func (s *Store) SetDuelHP(ctx context.Context, user uuid.UUID, hp int) error {
 	return err
 }
 
+// SetDuelGrammar puts a grammar question from the bank on a learner's duel
+// under way, with a minute to answer it. Tests only: a browser test cannot
+// wait for the dice to ask one.
+func (s *Store) SetDuelGrammar(ctx context.Context, user uuid.UUID) error {
+	return s.inTx(ctx, func(tx pgx.Tx) error {
+		q, ok, err := duelGrammar(ctx, tx, []string{"A1", "A2", "B1", "B2"}, nil, rand.New(rand.NewSource(time.Now().UnixNano())))
+		if err != nil || !ok {
+			return errors.Join(err, errors.New("the bank has no grammar questions"))
+		}
+		raw, err := json.Marshal(q)
+		if err != nil {
+			return err
+		}
+		tag, err := tx.Exec(ctx, `
+			update duels set question = $2, q_word = $3, q_answer = $4, q_block = false,
+			       issued_at = now(), deadline = now() + interval '60 seconds', asked = array_append(asked, $3)
+			where user_id = $1 and state = 'active'`, user, raw, q.Word, q.Answer)
+		if err == nil && tag.RowsAffected() == 0 {
+			return ErrDuelOver
+		}
+		return err
+	})
+}
+
 // SetFighterFloor opens the tower up to a floor. Tests only: a browser test
 // of the second chapter cannot climb fifteen floors first.
 func (s *Store) SetFighterFloor(ctx context.Context, user uuid.UUID, floor int) error {

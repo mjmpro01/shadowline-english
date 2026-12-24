@@ -296,6 +296,7 @@ func (s *Server) Routes() http.Handler {
 				r.Get("/test/arena/duel/answer", s.handleTestDuelAnswer)
 				r.Post("/test/arena/energy", s.handleTestEnergy)
 				r.Post("/test/arena/duel/hp", s.handleTestDuelHP)
+				r.Post("/test/arena/duel/grammar", s.handleTestDuelGrammar)
 				r.Post("/test/arena/floor", s.handleTestFloor)
 				r.Post("/test/dictations/due", s.handleTestDictationsDue)
 				r.Post("/test/activity", s.handleTestActivity)
