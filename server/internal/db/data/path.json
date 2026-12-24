@@ -490,6 +490,9 @@
       "en": "To be: who I am"
      },
      "topic": "people",
+     "tags": [
+      "to-be"
+     ],
      "words": [
       "student",
       "teacher",
@@ -549,6 +552,10 @@
       "en": "My daily routine"
      },
      "topic": "everyday",
+     "tags": [
+      "present-simple",
+      "daily-routine"
+     ],
      "words": [
       "usually",
       "always",
@@ -613,6 +620,9 @@
       "en": "Can and can't"
      },
      "topic": "leisure",
+     "tags": [
+      "can"
+     ],
      "words": [
       "swim",
       "drive",
@@ -672,6 +682,9 @@
       "en": "There is, there are"
      },
      "topic": "home",
+     "tags": [
+      "there-is-are"
+     ],
      "words": [
       "kitchen",
       "bedroom",
@@ -731,6 +744,9 @@
       "en": "Things I like"
      },
      "topic": "leisure",
+     "tags": [
+      "like-ing"
+     ],
      "words": [
       {
        "word": "like",
@@ -795,6 +811,9 @@
       "en": "In, on, under"
      },
      "topic": "home",
+     "tags": [
+      "prepositions-place"
+     ],
      "words": [
       "under",
       "behind",
@@ -849,6 +868,9 @@
       "en": "Shopping: some and any"
      },
      "topic": "shopping",
+     "tags": [
+      "articles-some-any"
+     ],
      "words": [
       "buy",
       "price",
@@ -908,6 +930,9 @@
       "en": "What are you doing?"
      },
      "topic": "everyday",
+     "tags": [
+      "present-continuous"
+     ],
      "words": [
       {
        "word": "now",
@@ -967,6 +992,9 @@
       "en": "Yesterday: was and were"
      },
      "topic": "time",
+     "tags": [
+      "past-be"
+     ],
      "words": [
       "yesterday",
       "last",
@@ -1026,6 +1054,9 @@
       "en": "My plans"
      },
      "topic": "travel",
+     "tags": [
+      "going-to"
+     ],
      "words": [
       "plan",
       "visit",
@@ -1099,6 +1130,9 @@
       "en": "Last weekend"
      },
      "topic": "everyday",
+     "tags": [
+      "past-simple"
+     ],
      "words": [
       "walk",
       "clean",
@@ -1158,6 +1192,9 @@
       "en": "A story from yesterday"
      },
      "topic": "everyday",
+     "tags": [
+      "past-irregular"
+     ],
      "words": [
       "lose",
       "find",
@@ -1217,6 +1254,9 @@
       "en": "Bigger and better"
      },
      "topic": "places",
+     "tags": [
+      "comparatives"
+     ],
      "words": [
       "compare",
       "village",
@@ -1276,6 +1316,9 @@
       "en": "The best place"
      },
      "topic": "places",
+     "tags": [
+      "superlatives"
+     ],
      "words": [
       "famous",
       "popular",
@@ -1335,6 +1378,9 @@
       "en": "How often?"
      },
      "topic": "health",
+     "tags": [
+      "frequency-adverbs"
+     ],
      "words": [
       "always",
       "usually",
@@ -1394,6 +1440,10 @@
       "en": "Advice for a cold"
      },
      "topic": "health",
+     "tags": [
+      "should-have-to",
+      "health"
+     ],
      "words": [
       {
        "word": "should",
@@ -1458,6 +1508,9 @@
       "en": "I'll help you"
      },
      "topic": "everyday",
+     "tags": [
+      "will-future"
+     ],
      "words": [
       "promise",
       "offer",
@@ -1517,6 +1570,9 @@
       "en": "If it rains"
      },
      "topic": "travel",
+     "tags": [
+      "first-conditional"
+     ],
      "words": [
       {
        "word": "if",
@@ -1576,6 +1632,9 @@
       "en": "Have you ever…?"
      },
      "topic": "travel",
+     "tags": [
+      "present-perfect"
+     ],
      "words": [
       {
        "word": "ever",
@@ -1640,6 +1699,9 @@
       "en": "At the restaurant"
      },
      "topic": "food",
+     "tags": [
+      "much-many"
+     ],
      "words": [
       "order",
       "menu",
@@ -1713,6 +1775,9 @@
       "en": "Present perfect or past simple?"
      },
      "topic": "work",
+     "tags": [
+      "present-perfect-past"
+     ],
      "words": [
       "achieve",
       "career",
@@ -1772,6 +1837,9 @@
       "en": "When I was a child"
      },
      "topic": "people",
+     "tags": [
+      "used-to"
+     ],
      "words": [
       "childhood",
       "grow",
@@ -1831,6 +1899,9 @@
       "en": "How it's made"
      },
      "topic": "work",
+     "tags": [
+      "passive"
+     ],
      "words": [
       "produce",
       "factory",
@@ -1890,6 +1961,9 @@
       "en": "If I were rich"
      },
      "topic": "everyday",
+     "tags": [
+      "second-conditional"
+     ],
      "words": [
       "imagine",
       "rich",
@@ -1949,6 +2023,9 @@
       "en": "She said that…"
      },
      "topic": "communication",
+     "tags": [
+      "reported-speech"
+     ],
      "words": [
       "mention",
       "explain",
@@ -2008,6 +2085,9 @@
       "en": "The person who…"
      },
      "topic": "work",
+     "tags": [
+      "relative-clauses"
+     ],
      "words": [
       "colleague",
       "manager",
@@ -2067,6 +2147,9 @@
       "en": "It must be…"
      },
      "topic": "everyday",
+     "tags": [
+      "modals-deduction"
+     ],
      "words": [
       {
        "word": "must",
@@ -2136,6 +2219,9 @@
       "en": "Doing or to do?"
      },
      "topic": "communication",
+     "tags": [
+      "gerund-infinitive"
+     ],
      "words": [
       "avoid",
       "enjoy",
@@ -2195,6 +2281,9 @@
       "en": "In my opinion"
      },
      "topic": "communication",
+     "tags": [
+      "linking-words"
+     ],
      "words": [
       "opinion",
       "agree",
@@ -2254,6 +2343,9 @@
       "en": "Making an appointment"
      },
      "topic": "communication",
+     "tags": [
+      "future-forms"
+     ],
      "words": [
       "appointment",
       "available",
@@ -2327,6 +2419,9 @@
       "en": "If I had known"
      },
      "topic": "feelings",
+     "tags": [
+      "third-conditional"
+     ],
      "words": [
       "regret",
       "mistake",
@@ -2386,6 +2481,9 @@
       "en": "Mixed conditionals"
      },
      "topic": "work",
+     "tags": [
+      "mixed-conditional"
+     ],
      "words": [
       "degree",
       "decision",
@@ -2450,6 +2548,9 @@
       "en": "I wish I could"
      },
      "topic": "feelings",
+     "tags": [
+      "wish"
+     ],
      "words": [
       "wish",
       "patient",
@@ -2509,6 +2610,9 @@
       "en": "Getting things done"
      },
      "topic": "home",
+     "tags": [
+      "causative"
+     ],
      "words": [
       "repair",
       "install",
@@ -2568,6 +2672,9 @@
       "en": "Phrasal verbs at work"
      },
      "topic": "work",
+     "tags": [
+      "phrasal-verbs"
+     ],
      "words": [
       "figure out",
       {
@@ -2635,6 +2742,9 @@
       "en": "Linking ideas"
      },
      "topic": "communication",
+     "tags": [
+      "participle-clauses"
+     ],
      "words": [
       {
        "word": "however",
@@ -2699,6 +2809,9 @@
       "en": "Adding emphasis"
      },
      "topic": "communication",
+     "tags": [
+      "inversion-emphasis"
+     ],
      "words": [
       "actually",
       "especially",
@@ -2758,6 +2871,10 @@
       "en": "It seems that…"
      },
      "topic": "communication",
+     "tags": [
+      "advanced-passive",
+      "reporting-verbs"
+     ],
      "words": [
       "apparently",
       "likely",
@@ -2817,6 +2934,9 @@
       "en": "Make, do or take?"
      },
      "topic": "work",
+     "tags": [
+      "collocations"
+     ],
      "words": [
       "effort",
       "progress",
@@ -2876,6 +2996,9 @@
       "en": "Meeting halfway"
      },
      "topic": "work",
+     "tags": [
+      "business"
+     ],
      "words": [
       "negotiate",
       "deal",
@@ -2949,6 +3072,9 @@
       "en": "Idioms you'll hear"
      },
      "topic": "communication",
+     "tags": [
+      "idioms"
+     ],
      "words": [
       {
        "word": "piece of cake",
@@ -3036,6 +3162,9 @@
       "en": "Telling a good story"
      },
      "topic": "communication",
+     "tags": [
+      "modals-past"
+     ],
      "words": [
       "suddenly",
       "eventually",
@@ -3100,6 +3229,9 @@
       "en": "Making your case"
      },
      "topic": "communication",
+     "tags": [
+      "reporting-verbs"
+     ],
      "words": [
       "perspective",
       "evidence",
@@ -3159,6 +3291,9 @@
       "en": "Giving a short talk"
      },
      "topic": "work",
+     "tags": [
+      "word-formation"
+     ],
      "words": [
       "audience",
       "slide",
@@ -3223,6 +3358,9 @@
       "en": "The job interview"
      },
      "topic": "work",
+     "tags": [
+      "business"
+     ],
      "words": [
       "strength",
       "experience",
@@ -3287,6 +3425,9 @@
       "en": "Small talk"
      },
      "topic": "people",
+     "tags": [
+      "confusables"
+     ],
      "words": [
       "chat",
       "weather",
