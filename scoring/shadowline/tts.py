@@ -24,6 +24,11 @@ a sentence to have sound and a contour to score against, and cannot carry a
 The worker calls `synthesize_batch` when it has nothing else to do, a few
 sentences at a time, so a learner's take is never queued behind it. Words that
 a learner has been given come first: their sentences are wanted today.
+
+It also reads the question bank's listening scripts (`synthesize_bank`), one
+recording each, the lines a short pause apart. A script has two people, so the
+second speaks in a second voice: `TTS_VOICE_B`, "Joe" (CC0) in the image, or a
+lower tone with `TTS_ENGINE=tone`. Without one, both are read in the first.
 """
 
 from __future__ import annotations
@@ -86,15 +91,20 @@ class PiperSpeaker:
 class ToneSpeaker:
     """A stand-in voice for tests: a hum with a speech-like contour.
 
+    `pitch` scales it, so a second tone speaker sounds like another person.
+
     One voiced burst per word, a short gap between them, the pitch falling
     across the sentence and lifting on every other word, as a spoken line
     roughly does. Deterministic: the same text gives the same sound.
     """
 
-    voice = "tone"
     WORD = 0.32
     GAP = 0.08
     EDGE = 0.15
+
+    def __init__(self, pitch: float = 1.0) -> None:
+        self.pitch = pitch
+        self.voice = "tone" if pitch == 1.0 else f"tone:{pitch:g}"
 
     def synth(self, text: str, dest: Path) -> float:
         words = max(1, len(text.split()))
@@ -107,9 +117,9 @@ class ToneSpeaker:
         within = voiced - index * (self.WORD + self.GAP)
         on = (voiced >= 0) & (voiced < span) & (within < self.WORD)
 
-        f0 = 210 - 60 * position + np.where(index % 2 == 0, 25, 0) * np.sin(
+        f0 = self.pitch * (210 - 60 * position + np.where(index % 2 == 0, 25, 0) * np.sin(
             np.pi * np.clip(within / self.WORD, 0, 1)
-        )
+        ))
         phase = 2 * np.pi * np.cumsum(f0) / RATE
         wave_ = sum(np.sin(k * phase) / k for k in range(1, 6))
         envelope = np.where(on, np.sin(np.pi * np.clip(within / self.WORD, 0, 1)) ** 0.5, 0.0)
@@ -136,6 +146,24 @@ def speaker_from_env() -> Speaker | None:
         return PiperSpeaker(model)
     except Exception:
         log.exception("could not load the voice %s — the word bank's sentences will not be read", model)
+        return None
+
+
+def second_speaker_from_env() -> Speaker | None:
+    """The voice for the second person in a listening script, or None to read
+    both in the first."""
+    engine = os.environ.get("TTS_ENGINE", "").strip().lower()
+    if engine == "off":
+        return None
+    if engine == "tone":
+        return ToneSpeaker(pitch=0.72)
+    model = os.environ.get("TTS_VOICE_B", "").strip()
+    if not model or not Path(model).is_file():
+        return None
+    try:
+        return PiperSpeaker(model)
+    except Exception:
+        log.exception("could not load the second voice %s — scripts are read in one voice", model)
         return None
 
 
@@ -175,10 +203,14 @@ class Narrator:
     # Only the words some learner has been given, not the whole bank.
     only_given: bool
 
-    def __init__(self, speaker: Speaker, only_given: bool = False) -> None:
+    # The second person of a listening script, when there is a second voice.
+    speaker_b: Speaker | None
+
+    def __init__(self, speaker: Speaker, only_given: bool = False, speaker_b: Speaker | None = None) -> None:
         self.speaker = speaker
         self.failed = set()
         self.only_given = only_given
+        self.speaker_b = speaker_b
 
 
 def synthesize_batch(conn: psycopg.Connection, blobs: Storage, narrator: Narrator,
@@ -239,4 +271,101 @@ def synthesize_batch(conn: psycopg.Connection, blobs: Storage, narrator: Narrato
                 done += 1
     if done:
         log.info("read %d example sentences aloud", done)
+    return done
+
+
+# A pause between the lines of a script, in seconds: room to follow who speaks.
+PAUSE = 0.6
+BANK_BATCH = 2
+
+
+def _mono(path: Path) -> np.ndarray:
+    """A WAV as mono samples at RATE, whatever the voice wrote."""
+    audio, rate = sf.read(path, dtype="float32", always_2d=True)
+    audio = audio.mean(axis=1)
+    if rate != RATE and len(audio):
+        positions = np.linspace(0, len(audio) - 1, int(len(audio) * RATE / rate))
+        audio = np.interp(positions, np.arange(len(audio)), audio).astype(np.float32)
+    return audio
+
+
+def read_script(narrator: Narrator, lines: list[dict], dest: Path, tmp: Path) -> float:
+    """Reads a script's lines into one WAV, speaker B in the second voice.
+    Returns its length in seconds."""
+    silence = np.zeros(int(PAUSE * RATE), dtype=np.float32)
+    parts: list[np.ndarray] = []
+    for i, line in enumerate(lines):
+        speaker = narrator.speaker_b if line.get("speaker") == "B" and narrator.speaker_b else narrator.speaker
+        part = tmp / f"line-{i}.wav"
+        speaker.synth(line["text"], part)
+        if parts:
+            parts.append(silence)
+        parts.append(_mono(part))
+    audio = np.concatenate(parts) if parts else silence
+    sf.write(dest, audio, RATE, subtype="PCM_16")
+    return len(audio) / RATE
+
+
+def synthesize_bank(conn: psycopg.Connection, blobs: Storage, narrator: Narrator,
+                    limit: int = BANK_BATCH) -> int:
+    """Reads up to `limit` of the question bank's listening scripts that have no
+    audio, or audio of an older script. The script's hash is Postgres' own
+    md5 of its lines, so the comparison is the database's.
+    """
+    with conn.transaction(), conn.cursor(row_factory=dict_row) as cur:
+        cur.execute(
+            """
+            select i.id, i.content, md5(i.content->>'lines') as hash
+            from bank_items i
+            left join bank_audio a on a.item_id = i.id
+            where i.type = 'listening'
+              and (a.item_id is null or a.script_hash <> md5(i.content->>'lines'))
+              and i.id <> all(%s)
+            order by i.level, i.position
+            limit %s
+            for update of i skip locked
+            """,
+            (list(narrator.failed), limit),
+        )
+        rows = cur.fetchall()
+        done = 0
+        with tempfile.TemporaryDirectory(prefix="shadowline-bank-") as tmp_dir:
+            tmp = Path(tmp_dir)
+            wav, mp3 = tmp / "script.wav", tmp / "script.mp3"
+            for row in rows:
+                content = row["content"]
+                lines = content.get("lines") or []
+                try:
+                    seconds = read_script(narrator, lines, wav, tmp)
+                    encode_mp3(wav, mp3)
+                    key = f"bank/{row['id']}-{row['hash'][:8]}.mp3"
+                    blobs.put("clips", key, mp3, "audio/mpeg")
+                except Exception:
+                    log.exception("could not read the script %r", row["id"])
+                    narrator.failed.add(row["id"])
+                    continue
+                captions = [{"text": line["text"], "ipa": ""} for line in lines]
+                clip = cur.execute(
+                    """
+                    insert into clips (title, captions, audio_key, duration_seconds, end_seconds, kind)
+                    values (%s, %s, %s, %s, %s, 'bank') returning id
+                    """,
+                    (content.get("title") or row["id"], json.dumps(captions), key, seconds, seconds),
+                ).fetchone()["id"]
+                voice = narrator.speaker.voice
+                if narrator.speaker_b:
+                    voice += "+" + narrator.speaker_b.voice
+                cur.execute(
+                    """
+                    insert into bank_audio (item_id, clip_id, script_hash, voice)
+                    values (%s, %s, %s, %s)
+                    on conflict (item_id) do update
+                      set clip_id = excluded.clip_id, script_hash = excluded.script_hash,
+                          voice = excluded.voice, created_at = now()
+                    """,
+                    (row["id"], clip, row["hash"], voice),
+                )
+                done += 1
+    if done:
+        log.info("read %d listening scripts aloud", done)
     return done

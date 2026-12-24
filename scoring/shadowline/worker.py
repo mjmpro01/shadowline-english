@@ -31,7 +31,7 @@ from .queue import Job, Queue
 from .rescore import rescore_batch
 from .storage import ObjectMissing, Storage, from_env as storage_from_env
 from .transcribe import Transcriber, WhisperTranscriber
-from .tts import Narrator, speaker_from_env, synthesize_batch
+from .tts import Narrator, second_speaker_from_env, speaker_from_env, synthesize_bank, synthesize_batch
 from . import telemetry
 from .heartbeat import Heartbeat
 
@@ -213,7 +213,8 @@ def main() -> int:
     # The voice that reads the word bank's example sentences, when there is
     # one. Loaded now for the same reason as the transcriber.
     speaker = speaker_from_env()
-    narrator = Narrator(speaker, only_given=os.environ.get("TTS_SCOPE") == "given") if speaker else None
+    narrator = (Narrator(speaker, only_given=os.environ.get("TTS_SCOPE") == "given",
+                         speaker_b=second_speaker_from_env()) if speaker else None)
     if narrator:
         log.info("reading the word bank's sentences with %s", speaker.voice)
     running = True
@@ -250,6 +251,10 @@ def main() -> int:
                         # a handful at a time so a new take never waits long.
                         if not worked and narrator:
                             worked = synthesize_batch(conn, blobs, narrator) > 0
+                        # And the question bank's listening scripts, two at a
+                        # time: two dozen in all, read once.
+                        if not worked and narrator:
+                            worked = synthesize_bank(conn, blobs, narrator) > 0
                         heartbeat.busy = False
                         if not worked:
                             time.sleep(IDLE_SLEEP)
