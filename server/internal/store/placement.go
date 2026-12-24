@@ -36,6 +36,8 @@ type PlacementStageMaterial struct {
 	Title   db.PathText      `json:"title"`
 	Entries []PathLessonWord `json:"entries"`
 	Lines   []db.PathLine    `json:"lines"`
+	// Bank are grammar questions of the stage's level; none for Zero.
+	Bank []PathBank `json:"bank"`
 }
 
 // placementStages is the stages with lessons, in order.
@@ -67,8 +69,11 @@ func (s *Store) Placement(ctx context.Context) ([]PlacementStageMaterial, error)
 		return nil, err
 	}
 	for i := range stages {
-		entries, lines, err := s.stageMaterial(ctx, stages[i].ID)
+		entries, lines, _, err := s.stageMaterial(ctx, stages[i].ID)
 		if err != nil {
+			return nil, err
+		}
+		if stages[i].Bank, err = s.BankPick(ctx, BankPickQuery{Level: BankLevel(stages[i].Level), N: placementBank}); err != nil {
 			return nil, err
 		}
 		rand.Shuffle(len(entries), func(a, b int) { entries[a], entries[b] = entries[b], entries[a] })

@@ -6,6 +6,9 @@ export interface QuizQuestion extends DuelQuestion {
   answer: string
   /** A question about what a whole line means, not a word. */
   line?: boolean
+  /** A bank question: its id, and why its answer is right. */
+  bank?: string
+  explain?: string
 }
 
 /** The gap a cloze sentence has where its word was. */
@@ -66,7 +69,14 @@ export function buildQuiz(
       const turn = i % 3
       const gapped = turn === 2 ? blank(w.example, w.word) : null
       if (turn === 1) {
-        out.push({ kind: 'listen', prompt: '', say: w.word, word: w.word, answer: w.word, options: options(w.word, others(words, w.word), rand) })
+        out.push({
+          kind: 'listen',
+          prompt: '',
+          say: w.word,
+          word: w.word,
+          answer: w.word,
+          options: options(w.word, others(words, w.word), rand),
+        })
       } else if (gapped) {
         out.push({
           kind: 'cloze',

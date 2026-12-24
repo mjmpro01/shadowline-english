@@ -1,5 +1,5 @@
 import { buildQuiz, type QuizQuestion } from './dailyQuiz'
-import type { BankWord, PathExam, PathLesson, PathLine, PathStage, PlacementStage, WrongAnswer } from '../repository'
+import type { BankWord, PathBank, PathExam, PathLesson, PathLine, PathStage, PlacementStage, WrongAnswer } from '../repository'
 
 /** A lesson's pass mark and an exam's, kept equal to the server's. */
 export const LESSON_PASS = 70
@@ -44,9 +44,37 @@ export function lineQuestion(line: PathLine, others: PathLine[], rand: () => num
   }
 }
 
-/** A question got wrong, as the review keeps it: the word, or the line. */
+/** A question got wrong, as the review keeps it: the word, the line, or the
+ *  bank question. */
 export function wrongAnswer(q: QuizQuestion): WrongAnswer {
+  if (q.bank) return { kind: 'bank', item: q.bank }
   return q.line ? { kind: 'line', item: q.word } : { kind: 'meaning', item: q.word }
+}
+
+/** A bank question as a quiz asks it: the sentence with its gap, the four
+ *  options shuffled; null when it is not one that can be asked. */
+export function bankQuestion(b: PathBank, rand: () => number): QuizQuestion | null {
+  if (!b.stem || b.options.length < 2 || !b.options.includes(b.answer)) return null
+  return {
+    kind: 'cloze',
+    prompt: b.stem,
+    word: b.id,
+    answer: b.answer,
+    options: shuffle(b.options, rand),
+    bank: b.id,
+    explain: b.explain,
+  }
+}
+
+/** The bank questions that can be asked, up to n. */
+function bankQuestions(bank: PathBank[] | undefined, n: number, rand: () => number): QuizQuestion[] {
+  const out: QuizQuestion[] = []
+  for (const b of bank ?? []) {
+    if (out.length >= n) break
+    const q = bankQuestion(b, rand)
+    if (q) out.push(q)
+  }
+  return out
 }
 
 /** A word list as the daily-words quiz takes it. */
@@ -54,11 +82,15 @@ function asDay(words: BankWord[], extras: BankWord[]) {
   return { words, extras: extras.map((w) => ({ word: w.word, meaningVi: w.meaningVi })) }
 }
 
+/** How many of the bank's grammar questions a lesson asks. */
+export const LESSON_BANK = 2
+
 /**
  * A lesson's check: one question per word (its meaning, its sound, or the gap
- * in its example, turn about), then two about what dialogue lines mean.
+ * in its example, turn about), two about what dialogue lines mean, then its
+ * grammar questions from the bank.
  */
-export function lessonQuiz(lesson: Pick<PathLesson, 'entries' | 'dialogue'>, rand: () => number = Math.random): QuizQuestion[] {
+export function lessonQuiz(lesson: Pick<PathLesson, 'entries' | 'dialogue'> & { bank?: PathBank[] }, rand: () => number = Math.random): QuizQuestion[] {
   const words = buildQuiz(asDay(lesson.entries, []), new Set(), rand)
   const lines = lesson.dialogue.lines
   const picked = shuffle(lines, rand).slice(0, 2)
@@ -66,26 +98,32 @@ export function lessonQuiz(lesson: Pick<PathLesson, 'entries' | 'dialogue'>, ran
     const q = lineQuestion(l, lines, rand)
     return q ? [q] : []
   })
-  return [...words, ...about]
+  return [...words, ...about, ...bankQuestions(lesson.bank, LESSON_BANK, rand)]
 }
 
-/** How many questions a stage exam asks. */
+/** How many questions a stage exam asks, and how many of them at most are
+ *  the bank's grammar questions. */
 export const EXAM_QUESTIONS = 20
+export const EXAM_BANK = 8
 
 /**
- * A stage's exam: words from all its lessons (fourteen, their questions turn
- * about as in a lesson), then six lines to understand.
+ * A stage's exam: up to eight grammar questions from the bank, and the rest
+ * from all its lessons: words (their questions turn about as in a lesson),
+ * then lines to understand, about two words to a line. Without the bank's,
+ * words and lines ask all twenty.
  */
-export function examQuiz(exam: Pick<PathExam, 'entries' | 'lines'>, rand: () => number = Math.random): QuizQuestion[] {
+export function examQuiz(exam: Pick<PathExam, 'entries' | 'lines'> & { bank?: PathBank[] }, rand: () => number = Math.random): QuizQuestion[] {
+  const grammar = bankQuestions(exam.bank, EXAM_BANK, rand)
+  const rest = EXAM_QUESTIONS - grammar.length
   const pool = shuffle(exam.entries, rand)
-  const asked = pool.slice(0, 14)
-  const words = buildQuiz(asDay(asked, pool.slice(14)), new Set(), rand)
+  const asked = pool.slice(0, Math.round((rest * 14) / EXAM_QUESTIONS))
+  const words = buildQuiz(asDay(asked, pool.slice(asked.length)), new Set(), rand)
   const lines = shuffle(exam.lines, rand)
-  const about = lines.slice(0, EXAM_QUESTIONS - words.length).flatMap((l) => {
+  const about = lines.flatMap((l) => {
     const q = lineQuestion(l, lines, rand)
     return q ? [q] : []
   })
-  return shuffle([...words, ...about], rand).slice(0, EXAM_QUESTIONS)
+  return shuffle([...words, ...about].slice(0, rest).concat(grammar), rand).slice(0, EXAM_QUESTIONS)
 }
 
 /** The stage being walked, or the first one, for a map to open on. */
@@ -140,12 +178,22 @@ export function tipRuns(text: string): TipRun[] {
 export const PLACE_BLOCK = 4
 export const PLACE_PASS = 75
 
+/** How many of a placement block's questions are the bank's, when it has them. */
+export const PLACE_BANK = 2
+
 /**
- * One stage's block of the placement test: three of its words (their meaning,
- * sound or gap, turn about) and what one of its lines means.
+ * One stage's block of the placement test: two of its words (their meaning,
+ * sound or gap, turn about) and two grammar questions of its level from the
+ * bank; without those (Zero), three words and what one of its lines means.
  */
-export function placementBlock(stage: Pick<PlacementStage, 'entries' | 'lines'>, rand: () => number = Math.random): QuizQuestion[] {
+export function placementBlock(stage: Pick<PlacementStage, 'entries' | 'lines'> & { bank?: PathBank[] }, rand: () => number = Math.random): QuizQuestion[] {
   const pool = shuffle(stage.entries, rand)
+  const grammar = bankQuestions(stage.bank, PLACE_BANK, rand)
+  if (grammar.length === PLACE_BANK) {
+    const two = PLACE_BLOCK - PLACE_BANK
+    const words = buildQuiz(asDay(pool.slice(0, two), pool.slice(two)), new Set(), rand)
+    return [...words.slice(0, two), ...grammar]
+  }
   const words = buildQuiz(asDay(pool.slice(0, PLACE_BLOCK - 1), pool.slice(PLACE_BLOCK - 1)), new Set(), rand)
   const lines = shuffle(stage.lines, rand)
   const about = lines.flatMap((l) => {

@@ -74,6 +74,28 @@ From Luyện tập, and from each stage of the path ("Thi thử A2").
 API: `GET /api/bank/tests`, `GET /api/bank/tests/{id}` (no answers),
 `POST /api/bank/tests/{id}/finish`, `GET /api/bank/attempts/{id}`.
 
+## In the path
+
+The path's quizzes ask the bank's `gv` questions alongside its words and lines.
+They are marked in the browser, as the rest of the path is, so the server sends
+each with its answer and explanation.
+
+| Quiz | Bank questions | Drawn from |
+| --- | --- | --- |
+| A lesson's check | 2 | the lesson's `tags` in `path.json` |
+| A stage exam (20 questions) | 8 | every tag of the stage's lessons |
+| A placement block (4 questions) | 2 | the stage's level, any tag |
+
+- **The level** is the stage's: A1, A2, B1 or B2, and B2 for Hero. Zero asks
+  none, so its placement block keeps 3 words and a line.
+- **The order** is `store.BankPick`: questions on the tags that no full test
+  uses come first, then the tags' questions that a test does use, then the
+  level's others when the tags run short.
+- **A wrong one** shows its Vietnamese explanation. Finishing the lesson or exam
+  sends its id (`{"kind": "bank", "item": "a1-gv-004"}`), and it becomes a
+  `bank` mistake in Ôn lỗi sai. The server keeps only ids of `gv` questions at
+  the stage's level.
+
 ## Luyện đề TOEIC (`toeic.json`)
 
 Six **mini tests of 50 questions**, 30 minutes each, in the seven parts of the

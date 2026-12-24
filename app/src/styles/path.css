@@ -765,3 +765,15 @@ section[data-focus] .test-card {
 .toeic-halves strong {
   font-size: 1.6rem;
 }
+
+/* Why a grammar question's answer is right, after a wrong one. */
+.path-explain {
+  margin: var(--space-2) 0 0;
+  max-width: 34rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
