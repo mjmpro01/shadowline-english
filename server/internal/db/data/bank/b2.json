@@ -1,0 +1,2721 @@
+{
+ "level": "B2",
+ "items": [
+  {
+   "id": "b2-gv-001",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "third-conditional",
+   "stem": "If we had left earlier, we ___ the train.",
+   "options": [
+    "hadn't missed",
+    "didn't miss",
+    "wouldn't have missed",
+    "wouldn't miss"
+   ],
+   "answer": 2,
+   "explain": "Điều kiện loại 3 (trái với quá khứ): If + had V3, would have + V3."
+  },
+  {
+   "id": "b2-gv-002",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "third-conditional",
+   "stem": "She would have passed the exam if she ___ harder.",
+   "options": [
+    "would study",
+    "had studied",
+    "studied",
+    "has studied"
+   ],
+   "answer": 1,
+   "explain": "Mệnh đề 'if' của loại 3 dùng quá khứ hoàn thành."
+  },
+  {
+   "id": "b2-gv-003",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "third-conditional",
+   "stem": "If I'd known you were ill, I ___ you some soup.",
+   "options": [
+    "would have brought",
+    "will have brought",
+    "had brought",
+    "would bring"
+   ],
+   "answer": 0,
+   "explain": "Hối tiếc điều không làm trong quá khứ: would have + V3."
+  },
+  {
+   "id": "b2-gv-004",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "third-conditional",
+   "stem": "___ the weather been better, the match would have gone ahead.",
+   "options": [
+    "Should",
+    "If",
+    "Were",
+    "Had"
+   ],
+   "answer": 3,
+   "explain": "Đảo ngữ điều kiện loại 3: Had + S + V3 (= If the weather had been better)."
+  },
+  {
+   "id": "b2-gv-005",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "mixed-conditional",
+   "stem": "If I had taken that job in London, I ___ in England now.",
+   "options": [
+    "would be living",
+    "would have lived",
+    "will live",
+    "had lived"
+   ],
+   "answer": 0,
+   "explain": "Điều kiện hỗn hợp: giả định quá khứ → kết quả ở hiện tại (would + V)."
+  },
+  {
+   "id": "b2-gv-006",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "mixed-conditional",
+   "stem": "If she weren't so stubborn, she ___ the argument last night.",
+   "options": [
+    "won't start",
+    "wouldn't start",
+    "didn't start",
+    "wouldn't have started"
+   ],
+   "answer": 3,
+   "explain": "Tính cách hiện tại → kết quả quá khứ: would have + V3."
+  },
+  {
+   "id": "b2-gv-007",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "mixed-conditional",
+   "stem": "We wouldn't be lost now if you ___ to my directions.",
+   "options": [
+    "listened",
+    "had listened",
+    "would listen",
+    "have listened"
+   ],
+   "answer": 1,
+   "explain": "Nguyên nhân trong quá khứ, kết quả hiện tại: If + had V3, would + V."
+  },
+  {
+   "id": "b2-gv-008",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "wish",
+   "stem": "I wish I ___ speak Japanese. It would be so useful.",
+   "options": [
+    "could",
+    "can",
+    "would have",
+    "will"
+   ],
+   "answer": 0,
+   "explain": "Ước điều không có thật ở hiện tại: wish + quá khứ (could)."
+  },
+  {
+   "id": "b2-gv-009",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "wish",
+   "stem": "I wish I ___ so much last night. I've got a headache.",
+   "options": [
+    "hadn't eaten",
+    "wouldn't eat",
+    "haven't eaten",
+    "didn't eat"
+   ],
+   "answer": 0,
+   "explain": "Hối tiếc về quá khứ: wish + had V3."
+  },
+  {
+   "id": "b2-gv-010",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "wish",
+   "stem": "I wish you ___ interrupting me. It's really annoying.",
+   "options": [
+    "had stopped",
+    "would stop",
+    "stop",
+    "stopped"
+   ],
+   "answer": 1,
+   "explain": "Phàn nàn về hành vi người khác: wish + would + V."
+  },
+  {
+   "id": "b2-gv-011",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "wish",
+   "stem": "If only I ___ more time to finish the project!",
+   "options": [
+    "will have",
+    "have",
+    "had",
+    "would have"
+   ],
+   "answer": 2,
+   "explain": "'If only' + quá khứ đơn: ước điều trái với hiện tại."
+  },
+  {
+   "id": "b2-gv-012",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "wish",
+   "stem": "It's high time we ___ home. It's nearly midnight.",
+   "options": [
+    "go",
+    "have gone",
+    "went",
+    "will go"
+   ],
+   "answer": 2,
+   "explain": "It's (high) time + S + quá khứ đơn: đã đến lúc nên làm."
+  },
+  {
+   "id": "b2-gv-013",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "causative",
+   "stem": "I'm going to have my hair ___ tomorrow.",
+   "options": [
+    "cutting",
+    "cuts",
+    "cut",
+    "to cut"
+   ],
+   "answer": 2,
+   "explain": "Thể nhờ (causative): have + something + V3."
+  },
+  {
+   "id": "b2-gv-014",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "causative",
+   "stem": "We got the house ___ before we moved in.",
+   "options": [
+    "painted",
+    "to paint",
+    "paint",
+    "painting"
+   ],
+   "answer": 0,
+   "explain": "get + something + V3 = nhờ/thuê làm gì."
+  },
+  {
+   "id": "b2-gv-015",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "causative",
+   "stem": "She had her phone ___ on the bus.",
+   "options": [
+    "stealing",
+    "stolen",
+    "to steal",
+    "steal"
+   ],
+   "answer": 1,
+   "explain": "have something + V3 cũng dùng cho việc không may xảy ra với mình."
+  },
+  {
+   "id": "b2-gv-016",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "causative",
+   "stem": "I'll get my brother ___ me with the move.",
+   "options": [
+    "helped",
+    "helping",
+    "help",
+    "to help"
+   ],
+   "answer": 3,
+   "explain": "get + someone + to V = nhờ/thuyết phục ai làm gì."
+  },
+  {
+   "id": "b2-gv-017",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "advanced-passive",
+   "stem": "The new policy is said ___ unpopular with staff.",
+   "options": [
+    "being",
+    "that is",
+    "to be",
+    "be"
+   ],
+   "answer": 2,
+   "explain": "Bị động với động từ tường thuật: be said/thought/believed + to V."
+  },
+  {
+   "id": "b2-gv-018",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "advanced-passive",
+   "stem": "It ___ that the company will cut 200 jobs.",
+   "options": [
+    "is reporting",
+    "has reported",
+    "is reported",
+    "reports"
+   ],
+   "answer": 2,
+   "explain": "It is reported that … = người ta đưa tin rằng."
+  },
+  {
+   "id": "b2-gv-019",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "advanced-passive",
+   "stem": "The suspect is believed ___ the country last week.",
+   "options": [
+    "to have left",
+    "to leave",
+    "leaving",
+    "having left"
+   ],
+   "answer": 0,
+   "explain": "Việc đã xảy ra trước: be believed + to have V3."
+  },
+  {
+   "id": "b2-gv-020",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "advanced-passive",
+   "stem": "I hate ___ what to do by people who know less than me.",
+   "options": [
+    "being told",
+    "to tell",
+    "be told",
+    "telling"
+   ],
+   "answer": 0,
+   "explain": "Danh động từ bị động: being + V3."
+  },
+  {
+   "id": "b2-gv-021",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "advanced-passive",
+   "stem": "The road needs ___ before winter.",
+   "options": [
+    "repaired",
+    "repair",
+    "repairing",
+    "to repairing"
+   ],
+   "answer": 2,
+   "explain": "need + V-ing mang nghĩa bị động (= needs to be repaired)."
+  },
+  {
+   "id": "b2-gv-022",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "inversion-emphasis",
+   "stem": "Never ___ such a beautiful sunset.",
+   "options": [
+    "have I seen",
+    "I saw",
+    "I have seen",
+    "did I saw"
+   ],
+   "answer": 0,
+   "explain": "Đảo ngữ sau trạng từ phủ định ở đầu câu: Never have I seen …"
+  },
+  {
+   "id": "b2-gv-023",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "inversion-emphasis",
+   "stem": "Not only ___ late, but he also forgot the tickets.",
+   "options": [
+    "he was",
+    "did he",
+    "was he",
+    "he is"
+   ],
+   "answer": 2,
+   "explain": "Not only + trợ động từ + S …, but also …"
+  },
+  {
+   "id": "b2-gv-024",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "inversion-emphasis",
+   "stem": "Hardly ___ arrived when the meeting started.",
+   "options": [
+    "did we",
+    "had we",
+    "we had",
+    "we have"
+   ],
+   "answer": 1,
+   "explain": "Hardly had + S + V3 … when … = vừa mới … thì."
+  },
+  {
+   "id": "b2-gv-025",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "inversion-emphasis",
+   "stem": "It was my sister ___ told me the news, not my mother.",
+   "options": [
+    "whom she",
+    "who",
+    "which",
+    "what"
+   ],
+   "answer": 1,
+   "explain": "Câu chẻ nhấn mạnh người: It was … who …"
+  },
+  {
+   "id": "b2-gv-026",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "inversion-emphasis",
+   "stem": "What I need ___ a long holiday.",
+   "options": [
+    "was it",
+    "it is",
+    "is",
+    "are"
+   ],
+   "answer": 2,
+   "explain": "Câu chẻ với What: What I need is …"
+  },
+  {
+   "id": "b2-gv-027",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "inversion-emphasis",
+   "stem": "Under no circumstances ___ open this door.",
+   "options": [
+    "you shouldn't",
+    "shouldn't you",
+    "you should",
+    "should you"
+   ],
+   "answer": 3,
+   "explain": "Đảo ngữ sau 'Under no circumstances': should you …"
+  },
+  {
+   "id": "b2-gv-028",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "modals-past",
+   "stem": "You ___ told me you were coming! I'd have cooked more.",
+   "options": [
+    "must have",
+    "could",
+    "would",
+    "should have"
+   ],
+   "answer": 3,
+   "explain": "Trách việc lẽ ra nên làm: should have + V3."
+  },
+  {
+   "id": "b2-gv-029",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "modals-past",
+   "stem": "The streets are wet. It ___ rained in the night.",
+   "options": [
+    "can't have",
+    "would have",
+    "should have",
+    "must have"
+   ],
+   "answer": 3,
+   "explain": "Suy luận chắc chắn về quá khứ: must have + V3."
+  },
+  {
+   "id": "b2-gv-030",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "modals-past",
+   "stem": "She ___ seen us — she walked right past without saying hello.",
+   "options": [
+    "should have",
+    "must have",
+    "can't have",
+    "would have"
+   ],
+   "answer": 2,
+   "explain": "Chắc chắn không: can't have + V3."
+  },
+  {
+   "id": "b2-gv-031",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "modals-past",
+   "stem": "He ___ been stuck in traffic; I'm not sure.",
+   "options": [
+    "might have",
+    "must",
+    "should have",
+    "can't"
+   ],
+   "answer": 0,
+   "explain": "Khả năng trong quá khứ (không chắc): might have + V3."
+  },
+  {
+   "id": "b2-gv-032",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "modals-past",
+   "stem": "You ___ brought a gift. It wasn't necessary, but thank you!",
+   "options": [
+    "needn't have",
+    "didn't need",
+    "mustn't have",
+    "shouldn't"
+   ],
+   "answer": 0,
+   "explain": "Đã làm nhưng không cần thiết: needn't have + V3."
+  },
+  {
+   "id": "b2-gv-033",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "participle-clauses",
+   "stem": "___ the letter, she burst into tears.",
+   "options": [
+    "Read",
+    "To read",
+    "Being read",
+    "Having read"
+   ],
+   "answer": 3,
+   "explain": "Mệnh đề phân từ hoàn thành chỉ hành động xảy ra trước: Having + V3."
+  },
+  {
+   "id": "b2-gv-034",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "participle-clauses",
+   "stem": "The man ___ next to me on the plane was a famous chef.",
+   "options": [
+    "sat",
+    "to sit",
+    "who sitting",
+    "sitting"
+   ],
+   "answer": 3,
+   "explain": "Rút gọn mệnh đề quan hệ chủ động: V-ing (= who was sitting)."
+  },
+  {
+   "id": "b2-gv-035",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "participle-clauses",
+   "stem": "___ in 1890, the hotel is the oldest in the city.",
+   "options": [
+    "Building",
+    "To build",
+    "Having building",
+    "Built"
+   ],
+   "answer": 3,
+   "explain": "Rút gọn bị động: V3 (= It was built …)."
+  },
+  {
+   "id": "b2-gv-036",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "participle-clauses",
+   "stem": "Not ___ what to say, he stayed silent.",
+   "options": [
+    "to know",
+    "known",
+    "knew",
+    "knowing"
+   ],
+   "answer": 3,
+   "explain": "Phủ định của mệnh đề phân từ: Not + V-ing (chỉ lý do)."
+  },
+  {
+   "id": "b2-gv-037",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "future-perfect",
+   "stem": "By next June, I ___ here for ten years.",
+   "options": [
+    "am working",
+    "will work",
+    "will have worked",
+    "have worked"
+   ],
+   "answer": 2,
+   "explain": "Tương lai hoàn thành: by + thời điểm, will have + V3."
+  },
+  {
+   "id": "b2-gv-038",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "future-perfect",
+   "stem": "Don't call at eight — we ___ dinner then.",
+   "options": [
+    "are have",
+    "have",
+    "will have had",
+    "will be having"
+   ],
+   "answer": 3,
+   "explain": "Việc đang diễn ra tại một thời điểm tương lai: will be + V-ing."
+  },
+  {
+   "id": "b2-gv-039",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "future-perfect",
+   "stem": "By the time you arrive, the film ___.",
+   "options": [
+    "will have started",
+    "will start",
+    "has started",
+    "starts"
+   ],
+   "answer": 0,
+   "explain": "Việc hoàn tất trước một thời điểm tương lai: will have + V3."
+  },
+  {
+   "id": "b2-gv-040",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "reporting-verbs",
+   "stem": "She suggested ___ a taxi because it was late.",
+   "options": [
+    "to take",
+    "us take to",
+    "taking",
+    "that taking"
+   ],
+   "answer": 2,
+   "explain": "suggest + V-ing (hoặc suggest that + S + V)."
+  },
+  {
+   "id": "b2-gv-041",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "reporting-verbs",
+   "stem": "He denied ___ the money.",
+   "options": [
+    "that steal",
+    "to steal",
+    "stealing",
+    "steal"
+   ],
+   "answer": 2,
+   "explain": "deny + V-ing = phủ nhận đã làm gì."
+  },
+  {
+   "id": "b2-gv-042",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "reporting-verbs",
+   "stem": "My doctor advised me ___ less coffee.",
+   "options": [
+    "to drink",
+    "that drinking",
+    "drink",
+    "drinking"
+   ],
+   "answer": 0,
+   "explain": "Cấu trúc: advise someone + to V (khuyên ai làm gì)."
+  },
+  {
+   "id": "b2-gv-043",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "reporting-verbs",
+   "stem": "They accused him ___ lying.",
+   "options": [
+    "about",
+    "for",
+    "of",
+    "with"
+   ],
+   "answer": 2,
+   "explain": "accuse someone of + V-ing = buộc tội."
+  },
+  {
+   "id": "b2-gv-044",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "reporting-verbs",
+   "stem": "She apologised ___ late.",
+   "options": [
+    "of being",
+    "for being",
+    "to be",
+    "being"
+   ],
+   "answer": 1,
+   "explain": "Sau apologise for dùng V-ing (xin lỗi vì đã …)."
+  },
+  {
+   "id": "b2-gv-045",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "relative-advanced",
+   "stem": "The company, ___ headquarters are in Singapore, employs 3,000 people.",
+   "options": [
+    "whose",
+    "that its",
+    "which",
+    "where"
+   ],
+   "answer": 0,
+   "explain": "Sở hữu trong mệnh đề không xác định: whose."
+  },
+  {
+   "id": "b2-gv-046",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "relative-advanced",
+   "stem": "She has three brothers, all of ___ are engineers.",
+   "options": [
+    "them",
+    "who",
+    "which",
+    "whom"
+   ],
+   "answer": 3,
+   "explain": "Sau giới từ/lượng từ dùng 'whom' cho người: all of whom."
+  },
+  {
+   "id": "b2-gv-047",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "relative-advanced",
+   "stem": "The reason ___ I called is to invite you to dinner.",
+   "options": [
+    "for",
+    "why",
+    "what",
+    "which"
+   ],
+   "answer": 1,
+   "explain": "the reason why … = lý do mà."
+  },
+  {
+   "id": "b2-gv-048",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "relative-advanced",
+   "stem": "He failed the test, ___ surprised everyone.",
+   "options": [
+    "which",
+    "who",
+    "what",
+    "that"
+   ],
+   "answer": 0,
+   "explain": "'which' thay cho cả mệnh đề phía trước (không dùng 'that')."
+  },
+  {
+   "id": "b2-gv-049",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "articles-advanced",
+   "stem": "___ rich should pay more taxes, according to the article.",
+   "options": [
+    "The",
+    "-",
+    "Some",
+    "A"
+   ],
+   "answer": 0,
+   "explain": "'The + tính từ' chỉ một nhóm người: the rich."
+  },
+  {
+   "id": "b2-gv-050",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "articles-advanced",
+   "stem": "She plays ___ violin in an orchestra.",
+   "options": [
+    "-",
+    "an",
+    "a",
+    "the"
+   ],
+   "answer": 3,
+   "explain": "Chơi nhạc cụ: play the violin."
+  },
+  {
+   "id": "b2-gv-051",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "articles-advanced",
+   "stem": "___ honesty is the best policy.",
+   "options": [
+    "-",
+    "An",
+    "The",
+    "A"
+   ],
+   "answer": 0,
+   "explain": "Danh từ trừu tượng nói chung không dùng mạo từ."
+  },
+  {
+   "id": "b2-gv-052",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "collocations",
+   "stem": "The government has ___ steps to reduce unemployment.",
+   "options": [
+    "done",
+    "put",
+    "made",
+    "taken"
+   ],
+   "answer": 3,
+   "explain": "take steps = thực hiện các biện pháp."
+  },
+  {
+   "id": "b2-gv-053",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "collocations",
+   "stem": "His comments ___ a lot of controversy.",
+   "options": [
+    "did",
+    "caused",
+    "put",
+    "made"
+   ],
+   "answer": 1,
+   "explain": "cause controversy = gây tranh cãi."
+  },
+  {
+   "id": "b2-gv-054",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "collocations",
+   "stem": "We need to ___ a balance between work and family.",
+   "options": [
+    "beat",
+    "hit",
+    "make up",
+    "strike"
+   ],
+   "answer": 3,
+   "explain": "strike a balance = tìm sự cân bằng."
+  },
+  {
+   "id": "b2-gv-055",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "collocations",
+   "stem": "She ___ a strong impression on the interviewers.",
+   "options": [
+    "made",
+    "did",
+    "took",
+    "gave off"
+   ],
+   "answer": 0,
+   "explain": "make an impression = gây ấn tượng."
+  },
+  {
+   "id": "b2-gv-056",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "collocations",
+   "stem": "The plan ___ against strong opposition from local residents.",
+   "options": [
+    "came up",
+    "came off",
+    "came across",
+    "came out"
+   ],
+   "answer": 0,
+   "explain": "come up against = đối mặt với (khó khăn, phản đối)."
+  },
+  {
+   "id": "b2-gv-057",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "phrasal-verbs",
+   "stem": "I can't ___ with this noise any longer!",
+   "options": [
+    "put out",
+    "put off",
+    "put down",
+    "put up"
+   ],
+   "answer": 3,
+   "explain": "put up with = chịu đựng."
+  },
+  {
+   "id": "b2-gv-058",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "phrasal-verbs",
+   "stem": "The negotiations ___ down after three days.",
+   "options": [
+    "let",
+    "fell",
+    "went",
+    "broke"
+   ],
+   "answer": 3,
+   "explain": "break down (đàm phán) = đổ vỡ."
+  },
+  {
+   "id": "b2-gv-059",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "phrasal-verbs",
+   "stem": "We need to ___ a solution before Friday.",
+   "options": [
+    "come down with",
+    "come out with",
+    "come round to",
+    "come up with"
+   ],
+   "answer": 3,
+   "explain": "come up with = nghĩ ra (giải pháp, ý tưởng)."
+  },
+  {
+   "id": "b2-gv-060",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "phrasal-verbs",
+   "stem": "The rumour turned ___ to be completely false.",
+   "options": [
+    "over",
+    "down",
+    "out",
+    "up"
+   ],
+   "answer": 2,
+   "explain": "turn out = hoá ra."
+  },
+  {
+   "id": "b2-gv-061",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "phrasal-verbs",
+   "stem": "I'll ___ into the problem and get back to you.",
+   "options": [
+    "see",
+    "take",
+    "go",
+    "look"
+   ],
+   "answer": 3,
+   "explain": "look into = xem xét, điều tra."
+  },
+  {
+   "id": "b2-gv-062",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "phrasal-verbs",
+   "stem": "Prices have gone up, so we'll have to ___ back on luxuries.",
+   "options": [
+    "set",
+    "cut",
+    "hold",
+    "pull"
+   ],
+   "answer": 1,
+   "explain": "cut back on = cắt giảm."
+  },
+  {
+   "id": "b2-gv-063",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "idioms",
+   "stem": "Learning to drive was a piece of ___ for her.",
+   "options": [
+    "pie",
+    "biscuit",
+    "bread",
+    "cake"
+   ],
+   "answer": 3,
+   "explain": "a piece of cake = rất dễ."
+  },
+  {
+   "id": "b2-gv-064",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "idioms",
+   "stem": "Let's call it a ___ and go home.",
+   "options": [
+    "time",
+    "day",
+    "job",
+    "night"
+   ],
+   "answer": 1,
+   "explain": "call it a day = dừng việc, nghỉ."
+  },
+  {
+   "id": "b2-gv-065",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "idioms",
+   "stem": "I'm feeling a bit under the ___ today, so I'll stay home.",
+   "options": [
+    "weather",
+    "rain",
+    "cloud",
+    "sky"
+   ],
+   "answer": 0,
+   "explain": "under the weather = hơi mệt, không khoẻ."
+  },
+  {
+   "id": "b2-gv-066",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "idioms",
+   "stem": "The news came out of the ___ — nobody expected it.",
+   "options": [
+    "blue",
+    "air",
+    "dark",
+    "sky"
+   ],
+   "answer": 0,
+   "explain": "out of the blue = bất ngờ, không báo trước."
+  },
+  {
+   "id": "b2-gv-067",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "word-formation",
+   "stem": "The ___ of the new law surprised many people.",
+   "options": [
+    "introduce",
+    "introduction",
+    "introductory",
+    "introduced"
+   ],
+   "answer": 1,
+   "explain": "Sau 'The' và trước 'of' cần danh từ: introduction."
+  },
+  {
+   "id": "b2-gv-068",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "word-formation",
+   "stem": "It's ___ to drive without insurance.",
+   "options": [
+    "unlegal",
+    "dislegal",
+    "illegal",
+    "inlegal"
+   ],
+   "answer": 2,
+   "explain": "Tiền tố phủ định của 'legal' là il-: illegal."
+  },
+  {
+   "id": "b2-gv-069",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "word-formation",
+   "stem": "Her ___ to help others is admirable.",
+   "options": [
+    "willingness",
+    "will",
+    "willing",
+    "willingly"
+   ],
+   "answer": 0,
+   "explain": "Cần danh từ làm chủ ngữ: willingness (sự sẵn lòng)."
+  },
+  {
+   "id": "b2-gv-070",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "word-formation",
+   "stem": "The results were ___ disappointing.",
+   "options": [
+    "deepen",
+    "depth",
+    "deeply",
+    "deep"
+   ],
+   "answer": 2,
+   "explain": "Bổ nghĩa cho tính từ cần trạng từ: deeply."
+  },
+  {
+   "id": "b2-gv-071",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "word-formation",
+   "stem": "Climate change is a ___ threat to coastal cities.",
+   "options": [
+    "grown",
+    "grows",
+    "growth",
+    "growing"
+   ],
+   "answer": 3,
+   "explain": "Tính từ dạng V-ing: a growing threat (mối đe doạ ngày càng lớn)."
+  },
+  {
+   "id": "b2-gv-072",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "word-formation",
+   "stem": "Some of the decisions were ___ and unfair.",
+   "options": [
+    "disresponsible",
+    "irresponsible",
+    "unresponsible",
+    "inresponsible"
+   ],
+   "answer": 1,
+   "explain": "'responsible' đi với tiền tố ir-: irresponsible."
+  },
+  {
+   "id": "b2-gv-073",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "business",
+   "stem": "The company had to ___ 50 employees because of the crisis.",
+   "options": [
+    "lay out",
+    "lay down",
+    "lay up",
+    "lay off"
+   ],
+   "answer": 3,
+   "explain": "lay off = cho thôi việc (vì lý do kinh tế)."
+  },
+  {
+   "id": "b2-gv-074",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "business",
+   "stem": "Our profits rose ___ 15% last year.",
+   "options": [
+    "for",
+    "with",
+    "on",
+    "by"
+   ],
+   "answer": 3,
+   "explain": "Tăng/giảm một lượng: rise by 15%."
+  },
+  {
+   "id": "b2-gv-075",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "business",
+   "stem": "She's in ___ of the marketing department.",
+   "options": [
+    "lead",
+    "head",
+    "control on",
+    "charge"
+   ],
+   "answer": 3,
+   "explain": "in charge of = phụ trách."
+  },
+  {
+   "id": "b2-gv-076",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "business",
+   "stem": "We reached an ___ after hours of discussion.",
+   "options": [
+    "agreeable",
+    "agreement",
+    "agreeing",
+    "agree"
+   ],
+   "answer": 1,
+   "explain": "reach an agreement = đạt được thoả thuận."
+  },
+  {
+   "id": "b2-gv-077",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "society",
+   "stem": "The government plans to ___ the use of single-use plastics.",
+   "options": [
+    "forbid to",
+    "refuse",
+    "deny",
+    "ban"
+   ],
+   "answer": 3,
+   "explain": "ban = cấm (bằng luật)."
+  },
+  {
+   "id": "b2-gv-078",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "society",
+   "stem": "There has been a sharp ___ in unemployment this year.",
+   "options": [
+    "arise",
+    "raise",
+    "rise",
+    "grow up"
+   ],
+   "answer": 2,
+   "explain": "a rise in = sự tăng lên (danh từ). 'raise' là động từ có tân ngữ."
+  },
+  {
+   "id": "b2-gv-079",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "society",
+   "stem": "Many young people find it hard to ___ a house in big cities.",
+   "options": [
+    "pay",
+    "spend",
+    "afford",
+    "cost"
+   ],
+   "answer": 2,
+   "explain": "afford = có đủ khả năng chi trả."
+  },
+  {
+   "id": "b2-gv-080",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "society",
+   "stem": "Renewable energy will play a key ___ in the future.",
+   "options": [
+    "role",
+    "place",
+    "part of",
+    "point"
+   ],
+   "answer": 0,
+   "explain": "play a key role = đóng vai trò quan trọng."
+  },
+  {
+   "id": "b2-gv-081",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "confusables",
+   "stem": "The medicine had a strong ___ on him.",
+   "options": [
+    "affect",
+    "effect",
+    "efficiency",
+    "effort"
+   ],
+   "answer": 1,
+   "explain": "'effect' là danh từ (tác dụng); 'affect' là động từ."
+  },
+  {
+   "id": "b2-gv-082",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "confusables",
+   "stem": "Could you ___ me your pen for a second?",
+   "options": [
+    "lend",
+    "rent",
+    "borrow",
+    "give back"
+   ],
+   "answer": 0,
+   "explain": "lend = cho mượn; borrow = mượn của ai."
+  },
+  {
+   "id": "b2-gv-083",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "confusables",
+   "stem": "He ___ that he had made a mistake.",
+   "options": [
+    "allowed",
+    "admitted",
+    "agreed",
+    "accepted"
+   ],
+   "answer": 1,
+   "explain": "admit = thừa nhận (lỗi)."
+  },
+  {
+   "id": "b2-gv-084",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "confusables",
+   "stem": "The weather was ___ hot that we stayed indoors.",
+   "options": [
+    "too",
+    "so",
+    "very",
+    "such"
+   ],
+   "answer": 1,
+   "explain": "so + tính từ + that …; such + (a) + danh từ + that …"
+  },
+  {
+   "id": "b2-gv-085",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "confusables",
+   "stem": "It was ___ a boring film that I fell asleep.",
+   "options": [
+    "too",
+    "such",
+    "so",
+    "very"
+   ],
+   "answer": 1,
+   "explain": "such + a + tính từ + danh từ + that …"
+  },
+  {
+   "id": "b2-gv-086",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "confusables",
+   "stem": "I'm not used to ___ up so early.",
+   "options": [
+    "get",
+    "got",
+    "have got",
+    "getting"
+   ],
+   "answer": 3,
+   "explain": "be used to + V-ing = quen với việc."
+  },
+  {
+   "id": "b2-gv-087",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "media",
+   "stem": "The interview was ___ live on national television.",
+   "options": [
+    "printed",
+    "published",
+    "broadcast",
+    "spread"
+   ],
+   "answer": 2,
+   "explain": "broadcast = phát sóng."
+  },
+  {
+   "id": "b2-gv-088",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "media",
+   "stem": "The story went ___ and was shared millions of times.",
+   "options": [
+    "famous",
+    "popular up",
+    "trending up",
+    "viral"
+   ],
+   "answer": 3,
+   "explain": "go viral = lan truyền mạnh trên mạng."
+  },
+  {
+   "id": "b2-gv-089",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "media",
+   "stem": "Journalists should check their ___ before publishing a story.",
+   "options": [
+    "sources",
+    "courses",
+    "resources",
+    "forces"
+   ],
+   "answer": 0,
+   "explain": "sources = nguồn tin."
+  },
+  {
+   "id": "b2-gv-090",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "education",
+   "stem": "She ___ in economics from a university in Australia.",
+   "options": [
+    "graduated",
+    "finished up",
+    "completed out",
+    "passed out"
+   ],
+   "answer": 0,
+   "explain": "graduate in a subject = tốt nghiệp ngành."
+  },
+  {
+   "id": "b2-gv-091",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "education",
+   "stem": "The course gives students ___ experience in real companies.",
+   "options": [
+    "hand-made",
+    "hands-on",
+    "handy",
+    "second-hand"
+   ],
+   "answer": 1,
+   "explain": "hands-on experience = kinh nghiệm thực hành."
+  },
+  {
+   "id": "b2-gv-092",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "education",
+   "stem": "You have to ___ your essay by midnight on Friday.",
+   "options": [
+    "admit",
+    "submit",
+    "commit",
+    "permit"
+   ],
+   "answer": 1,
+   "explain": "submit = nộp (bài)."
+  },
+  {
+   "id": "b2-rd-01",
+   "type": "reading",
+   "title": "The four-day week",
+   "kind": "article",
+   "text": "Over the past few years, companies in several countries have experimented with a four-day working\nweek, in which employees work around 32 hours for the same pay. The results of the largest trial,\ninvolving more than sixty British companies, were striking. Most firms reported that productivity\nstayed the same or even improved, while staff took fewer sick days and were less likely to quit.\nSupporters argue that the traditional five-day week was designed for factories in the early\ntwentieth century and no longer suits modern office work. Concentrated working time, they say,\nencourages people to cut unnecessary meetings and focus on what really matters.\nCritics are less convinced. They point out that the trials mostly involved small, office-based\ncompanies that chose to take part, so the results may not apply to hospitals, schools or shops,\nwhere someone needs to be present every day. Others worry that squeezing the same workload into\nfewer days could increase stress rather than reduce it.\nWhat seems clear is that the debate is no longer only theoretical. A growing number of employers\nnow offer a shorter week as a way to attract talented workers.",
+   "questions": [
+    {
+     "id": "b2-rd-01-q1",
+     "kind": "choice",
+     "q": "What happened to productivity in most companies in the British trial?",
+     "options": [
+      "It fell slightly",
+      "It fell sharply",
+      "It stayed the same or improved",
+      "It was not measured"
+     ],
+     "answer": 2,
+     "explain": "Bài đọc có câu: 'productivity stayed the same or even improved'."
+    },
+    {
+     "id": "b2-rd-01-q2",
+     "kind": "choice",
+     "q": "According to supporters, why is the five-day week outdated?",
+     "options": [
+      "It was designed for factories",
+      "It is too expensive",
+      "It causes more meetings",
+      "Workers prefer it"
+     ],
+     "answer": 0,
+     "explain": "Tuần năm ngày được thiết kế cho nhà máy đầu thế kỷ 20."
+    },
+    {
+     "id": "b2-rd-01-q3",
+     "kind": "choice",
+     "q": "What is one criticism of the trials?",
+     "options": [
+      "Workers were paid less",
+      "They were too short",
+      "The companies chose to take part and were mostly small offices",
+      "They were only in hospitals"
+     ],
+     "answer": 2,
+     "explain": "Các công ty tham gia chủ yếu nhỏ, làm văn phòng và tự nguyện tham gia."
+    },
+    {
+     "id": "b2-rd-01-q4",
+     "kind": "tf",
+     "q": "Some critics think a shorter week could make people more stressed.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'squeezing the same workload into fewer days could increase stress'."
+    },
+    {
+     "id": "b2-rd-01-q5",
+     "kind": "choice",
+     "q": "Why do some employers now offer a shorter week?",
+     "options": [
+      "Because the law requires it",
+      "To save money on salaries",
+      "To attract talented workers",
+      "To close their offices"
+     ],
+     "answer": 2,
+     "explain": "Bài đọc có câu: 'as a way to attract talented workers'."
+    }
+   ]
+  },
+  {
+   "id": "b2-rd-02",
+   "type": "reading",
+   "title": "Why we procrastinate",
+   "kind": "article",
+   "text": "Almost everyone has put off an important task at some point, choosing instead to tidy a drawer,\ncheck social media or reply to unimportant messages. For a long time, procrastination was seen as\na simple problem of laziness or poor time management. Psychologists now believe it has more to do\nwith emotions.\nWhen a task makes us feel anxious, bored or insecure, avoiding it gives us immediate relief. The\nproblem is that this relief is short-lived: the deadline does not go away, and the negative feelings\nusually return stronger, often mixed with guilt. In other words, we procrastinate not because we do\nnot care, but because we are trying to escape an uncomfortable feeling.\nThis explains why traditional advice, such as making detailed to-do lists, often fails. More useful\nstrategies focus on making the start easier. Breaking a task into very small steps, deciding to work\non it for just ten minutes, or removing distractions such as phones can reduce the emotional barrier.\nResearchers have also found that people who forgive themselves for procrastinating in the past are\nless likely to do it again, because they feel less guilt the next time they face a similar task.",
+   "questions": [
+    {
+     "id": "b2-rd-02-q1",
+     "kind": "choice",
+     "q": "How do psychologists now explain procrastination?",
+     "options": [
+      "As a medical illness",
+      "As a way of avoiding negative emotions",
+      "As laziness",
+      "As a lack of intelligence"
+     ],
+     "answer": 1,
+     "explain": "Các nhà tâm lý cho rằng trì hoãn liên quan đến cảm xúc: né tránh cảm giác khó chịu."
+    },
+    {
+     "id": "b2-rd-02-q2",
+     "kind": "choice",
+     "q": "What happens after the relief of avoiding a task?",
+     "options": [
+      "Negative feelings often return stronger",
+      "The deadline is extended",
+      "The task becomes easier",
+      "We feel proud"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'the negative feelings usually return stronger, often mixed with guilt'."
+    },
+    {
+     "id": "b2-rd-02-q3",
+     "kind": "choice",
+     "q": "Why does making detailed lists often fail?",
+     "options": [
+      "It takes too long",
+      "Lists are too short",
+      "People lose their lists",
+      "It doesn't make starting easier"
+     ],
+     "answer": 3,
+     "explain": "Bài cho thấy lời khuyên truyền thống không giải quyết rào cản cảm xúc khi bắt đầu."
+    },
+    {
+     "id": "b2-rd-02-q4",
+     "kind": "tf",
+     "q": "Working on a task for just ten minutes is suggested as a useful strategy.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'deciding to work on it for just ten minutes'."
+    },
+    {
+     "id": "b2-rd-02-q5",
+     "kind": "choice",
+     "q": "Why are people who forgive themselves less likely to procrastinate again?",
+     "options": [
+      "They work faster",
+      "They have more time",
+      "They make better lists",
+      "They feel less guilt"
+     ],
+     "answer": 3,
+     "explain": "Bài đọc có câu: 'because they feel less guilt the next time'."
+    }
+   ]
+  },
+  {
+   "id": "b2-rd-03",
+   "type": "reading",
+   "title": "Letter to the editor",
+   "kind": "letter",
+   "text": "Dear Editor,\nI am writing in response to your article last week about the plan to build a large shopping centre\non the site of Hoa Binh Park. While I understand that the city needs investment and new jobs, I\nbelieve this proposal would be a serious mistake.\nThe park is one of the few green spaces left in the district. Every morning it is full of elderly\nresidents doing exercise, and in the afternoons children play there after school. Replacing it with\nconcrete would not only remove a valuable place to relax but also increase traffic and air pollution\nin streets that are already crowded.\nThe article claimed that the shopping centre would create 800 jobs. However, it did not mention that\nseveral local markets and small shops would probably close as a result, meaning that many of these\njobs would simply be moved rather than created.\nI would urge the council to consider alternative locations, such as the empty factory site near the\nriver, which is already well connected by bus. I hope other readers will join me in signing the\npetition that residents have organised.\nYours faithfully,\nTran Van Long",
+   "questions": [
+    {
+     "id": "b2-rd-03-q1",
+     "kind": "choice",
+     "q": "Why is Mr Long writing?",
+     "options": [
+      "To ask for a job",
+      "To complain about a bus service",
+      "To support the new shopping centre",
+      "To oppose building a shopping centre in the park"
+     ],
+     "answer": 3,
+     "explain": "Ông Long phản đối kế hoạch xây trung tâm thương mại trên khu đất của công viên."
+    },
+    {
+     "id": "b2-rd-03-q2",
+     "kind": "choice",
+     "q": "Who uses the park in the mornings?",
+     "options": [
+      "Children",
+      "Elderly residents",
+      "Tourists",
+      "Office workers"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: 'Every morning it is full of elderly residents doing exercise'."
+    },
+    {
+     "id": "b2-rd-03-q3",
+     "kind": "choice",
+     "q": "What does he say about the 800 jobs?",
+     "options": [
+      "They would be well paid",
+      "The number is too low",
+      "Many would be moved from local shops, not created",
+      "They would go to young people"
+     ],
+     "answer": 2,
+     "explain": "Nhiều việc làm chỉ chuyển từ chợ và cửa hàng nhỏ sang, chứ không phải tạo mới."
+    },
+    {
+     "id": "b2-rd-03-q4",
+     "kind": "choice",
+     "q": "What alternative does he suggest?",
+     "options": [
+      "The city centre",
+      "A site outside the city",
+      "Another park",
+      "An empty factory site near the river"
+     ],
+     "answer": 3,
+     "explain": "Bài đọc có câu: 'the empty factory site near the river'."
+    },
+    {
+     "id": "b2-rd-03-q5",
+     "kind": "tf",
+     "q": "Mr Long has organised the petition himself.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Kiến nghị do cư dân tổ chức; ông chỉ kêu gọi mọi người ký."
+    }
+   ]
+  },
+  {
+   "id": "b2-rd-04",
+   "type": "reading",
+   "title": "The return of the night train",
+   "kind": "article",
+   "text": "Twenty years ago, many European railway companies were closing their night train services. Cheap\nflights had made it possible to cross the continent in a couple of hours for less than the price of\na sleeping compartment, and passenger numbers had fallen steadily.\nToday, the situation is changing. Concern about the climate impact of flying has led a growing number\nof travellers to look for alternatives, and night trains offer an appealing one: you board in the\nevening, sleep, and wake up in the centre of another city, saving both a hotel bill and the time spent\ntravelling to and from airports. Several new routes have opened, connecting cities such as Vienna,\nParis, Berlin and Brussels.\nThe revival faces real obstacles, however. Sleeping cars are expensive to build, and there is a\nshortage of them. Each country charges its own fees for using its rail network, which pushes ticket\nprices up, and booking an international journey can still be surprisingly complicated. As a result,\na night train ticket is often more expensive than a flight on the same route. Campaigners argue that\ngovernments should make rail cheaper by taxing aviation fuel, which is currently exempt from tax on\ninternational flights in many places.",
+   "questions": [
+    {
+     "id": "b2-rd-04-q1",
+     "kind": "choice",
+     "q": "Why did night train services decline?",
+     "options": [
+      "Cheap flights became available",
+      "Trains became slower",
+      "Hotels became cheaper",
+      "Railways were closed for repairs"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'Cheap flights had made it possible to cross the continent … for less'."
+    },
+    {
+     "id": "b2-rd-04-q2",
+     "kind": "choice",
+     "q": "What has encouraged people to use night trains again?",
+     "options": [
+      "Concern about the climate impact of flying",
+      "Lower ticket prices",
+      "Better food on board",
+      "Faster trains"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'Concern about the climate impact of flying'."
+    },
+    {
+     "id": "b2-rd-04-q3",
+     "kind": "choice",
+     "q": "Which is NOT mentioned as an advantage of night trains?",
+     "options": [
+      "Free meals",
+      "Arriving in the city centre",
+      "Avoiding travel to airports",
+      "Saving a hotel bill"
+     ],
+     "answer": 0,
+     "explain": "Bài không nhắc đến bữa ăn miễn phí."
+    },
+    {
+     "id": "b2-rd-04-q4",
+     "kind": "tf",
+     "q": "There are plenty of sleeping cars available.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Thiếu toa giường nằm: 'there is a shortage of them'."
+    },
+    {
+     "id": "b2-rd-04-q5",
+     "kind": "choice",
+     "q": "What do campaigners suggest?",
+     "options": [
+      "Building more airports",
+      "Removing night trains",
+      "Taxing aviation fuel",
+      "Banning flights"
+     ],
+     "answer": 2,
+     "explain": "Bài đọc có câu: 'taxing aviation fuel'."
+    }
+   ]
+  },
+  {
+   "id": "b2-rd-05",
+   "type": "reading",
+   "title": "Job advertisement",
+   "kind": "advert",
+   "text": "GREENWAVE TRAVEL is looking for an experienced Customer Experience Coordinator to join our team in\nDa Nang. You will be responsible for handling enquiries from international clients, resolving\ncomplaints, and working closely with our partner hotels to make sure every trip runs smoothly.\nRequirements:\n- At least two years' experience in tourism or customer service\n- Excellent spoken and written English; a second foreign language would be an advantage\n- The ability to stay calm under pressure and solve problems quickly\n- Willingness to work some weekends during the high season (June to August)\nWe offer a competitive salary, a performance bonus, 15 days' paid holiday and a free trip each year\nto one of our destinations. Our office is in the city centre, close to the beach, and we also offer\nflexible working hours outside the high season, as well as private health insurance for every\nmember of staff after their first six months with the company. Training is provided for all new staff. Applications, including a CV and a\nshort cover letter explaining why you are suitable for the role, should be sent by 30 April. Only\nshortlisted candidates will be contacted for an interview.",
+   "questions": [
+    {
+     "id": "b2-rd-05-q1",
+     "kind": "choice",
+     "q": "Which of these is part of the job?",
+     "options": [
+      "Driving clients",
+      "Guiding tours",
+      "Resolving complaints",
+      "Cooking for guests"
+     ],
+     "answer": 2,
+     "explain": "Bài đọc có câu: 'resolving complaints'."
+    },
+    {
+     "id": "b2-rd-05-q2",
+     "kind": "choice",
+     "q": "What is said about a second foreign language?",
+     "options": [
+      "It would be an advantage",
+      "It will be taught",
+      "It is required",
+      "It is not needed"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'a second foreign language would be an advantage'."
+    },
+    {
+     "id": "b2-rd-05-q3",
+     "kind": "choice",
+     "q": "When might the employee have to work weekends?",
+     "options": [
+      "June to August",
+      "At Tet",
+      "Never",
+      "All year"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'during the high season (June to August)'."
+    },
+    {
+     "id": "b2-rd-05-q4",
+     "kind": "tf",
+     "q": "All applicants will be invited for an interview.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Chỉ ứng viên lọt vào danh sách ngắn mới được liên hệ."
+    },
+    {
+     "id": "b2-rd-05-q5",
+     "kind": "choice",
+     "q": "What must applicants send?",
+     "options": [
+      "An online test",
+      "A CV and a short cover letter",
+      "A photo and references",
+      "Only a CV"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: 'a CV and a short cover letter'."
+    }
+   ]
+  },
+  {
+   "id": "b2-rd-06",
+   "type": "reading",
+   "title": "Social media and young people",
+   "kind": "article",
+   "text": "Few topics generate as much worry among parents as the effect of social media on teenagers. Headlines\noften suggest that apps are causing a crisis in young people's mental health, and some countries are\nconsidering banning their use by children under sixteen.\nThe research, however, presents a more complicated picture. Large studies have found a link between\nheavy social media use and symptoms such as anxiety and poor sleep, but the link is generally weak,\nand it is difficult to prove that one causes the other. Teenagers who are already unhappy may simply\nspend more time online. What seems to matter more than the number of hours is how platforms are used:\npassively scrolling through other people's highlights tends to make users feel worse, while actively\nchatting with friends can strengthen relationships.\nMany experts therefore argue that education is more effective than bans. Teaching young people to\nrecognise manipulative design, such as endless feeds and constant notifications, and encouraging\nregular breaks may help them develop healthier habits. They also stress that parents' own behaviour\nmatters: children are less likely to limit their screen time if the adults around them never put\ntheir phones down.",
+   "questions": [
+    {
+     "id": "b2-rd-06-q1",
+     "kind": "choice",
+     "q": "What are some countries considering?",
+     "options": [
+      "Banning social media for under-sixteens",
+      "Closing popular apps",
+      "Taxing social media companies",
+      "Teaching social media at school"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'banning their use by children under sixteen'."
+    },
+    {
+     "id": "b2-rd-06-q2",
+     "kind": "choice",
+     "q": "What do large studies show about heavy use and anxiety?",
+     "options": [
+      "There is a weak link that is hard to prove as a cause",
+      "Anxiety causes heavy use",
+      "There is no link at all",
+      "Social media clearly causes anxiety"
+     ],
+     "answer": 0,
+     "explain": "Mối liên hệ yếu và khó chứng minh cái nào gây ra cái nào."
+    },
+    {
+     "id": "b2-rd-06-q3",
+     "kind": "choice",
+     "q": "According to the article, which kind of use tends to make users feel worse?",
+     "options": [
+      "Chatting with friends",
+      "Watching educational videos",
+      "Passively scrolling",
+      "Posting photos"
+     ],
+     "answer": 2,
+     "explain": "Bài đọc có câu: 'passively scrolling through other people's highlights tends to make users feel worse'."
+    },
+    {
+     "id": "b2-rd-06-q4",
+     "kind": "tf",
+     "q": "Experts generally prefer education to bans.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'education is more effective than bans'."
+    },
+    {
+     "id": "b2-rd-06-q5",
+     "kind": "choice",
+     "q": "What point is made about parents?",
+     "options": [
+      "Their own phone habits influence children",
+      "They use social media less than teenagers",
+      "They should read their children's messages",
+      "They should ban phones at home"
+     ],
+     "answer": 0,
+     "explain": "Trẻ khó hạn chế dùng màn hình nếu người lớn xung quanh không bao giờ rời điện thoại."
+    }
+   ]
+  },
+  {
+   "id": "b2-ls-01",
+   "type": "listening",
+   "title": "Discussing a project delay",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Manager",
+     "text": "I've just seen the update. The website launch has been pushed back again?"
+    },
+    {
+     "speaker": "B",
+     "name": "Hieu",
+     "text": "I'm afraid so. The payment system failed the security test on Friday."
+    },
+    {
+     "speaker": "A",
+     "name": "Manager",
+     "text": "How serious is it?"
+    },
+    {
+     "speaker": "B",
+     "name": "Hieu",
+     "text": "Not critical, but we can't go live until it's fixed. The developers think they need another week."
+    },
+    {
+     "speaker": "A",
+     "name": "Manager",
+     "text": "That means we'll miss the start of the summer campaign. Is there any way to speed it up?"
+    },
+    {
+     "speaker": "B",
+     "name": "Hieu",
+     "text": "We could bring in an outside specialist, but that would add about fifteen percent to the budget."
+    },
+    {
+     "speaker": "A",
+     "name": "Manager",
+     "text": "Let's do it. Losing the campaign would cost us far more than that."
+    },
+    {
+     "speaker": "B",
+     "name": "Hieu",
+     "text": "Fine. I'll contact the agency this afternoon and send you a revised schedule by tomorrow."
+    }
+   ],
+   "questions": [
+    {
+     "id": "b2-ls-01-q1",
+     "kind": "choice",
+     "q": "Why has the launch been delayed?",
+     "options": [
+      "The budget ran out",
+      "The payment system failed a security test",
+      "The client changed the design",
+      "The designers are ill"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'The payment system failed the security test on Friday'."
+    },
+    {
+     "id": "b2-ls-01-q2",
+     "kind": "choice",
+     "q": "How long do the developers think they need?",
+     "options": [
+      "Another month",
+      "Two weeks",
+      "A few days",
+      "Another week"
+     ],
+     "answer": 3,
+     "explain": "Trong bài nghe: 'they need another week'."
+    },
+    {
+     "id": "b2-ls-01-q3",
+     "kind": "choice",
+     "q": "What would bringing in a specialist cost?",
+     "options": [
+      "About 50% more",
+      "About 15% more",
+      "Nothing extra",
+      "About 5% more"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'add about fifteen percent to the budget'."
+    },
+    {
+     "id": "b2-ls-01-q4",
+     "kind": "choice",
+     "q": "What does the manager decide?",
+     "options": [
+      "To cancel the campaign",
+      "To launch without the payment system",
+      "To hire the outside specialist",
+      "To wait another month"
+     ],
+     "answer": 2,
+     "explain": "'Let's do it' — đồng ý thuê chuyên gia bên ngoài."
+    },
+    {
+     "id": "b2-ls-01-q5",
+     "kind": "tf",
+     "q": "Hieu will send the new schedule this afternoon.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Chiều nay anh ấy liên hệ công ty, ngày mai mới gửi lịch mới."
+    }
+   ]
+  },
+  {
+   "id": "b2-ls-02",
+   "type": "listening",
+   "title": "A talk on sleep",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Speaker",
+     "text": "Most adults need between seven and nine hours of sleep, yet around a third regularly get less than six."
+    },
+    {
+     "speaker": "A",
+     "name": "Speaker",
+     "text": "The effects go far beyond feeling tired. Poor sleep affects memory, concentration and even our immune system."
+    },
+    {
+     "speaker": "A",
+     "name": "Speaker",
+     "text": "One of the biggest problems is light from screens in the evening, which delays the hormone that makes us sleepy."
+    },
+    {
+     "speaker": "A",
+     "name": "Speaker",
+     "text": "So my first piece of advice is simple: stop using your phone at least an hour before bed."
+    },
+    {
+     "speaker": "A",
+     "name": "Speaker",
+     "text": "Second, try to go to bed and get up at the same time every day, even at weekends."
+    },
+    {
+     "speaker": "A",
+     "name": "Speaker",
+     "text": "And finally, avoid coffee after about two in the afternoon. Its effects last much longer than most people think."
+    }
+   ],
+   "questions": [
+    {
+     "id": "b2-ls-02-q1",
+     "kind": "choice",
+     "q": "How many adults regularly sleep less than six hours?",
+     "options": [
+      "Around half",
+      "Around a third",
+      "Most adults",
+      "Very few"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'around a third regularly get less than six'."
+    },
+    {
+     "id": "b2-ls-02-q2",
+     "kind": "choice",
+     "q": "Which effect of poor sleep is mentioned?",
+     "options": [
+      "Better memory",
+      "A weaker immune system",
+      "Higher blood pressure",
+      "Weight loss"
+     ],
+     "answer": 1,
+     "explain": "Ngủ kém ảnh hưởng đến trí nhớ, sự tập trung và hệ miễn dịch."
+    },
+    {
+     "id": "b2-ls-02-q3",
+     "kind": "choice",
+     "q": "Why is screen light a problem?",
+     "options": [
+      "It makes rooms too warm",
+      "It wakes up other people",
+      "It hurts our eyes",
+      "It delays the hormone that makes us sleepy"
+     ],
+     "answer": 3,
+     "explain": "Trong bài nghe: 'delays the hormone that makes us sleepy'."
+    },
+    {
+     "id": "b2-ls-02-q4",
+     "kind": "tf",
+     "q": "The speaker says it is fine to sleep late at weekends.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Nên đi ngủ và dậy cùng giờ mỗi ngày, kể cả cuối tuần."
+    },
+    {
+     "id": "b2-ls-02-q5",
+     "kind": "choice",
+     "q": "When should people stop drinking coffee?",
+     "options": [
+      "After dinner",
+      "After 6 p.m.",
+      "One hour before bed",
+      "After about 2 p.m."
+     ],
+     "answer": 3,
+     "explain": "Trong bài nghe: 'avoid coffee after about two in the afternoon'."
+    }
+   ]
+  },
+  {
+   "id": "b2-ls-03",
+   "type": "listening",
+   "title": "Negotiating a rent",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Landlord",
+     "text": "So, what do you think of the flat?"
+    },
+    {
+     "speaker": "B",
+     "name": "Vy",
+     "text": "I like it a lot, but the rent is a bit higher than I'd hoped. Is there any flexibility?"
+    },
+    {
+     "speaker": "A",
+     "name": "Landlord",
+     "text": "Well, it's twelve million a month, which is fair for this area."
+    },
+    {
+     "speaker": "B",
+     "name": "Vy",
+     "text": "I understand. If I signed a two-year contract instead of one, could you reduce it?"
+    },
+    {
+     "speaker": "A",
+     "name": "Landlord",
+     "text": "Hmm. For two years I could do eleven million, but you'd pay three months' deposit."
+    },
+    {
+     "speaker": "B",
+     "name": "Vy",
+     "text": "That's reasonable. Would you also fix the air conditioner in the bedroom before I move in?"
+    },
+    {
+     "speaker": "A",
+     "name": "Landlord",
+     "text": "Yes, I'll have it replaced next week."
+    },
+    {
+     "speaker": "B",
+     "name": "Vy",
+     "text": "Great, then we have a deal."
+    }
+   ],
+   "questions": [
+    {
+     "id": "b2-ls-03-q1",
+     "kind": "choice",
+     "q": "What is the original rent?",
+     "options": [
+      "12 million a month",
+      "10 million a month",
+      "11 million a month",
+      "13 million a month"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'it's twelve million a month'."
+    },
+    {
+     "id": "b2-ls-03-q2",
+     "kind": "choice",
+     "q": "What does Vy offer in return for a lower rent?",
+     "options": [
+      "A two-year contract",
+      "Paying in cash",
+      "Moving in immediately",
+      "A larger deposit"
+     ],
+     "answer": 0,
+     "explain": "Vy đề nghị ký hợp đồng hai năm thay vì một."
+    },
+    {
+     "id": "b2-ls-03-q3",
+     "kind": "choice",
+     "q": "What does the landlord ask for in exchange?",
+     "options": [
+      "A shorter contract",
+      "Six months' rent in advance",
+      "A higher rent later",
+      "Three months' deposit"
+     ],
+     "answer": 3,
+     "explain": "Trong bài nghe: 'you'd pay three months' deposit'."
+    },
+    {
+     "id": "b2-ls-03-q4",
+     "kind": "choice",
+     "q": "What will happen to the air conditioner?",
+     "options": [
+      "Nothing",
+      "It will be removed",
+      "It will be repaired by Vy",
+      "It will be replaced"
+     ],
+     "answer": 3,
+     "explain": "Trong bài nghe: 'I'll have it replaced next week'."
+    },
+    {
+     "id": "b2-ls-03-q5",
+     "kind": "tf",
+     "q": "Vy decides not to rent the flat.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "'then we have a deal' — Vy đồng ý thuê."
+    }
+   ]
+  },
+  {
+   "id": "b2-ls-04",
+   "type": "listening",
+   "title": "Podcast: starting a business",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Host",
+     "text": "Today I'm talking to Ngan, who started an online bakery during the pandemic. How did it begin?"
+    },
+    {
+     "speaker": "B",
+     "name": "Ngan",
+     "text": "Honestly, by accident. I lost my office job and started baking bread for neighbours to keep busy."
+    },
+    {
+     "speaker": "A",
+     "name": "Host",
+     "text": "And when did you realise it could be a business?"
+    },
+    {
+     "speaker": "B",
+     "name": "Ngan",
+     "text": "When strangers started messaging me. Within three months I was getting forty orders a week."
+    },
+    {
+     "speaker": "A",
+     "name": "Host",
+     "text": "What was the hardest part?"
+    },
+    {
+     "speaker": "B",
+     "name": "Ngan",
+     "text": "Pricing. At first I charged far too little and was working sixteen-hour days for almost no profit."
+    },
+    {
+     "speaker": "A",
+     "name": "Host",
+     "text": "What would you tell someone thinking of doing the same?"
+    },
+    {
+     "speaker": "B",
+     "name": "Ngan",
+     "text": "Work out your real costs, including your own time, before you set a single price."
+    }
+   ],
+   "questions": [
+    {
+     "id": "b2-ls-04-q1",
+     "kind": "choice",
+     "q": "How did Ngan's business start?",
+     "options": [
+      "As a family business",
+      "Baking for neighbours after losing her job",
+      "After studying baking abroad",
+      "With a bank loan"
+     ],
+     "answer": 1,
+     "explain": "Chị mất việc văn phòng và bắt đầu làm bánh cho hàng xóm."
+    },
+    {
+     "id": "b2-ls-04-q2",
+     "kind": "choice",
+     "q": "What made her realise it could be a business?",
+     "options": [
+      "She won a competition",
+      "A newspaper wrote about her",
+      "Strangers started ordering",
+      "Her boss suggested it"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'When strangers started messaging me'."
+    },
+    {
+     "id": "b2-ls-04-q3",
+     "kind": "choice",
+     "q": "How many orders was she getting after three months?",
+     "options": [
+      "Forty a week",
+      "Forty a day",
+      "Fourteen a week",
+      "Four hundred a month"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'forty orders a week'."
+    },
+    {
+     "id": "b2-ls-04-q4",
+     "kind": "choice",
+     "q": "What was her biggest problem at first?",
+     "options": [
+      "Delivery",
+      "Finding customers",
+      "Charging too little",
+      "Bad reviews"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'Pricing. At first I charged far too little'."
+    },
+    {
+     "id": "b2-ls-04-q5",
+     "kind": "choice",
+     "q": "What is her advice?",
+     "options": [
+      "Always charge more than competitors",
+      "Start with a big shop",
+      "Calculate your real costs, including your time",
+      "Never work long hours"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'Work out your real costs, including your own time'."
+    }
+   ]
+  },
+  {
+   "id": "b2-ls-05",
+   "type": "listening",
+   "title": "Airport announcement",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "This is an announcement for passengers on flight VJ 512 to Seoul."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "Due to a technical inspection, departure has been rescheduled from 14:20 to 16:05."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "Boarding will now take place at gate 21 rather than gate 9."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "Passengers can collect a meal voucher from the airline desk opposite gate 15."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "Those with connecting flights in Seoul should speak to a member of staff as soon as possible."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "We apologise for any inconvenience and thank you for your patience."
+    }
+   ],
+   "questions": [
+    {
+     "id": "b2-ls-05-q1",
+     "kind": "choice",
+     "q": "Why has the flight been delayed?",
+     "options": [
+      "Too many passengers",
+      "A late crew",
+      "Bad weather",
+      "A technical inspection"
+     ],
+     "answer": 3,
+     "explain": "Trong bài nghe: 'Due to a technical inspection'."
+    },
+    {
+     "id": "b2-ls-05-q2",
+     "kind": "choice",
+     "q": "What is the new departure time?",
+     "options": [
+      "15:05",
+      "16:50",
+      "14:20",
+      "16:05"
+     ],
+     "answer": 3,
+     "explain": "Trong bài nghe: 'rescheduled from 14:20 to 16:05'."
+    },
+    {
+     "id": "b2-ls-05-q3",
+     "kind": "choice",
+     "q": "Which gate will passengers board from?",
+     "options": [
+      "12",
+      "21",
+      "15",
+      "9"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'gate 21 rather than gate 9'."
+    },
+    {
+     "id": "b2-ls-05-q4",
+     "kind": "choice",
+     "q": "Where can passengers get a meal voucher?",
+     "options": [
+      "On the plane",
+      "At the check-in desk",
+      "At gate 21",
+      "Opposite gate 15"
+     ],
+     "answer": 3,
+     "explain": "Trong bài nghe: 'from the airline desk opposite gate 15'."
+    },
+    {
+     "id": "b2-ls-05-q5",
+     "kind": "tf",
+     "q": "Passengers with connecting flights should wait until they arrive in Seoul.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Phải gặp nhân viên càng sớm càng tốt."
+    }
+   ]
+  },
+  {
+   "id": "b2-ls-06",
+   "type": "listening",
+   "title": "A debate on tourism",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Presenter",
+     "text": "Hoi An welcomes millions of visitors every year. Is tourism helping or harming the town?"
+    },
+    {
+     "speaker": "B",
+     "name": "Guest",
+     "text": "Both, really. It's brought jobs and investment, and many old houses have been restored."
+    },
+    {
+     "speaker": "A",
+     "name": "Presenter",
+     "text": "But residents complain about crowds and rising rents."
+    },
+    {
+     "speaker": "B",
+     "name": "Guest",
+     "text": "That's true. Some families have moved out because shops for tourists pay more rent than they can."
+    },
+    {
+     "speaker": "A",
+     "name": "Presenter",
+     "text": "So what's the solution?"
+    },
+    {
+     "speaker": "B",
+     "name": "Guest",
+     "text": "Managing visitor numbers in the old town at peak times, and making sure some profits go back to the community."
+    },
+    {
+     "speaker": "A",
+     "name": "Presenter",
+     "text": "Wouldn't limiting visitors hurt local businesses?"
+    },
+    {
+     "speaker": "B",
+     "name": "Guest",
+     "text": "In the short term, perhaps. But if the town loses its character, people will stop coming altogether."
+    }
+   ],
+   "questions": [
+    {
+     "id": "b2-ls-06-q1",
+     "kind": "choice",
+     "q": "What positive effect of tourism does the guest mention?",
+     "options": [
+      "There are fewer crowds",
+      "Old houses have been restored",
+      "Rents have fallen",
+      "Residents earn less"
+     ],
+     "answer": 1,
+     "explain": "Du lịch mang lại việc làm, đầu tư và nhiều nhà cổ được trùng tu."
+    },
+    {
+     "id": "b2-ls-06-q2",
+     "kind": "choice",
+     "q": "Why have some families moved out?",
+     "options": [
+      "The houses were too old",
+      "The town is too quiet",
+      "Tourist shops can pay higher rents",
+      "They found jobs elsewhere"
+     ],
+     "answer": 2,
+     "explain": "Cửa hàng phục vụ khách du lịch trả tiền thuê cao hơn khả năng của các gia đình."
+    },
+    {
+     "id": "b2-ls-06-q3",
+     "kind": "choice",
+     "q": "What does the guest suggest?",
+     "options": [
+      "Building more hotels",
+      "Banning tourists",
+      "Managing visitor numbers at peak times",
+      "Raising taxes on residents"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'Managing visitor numbers in the old town at peak times'."
+    },
+    {
+     "id": "b2-ls-06-q4",
+     "kind": "tf",
+     "q": "The guest believes limiting visitors could hurt businesses in the short term.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'In the short term, perhaps'."
+    },
+    {
+     "id": "b2-ls-06-q5",
+     "kind": "choice",
+     "q": "What is the guest's main worry for the future?",
+     "options": [
+      "There will be no more jobs",
+      "The town could lose its character",
+      "Prices will fall",
+      "Visitors will stay longer"
+     ],
+     "answer": 1,
+     "explain": "Nếu thị trấn mất bản sắc, khách sẽ thôi không đến nữa."
+    }
+   ]
+  },
+  {
+   "id": "b2-sp-01",
+   "type": "speaking",
+   "mode": "read",
+   "text": "If I had known about the problem earlier, I would have done something about it.",
+   "vi": "Nếu biết vấn đề sớm hơn, tôi đã làm gì đó rồi."
+  },
+  {
+   "id": "b2-sp-02",
+   "type": "speaking",
+   "mode": "read",
+   "text": "I wish I had taken more photos during the trip.",
+   "vi": "Ước gì tôi đã chụp nhiều ảnh hơn trong chuyến đi."
+  },
+  {
+   "id": "b2-sp-03",
+   "type": "speaking",
+   "mode": "read",
+   "text": "We're having the kitchen renovated, so we're eating out all week.",
+   "vi": "Chúng tôi đang sửa lại bếp nên cả tuần ăn ở ngoài."
+  },
+  {
+   "id": "b2-sp-04",
+   "type": "speaking",
+   "mode": "read",
+   "text": "Not only did she win the race, but she also broke the record.",
+   "vi": "Cô ấy không chỉ thắng cuộc đua mà còn phá kỷ lục."
+  },
+  {
+   "id": "b2-sp-05",
+   "type": "speaking",
+   "mode": "read",
+   "text": "He must have forgotten about the meeting, because he never turned up.",
+   "vi": "Chắc anh ấy quên cuộc họp, vì anh ấy không hề đến."
+  },
+  {
+   "id": "b2-sp-06",
+   "type": "speaking",
+   "mode": "read",
+   "text": "By the end of the year, we will have opened three new branches.",
+   "vi": "Đến cuối năm, chúng tôi sẽ mở thêm ba chi nhánh mới."
+  },
+  {
+   "id": "b2-sp-07",
+   "type": "speaking",
+   "mode": "read",
+   "text": "The new bridge is expected to reduce traffic in the city centre.",
+   "vi": "Cây cầu mới được kỳ vọng sẽ giảm ùn tắc ở trung tâm."
+  },
+  {
+   "id": "b2-sp-08",
+   "type": "speaking",
+   "mode": "read",
+   "text": "Having finished the report, she finally allowed herself a break.",
+   "vi": "Làm xong báo cáo, cuối cùng cô ấy mới cho phép mình nghỉ."
+  },
+  {
+   "id": "b2-sp-09",
+   "type": "speaking",
+   "mode": "read",
+   "text": "I'm not used to working such long hours.",
+   "vi": "Tôi chưa quen làm việc nhiều giờ như vậy."
+  },
+  {
+   "id": "b2-sp-10",
+   "type": "speaking",
+   "mode": "read",
+   "text": "It's high time we started taking climate change seriously.",
+   "vi": "Đã đến lúc chúng ta phải coi trọng biến đổi khí hậu."
+  },
+  {
+   "id": "b2-sp-11",
+   "type": "speaking",
+   "mode": "read",
+   "text": "What surprised me most was how friendly everyone was.",
+   "vi": "Điều làm tôi ngạc nhiên nhất là mọi người rất thân thiện."
+  },
+  {
+   "id": "b2-sp-12",
+   "type": "speaking",
+   "mode": "read",
+   "text": "Could we come up with a solution that works for everyone?",
+   "vi": "Chúng ta có thể nghĩ ra giải pháp phù hợp với mọi người không?"
+  },
+  {
+   "id": "b2-sp-13",
+   "type": "speaking",
+   "mode": "answer",
+   "text": "Talk about a decision you regret. What would you have done differently?",
+   "vi": "Kể về một quyết định bạn hối tiếc. Lẽ ra bạn đã làm khác thế nào?",
+   "model": "I regret not studying abroad. If I had gone, I would have improved my English much faster.",
+   "keywords": [
+    "regret",
+    "would have"
+   ]
+  },
+  {
+   "id": "b2-sp-14",
+   "type": "speaking",
+   "mode": "answer",
+   "text": "Do you think people should work fewer days a week? Why?",
+   "vi": "Bạn có nghĩ mọi người nên làm ít ngày hơn trong tuần không? Vì sao?",
+   "model": "I think a shorter week is a good idea because people would be less tired and more productive.",
+   "keywords": [
+    "because",
+    "productive"
+   ]
+  },
+  {
+   "id": "b2-sp-15",
+   "type": "speaking",
+   "mode": "answer",
+   "text": "What are the advantages and disadvantages of tourism for a city?",
+   "vi": "Du lịch có lợi và hại gì cho một thành phố?",
+   "model": "Tourism brings jobs and money; however, it can also cause crowds and higher prices.",
+   "keywords": [
+    "however",
+    "jobs"
+   ]
+  },
+  {
+   "id": "b2-sp-16",
+   "type": "speaking",
+   "mode": "answer",
+   "text": "How has technology changed the way people communicate?",
+   "vi": "Công nghệ đã thay đổi cách con người giao tiếp như thế nào?",
+   "model": "Technology has made communication faster, although people now meet face to face less often.",
+   "keywords": [
+    "although",
+    "faster"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "b2-t1",
+   "title": "Đề B2 số 1",
+   "minutes": 30,
+   "gv": [
+    "b2-gv-008",
+    "b2-gv-015",
+    "b2-gv-025",
+    "b2-gv-028",
+    "b2-gv-031",
+    "b2-gv-039",
+    "b2-gv-041",
+    "b2-gv-042",
+    "b2-gv-044",
+    "b2-gv-047",
+    "b2-gv-051",
+    "b2-gv-059",
+    "b2-gv-060",
+    "b2-gv-066",
+    "b2-gv-075",
+    "b2-gv-077",
+    "b2-gv-079",
+    "b2-gv-080",
+    "b2-gv-087",
+    "b2-gv-090"
+   ],
+   "reading": "b2-rd-01",
+   "listening": "b2-ls-01",
+   "speaking": [
+    "b2-sp-01",
+    "b2-sp-02",
+    "b2-sp-03",
+    "b2-sp-13"
+   ]
+  },
+  {
+   "id": "b2-t2",
+   "title": "Đề B2 số 2",
+   "minutes": 30,
+   "gv": [
+    "b2-gv-005",
+    "b2-gv-006",
+    "b2-gv-014",
+    "b2-gv-021",
+    "b2-gv-024",
+    "b2-gv-030",
+    "b2-gv-033",
+    "b2-gv-034",
+    "b2-gv-036",
+    "b2-gv-038",
+    "b2-gv-052",
+    "b2-gv-058",
+    "b2-gv-063",
+    "b2-gv-064",
+    "b2-gv-069",
+    "b2-gv-070",
+    "b2-gv-071",
+    "b2-gv-076",
+    "b2-gv-078",
+    "b2-gv-083"
+   ],
+   "reading": "b2-rd-02",
+   "listening": "b2-ls-02",
+   "speaking": [
+    "b2-sp-04",
+    "b2-sp-05",
+    "b2-sp-06",
+    "b2-sp-14"
+   ]
+  },
+  {
+   "id": "b2-t3",
+   "title": "Đề B2 số 3",
+   "minutes": 30,
+   "gv": [
+    "b2-gv-002",
+    "b2-gv-007",
+    "b2-gv-009",
+    "b2-gv-010",
+    "b2-gv-013",
+    "b2-gv-018",
+    "b2-gv-019",
+    "b2-gv-029",
+    "b2-gv-032",
+    "b2-gv-037",
+    "b2-gv-043",
+    "b2-gv-045",
+    "b2-gv-048",
+    "b2-gv-054",
+    "b2-gv-055",
+    "b2-gv-062",
+    "b2-gv-073",
+    "b2-gv-088",
+    "b2-gv-089",
+    "b2-gv-091"
+   ],
+   "reading": "b2-rd-03",
+   "listening": "b2-ls-03",
+   "speaking": [
+    "b2-sp-07",
+    "b2-sp-08",
+    "b2-sp-09",
+    "b2-sp-15"
+   ]
+  }
+ ]
+}
