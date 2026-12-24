@@ -83,19 +83,19 @@ var Tower = func() []Opponent {
 			o.Kinds = []string{AskMeaning, AskListen, AskCloze}
 		case n <= 10:
 			o.Levels = []string{"A2", "B1"}
-			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskCloze}
+			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskCloze, AskGrammar}
 		case n <= 15:
 			o.Levels = []string{"B1", "B2"}
-			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskScramble, AskCloze}
+			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskScramble, AskCloze, AskGrammar}
 		case n <= 25:
 			o.Levels = []string{"B2"}
-			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskScramble, AskCloze, AskCloze}
+			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskScramble, AskCloze, AskCloze, AskGrammar}
 		default:
 			o.Levels = []string{"B1", "B2"}
-			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskScramble, AskScramble, AskCloze, AskCloze}
+			o.Kinds = []string{AskMeaning, AskListen, AskIPA, AskScramble, AskScramble, AskCloze, AskCloze, AskGrammar, AskGrammar}
 		}
 		if n >= 3 && n <= 5 {
-			o.Kinds = append(o.Kinds, AskIPA)
+			o.Kinds = append(o.Kinds, AskIPA, AskGrammar)
 		}
 		if boss {
 			o.HP = o.HP * 8 / 5

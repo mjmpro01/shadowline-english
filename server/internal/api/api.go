@@ -241,6 +241,8 @@ func (s *Server) Routes() http.Handler {
 			r.Get("/blog/{lang}/{slug}", s.handleBlogPost)
 
 			r.Get("/today", s.handleToday)
+			r.Get("/today/question", s.handleTodaysQuestion)
+			r.Post("/today/question", s.handleAnswerTodaysQuestion)
 			r.Get("/push/key", s.handlePushKey)
 			r.Post("/push/subscribe", s.handleSubscribe)
 			r.Delete("/push/subscribe", s.handleUnsubscribe)

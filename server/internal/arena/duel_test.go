@@ -121,6 +121,9 @@ func TestTimeToAnswerAndTheBigAttack(t *testing.T) {
 	if got := AnswerSeconds(10, o, AskScramble, false, false); got != 14 {
 		t.Fatalf("scramble %d", got)
 	}
+	if got := AnswerSeconds(10, o, AskGrammar, false, false); got != 8+GrammarExtra {
+		t.Errorf("a grammar question gives %d seconds", got)
+	}
 	if got := AnswerSeconds(3, o, AskMeaning, false, false); got != MinSeconds {
 		t.Fatalf("floor %d", got)
 	}

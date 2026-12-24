@@ -185,4 +185,7 @@ const (
 	// AskCloze: a sentence with the word left out, what it means in Vietnamese
 	// as a hint, and four words to choose from. Only for words with a sentence.
 	AskCloze = "cloze"
+	// AskGrammar: a sentence with a gap from the question bank, and its four
+	// options. Not about one word: the store draws it from the bank.
+	AskGrammar = "grammar"
 )

@@ -150,9 +150,9 @@ func (s *Store) BankPick(ctx context.Context, q BankPickQuery) ([]PathBank, erro
 	return out, nil
 }
 
-// bankMistakes are the bank questions a path quiz got wrong, of the stage's
-// level only: anything else is not a question this quiz could have asked.
-func (s *Store) bankMistakes(ctx context.Context, wrong []WrongAnswer, level, source string) ([]NewMistake, error) {
+// bankMistakes are the bank questions a quiz got wrong, of the level only
+// when one is given: anything else is not a question it could have asked.
+func bankMistakes(ctx context.Context, q bankQuerier, wrong []WrongAnswer, level, source string) ([]NewMistake, error) {
 	var ids []string
 	for _, w := range wrong {
 		if w.Kind == MistakeBank {
@@ -160,10 +160,10 @@ func (s *Store) bankMistakes(ctx context.Context, wrong []WrongAnswer, level, so
 		}
 	}
 	out := []NewMistake{}
-	if len(ids) == 0 || level == "" {
+	if len(ids) == 0 {
 		return out, nil
 	}
-	rows, err := s.pool.Query(ctx, `select content from bank_items where id = any($1) and level = $2 and type = $3`,
+	rows, err := q.Query(ctx, `select content from bank_items where id = any($1) and ($2 = '' or level = $2) and type = $3`,
 		ids, level, bank.TypeGV)
 	if err != nil {
 		return nil, err
@@ -186,4 +186,13 @@ func (s *Store) bankMistakes(ctx context.Context, wrong []WrongAnswer, level, so
 		}})
 	}
 	return out, rows.Err()
+}
+
+// pathBankMistakes are a path quiz's: of the stage's level, none before A1.
+func (s *Store) pathBankMistakes(ctx context.Context, wrong []WrongAnswer, stageLevel, source string) ([]NewMistake, error) {
+	level := BankLevel(stageLevel)
+	if level == "" {
+		return []NewMistake{}, nil
+	}
+	return bankMistakes(ctx, s.pool, wrong, level, source)
 }

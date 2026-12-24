@@ -410,7 +410,7 @@ func (s *Store) FinishLesson(ctx context.Context, user uuid.UUID, id string, sco
 		lines = append(lines, PathLineLike{En: l.En, Vi: l.Vi})
 	}
 	missed := lessonMistakes(wrong, content.Entries, lines, FromPath)
-	fromBank, err := s.bankMistakes(ctx, wrong, BankLevel(content.Level), FromPath)
+	fromBank, err := s.pathBankMistakes(ctx, wrong, content.Level, FromPath)
 	if err != nil {
 		return out, err
 	}
@@ -566,7 +566,7 @@ func (s *Store) FinishExam(ctx context.Context, user uuid.UUID, stage string, sc
 		lines = append(lines, PathLineLike{En: l.En, Vi: l.Vi})
 	}
 	missed := lessonMistakes(wrong, exam.Entries, lines, FromExam)
-	fromBank, err := s.bankMistakes(ctx, wrong, BankLevel(exam.Level), FromExam)
+	fromBank, err := s.pathBankMistakes(ctx, wrong, exam.Level, FromExam)
 	if err != nil {
 		return out, err
 	}
