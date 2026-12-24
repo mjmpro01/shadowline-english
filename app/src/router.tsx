@@ -38,6 +38,8 @@ import { SeriesScreen } from './screens/SeriesScreen'
 import { ShelfScreen } from './screens/ShelfScreen'
 import { TrainScreen } from './screens/TrainScreen'
 import { VocabularyScreen } from './screens/VocabularyScreen'
+import { TestsScreen } from './screens/TestsScreen'
+import { TestAttemptScreen, TestScreen } from './screens/TestScreen'
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginScreen /> },
@@ -60,6 +62,9 @@ export const router = createBrowserRouter([
       { path: 'path', element: <PathScreen /> },
       { path: 'path/placement', element: <PlacementScreen /> },
       { path: 'review', element: <ReviewScreen /> },
+      { path: 'tests', element: <TestsScreen /> },
+      { path: 'tests/attempts/:id', element: <TestAttemptScreen /> },
+      { path: 'tests/:id', element: <TestScreen /> },
       { path: 'path/lesson/:id', element: <LessonScreen /> },
       { path: 'path/exam/:stage', element: <ExamScreen /> },
       { path: 'library', element: <LibraryScreen /> },

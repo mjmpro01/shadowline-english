@@ -93,6 +93,14 @@ export interface Repository {
   mistakeReview(): Promise<MistakeReview>
   /** A review answered. */
   finishMistakeReview(results: { id: number; right: boolean }[]): Promise<MistakeReviewDone>
+  /** The question bank's full tests, by level, with the learner's results. */
+  bankTests(): Promise<{ tests: BankTestCard[]; pass: number }>
+  /** One test to take, without its answers. */
+  bankTest(id: string): Promise<BankTest>
+  /** A test answered: marked on the server and kept. */
+  finishBankTest(id: string, sheet: BankSheet): Promise<BankResult>
+  /** One of the learner's attempts, to look back over. */
+  bankAttempt(id: number): Promise<BankResult>
   /** The learner's mistakes, those to learn first. */
   mistakes(page: number): Promise<{ items: Mistake[]; more: boolean }>
   /** Sets a mistake aside as learned. */
@@ -373,20 +381,123 @@ export interface WrongAnswer {
 }
 
 /** What kind of review question a mistake makes. */
-export type MistakeKind = 'meaning' | 'line' | 'spell' | 'say'
+export type MistakeKind = 'meaning' | 'line' | 'spell' | 'say' | 'bank'
 
 /** One of the learner's mistakes, to review until learned. */
 export interface Mistake {
   id: number
   kind: MistakeKind
   item: string
-  source: 'path' | 'exam' | 'daily' | 'duel' | 'dictation' | 'take'
-  detail: { meaningVi?: string; ipa?: string; example?: string; exampleVi?: string; vi?: string; clipId?: string }
+  source: 'path' | 'exam' | 'daily' | 'duel' | 'dictation' | 'take' | 'test'
+  detail: {
+    meaningVi?: string
+    ipa?: string
+    example?: string
+    exampleVi?: string
+    vi?: string
+    clipId?: string
+    /** A bank question: the sentence with its gap, the options, the right one, and why. */
+    prompt?: string
+    options?: string[]
+    answer?: string
+    explain?: string
+  }
   misses: number
   streak: number
   dueAt: string
   lastWrongAt: string
   resolvedAt: string | null
+}
+
+export type BankLevel = 'A1' | 'A2' | 'B1' | 'B2'
+
+/** A test in the list, with how the learner has done on it. */
+export interface BankTestCard {
+  id: string
+  level: BankLevel
+  title: string
+  minutes: number
+  attempts: number
+  best: number | null
+}
+
+export interface BankQuestion {
+  id: string
+  kind: 'choice' | 'tf'
+  q: string
+  options: string[]
+}
+
+export interface BankLine {
+  speaker: 'A' | 'B'
+  name: string
+  text: string
+}
+
+/** A test to take: its four sections, nothing marked. */
+export interface BankTest {
+  id: string
+  level: BankLevel
+  title: string
+  minutes: number
+  gv: { id: string; skill: 'grammar' | 'vocab'; tag: string; stem: string; options: string[] }[]
+  reading: { id: string; title: string; kind?: string; text: string; questions: BankQuestion[] }
+  /** Heard from its clip; read by the browser from its lines while the clip is being made. */
+  listening: { id: string; title: string; clipId?: string; lines?: BankLine[]; questions: BankQuestion[] }
+  speaking: { id: string; mode: 'read' | 'answer'; text: string; vi: string; keywords?: string[] }[]
+}
+
+export interface BankSpoken {
+  heard: number
+  total: number
+}
+
+export interface BankSheet {
+  attemptKey: string
+  startedAt?: string
+  answers: Record<string, number>
+  spoken: Record<string, BankSpoken>
+}
+
+export type BankSectionName = 'gv' | 'reading' | 'listening' | 'speaking'
+
+export interface BankSection {
+  name: BankSectionName
+  right: number
+  total: number
+  percent: number
+  counted: boolean
+}
+
+/** An item in full, as a finished test shows it: answers and why. */
+export interface BankItem {
+  id: string
+  type: 'gv' | 'reading' | 'listening' | 'speaking'
+  skill?: string
+  tag?: string
+  stem?: string
+  options?: string[]
+  answer: number
+  explain?: string
+  title?: string
+  kind?: string
+  text?: string
+  lines?: BankLine[]
+  questions?: (BankQuestion & { answer: number; explain: string })[]
+  mode?: 'read' | 'answer'
+  vi?: string
+  model?: string
+  keywords?: string[]
+}
+
+export interface BankResult {
+  attemptId: number
+  testId: string
+  level: BankLevel
+  marked: { sections: BankSection[]; total: number; wrong: string[]; tags: Record<string, number> }
+  sheet: { answers: Record<string, number>; spoken: Record<string, BankSpoken> }
+  items: BankItem[]
+  first?: boolean
 }
 
 export interface MistakeReview {
@@ -1202,6 +1313,22 @@ class ApiRepository implements Repository {
 
   finishMistakeReview(results: { id: number; right: boolean }[]) {
     return api.send<MistakeReviewDone>('POST', '/api/mistakes/review', { results })
+  }
+
+  bankTests() {
+    return api.get<{ tests: BankTestCard[]; pass: number }>('/api/bank/tests')
+  }
+
+  bankTest(id: string) {
+    return api.get<BankTest>(`/api/bank/tests/${encodeURIComponent(id)}`)
+  }
+
+  finishBankTest(id: string, sheet: BankSheet) {
+    return api.send<BankResult>('POST', `/api/bank/tests/${encodeURIComponent(id)}/finish`, sheet)
+  }
+
+  bankAttempt(id: number) {
+    return api.get<BankResult>(`/api/bank/attempts/${id}`)
   }
 
   mistakes(page: number) {

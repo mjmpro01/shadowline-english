@@ -1401,7 +1401,7 @@
    "type": "reading",
    "title": "A note on the fridge",
    "kind": "note",
-   "text": "Hi Minh,\nI'm at the supermarket now. Your dinner is in the fridge — it's chicken and rice.\nPlease put it in the microwave for two minutes. Don't forget to feed the cat!\nHer food is in the cupboard next to the window. Your sister is at her friend's house.\nShe is coming home at eight o'clock. Please do your homework before you play games.\nSee you at seven.\nLove, Mum",
+   "text": "Hi Minh,\nI'm at the supermarket now. Your dinner is in the fridge — it's chicken and rice. Please put it in the microwave for two minutes. Don't forget to feed the cat! Her food is in the cupboard next to the window. Your sister is at her friend's house. She is coming home at eight o'clock. Please do your homework before you play games.\nSee you at seven.\nLove, Mum",
    "questions": [
     {
      "id": "a1-rd-01-q1",
@@ -1470,7 +1470,7 @@
    "type": "reading",
    "title": "My best friend",
    "kind": "text",
-   "text": "My best friend is Sara. She is eleven years old, the same as me. She lives in a small flat\nnear my house with her parents and her little brother, Leo. Sara has long black hair and big\nbrown eyes. She loves animals and she has two rabbits. At school, her favourite subject is\nart. She can draw very well. We walk to school together every day. On Saturdays we often go\nto the park and ride our bikes. Sara doesn't like football, but she loves swimming.",
+   "text": "My best friend is Sara. She is eleven years old, the same as me. She lives in a small flat near my house with her parents and her little brother, Leo. Sara has long black hair and big brown eyes. She loves animals and she has two rabbits. At school, her favourite subject is art. She can draw very well. We walk to school together every day. On Saturdays we often go to the park and ride our bikes. Sara doesn't like football, but she loves swimming.",
    "questions": [
     {
      "id": "a1-rd-02-q1",
@@ -1539,7 +1539,7 @@
    "type": "reading",
    "title": "City Swimming Pool",
    "kind": "notice",
-   "text": "CITY SWIMMING POOL\nOpen every day from 6 a.m. to 9 p.m. (Sundays: 8 a.m. to 6 p.m.)\nTickets: Adults $4. Children under 12: $2. Children under 3: free.\nSwimming lessons for children: Tuesday and Thursday, 4 p.m. to 5 p.m.\nPlease bring your own towel. You must wear a swimming cap in the pool.\nNo food or drink near the water. The café is open from 10 a.m.",
+   "text": "CITY SWIMMING POOL\nOpen every day from 6 a.m. to 9 p.m. (Sundays: 8 a.m. to 6 p.m.) Tickets: Adults $4. Children under 12: $2. Children under 3: free. Swimming lessons for children: Tuesday and Thursday, 4 p.m. to 5 p.m. Please bring your own towel. You must wear a swimming cap in the pool. No food or drink near the water. The café is open from 10 a.m.",
    "questions": [
     {
      "id": "a1-rd-03-q1",
@@ -1608,7 +1608,7 @@
    "type": "reading",
    "title": "A day in Hoa's life",
    "kind": "text",
-   "text": "Hoa is a nurse in a big hospital in Ho Chi Minh City. She gets up at five o'clock every\nmorning because she starts work at six thirty. She has a quick breakfast — usually bread and\na coffee — and then she goes to work by motorbike. At the hospital, she looks after old\npeople. The work is hard, but she likes it. She finishes work at three in the afternoon.\nIn the evening she cooks dinner with her husband and they watch TV. She goes to bed early,\nat about nine thirty.",
+   "text": "Hoa is a nurse in a big hospital in Ho Chi Minh City. She gets up at five o'clock every morning because she starts work at six thirty. She has a quick breakfast — usually bread and a coffee — and then she goes to work by motorbike. At the hospital, she looks after old people. The work is hard, but she likes it. She finishes work at three in the afternoon. In the evening she cooks dinner with her husband and they watch TV. She goes to bed early,\nat about nine thirty.",
    "questions": [
     {
      "id": "a1-rd-04-q1",
@@ -1677,7 +1677,7 @@
    "type": "reading",
    "title": "Message from a new friend",
    "kind": "email",
-   "text": "Hi! My name is Ana and I'm from Brazil. I'm twelve years old and I live in São Paulo, a very\nbig city. I have one sister. Her name is Clara and she's fifteen. My father is a taxi driver\nand my mother works in a shop. I love music and I play the guitar. I'm learning English at\nschool and I want to practise with a friend. What about you? What do you like doing? Please\nwrite back soon!\nAna",
+   "text": "Hi! My name is Ana and I'm from Brazil. I'm twelve years old and I live in São Paulo, a very big city. I have one sister. Her name is Clara and she's fifteen. My father is a taxi driver and my mother works in a shop. I love music and I play the guitar. I'm learning English at school and I want to practise with a friend. What about you? What do you like doing? Please write back soon!\nAna",
    "questions": [
     {
      "id": "a1-rd-05-q1",
@@ -1746,7 +1746,7 @@
    "type": "reading",
    "title": "The weekend market",
    "kind": "text",
-   "text": "Every Sunday morning there is a market in the main square of our town. It starts at seven\nand finishes at one. You can buy fresh fruit and vegetables, fish, flowers and clothes. There\nis also a man who sells old books. My family goes there every week. My mother buys\nvegetables and my father buys fish. I always look at the books. The prices are cheaper than\nin the supermarket, and the people are friendly. At eleven o'clock there is music in the square.",
+   "text": "Every Sunday morning there is a market in the main square of our town. It starts at seven and finishes at one. You can buy fresh fruit and vegetables, fish, flowers and clothes. There is also a man who sells old books. My family goes there every week. My mother buys vegetables and my father buys fish. I always look at the books. The prices are cheaper than in the supermarket, and the people are friendly. At eleven o'clock there is music in the square.",
    "questions": [
     {
      "id": "a1-rd-06-q1",

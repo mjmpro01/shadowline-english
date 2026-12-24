@@ -1,0 +1,79 @@
+import { Link, useSearchParams } from 'react-router-dom'
+import { useT } from '../i18n'
+import { Icon } from '../components/Icon'
+import { Loading } from '../components/LoadState'
+import { verdictOf } from '../lib/bankTest'
+import { useRemote } from '../lib/remote'
+import '../styles/path.css'
+import { repository, type BankLevel, type BankTestCard } from '../repository'
+
+const LEVELS: BankLevel[] = ['A1', 'A2', 'B1', 'B2']
+
+/**
+ * Đề thi: the question bank's full tests, three a level, each in four sections
+ * — grammar and vocabulary, reading, listening, speaking — with the learner's
+ * best score. `?level=A2` opens on one level, as the path's stages link here.
+ */
+export function TestsScreen() {
+  const t = useT()
+  const [params] = useSearchParams()
+  const remote = useRemote('tests', () => repository.bankTests())
+  const focus = params.get('level')
+
+  return (
+    <div className="stack gap-6" data-testid="tests">
+      <div className="stack" style={{ gap: 4 }}>
+        <h1 style={{ margin: 0 }}>{t('tests.title')}</h1>
+        <div className="card-meta">{t('tests.intro')}</div>
+      </div>
+      {remote.state === 'loading' ? (
+        <Loading />
+      ) : remote.state === 'error' ? (
+        <div className="card-meta" role="alert">{remote.message}</div>
+      ) : (
+        LEVELS.map((level) => {
+          const tests = remote.value.tests.filter((c) => c.level === level)
+          if (tests.length === 0) return null
+          return (
+            <section
+              key={level}
+              className="stack gap-2"
+              aria-labelledby={`level-${level}`}
+              data-focus={focus === level || undefined}
+            >
+              <h2 id={`level-${level}`} className="row gap-2" style={{ margin: 0 }}>
+                <span className="tag tag-outline">{level}</span>
+                {t(`tests.level.${level}`)}
+              </h2>
+              <div className="tests-grid">
+                {tests.map((c) => (
+                  <TestCard key={c.id} card={c} pass={remote.value.pass} />
+                ))}
+              </div>
+            </section>
+          )
+        })
+      )}
+    </div>
+  )
+}
+
+function TestCard({ card, pass }: { card: BankTestCard; pass: number }) {
+  const t = useT()
+  const verdict = card.best === null ? null : verdictOf(card.best, pass)
+  return (
+    <Link to={`/tests/${card.id}`} className="card elev-sm test-card" data-testid={`test-${card.id}`}>
+      <span className="row between gap-2">
+        <span className="card-title">{card.title}</span>
+        {verdict && <span className={verdict === 'pass' ? 'tag tag-accent' : 'tag tag-outline'}>{t(`tests.verdict.${verdict}`, card.level)}</span>}
+      </span>
+      <span className="card-meta row gap-2">
+        <Icon name="history" size={14} />
+        {t('tests.minutes', card.minutes)} · {t('tests.sections')}
+      </span>
+      <span className="card-meta">
+        {card.best === null ? t('tests.notYet') : t('tests.best', card.best, card.attempts)}
+      </span>
+    </Link>
+  )
+}

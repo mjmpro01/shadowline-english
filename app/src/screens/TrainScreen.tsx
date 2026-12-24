@@ -19,6 +19,7 @@ const CHOICES: Choice[] = [
   { to: '/vocabulary/today', art: 'daily', title: 'daily.title', body: 'train.dailyBody' },
   { to: '/vocabulary/practice', art: 'flashcards', title: 'train.cardsTitle', body: 'train.cardsBody' },
   { to: '/review', art: 'review', img: '/ui/train-flashcards.webp', title: 'review.title', body: 'train.reviewBody' },
+  { to: '/tests', art: 'tests', img: '/ui/blog-exams.webp', title: 'tests.title', body: 'train.testsBody' },
   { to: '/dialogues', art: 'dialogue', title: 'nav.dialogues', body: 'train.dialoguesBody' },
 ]
 

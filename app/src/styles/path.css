@@ -591,3 +591,141 @@ a.path-node-link:hover {
 .review .duel-question[data-kind='scramble'] .duel-tiles {
   flex-wrap: wrap;
 }
+
+/* Đề thi: the bank's tests. */
+.tests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+.test-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+section[data-focus] .test-card {
+  border-color: var(--color-accent);
+}
+.test-intro-sections {
+  margin: 0;
+  padding-left: 1.25em;
+  display: grid;
+  gap: 4px;
+}
+.test-bar {
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.test-clock {
+  font-size: 22px;
+  font-weight: 700;
+}
+.test-clock[data-low] {
+  color: #c2410c;
+}
+.test-stem {
+  margin: 0;
+  line-height: 1.5;
+}
+.test-n {
+  font-weight: 700;
+  margin-right: 2px;
+}
+.test-gap {
+  display: inline-block;
+  min-width: 4em;
+  padding: 0 6px;
+  border-bottom: 2px solid var(--color-accent);
+  text-align: center;
+  font-weight: 600;
+}
+.test-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+.test-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  text-align: left;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-divider);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.test-option[aria-pressed='true'] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.test-letter {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 700;
+}
+.test-reading {
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 900px) {
+  .test-reading {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .test-passage {
+    position: sticky;
+    top: 84px;
+    max-height: calc(100vh - 100px);
+    overflow: auto;
+  }
+}
+.test-passage-text {
+  margin: 0;
+  white-space: pre-line;
+  line-height: 1.6;
+}
+.test-total {
+  font-size: 32px;
+}
+.test-sections {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.test-sections li {
+  display: grid;
+  gap: 4px;
+}
+.test-answer {
+  border-left: 4px solid #c2410c;
+}
+.test-answer[data-right] {
+  border-left-color: #3f9d6f;
+}
+.test-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  border-radius: var(--radius-md);
+}
