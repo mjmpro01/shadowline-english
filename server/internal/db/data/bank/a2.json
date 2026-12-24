@@ -1,0 +1,2678 @@
+{
+ "level": "A2",
+ "items": [
+  {
+   "id": "a2-gv-001",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-simple",
+   "stem": "We ___ a great film last night.",
+   "options": [
+    "watches",
+    "watched",
+    "watch",
+    "watching"
+   ],
+   "answer": 1,
+   "explain": "'last night' là quá khứ: động từ có quy tắc thêm -ed."
+  },
+  {
+   "id": "a2-gv-002",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-simple",
+   "stem": "She ___ in Paris for two years when she was young.",
+   "options": [
+    "lives",
+    "has lived",
+    "living",
+    "lived"
+   ],
+   "answer": 3,
+   "explain": "Việc đã kết thúc trong quá khứ ('when she was young') dùng quá khứ đơn."
+  },
+  {
+   "id": "a2-gv-003",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-simple",
+   "stem": "I didn't ___ him at the party.",
+   "options": [
+    "seen",
+    "seeing",
+    "see",
+    "saw"
+   ],
+   "answer": 2,
+   "explain": "Sau 'didn't' dùng động từ nguyên mẫu."
+  },
+  {
+   "id": "a2-gv-004",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-simple",
+   "stem": "___ you finish your homework yesterday?",
+   "options": [
+    "Did",
+    "Were",
+    "Have",
+    "Do"
+   ],
+   "answer": 0,
+   "explain": "Câu hỏi quá khứ đơn: Did + chủ ngữ + nguyên mẫu."
+  },
+  {
+   "id": "a2-gv-005",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-simple",
+   "stem": "The train ___ ten minutes late this morning.",
+   "options": [
+    "arrived",
+    "has arrive",
+    "arrive",
+    "arrives"
+   ],
+   "answer": 0,
+   "explain": "'this morning' (đã qua) dùng quá khứ đơn: arrived."
+  },
+  {
+   "id": "a2-gv-006",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-simple",
+   "stem": "He ___ the door and walked in.",
+   "options": [
+    "opening",
+    "opens",
+    "opened",
+    "open"
+   ],
+   "answer": 2,
+   "explain": "Kể chuỗi hành động trong quá khứ: opened … walked."
+  },
+  {
+   "id": "a2-gv-007",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-irregular",
+   "stem": "I ___ my keys at work yesterday.",
+   "options": [
+    "leaved",
+    "leave",
+    "left",
+    "leaft"
+   ],
+   "answer": 2,
+   "explain": "'leave' bất quy tắc: leave – left – left."
+  },
+  {
+   "id": "a2-gv-008",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-irregular",
+   "stem": "We ___ to the beach last weekend.",
+   "options": [
+    "gone",
+    "went",
+    "goed",
+    "go"
+   ],
+   "answer": 1,
+   "explain": "'go' bất quy tắc: went."
+  },
+  {
+   "id": "a2-gv-009",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-irregular",
+   "stem": "She ___ me a lovely present for my birthday.",
+   "options": [
+    "given",
+    "gived",
+    "gave",
+    "give"
+   ],
+   "answer": 2,
+   "explain": "'give' bất quy tắc: gave."
+  },
+  {
+   "id": "a2-gv-010",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-irregular",
+   "stem": "They ___ a new car last month.",
+   "options": [
+    "bought",
+    "buy",
+    "brought",
+    "buyed"
+   ],
+   "answer": 0,
+   "explain": "'buy' – bought. Chú ý 'brought' là quá khứ của 'bring'."
+  },
+  {
+   "id": "a2-gv-011",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-irregular",
+   "stem": "I ___ a strange noise in the night.",
+   "options": [
+    "heared",
+    "hearded",
+    "hear",
+    "heard"
+   ],
+   "answer": 3,
+   "explain": "Động từ bất quy tắc: hear – heard – heard."
+  },
+  {
+   "id": "a2-gv-012",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-irregular",
+   "stem": "He ___ his leg when he was skiing.",
+   "options": [
+    "broke",
+    "breaked",
+    "break",
+    "broken"
+   ],
+   "answer": 0,
+   "explain": "'break' – broke – broken. Quá khứ đơn dùng 'broke'."
+  },
+  {
+   "id": "a2-gv-013",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "comparatives",
+   "stem": "My new phone is ___ than my old one.",
+   "options": [
+    "faster",
+    "fastest",
+    "more fast",
+    "fast"
+   ],
+   "answer": 0,
+   "explain": "Tính từ ngắn so sánh hơn thêm -er: faster than."
+  },
+  {
+   "id": "a2-gv-014",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "comparatives",
+   "stem": "This book is ___ interesting than the film.",
+   "options": [
+    "most",
+    "-er",
+    "more",
+    "much"
+   ],
+   "answer": 2,
+   "explain": "Tính từ dài (interesting) dùng 'more … than'."
+  },
+  {
+   "id": "a2-gv-015",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "comparatives",
+   "stem": "Today is ___ than yesterday.",
+   "options": [
+    "more hot",
+    "hoter",
+    "hotter",
+    "hottest"
+   ],
+   "answer": 2,
+   "explain": "'hot' gấp đôi phụ âm cuối: hotter."
+  },
+  {
+   "id": "a2-gv-016",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "comparatives",
+   "stem": "My handwriting is ___ than yours.",
+   "options": [
+    "worst",
+    "worse",
+    "badder",
+    "more bad"
+   ],
+   "answer": 1,
+   "explain": "'bad' bất quy tắc: bad – worse – worst."
+  },
+  {
+   "id": "a2-gv-017",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "comparatives",
+   "stem": "Hanoi is not as big ___ Ho Chi Minh City.",
+   "options": [
+    "like",
+    "as",
+    "than",
+    "so"
+   ],
+   "answer": 1,
+   "explain": "So sánh ngang bằng phủ định: not as … as."
+  },
+  {
+   "id": "a2-gv-018",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "superlatives",
+   "stem": "It's the ___ day of the year.",
+   "options": [
+    "long",
+    "longer",
+    "most long",
+    "longest"
+   ],
+   "answer": 3,
+   "explain": "So sánh nhất tính từ ngắn: the + -est."
+  },
+  {
+   "id": "a2-gv-019",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "superlatives",
+   "stem": "She is the ___ student in our class.",
+   "options": [
+    "intelligentest",
+    "most intelligent",
+    "much intelligent",
+    "more intelligent"
+   ],
+   "answer": 1,
+   "explain": "Tính từ dài: the most + tính từ."
+  },
+  {
+   "id": "a2-gv-020",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "superlatives",
+   "stem": "This is the ___ restaurant in town. Never go there!",
+   "options": [
+    "worse",
+    "most bad",
+    "baddest",
+    "worst"
+   ],
+   "answer": 3,
+   "explain": "So sánh nhất của 'bad' là 'the worst' (tệ nhất)."
+  },
+  {
+   "id": "a2-gv-021",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "superlatives",
+   "stem": "Who is the ___ person in your family?",
+   "options": [
+    "oldest",
+    "elder",
+    "most old",
+    "older"
+   ],
+   "answer": 0,
+   "explain": "So sánh nhất của 'old': the oldest."
+  },
+  {
+   "id": "a2-gv-022",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "frequency-adverbs",
+   "stem": "I ___ drink coffee in the evening — maybe once a year.",
+   "options": [
+    "always",
+    "hardly ever",
+    "often",
+    "usually"
+   ],
+   "answer": 1,
+   "explain": "'Hardly ever' = hầu như không bao giờ, hợp với 'once a year'."
+  },
+  {
+   "id": "a2-gv-023",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "frequency-adverbs",
+   "stem": "She is ___ late for work. She's never on time!",
+   "options": [
+    "rarely",
+    "never",
+    "always",
+    "sometimes"
+   ],
+   "answer": 2,
+   "explain": "Câu sau 'never on time' cho thấy cô ấy luôn muộn: always."
+  },
+  {
+   "id": "a2-gv-024",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "frequency-adverbs",
+   "stem": "We go swimming ___ a week, on Mondays and Fridays.",
+   "options": [
+    "twice",
+    "two",
+    "double",
+    "second"
+   ],
+   "answer": 0,
+   "explain": "Hai lần một tuần: twice a week."
+  },
+  {
+   "id": "a2-gv-025",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "frequency-adverbs",
+   "stem": "How ___ do you visit your grandparents?",
+   "options": [
+    "long",
+    "often",
+    "much",
+    "many"
+   ],
+   "answer": 1,
+   "explain": "Hỏi tần suất: How often …?"
+  },
+  {
+   "id": "a2-gv-026",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "should-have-to",
+   "stem": "You look tired. You ___ go to bed early.",
+   "options": [
+    "should",
+    "should to",
+    "have",
+    "must to"
+   ],
+   "answer": 0,
+   "explain": "Lời khuyên: should + nguyên mẫu."
+  },
+  {
+   "id": "a2-gv-027",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "should-have-to",
+   "stem": "In my school, we ___ wear a uniform. It's the rule.",
+   "options": [
+    "should",
+    "have to",
+    "don't have to",
+    "can"
+   ],
+   "answer": 1,
+   "explain": "Quy định bắt buộc: have to."
+  },
+  {
+   "id": "a2-gv-028",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "should-have-to",
+   "stem": "It's Sunday, so I ___ get up early.",
+   "options": [
+    "mustn't",
+    "shouldn't to",
+    "have to",
+    "don't have to"
+   ],
+   "answer": 3,
+   "explain": "Không bắt buộc (nhưng được phép): don't have to."
+  },
+  {
+   "id": "a2-gv-029",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "should-have-to",
+   "stem": "You ___ eat so much sugar. It's bad for you.",
+   "options": [
+    "shouldn't",
+    "haven't to",
+    "don't have to",
+    "should"
+   ],
+   "answer": 0,
+   "explain": "Khuyên không nên: shouldn't."
+  },
+  {
+   "id": "a2-gv-030",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "should-have-to",
+   "stem": "Does she ___ work on Saturdays?",
+   "options": [
+    "must",
+    "have to",
+    "has to",
+    "should to"
+   ],
+   "answer": 1,
+   "explain": "Câu hỏi với 'does': Does she have to …? (không chia 'has')."
+  },
+  {
+   "id": "a2-gv-031",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "will-future",
+   "stem": "I think it ___ rain tomorrow.",
+   "options": [
+    "going",
+    "does",
+    "is",
+    "will"
+   ],
+   "answer": 3,
+   "explain": "Dự đoán theo ý kiến ('I think'): will + nguyên mẫu."
+  },
+  {
+   "id": "a2-gv-032",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "will-future",
+   "stem": "The phone is ringing. — I ___ answer it.",
+   "options": [
+    "'m going to",
+    "do",
+    "'ll",
+    "am"
+   ],
+   "answer": 2,
+   "explain": "Quyết định ngay lúc nói dùng 'will' ('ll)."
+  },
+  {
+   "id": "a2-gv-033",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "will-future",
+   "stem": "Don't worry. I ___ tell anyone your secret.",
+   "options": [
+    "don't",
+    "am not",
+    "willn't",
+    "won't"
+   ],
+   "answer": 3,
+   "explain": "Lời hứa phủ định: won't (= will not)."
+  },
+  {
+   "id": "a2-gv-034",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "will-future",
+   "stem": "___ you help me carry these boxes?",
+   "options": [
+    "Are",
+    "Shall to",
+    "Will",
+    "Do"
+   ],
+   "answer": 2,
+   "explain": "Nhờ ai: Will you …? (= Can you …?)."
+  },
+  {
+   "id": "a2-gv-035",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "first-conditional",
+   "stem": "If it ___ tomorrow, we'll stay at home.",
+   "options": [
+    "will rain",
+    "rains",
+    "rained",
+    "raining"
+   ],
+   "answer": 1,
+   "explain": "Câu điều kiện loại 1: If + hiện tại đơn, will + nguyên mẫu."
+  },
+  {
+   "id": "a2-gv-036",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "first-conditional",
+   "stem": "If you study hard, you ___ the exam.",
+   "options": [
+    "would pass",
+    "pass",
+    "will pass",
+    "passed"
+   ],
+   "answer": 2,
+   "explain": "Mệnh đề chính của điều kiện loại 1 dùng will."
+  },
+  {
+   "id": "a2-gv-037",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "first-conditional",
+   "stem": "We'll miss the bus ___ we hurry.",
+   "options": [
+    "so",
+    "when",
+    "if",
+    "unless"
+   ],
+   "answer": 3,
+   "explain": "'unless' = if not: trừ khi chúng ta nhanh lên."
+  },
+  {
+   "id": "a2-gv-038",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "first-conditional",
+   "stem": "If she ___ the job, she'll move to Hanoi.",
+   "options": [
+    "gets",
+    "will get",
+    "got",
+    "get"
+   ],
+   "answer": 0,
+   "explain": "Sau 'if' dùng hiện tại đơn, chủ ngữ 'she' thêm -s."
+  },
+  {
+   "id": "a2-gv-039",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-perfect",
+   "stem": "I ___ never been to Japan.",
+   "options": [
+    "have",
+    "has",
+    "did",
+    "am"
+   ],
+   "answer": 0,
+   "explain": "Hiện tại hoàn thành: have/has + V3. 'I' đi với 'have'."
+  },
+  {
+   "id": "a2-gv-040",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-perfect",
+   "stem": "She has ___ three books this month.",
+   "options": [
+    "reads",
+    "readed",
+    "reading",
+    "read"
+   ],
+   "answer": 3,
+   "explain": "'read' – read – read (V3 giống nguyên mẫu, đọc là /red/)."
+  },
+  {
+   "id": "a2-gv-041",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-perfect",
+   "stem": "Have you ever ___ sushi?",
+   "options": [
+    "eat",
+    "eaten",
+    "eated",
+    "ate"
+   ],
+   "answer": 1,
+   "explain": "'Have you ever + V3' hỏi kinh nghiệm: eat – ate – eaten."
+  },
+  {
+   "id": "a2-gv-042",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-perfect",
+   "stem": "We have lived here ___ 2015.",
+   "options": [
+    "for",
+    "ago",
+    "from",
+    "since"
+   ],
+   "answer": 3,
+   "explain": "Mốc thời gian (2015) dùng 'since'."
+  },
+  {
+   "id": "a2-gv-043",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-perfect",
+   "stem": "They've been married ___ ten years.",
+   "options": [
+    "ago",
+    "for",
+    "since",
+    "during"
+   ],
+   "answer": 1,
+   "explain": "Khoảng thời gian (ten years) dùng 'for'."
+  },
+  {
+   "id": "a2-gv-044",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-perfect",
+   "stem": "I've ___ finished my lunch. Let's go.",
+   "options": [
+    "just",
+    "since",
+    "yet",
+    "ever"
+   ],
+   "answer": 0,
+   "explain": "'just' = vừa mới, đứng giữa have và V3."
+  },
+  {
+   "id": "a2-gv-045",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "much-many",
+   "stem": "How ___ money do you need?",
+   "options": [
+    "few",
+    "lot",
+    "much",
+    "many"
+   ],
+   "answer": 2,
+   "explain": "'money' không đếm được: How much."
+  },
+  {
+   "id": "a2-gv-046",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "much-many",
+   "stem": "There weren't ___ people at the concert.",
+   "options": [
+    "much",
+    "lot",
+    "many",
+    "a few of"
+   ],
+   "answer": 2,
+   "explain": "'people' đếm được số nhiều, câu phủ định: many."
+  },
+  {
+   "id": "a2-gv-047",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "much-many",
+   "stem": "I have a ___ friends in Australia.",
+   "options": [
+    "much",
+    "few",
+    "little",
+    "lot"
+   ],
+   "answer": 1,
+   "explain": "Danh từ đếm được (friends): a few = một vài."
+  },
+  {
+   "id": "a2-gv-048",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "much-many",
+   "stem": "There's only a ___ milk left. Can you buy some?",
+   "options": [
+    "lots",
+    "few",
+    "little",
+    "many"
+   ],
+   "answer": 2,
+   "explain": "Danh từ không đếm được (milk): a little = một ít."
+  },
+  {
+   "id": "a2-gv-049",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-continuous",
+   "stem": "I ___ dinner when the phone rang.",
+   "options": [
+    "were cooking",
+    "cooked",
+    "am cooking",
+    "was cooking"
+   ],
+   "answer": 3,
+   "explain": "Hành động đang diễn ra thì một việc khác xen vào: was + V-ing … quá khứ đơn."
+  },
+  {
+   "id": "a2-gv-050",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-continuous",
+   "stem": "What ___ you doing at 8 p.m. last night?",
+   "options": [
+    "was",
+    "are",
+    "did",
+    "were"
+   ],
+   "answer": 3,
+   "explain": "Hỏi việc đang làm tại một thời điểm trong quá khứ: were you doing."
+  },
+  {
+   "id": "a2-gv-051",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-continuous",
+   "stem": "While we ___ walking home, it started to rain.",
+   "options": [
+    "are",
+    "did",
+    "were",
+    "was"
+   ],
+   "answer": 2,
+   "explain": "'While' + quá khứ tiếp diễn; 'we' đi với 'were'."
+  },
+  {
+   "id": "a2-gv-052",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-continuous",
+   "stem": "She wasn't listening ___ the teacher was talking.",
+   "options": [
+    "for",
+    "during",
+    "since",
+    "while"
+   ],
+   "answer": 3,
+   "explain": "Hai hành động cùng đang diễn ra: while."
+  },
+  {
+   "id": "a2-gv-053",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "too-enough",
+   "stem": "This coffee is ___ hot to drink.",
+   "options": [
+    "very much",
+    "too",
+    "enough",
+    "so"
+   ],
+   "answer": 1,
+   "explain": "too + tính từ + to V: quá … để làm gì."
+  },
+  {
+   "id": "a2-gv-054",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "too-enough",
+   "stem": "He isn't old ___ to drive.",
+   "options": [
+    "so",
+    "very",
+    "enough",
+    "too"
+   ],
+   "answer": 2,
+   "explain": "Tính từ + enough: đủ … (old enough)."
+  },
+  {
+   "id": "a2-gv-055",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "too-enough",
+   "stem": "We don't have ___ time to visit the museum.",
+   "options": [
+    "too much",
+    "so",
+    "too",
+    "enough"
+   ],
+   "answer": 3,
+   "explain": "enough + danh từ: đủ thời gian."
+  },
+  {
+   "id": "a2-gv-056",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "object-infinitive",
+   "stem": "My parents want me ___ a doctor.",
+   "options": [
+    "become",
+    "becoming",
+    "to become",
+    "that I become"
+   ],
+   "answer": 2,
+   "explain": "Cấu trúc: want + someone + to V (muốn ai làm gì)."
+  },
+  {
+   "id": "a2-gv-057",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "object-infinitive",
+   "stem": "I decided ___ a new language this year.",
+   "options": [
+    "to learn",
+    "to learning",
+    "learn",
+    "learning"
+   ],
+   "answer": 0,
+   "explain": "Sau decide dùng to V (quyết định làm gì)."
+  },
+  {
+   "id": "a2-gv-058",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "object-infinitive",
+   "stem": "Would you like ___ for dinner tonight?",
+   "options": [
+    "coming",
+    "come",
+    "to coming",
+    "to come"
+   ],
+   "answer": 3,
+   "explain": "Would you like + to V: lời mời."
+  },
+  {
+   "id": "a2-gv-059",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "object-infinitive",
+   "stem": "She asked me ___ the window.",
+   "options": [
+    "close",
+    "closing",
+    "to close",
+    "for close"
+   ],
+   "answer": 2,
+   "explain": "ask someone to V: nhờ ai làm gì."
+  },
+  {
+   "id": "a2-gv-060",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "travel",
+   "stem": "I need to ___ a hotel room for next weekend.",
+   "options": [
+    "make up",
+    "take",
+    "hold on",
+    "book"
+   ],
+   "answer": 3,
+   "explain": "Đặt phòng: book a room."
+  },
+  {
+   "id": "a2-gv-061",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "travel",
+   "stem": "Please show your boarding ___ at the gate.",
+   "options": [
+    "pass",
+    "paper",
+    "ticket office",
+    "card game"
+   ],
+   "answer": 0,
+   "explain": "Thẻ lên máy bay: boarding pass."
+  },
+  {
+   "id": "a2-gv-062",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "travel",
+   "stem": "Our flight was ___ because of the storm.",
+   "options": [
+    "missed",
+    "cancelled",
+    "lost",
+    "closed"
+   ],
+   "answer": 1,
+   "explain": "Chuyến bay bị huỷ: cancelled."
+  },
+  {
+   "id": "a2-gv-063",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "travel",
+   "stem": "We stayed in a small ___ near the beach. Breakfast was included.",
+   "options": [
+    "platform",
+    "airport",
+    "luggage",
+    "guesthouse"
+   ],
+   "answer": 3,
+   "explain": "Nhà nghỉ nhỏ: guesthouse."
+  },
+  {
+   "id": "a2-gv-064",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "health",
+   "stem": "I've got a ___. My head hurts.",
+   "options": [
+    "headache",
+    "backache",
+    "toothache",
+    "cold hand"
+   ],
+   "answer": 0,
+   "explain": "Đau đầu: headache."
+  },
+  {
+   "id": "a2-gv-065",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "health",
+   "stem": "The doctor gave me some ___ for my cough.",
+   "options": [
+    "menu",
+    "receipt",
+    "ticket",
+    "medicine"
+   ],
+   "answer": 3,
+   "explain": "Thuốc: medicine."
+  },
+  {
+   "id": "a2-gv-066",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "health",
+   "stem": "She ___ her arm playing tennis.",
+   "options": [
+    "pained",
+    "ached",
+    "sicked",
+    "hurt"
+   ],
+   "answer": 3,
+   "explain": "Làm đau tay: hurt (hurt – hurt – hurt)."
+  },
+  {
+   "id": "a2-gv-067",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "health",
+   "stem": "You should ___ exercise every day.",
+   "options": [
+    "go",
+    "make",
+    "do",
+    "play"
+   ],
+   "answer": 2,
+   "explain": "Cụm cố định: do exercise."
+  },
+  {
+   "id": "a2-gv-068",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "shopping",
+   "stem": "Can I ___ this jacket on?",
+   "options": [
+    "wear",
+    "try",
+    "test",
+    "put"
+   ],
+   "answer": 1,
+   "explain": "Thử quần áo: try on."
+  },
+  {
+   "id": "a2-gv-069",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "shopping",
+   "stem": "These shoes are on ___ — 50% off!",
+   "options": [
+    "cost",
+    "cheap",
+    "price",
+    "sale"
+   ],
+   "answer": 3,
+   "explain": "Đang giảm giá: on sale."
+  },
+  {
+   "id": "a2-gv-070",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "shopping",
+   "stem": "Do you want to pay in cash or by ___?",
+   "options": [
+    "money",
+    "card",
+    "change",
+    "coin"
+   ],
+   "answer": 1,
+   "explain": "Trả bằng thẻ: by card."
+  },
+  {
+   "id": "a2-gv-071",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "shopping",
+   "stem": "Here's your ___. Keep it if you want to return the shirt.",
+   "options": [
+    "price",
+    "receipt",
+    "recipe",
+    "bill board"
+   ],
+   "answer": 1,
+   "explain": "Hoá đơn mua hàng: receipt (khác recipe = công thức nấu ăn)."
+  },
+  {
+   "id": "a2-gv-072",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "work",
+   "stem": "She's looking for a new ___ because she wants more money.",
+   "options": [
+    "career path",
+    "work place",
+    "office",
+    "job"
+   ],
+   "answer": 3,
+   "explain": "Tìm việc mới: a new job."
+  },
+  {
+   "id": "a2-gv-073",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "work",
+   "stem": "I have a job ___ tomorrow at 10 a.m.",
+   "options": [
+    "meeting room",
+    "salary",
+    "boss",
+    "interview"
+   ],
+   "answer": 3,
+   "explain": "Phỏng vấn xin việc: job interview."
+  },
+  {
+   "id": "a2-gv-074",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "work",
+   "stem": "He ___ a lot of money as a lawyer.",
+   "options": [
+    "makes up",
+    "earns",
+    "wins",
+    "gains"
+   ],
+   "answer": 1,
+   "explain": "Kiếm tiền: earn money."
+  },
+  {
+   "id": "a2-gv-075",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "hobbies",
+   "stem": "My hobby is ___ stamps from different countries.",
+   "options": [
+    "making",
+    "picking",
+    "taking",
+    "collecting"
+   ],
+   "answer": 3,
+   "explain": "Sưu tầm: collect stamps."
+  },
+  {
+   "id": "a2-gv-076",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "hobbies",
+   "stem": "Let's ___ a walk in the park.",
+   "options": [
+    "go for",
+    "make",
+    "play",
+    "do"
+   ],
+   "answer": 0,
+   "explain": "Đi dạo: go for a walk (hoặc take a walk)."
+  },
+  {
+   "id": "a2-gv-077",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "hobbies",
+   "stem": "I'm ___ in history, so I love museums.",
+   "options": [
+    "interested",
+    "interesting",
+    "bored",
+    "boring"
+   ],
+   "answer": 0,
+   "explain": "Cảm thấy thích thú: interested in (-ed chỉ cảm xúc của người)."
+  },
+  {
+   "id": "a2-gv-078",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "transport",
+   "stem": "We ___ the bus at the city centre and walked home.",
+   "options": [
+    "got off",
+    "got out",
+    "got in",
+    "got on"
+   ],
+   "answer": 0,
+   "explain": "Xuống xe buýt: get off."
+  },
+  {
+   "id": "a2-gv-079",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "transport",
+   "stem": "There was a lot of ___ on the road this morning.",
+   "options": [
+    "trip",
+    "transport",
+    "travel",
+    "traffic"
+   ],
+   "answer": 3,
+   "explain": "Kẹt xe, nhiều xe cộ: traffic."
+  },
+  {
+   "id": "a2-gv-080",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "transport",
+   "stem": "The ___ from here to the airport takes an hour.",
+   "options": [
+    "journey",
+    "trip on",
+    "way out",
+    "travel"
+   ],
+   "answer": 0,
+   "explain": "Chuyến đi, quãng đường đi: journey."
+  },
+  {
+   "id": "a2-gv-081",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "collocations",
+   "stem": "Can you ___ me a favour?",
+   "options": [
+    "take",
+    "give",
+    "do",
+    "make"
+   ],
+   "answer": 2,
+   "explain": "Cụm cố định: do someone a favour."
+  },
+  {
+   "id": "a2-gv-082",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "collocations",
+   "stem": "I ___ a mistake in my test.",
+   "options": [
+    "did",
+    "had",
+    "made",
+    "took"
+   ],
+   "answer": 2,
+   "explain": "Cụm cố định: make a mistake."
+  },
+  {
+   "id": "a2-gv-083",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "collocations",
+   "stem": "We had a ___ time at the party.",
+   "options": [
+    "tall",
+    "strong",
+    "great",
+    "big"
+   ],
+   "answer": 2,
+   "explain": "Có khoảng thời gian vui: have a great time."
+  },
+  {
+   "id": "a2-gv-084",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "collocations",
+   "stem": "Don't forget to ___ the lights when you leave.",
+   "options": [
+    "put off",
+    "turn off",
+    "turn up",
+    "take off"
+   ],
+   "answer": 1,
+   "explain": "Tắt đèn: turn off the lights."
+  },
+  {
+   "id": "a2-gv-085",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "feelings",
+   "stem": "I was very ___ when I heard the good news.",
+   "options": [
+    "excited",
+    "exciting",
+    "bored",
+    "worried"
+   ],
+   "answer": 0,
+   "explain": "Cảm xúc của người: -ed (excited)."
+  },
+  {
+   "id": "a2-gv-086",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "feelings",
+   "stem": "The film was so ___ that I fell asleep.",
+   "options": [
+    "excited",
+    "boring",
+    "bored",
+    "interested"
+   ],
+   "answer": 1,
+   "explain": "Tính chất của sự vật: -ing (boring)."
+  },
+  {
+   "id": "a2-gv-087",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "feelings",
+   "stem": "She's ___ about her exam tomorrow.",
+   "options": [
+    "happy with",
+    "relaxed",
+    "proud of",
+    "nervous"
+   ],
+   "answer": 3,
+   "explain": "Lo lắng, hồi hộp về kỳ thi: nervous about."
+  },
+  {
+   "id": "a2-gv-088",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "home",
+   "stem": "Can you ___ the table? Dinner is ready.",
+   "options": [
+    "do",
+    "set",
+    "make",
+    "put"
+   ],
+   "answer": 1,
+   "explain": "Bày bàn ăn: set the table (hoặc lay the table)."
+  },
+  {
+   "id": "a2-gv-089",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "home",
+   "stem": "I always ___ the washing-up after dinner.",
+   "options": [
+    "wash",
+    "do",
+    "make",
+    "clean"
+   ],
+   "answer": 1,
+   "explain": "Rửa bát: do the washing-up."
+  },
+  {
+   "id": "a2-gv-090",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "home",
+   "stem": "We moved into a new ___ on the fifth floor.",
+   "options": [
+    "roof",
+    "flat",
+    "garden",
+    "floor"
+   ],
+   "answer": 1,
+   "explain": "Căn hộ: flat (Anh) / apartment (Mỹ)."
+  },
+  {
+   "id": "a2-rd-01",
+   "type": "reading",
+   "title": "A trip to Sa Pa",
+   "kind": "blog",
+   "text": "Last October, my friends and I went to Sa Pa for four days. We took the night train from\nHanoi to Lao Cai and then a bus up the mountain. The journey was long, but we slept on the\ntrain, so it wasn't too bad. Sa Pa was much colder than Hanoi, and on the first morning it was\nfoggy, so we couldn't see the mountains. On the second day the sky was clear and we walked\nfor six hours through rice fields and small villages. We stayed one night with a local family,\nwho cooked a delicious dinner for us. The best part of the trip was the sunrise on the last\nmorning. I'd like to go back in spring, when the weather is warmer.",
+   "questions": [
+    {
+     "id": "a2-rd-01-q1",
+     "kind": "choice",
+     "q": "How did they travel from Hanoi to Lao Cai?",
+     "options": [
+      "By bus",
+      "By plane",
+      "By night train",
+      "By car"
+     ],
+     "answer": 2,
+     "explain": "Bài đọc có câu: 'We took the night train from Hanoi to Lao Cai'."
+    },
+    {
+     "id": "a2-rd-01-q2",
+     "kind": "choice",
+     "q": "Why couldn't they see the mountains on the first morning?",
+     "options": [
+      "It was foggy",
+      "It was dark",
+      "It was raining",
+      "They were asleep"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'on the first morning it was foggy'."
+    },
+    {
+     "id": "a2-rd-01-q3",
+     "kind": "tf",
+     "q": "They walked for six hours on the second day.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'we walked for six hours'."
+    },
+    {
+     "id": "a2-rd-01-q4",
+     "kind": "tf",
+     "q": "They stayed in a hotel every night.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Có một đêm ở nhà dân: 'We stayed one night with a local family'."
+    },
+    {
+     "id": "a2-rd-01-q5",
+     "kind": "choice",
+     "q": "When does the writer want to go back?",
+     "options": [
+      "In spring",
+      "Next October",
+      "In summer",
+      "In winter"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'I'd like to go back in spring'."
+    }
+   ]
+  },
+  {
+   "id": "a2-rd-02",
+   "type": "reading",
+   "title": "New sports centre opens",
+   "kind": "news",
+   "text": "A new sports centre opened in Riverside Park last Saturday. It has a 25-metre swimming pool,\ntwo tennis courts, a gym and a small café. On the first day, more than five hundred people\ncame to see it, and children could swim for free. The centre is open from 6 a.m. to 10 p.m.\non weekdays and from 7 a.m. to 8 p.m. at weekends. Membership costs $30 a month for adults\nand $15 for students. The manager, Ms Thu, said, \"We want everyone in the city to be more\nactive. Next month we're going to start yoga and dance classes for older people.\"",
+   "questions": [
+    {
+     "id": "a2-rd-02-q1",
+     "kind": "choice",
+     "q": "Where is the new sports centre?",
+     "options": [
+      "In Riverside Park",
+      "Next to the river",
+      "In the city centre",
+      "At the school"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'opened in Riverside Park'."
+    },
+    {
+     "id": "a2-rd-02-q2",
+     "kind": "choice",
+     "q": "What could children do for free on the first day?",
+     "options": [
+      "Swim",
+      "Eat at the café",
+      "Use the gym",
+      "Play tennis"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'children could swim for free'."
+    },
+    {
+     "id": "a2-rd-02-q3",
+     "kind": "choice",
+     "q": "What time does it close on Sundays?",
+     "options": [
+      "10 p.m.",
+      "6 p.m.",
+      "7 p.m.",
+      "8 p.m."
+     ],
+     "answer": 3,
+     "explain": "Cuối tuần mở đến 8 giờ tối: 'from 7 a.m. to 8 p.m. at weekends'."
+    },
+    {
+     "id": "a2-rd-02-q4",
+     "kind": "choice",
+     "q": "How much do students pay a month?",
+     "options": [
+      "Nothing",
+      "$25",
+      "$15",
+      "$30"
+     ],
+     "answer": 2,
+     "explain": "Bài đọc có câu: '$15 for students'."
+    },
+    {
+     "id": "a2-rd-02-q5",
+     "kind": "tf",
+     "q": "There are already yoga classes for older people.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Lớp yoga sẽ bắt đầu tháng sau: 'Next month we're going to start'."
+    }
+   ]
+  },
+  {
+   "id": "a2-rd-03",
+   "type": "reading",
+   "title": "Email to a host family",
+   "kind": "email",
+   "text": "Dear Mr and Mrs Brown,\nThank you for letting me stay with you this summer. I'm arriving at Manchester Airport on\n15 July at 2:30 in the afternoon. My flight number is VN 054. I'm going to study English at\nthe language school for three weeks. I'm eighteen and I've just finished high school. I enjoy\ncooking, so I'd love to make some Vietnamese food for you one evening. I don't eat pork, but I\neat everything else. Could you tell me if I need to bring a towel? Also, is it usually cold in\nthe evenings? I'm looking forward to meeting you.\nBest wishes,\nNgoc",
+   "questions": [
+    {
+     "id": "a2-rd-03-q1",
+     "kind": "choice",
+     "q": "What time does Ngoc's flight arrive?",
+     "options": [
+      "2:30 p.m.",
+      "3:30 p.m.",
+      "2:30 a.m.",
+      "12:30 p.m."
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'at 2:30 in the afternoon'."
+    },
+    {
+     "id": "a2-rd-03-q2",
+     "kind": "choice",
+     "q": "How long is Ngoc's course?",
+     "options": [
+      "A year",
+      "Three months",
+      "Three weeks",
+      "Two weeks"
+     ],
+     "answer": 2,
+     "explain": "Bài đọc có câu: 'study English … for three weeks'."
+    },
+    {
+     "id": "a2-rd-03-q3",
+     "kind": "tf",
+     "q": "Ngoc has just finished university.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Ngọc vừa học xong cấp ba: 'I've just finished high school'."
+    },
+    {
+     "id": "a2-rd-03-q4",
+     "kind": "choice",
+     "q": "What does Ngoc not eat?",
+     "options": [
+      "Fish",
+      "Vegetables",
+      "Chicken",
+      "Pork"
+     ],
+     "answer": 3,
+     "explain": "Bài đọc có câu: 'I don't eat pork'."
+    },
+    {
+     "id": "a2-rd-03-q5",
+     "kind": "choice",
+     "q": "What does Ngoc ask about?",
+     "options": [
+      "A towel and the weather",
+      "The airport bus",
+      "The price of food",
+      "The school timetable"
+     ],
+     "answer": 0,
+     "explain": "Ngọc hỏi có cần mang khăn không và buổi tối có lạnh không."
+    }
+   ]
+  },
+  {
+   "id": "a2-rd-04",
+   "type": "reading",
+   "title": "The first phones",
+   "kind": "article",
+   "text": "Today almost everyone has a mobile phone, but forty years ago they were very rare. The first\nmobile phones in the 1980s were big and heavy — about one kilogram — and very expensive.\nTheir batteries lasted for only about thirty minutes of talking. Most people used them in\ntheir cars. In the 1990s phones became smaller and cheaper, and people began to send text\nmessages. The first smartphones with touch screens arrived in the 2000s. Now we use our phones\nto take photos, pay in shops, watch films and find our way in new cities. Some people think\nwe use them too much: many of us check our phones more than fifty times a day.",
+   "questions": [
+    {
+     "id": "a2-rd-04-q1",
+     "kind": "choice",
+     "q": "How heavy were the first mobile phones?",
+     "options": [
+      "About ten kilograms",
+      "About five kilograms",
+      "About fifty grams",
+      "About one kilogram"
+     ],
+     "answer": 3,
+     "explain": "Bài đọc có câu: 'about one kilogram'."
+    },
+    {
+     "id": "a2-rd-04-q2",
+     "kind": "choice",
+     "q": "Where did most people use the first phones?",
+     "options": [
+      "In their cars",
+      "At home",
+      "In the office",
+      "On the train"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'Most people used them in their cars'."
+    },
+    {
+     "id": "a2-rd-04-q3",
+     "kind": "choice",
+     "q": "When did people start sending text messages?",
+     "options": [
+      "In the 1990s",
+      "In the 1980s",
+      "Last year",
+      "In the 2000s"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'In the 1990s … people began to send text messages'."
+    },
+    {
+     "id": "a2-rd-04-q4",
+     "kind": "tf",
+     "q": "The first smartphones had touch screens.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'The first smartphones with touch screens arrived in the 2000s'."
+    },
+    {
+     "id": "a2-rd-04-q5",
+     "kind": "tf",
+     "q": "The writer says phones are bad for our eyes.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 2,
+     "explain": "Bài chỉ nói ta xem điện thoại quá nhiều, không nói gì về mắt."
+    }
+   ]
+  },
+  {
+   "id": "a2-rd-05",
+   "type": "reading",
+   "title": "Volunteers wanted",
+   "kind": "notice",
+   "text": "VOLUNTEERS WANTED — Green City Clean-up Day\nDo you want to help our city? On Sunday 9 March we are cleaning the beach and the park near\nthe river. We need 100 volunteers. Meet at the bus station at 7 a.m. We will give you gloves,\nbags and a free T-shirt. Lunch and drinks are free for all volunteers. You don't need any\nexperience, but you must be over 14. Children under 16 must come with an adult. Please sign up\non our website before 5 March. If it rains, we will do the clean-up the next Sunday.",
+   "questions": [
+    {
+     "id": "a2-rd-05-q1",
+     "kind": "choice",
+     "q": "Where do volunteers meet?",
+     "options": [
+      "At the bus station",
+      "At the beach",
+      "In the park",
+      "At the school"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'Meet at the bus station at 7 a.m.'"
+    },
+    {
+     "id": "a2-rd-05-q2",
+     "kind": "choice",
+     "q": "What do volunteers get?",
+     "options": [
+      "A free bus ticket",
+      "A certificate",
+      "Money and a T-shirt",
+      "Gloves, bags, a T-shirt and lunch"
+     ],
+     "answer": 3,
+     "explain": "Tình nguyện viên được găng tay, túi, áo phông và bữa trưa miễn phí."
+    },
+    {
+     "id": "a2-rd-05-q3",
+     "kind": "choice",
+     "q": "How old must a volunteer be?",
+     "options": [
+      "Over 18",
+      "Over 16",
+      "Any age",
+      "Over 14"
+     ],
+     "answer": 3,
+     "explain": "Bài đọc có câu: 'you must be over 14'."
+    },
+    {
+     "id": "a2-rd-05-q4",
+     "kind": "tf",
+     "q": "A 15-year-old can come alone.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Dưới 16 tuổi phải đi cùng người lớn: 'Children under 16 must come with an adult'."
+    },
+    {
+     "id": "a2-rd-05-q5",
+     "kind": "choice",
+     "q": "What happens if it rains?",
+     "options": [
+      "The clean-up moves to the next Sunday",
+      "It is cancelled",
+      "They start later",
+      "They clean inside"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'If it rains, we will do the clean-up the next Sunday'."
+    }
+   ]
+  },
+  {
+   "id": "a2-rd-06",
+   "type": "reading",
+   "title": "Learning to cook",
+   "kind": "text",
+   "text": "When I was a student, I couldn't cook at all. I ate instant noodles almost every day and I\noften felt tired. Then my grandmother taught me some simple dishes when I visited her during\nthe summer holiday. First, I learned how to make rice and an omelette. After that, I tried\nsoup and fried vegetables. At the beginning I made a lot of mistakes — once I put sugar in\nthe soup instead of salt! Now I cook dinner four or five times a week. It's cheaper than eating\nout and much healthier. My friends often come to my flat on Fridays, and I cook for everyone.",
+   "questions": [
+    {
+     "id": "a2-rd-06-q1",
+     "kind": "choice",
+     "q": "What did the writer eat when he was a student?",
+     "options": [
+      "Rice and soup",
+      "Omelettes",
+      "Fried vegetables",
+      "Instant noodles"
+     ],
+     "answer": 3,
+     "explain": "Bài đọc có câu: 'I ate instant noodles almost every day'."
+    },
+    {
+     "id": "a2-rd-06-q2",
+     "kind": "choice",
+     "q": "Who taught him to cook?",
+     "options": [
+      "His grandmother",
+      "A cooking teacher",
+      "His mother",
+      "A friend"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'my grandmother taught me some simple dishes'."
+    },
+    {
+     "id": "a2-rd-06-q3",
+     "kind": "choice",
+     "q": "What mistake did he make once?",
+     "options": [
+      "He cooked too much",
+      "He forgot the salt in the omelette",
+      "He put sugar in the soup",
+      "He burned the rice"
+     ],
+     "answer": 2,
+     "explain": "Bài đọc có câu: 'once I put sugar in the soup instead of salt'."
+    },
+    {
+     "id": "a2-rd-06-q4",
+     "kind": "choice",
+     "q": "How often does he cook now?",
+     "options": [
+      "Every day",
+      "Four or five times a week",
+      "Once a week",
+      "Only on Fridays"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: 'Now I cook dinner four or five times a week'."
+    },
+    {
+     "id": "a2-rd-06-q5",
+     "kind": "tf",
+     "q": "He thinks cooking at home is more expensive than eating out.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Anh ấy nói nấu ở nhà rẻ hơn: 'It's cheaper than eating out'."
+    }
+   ]
+  },
+  {
+   "id": "a2-ls-01",
+   "type": "listening",
+   "title": "Booking a table",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Restaurant",
+     "text": "Good afternoon, Lotus Restaurant. How can I help you?"
+    },
+    {
+     "speaker": "B",
+     "name": "Mr Khanh",
+     "text": "Hello. I'd like to book a table for Saturday evening, please."
+    },
+    {
+     "speaker": "A",
+     "name": "Restaurant",
+     "text": "Of course. For how many people?"
+    },
+    {
+     "speaker": "B",
+     "name": "Mr Khanh",
+     "text": "Six. It's my wife's birthday."
+    },
+    {
+     "speaker": "A",
+     "name": "Restaurant",
+     "text": "What time would you like?"
+    },
+    {
+     "speaker": "B",
+     "name": "Mr Khanh",
+     "text": "Seven o'clock, if possible."
+    },
+    {
+     "speaker": "A",
+     "name": "Restaurant",
+     "text": "I'm sorry, seven is full. We have a table at half past seven."
+    },
+    {
+     "speaker": "B",
+     "name": "Mr Khanh",
+     "text": "That's fine. Could we sit near the window?"
+    },
+    {
+     "speaker": "A",
+     "name": "Restaurant",
+     "text": "Yes, no problem. Can I have your name and phone number?"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a2-ls-01-q1",
+     "kind": "choice",
+     "q": "Which day is the booking for?",
+     "options": [
+      "Today",
+      "Friday",
+      "Saturday",
+      "Sunday"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'a table for Saturday evening'."
+    },
+    {
+     "id": "a2-ls-01-q2",
+     "kind": "choice",
+     "q": "How many people are coming?",
+     "options": [
+      "Two",
+      "Seven",
+      "Four",
+      "Six"
+     ],
+     "answer": 3,
+     "explain": "Trong bài nghe: 'Six. It's my wife's birthday.'"
+    },
+    {
+     "id": "a2-ls-01-q3",
+     "kind": "choice",
+     "q": "Why is Mr Khanh booking?",
+     "options": [
+      "It's his birthday",
+      "It's a business meeting",
+      "It's his wife's birthday",
+      "It's a wedding"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'It's my wife's birthday'."
+    },
+    {
+     "id": "a2-ls-01-q4",
+     "kind": "choice",
+     "q": "What time is the booking?",
+     "options": [
+      "7:30",
+      "8:00",
+      "6:30",
+      "7:00"
+     ],
+     "answer": 0,
+     "explain": "Bảy giờ đã kín chỗ nên đặt lúc bảy rưỡi."
+    },
+    {
+     "id": "a2-ls-01-q5",
+     "kind": "tf",
+     "q": "They are going to sit near the window.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'Yes, no problem'."
+    }
+   ]
+  },
+  {
+   "id": "a2-ls-02",
+   "type": "listening",
+   "title": "At the doctor's",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Doctor",
+     "text": "Good morning. What's the problem?"
+    },
+    {
+     "speaker": "B",
+     "name": "Mai",
+     "text": "I've had a sore throat and a high temperature since Tuesday."
+    },
+    {
+     "speaker": "A",
+     "name": "Doctor",
+     "text": "Have you got a cough?"
+    },
+    {
+     "speaker": "B",
+     "name": "Mai",
+     "text": "Yes, a little, and I feel very tired."
+    },
+    {
+     "speaker": "A",
+     "name": "Doctor",
+     "text": "I think it's flu. You should stay in bed for two or three days."
+    },
+    {
+     "speaker": "A",
+     "name": "Doctor",
+     "text": "Drink a lot of water and take this medicine three times a day."
+    },
+    {
+     "speaker": "B",
+     "name": "Mai",
+     "text": "Can I go to work tomorrow?"
+    },
+    {
+     "speaker": "A",
+     "name": "Doctor",
+     "text": "No, you shouldn't. Come back next week if you don't feel better."
+    }
+   ],
+   "questions": [
+    {
+     "id": "a2-ls-02-q1",
+     "kind": "choice",
+     "q": "Since when has Mai been ill?",
+     "options": [
+      "Monday",
+      "Last week",
+      "Tuesday",
+      "Yesterday"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'since Tuesday'."
+    },
+    {
+     "id": "a2-ls-02-q2",
+     "kind": "choice",
+     "q": "What does the doctor think Mai has?",
+     "options": [
+      "A headache",
+      "Nothing serious",
+      "Flu",
+      "A cold"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'I think it's flu'."
+    },
+    {
+     "id": "a2-ls-02-q3",
+     "kind": "choice",
+     "q": "How often should she take the medicine?",
+     "options": [
+      "Three times a day",
+      "Every hour",
+      "Twice a day",
+      "Once a day"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'three times a day'."
+    },
+    {
+     "id": "a2-ls-02-q4",
+     "kind": "tf",
+     "q": "Mai can go to work tomorrow.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Bác sĩ nói không nên: 'No, you shouldn't'."
+    },
+    {
+     "id": "a2-ls-02-q5",
+     "kind": "choice",
+     "q": "When should she come back?",
+     "options": [
+      "In three days",
+      "Next week, if she isn't better",
+      "Next month",
+      "Tomorrow"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'Come back next week if you don't feel better'."
+    }
+   ]
+  },
+  {
+   "id": "a2-ls-03",
+   "type": "listening",
+   "title": "Plans for the holiday",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Lan",
+     "text": "Are you going away for the Tet holiday, Duc?"
+    },
+    {
+     "speaker": "B",
+     "name": "Duc",
+     "text": "Yes, I'm going to visit my grandparents in Nha Trang."
+    },
+    {
+     "speaker": "A",
+     "name": "Lan",
+     "text": "Are you going by train?"
+    },
+    {
+     "speaker": "B",
+     "name": "Duc",
+     "text": "No, I'm flying. The train takes too long — almost twenty hours!"
+    },
+    {
+     "speaker": "A",
+     "name": "Lan",
+     "text": "How long are you staying?"
+    },
+    {
+     "speaker": "B",
+     "name": "Duc",
+     "text": "Ten days. What about you?"
+    },
+    {
+     "speaker": "A",
+     "name": "Lan",
+     "text": "I'm staying in Hanoi. My cousins are coming to my house this year."
+    }
+   ],
+   "questions": [
+    {
+     "id": "a2-ls-03-q1",
+     "kind": "choice",
+     "q": "Where is Duc going?",
+     "options": [
+      "To Nha Trang",
+      "To Da Lat",
+      "To Hanoi",
+      "To Hue"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'visit my grandparents in Nha Trang'."
+    },
+    {
+     "id": "a2-ls-03-q2",
+     "kind": "choice",
+     "q": "How is he travelling?",
+     "options": [
+      "By plane",
+      "By bus",
+      "By car",
+      "By train"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'I'm flying'."
+    },
+    {
+     "id": "a2-ls-03-q3",
+     "kind": "choice",
+     "q": "Why isn't he taking the train?",
+     "options": [
+      "It takes too long",
+      "There are no tickets",
+      "It's too expensive",
+      "He doesn't like trains"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'The train takes too long'."
+    },
+    {
+     "id": "a2-ls-03-q4",
+     "kind": "choice",
+     "q": "How long is Duc staying?",
+     "options": [
+      "Two weeks",
+      "Ten days",
+      "Twenty days",
+      "Five days"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'Ten days'."
+    },
+    {
+     "id": "a2-ls-03-q5",
+     "kind": "tf",
+     "q": "Lan is going to visit her cousins.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Lan ở lại Hà Nội, các anh chị em họ đến nhà cô ấy."
+    }
+   ]
+  },
+  {
+   "id": "a2-ls-04",
+   "type": "listening",
+   "title": "Station announcement",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "Attention, please. The 10:15 train to Hai Phong is delayed by twenty-five minutes."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "It will now leave at 10:40 from platform four, not platform two."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "We are sorry for the delay. There is a problem with the train's doors."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "The 10:30 train to Lang Son is on time and will leave from platform one."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "Passengers are reminded that food and drinks are sold in carriage three."
+    }
+   ],
+   "questions": [
+    {
+     "id": "a2-ls-04-q1",
+     "kind": "choice",
+     "q": "How late is the Hai Phong train?",
+     "options": [
+      "40 minutes",
+      "10 minutes",
+      "25 minutes",
+      "15 minutes"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'delayed by twenty-five minutes'."
+    },
+    {
+     "id": "a2-ls-04-q2",
+     "kind": "choice",
+     "q": "Which platform does the Hai Phong train leave from now?",
+     "options": [
+      "Two",
+      "Four",
+      "One",
+      "Three"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'from platform four, not platform two'."
+    },
+    {
+     "id": "a2-ls-04-q3",
+     "kind": "choice",
+     "q": "Why is it late?",
+     "options": [
+      "The weather is bad",
+      "There's a problem with the doors",
+      "There are too many passengers",
+      "The driver is ill"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'There is a problem with the train's doors'."
+    },
+    {
+     "id": "a2-ls-04-q4",
+     "kind": "tf",
+     "q": "The Lang Son train is also late.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'The 10:30 train to Lang Son is on time'."
+    },
+    {
+     "id": "a2-ls-04-q5",
+     "kind": "choice",
+     "q": "Where can passengers buy food?",
+     "options": [
+      "In carriage one",
+      "At the café outside",
+      "In carriage three",
+      "On platform one"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'food and drinks are sold in carriage three'."
+    }
+   ]
+  },
+  {
+   "id": "a2-ls-05",
+   "type": "listening",
+   "title": "A new job",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Hoa",
+     "text": "I heard you've got a new job, Quang. Congratulations!"
+    },
+    {
+     "speaker": "B",
+     "name": "Quang",
+     "text": "Thanks! I started last Monday. I work for a travel company now."
+    },
+    {
+     "speaker": "A",
+     "name": "Hoa",
+     "text": "Do you like it?"
+    },
+    {
+     "speaker": "B",
+     "name": "Quang",
+     "text": "Yes, the people are friendly, but I have to start at seven thirty."
+    },
+    {
+     "speaker": "A",
+     "name": "Hoa",
+     "text": "That's early! Is the office far from your home?"
+    },
+    {
+     "speaker": "B",
+     "name": "Quang",
+     "text": "Not really. It's about fifteen minutes by bike."
+    },
+    {
+     "speaker": "A",
+     "name": "Hoa",
+     "text": "And do you travel a lot?"
+    },
+    {
+     "speaker": "B",
+     "name": "Quang",
+     "text": "Not yet, but next month I'm going to Singapore for a meeting."
+    }
+   ],
+   "questions": [
+    {
+     "id": "a2-ls-05-q1",
+     "kind": "choice",
+     "q": "When did Quang start his new job?",
+     "options": [
+      "Yesterday",
+      "Next month",
+      "Last Monday",
+      "Last month"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'I started last Monday'."
+    },
+    {
+     "id": "a2-ls-05-q2",
+     "kind": "choice",
+     "q": "What kind of company does he work for?",
+     "options": [
+      "A school",
+      "A hotel",
+      "A bank",
+      "A travel company"
+     ],
+     "answer": 3,
+     "explain": "Trong bài nghe: 'I work for a travel company'."
+    },
+    {
+     "id": "a2-ls-05-q3",
+     "kind": "choice",
+     "q": "What doesn't he like so much?",
+     "options": [
+      "The long journey",
+      "The money",
+      "His colleagues",
+      "Starting early"
+     ],
+     "answer": 3,
+     "explain": "Anh ấy phải bắt đầu lúc 7:30 — Hoa nói 'That's early!'."
+    },
+    {
+     "id": "a2-ls-05-q4",
+     "kind": "choice",
+     "q": "How does he get to work?",
+     "options": [
+      "By bus",
+      "On foot",
+      "By car",
+      "By bike"
+     ],
+     "answer": 3,
+     "explain": "Trong bài nghe: 'about fifteen minutes by bike'."
+    },
+    {
+     "id": "a2-ls-05-q5",
+     "kind": "tf",
+     "q": "Quang has already been to Singapore for work.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Chưa đi: tháng sau anh ấy mới đi Singapore."
+    }
+   ]
+  },
+  {
+   "id": "a2-ls-06",
+   "type": "listening",
+   "title": "Weekend weather",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Presenter",
+     "text": "And now the weather for the weekend."
+    },
+    {
+     "speaker": "A",
+     "name": "Presenter",
+     "text": "On Saturday it will be sunny and warm in the morning, about twenty-eight degrees."
+    },
+    {
+     "speaker": "A",
+     "name": "Presenter",
+     "text": "In the afternoon there will be some clouds, and it might rain in the mountains."
+    },
+    {
+     "speaker": "A",
+     "name": "Presenter",
+     "text": "On Sunday a strong wind will come from the east, and it will be much cooler."
+    },
+    {
+     "speaker": "A",
+     "name": "Presenter",
+     "text": "There will be heavy rain on Sunday evening, so take an umbrella if you go out."
+    }
+   ],
+   "questions": [
+    {
+     "id": "a2-ls-06-q1",
+     "kind": "choice",
+     "q": "What will Saturday morning be like?",
+     "options": [
+      "Rainy",
+      "Sunny and warm",
+      "Cloudy and cool",
+      "Windy"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'sunny and warm in the morning'."
+    },
+    {
+     "id": "a2-ls-06-q2",
+     "kind": "choice",
+     "q": "What temperature will it be on Saturday morning?",
+     "options": [
+      "About 20 degrees",
+      "About 38 degrees",
+      "About 28 degrees",
+      "About 18 degrees"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'about twenty-eight degrees'."
+    },
+    {
+     "id": "a2-ls-06-q3",
+     "kind": "choice",
+     "q": "Where might it rain on Saturday afternoon?",
+     "options": [
+      "By the sea",
+      "In the city",
+      "Everywhere",
+      "In the mountains"
+     ],
+     "answer": 3,
+     "explain": "Trong bài nghe: 'it might rain in the mountains'."
+    },
+    {
+     "id": "a2-ls-06-q4",
+     "kind": "tf",
+     "q": "Sunday will be warmer than Saturday.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Chủ nhật mát hơn nhiều: 'much cooler'."
+    },
+    {
+     "id": "a2-ls-06-q5",
+     "kind": "choice",
+     "q": "When will there be heavy rain?",
+     "options": [
+      "On Sunday evening",
+      "On Sunday morning",
+      "On Saturday morning",
+      "On Saturday evening"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'heavy rain on Sunday evening'."
+    }
+   ]
+  },
+  {
+   "id": "a2-sp-01",
+   "type": "speaking",
+   "mode": "read",
+   "text": "Last summer we went to the beach and swam every day.",
+   "vi": "Hè năm ngoái chúng tôi đi biển và bơi mỗi ngày."
+  },
+  {
+   "id": "a2-sp-02",
+   "type": "speaking",
+   "mode": "read",
+   "text": "This restaurant is cheaper than the one near my office.",
+   "vi": "Nhà hàng này rẻ hơn nhà hàng gần văn phòng tôi."
+  },
+  {
+   "id": "a2-sp-03",
+   "type": "speaking",
+   "mode": "read",
+   "text": "I usually go to the gym twice a week after work.",
+   "vi": "Tôi thường đến phòng tập hai lần một tuần sau giờ làm."
+  },
+  {
+   "id": "a2-sp-04",
+   "type": "speaking",
+   "mode": "read",
+   "text": "You should drink more water when the weather is hot.",
+   "vi": "Bạn nên uống nhiều nước hơn khi trời nóng."
+  },
+  {
+   "id": "a2-sp-05",
+   "type": "speaking",
+   "mode": "read",
+   "text": "If it rains tomorrow, we'll watch a film at home.",
+   "vi": "Nếu mai trời mưa, chúng ta sẽ xem phim ở nhà."
+  },
+  {
+   "id": "a2-sp-06",
+   "type": "speaking",
+   "mode": "read",
+   "text": "Have you ever eaten Vietnamese pancakes?",
+   "vi": "Bạn đã bao giờ ăn bánh xèo chưa?"
+  },
+  {
+   "id": "a2-sp-07",
+   "type": "speaking",
+   "mode": "read",
+   "text": "I was waiting for the bus when I saw my old teacher.",
+   "vi": "Tôi đang đợi xe buýt thì thấy cô giáo cũ."
+  },
+  {
+   "id": "a2-sp-08",
+   "type": "speaking",
+   "mode": "read",
+   "text": "Could you tell me the way to the nearest pharmacy?",
+   "vi": "Bạn chỉ giúp tôi đường đến hiệu thuốc gần nhất được không?"
+  },
+  {
+   "id": "a2-sp-09",
+   "type": "speaking",
+   "mode": "read",
+   "text": "We've lived in this flat since two thousand and eighteen.",
+   "vi": "Chúng tôi sống ở căn hộ này từ năm 2018."
+  },
+  {
+   "id": "a2-sp-10",
+   "type": "speaking",
+   "mode": "read",
+   "text": "I'd like to book a single room for three nights, please.",
+   "vi": "Tôi muốn đặt một phòng đơn cho ba đêm."
+  },
+  {
+   "id": "a2-sp-11",
+   "type": "speaking",
+   "mode": "read",
+   "text": "My brother is the tallest person in our family.",
+   "vi": "Anh trai tôi là người cao nhất nhà."
+  },
+  {
+   "id": "a2-sp-12",
+   "type": "speaking",
+   "mode": "read",
+   "text": "I'm sorry, I didn't hear you. Could you say that again?",
+   "vi": "Xin lỗi, tôi không nghe rõ. Bạn nói lại được không?"
+  },
+  {
+   "id": "a2-sp-13",
+   "type": "speaking",
+   "mode": "answer",
+   "text": "What did you do last weekend?",
+   "vi": "Cuối tuần trước bạn đã làm gì?",
+   "model": "Last weekend I visited my friends and we went to the cinema.",
+   "keywords": [
+    "last weekend",
+    "went"
+   ]
+  },
+  {
+   "id": "a2-sp-14",
+   "type": "speaking",
+   "mode": "answer",
+   "text": "What is your favourite place in your city, and why?",
+   "vi": "Nơi bạn thích nhất ở thành phố của mình là đâu, vì sao?",
+   "model": "My favourite place is the lake because it is quiet and beautiful.",
+   "keywords": [
+    "favourite",
+    "because"
+   ]
+  },
+  {
+   "id": "a2-sp-15",
+   "type": "speaking",
+   "mode": "answer",
+   "text": "What are you going to do after this test?",
+   "vi": "Làm bài kiểm tra này xong bạn định làm gì?",
+   "model": "After this test I'm going to have lunch with my family.",
+   "keywords": [
+    "going to",
+    "after"
+   ]
+  },
+  {
+   "id": "a2-sp-16",
+   "type": "speaking",
+   "mode": "answer",
+   "text": "How do you usually get to work or school?",
+   "vi": "Bạn thường đi làm hoặc đi học bằng gì?",
+   "model": "I usually go to school by bus, and it takes about twenty minutes.",
+   "keywords": [
+    "usually",
+    "by"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "a2-t1",
+   "title": "Đề A2 số 1",
+   "minutes": 25,
+   "gv": [
+    "a2-gv-002",
+    "a2-gv-011",
+    "a2-gv-014",
+    "a2-gv-018",
+    "a2-gv-028",
+    "a2-gv-032",
+    "a2-gv-037",
+    "a2-gv-040",
+    "a2-gv-043",
+    "a2-gv-044",
+    "a2-gv-046",
+    "a2-gv-052",
+    "a2-gv-058",
+    "a2-gv-062",
+    "a2-gv-069",
+    "a2-gv-071",
+    "a2-gv-076",
+    "a2-gv-077",
+    "a2-gv-080",
+    "a2-gv-085"
+   ],
+   "reading": "a2-rd-01",
+   "listening": "a2-ls-01",
+   "speaking": [
+    "a2-sp-01",
+    "a2-sp-02",
+    "a2-sp-03",
+    "a2-sp-13"
+   ]
+  },
+  {
+   "id": "a2-t2",
+   "title": "Đề A2 số 2",
+   "minutes": 25,
+   "gv": [
+    "a2-gv-004",
+    "a2-gv-012",
+    "a2-gv-016",
+    "a2-gv-021",
+    "a2-gv-022",
+    "a2-gv-023",
+    "a2-gv-025",
+    "a2-gv-030",
+    "a2-gv-039",
+    "a2-gv-047",
+    "a2-gv-056",
+    "a2-gv-064",
+    "a2-gv-065",
+    "a2-gv-066",
+    "a2-gv-067",
+    "a2-gv-075",
+    "a2-gv-082",
+    "a2-gv-083",
+    "a2-gv-086",
+    "a2-gv-088"
+   ],
+   "reading": "a2-rd-02",
+   "listening": "a2-ls-02",
+   "speaking": [
+    "a2-sp-04",
+    "a2-sp-05",
+    "a2-sp-06",
+    "a2-sp-14"
+   ]
+  },
+  {
+   "id": "a2-t3",
+   "title": "Đề A2 số 3",
+   "minutes": 25,
+   "gv": [
+    "a2-gv-001",
+    "a2-gv-007",
+    "a2-gv-008",
+    "a2-gv-009",
+    "a2-gv-017",
+    "a2-gv-020",
+    "a2-gv-024",
+    "a2-gv-026",
+    "a2-gv-027",
+    "a2-gv-034",
+    "a2-gv-035",
+    "a2-gv-036",
+    "a2-gv-042",
+    "a2-gv-049",
+    "a2-gv-051",
+    "a2-gv-059",
+    "a2-gv-060",
+    "a2-gv-068",
+    "a2-gv-078",
+    "a2-gv-087"
+   ],
+   "reading": "a2-rd-03",
+   "listening": "a2-ls-03",
+   "speaking": [
+    "a2-sp-07",
+    "a2-sp-08",
+    "a2-sp-09",
+    "a2-sp-15"
+   ]
+  }
+ ]
+}
