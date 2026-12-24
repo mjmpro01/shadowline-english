@@ -308,8 +308,9 @@ def read_script(narrator: Narrator, lines: list[dict], dest: Path, tmp: Path) ->
 
 def synthesize_bank(conn: psycopg.Connection, blobs: Storage, narrator: Narrator,
                     limit: int = BANK_BATCH) -> int:
-    """Reads up to `limit` of the question bank's listening scripts that have no
-    audio, or audio of an older script. The script's hash is Postgres' own
+    """Reads up to `limit` of the question bank's listening scripts, and TOEIC
+    part 1 and 2 items (their lines are the options read with their letters),
+    that have no audio, or audio of an older script. The script's hash is Postgres' own
     md5 of its lines, so the comparison is the database's.
     """
     with conn.transaction(), conn.cursor(row_factory=dict_row) as cur:
@@ -318,7 +319,7 @@ def synthesize_bank(conn: psycopg.Connection, blobs: Storage, narrator: Narrator
             select i.id, i.content, md5(i.content->>'lines') as hash
             from bank_items i
             left join bank_audio a on a.item_id = i.id
-            where i.type = 'listening'
+            where i.type in ('listening', 'p1', 'p2')
               and (a.item_id is null or a.script_hash <> md5(i.content->>'lines'))
               and i.id <> all(%s)
             order by i.level, i.position

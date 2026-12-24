@@ -73,3 +73,38 @@ From Luyện tập, and from each stage of the path ("Thi thử A2").
 
 API: `GET /api/bank/tests`, `GET /api/bank/tests/{id}` (no answers),
 `POST /api/bank/tests/{id}/finish`, `GET /api/bank/attempts/{id}`.
+
+## Luyện đề TOEIC (`toeic.json`)
+
+Six **mini tests of 50 questions**, 30 minutes each, in the seven parts of the
+TOEIC Listening and Reading test and in its proportions. They were written for
+Shadowline: none of them is taken from ETS's books or from another site. They
+are seeded with the levels (level `TOEIC`, migration `00066_bank_toeic`).
+
+| Part | Item type | Per test |
+| --- | --- | --- |
+| 1 Photographs | `p1`: a photo, four statements heard | 3 |
+| 2 Question–response | `p2`: a question and three replies heard | 7 |
+| 3 Conversations | `listening`, 3 questions a set | 3 sets |
+| 4 Talks | `listening`, 3 questions a set | 2 sets |
+| 5 Incomplete sentences | `gv` | 12 |
+| 6 Text completion | `p6`: a text with gaps `[1]`–`[4]` | 1 text |
+| 7 Reading | `reading`, 2 to 4 questions a text | 9 questions |
+
+That is 25 questions to listen to and 25 to read. Ids are `toeic-p<part>-<n>`;
+`bank.Parse` checks every part's counts (`bank.ToeicParts`).
+
+- **Heard, not shown.** As in the real test, parts 1 and 2's statements and
+  replies are only heard: the test sends their options as letters. Their
+  `lines` are what the worker reads (the options with their letters, the
+  replies in the second voice), and the result shows them.
+- **Each recording plays once**, unless the learner ticks "luyện tập" before
+  starting, which allows replays.
+- **Photos** are `app/public/toeic/p1/<item id>.webp` (4:3, 640 × 480 or
+  larger). Until a photo is there, its scene is shown in words. Prompts to make
+  them are in `docs/toeic-photo-prompts.md`: an original scene, no text, logos
+  or real people.
+- **The score is an estimate** (`bank.MarkTOEIC`): each half's right answers
+  out of 25 read off a table to 5–495, the total 10–990. ETS's conversion is
+  not published and changes with each form, so the app always says "ước tính".
+- Part 5 sentences answered wrong become `bank` mistakes for Ôn lỗi sai.

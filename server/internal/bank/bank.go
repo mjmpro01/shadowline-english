@@ -12,11 +12,20 @@ import (
 	"encoding/json"
 	"fmt"
 	"regexp"
+	"strconv"
 	"strings"
 )
 
 // Levels, in order.
 var Levels = []string{"A1", "A2", "B1", "B2"}
+
+// TOEIC is the bank's TOEIC practice: mini tests in the seven parts of the
+// TOEIC Listening and Reading test, written for Shadowline. Its file is kept
+// beside the levels' and seeded with them.
+const TOEIC = "TOEIC"
+
+// Files is the bank's files, as their level (or TOEIC) names them.
+var Files = append(append([]string{}, Levels...), TOEIC)
 
 // Item types.
 const (
@@ -24,6 +33,12 @@ const (
 	TypeReading   = "reading"   // a passage with questions
 	TypeListening = "listening" // a script read aloud, with questions
 	TypeSpeaking  = "speaking"  // a sentence to read, or a question to answer, aloud
+
+	// TOEIC parts 1, 2 and 6. Parts 3 and 4 are listening items, part 5 is
+	// gv and part 7 is reading, each with its part.
+	TypeP1 = "p1" // a photo, and four statements heard
+	TypeP2 = "p2" // a question heard, and three replies
+	TypeP6 = "p6" // a text with four numbered gaps
 )
 
 // Question kinds inside a reading or listening item.
@@ -59,6 +74,7 @@ type Line struct {
 type Item struct {
 	ID    string `json:"id"`
 	Type  string `json:"type"`
+	Part  int    `json:"part,omitempty"`  // TOEIC: its part, 1 to 7
 	Skill string `json:"skill,omitempty"` // gv: grammar or vocab
 	Tag   string `json:"tag,omitempty"`   // gv: the grammar point or topic
 
@@ -82,6 +98,14 @@ type Item struct {
 	Vi       string   `json:"vi,omitempty"`
 	Model    string   `json:"model,omitempty"`
 	Keywords []string `json:"keywords,omitempty"`
+
+	// TOEIC part 1: the photo (app/public/toeic/p1/<image>.webp), the scene it
+	// shows in Vietnamese, shown until the photo exists, and the prompt it was
+	// made from. Parts 1 and 2 are heard: their lines are what is read aloud,
+	// the options with their letters.
+	Image string `json:"image,omitempty"`
+	Scene string `json:"scene,omitempty"`
+	Photo string `json:"photo,omitempty"`
 }
 
 // Test is one full test: its items by section.
@@ -89,10 +113,88 @@ type Test struct {
 	ID        string   `json:"id"`
 	Title     string   `json:"title"`
 	Minutes   int      `json:"minutes"`
-	GV        []string `json:"gv"`
-	Reading   string   `json:"reading"`
-	Listening string   `json:"listening"`
-	Speaking  []string `json:"speaking"`
+	GV        []string `json:"gv,omitempty"`
+	Reading   string   `json:"reading,omitempty"`
+	Listening string   `json:"listening,omitempty"`
+	Speaking  []string `json:"speaking,omitempty"`
+	// Parts is a TOEIC test's items, by part ("1" to "7").
+	Parts map[string][]string `json:"parts,omitempty"`
+}
+
+// IsTOEIC is a TOEIC mini test, made of parts rather than sections.
+func (t Test) IsTOEIC() bool { return len(t.Parts) > 0 }
+
+// ItemIDs is every item a test uses, in the order it is taken.
+func (t Test) ItemIDs() []string {
+	if t.IsTOEIC() {
+		var out []string
+		for _, p := range ToeicParts {
+			out = append(out, t.Parts[strconv.Itoa(p.Part)]...)
+		}
+		return out
+	}
+	return append(append(append([]string{}, t.GV...), t.Reading, t.Listening), t.Speaking...)
+}
+
+// ToeicPart is one part of a TOEIC mini test: its items' type, and how many
+// items (or for part 7, questions) it has.
+type ToeicPart struct {
+	Part      int
+	Type      string
+	Listening bool
+	Items     int // 0: any number
+	Questions int // per item; 0: what the type has
+}
+
+// ToeicParts is a mini test of 50 questions, in the real test's proportions:
+// 25 to listen to, 25 to read.
+var ToeicParts = []ToeicPart{
+	{Part: 1, Type: TypeP1, Listening: true, Items: 3},
+	{Part: 2, Type: TypeP2, Listening: true, Items: 7},
+	{Part: 3, Type: TypeListening, Listening: true, Items: 3, Questions: 3},
+	{Part: 4, Type: TypeListening, Listening: true, Items: 2, Questions: 3},
+	{Part: 5, Type: TypeGV, Items: 12},
+	{Part: 6, Type: TypeP6, Items: 1, Questions: 4},
+	{Part: 7, Type: TypeReading},
+}
+
+// ToeicPart7 is how many questions part 7 has in all.
+const ToeicPart7 = 9
+
+// Asked is one question a test asks: its id (an item's for parts 1, 2 and 5
+// and the level tests' grammar items, otherwise a question's), its answer, and
+// the part or section it belongs to.
+type Asked struct {
+	ID     string
+	Answer int
+	Part   int
+}
+
+// AskedIn is every question a test asks that is answered by choosing.
+func AskedIn(t Test, items map[string]Item) []Asked {
+	var out []Asked
+	if !t.IsTOEIC() {
+		for _, id := range t.GV {
+			out = append(out, Asked{ID: id, Answer: items[id].Answer})
+		}
+		for _, pid := range []string{t.Reading, t.Listening} {
+			for _, q := range items[pid].Questions {
+				out = append(out, Asked{ID: q.ID, Answer: q.Answer})
+			}
+		}
+		return out
+	}
+	for _, id := range t.ItemIDs() {
+		it := items[id]
+		if len(it.Questions) == 0 {
+			out = append(out, Asked{ID: id, Answer: it.Answer, Part: it.Part})
+			continue
+		}
+		for _, q := range it.Questions {
+			out = append(out, Asked{ID: q.ID, Answer: q.Answer, Part: it.Part})
+		}
+	}
+	return out
 }
 
 // File is one level's file.
@@ -110,8 +212,10 @@ const (
 )
 
 var (
-	idPattern = regexp.MustCompile(`^(a1|a2|b1|b2)-(gv|rd|ls|sp)-\d{2,3}$`)
-	vietnam   = regexp.MustCompile(`[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]`)
+	idPattern    = regexp.MustCompile(`^(a1|a2|b1|b2)-(gv|rd|ls|sp)-\d{2,3}$`)
+	toeicPattern = regexp.MustCompile(`^toeic-p([1-7])-\d{2,3}$`)
+	blank        = regexp.MustCompile(`\[(\d)\]`)
+	vietnam      = regexp.MustCompile(`[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]`)
 )
 
 // Parse reads one level's file and checks it: the rules docs/bank.md lists,
@@ -120,6 +224,9 @@ func Parse(raw []byte) (File, error) {
 	var f File
 	if err := json.Unmarshal(raw, &f); err != nil {
 		return f, err
+	}
+	if f.Level == TOEIC {
+		return f, parseTOEIC(f)
 	}
 	if !knownLevel(f.Level) {
 		return f, fmt.Errorf("unknown level %q", f.Level)
@@ -170,6 +277,64 @@ func Parse(raw []byte) (File, error) {
 	return f, nil
 }
 
+// parseTOEIC checks the TOEIC file: every item in its part, and every test
+// made of the parts ToeicParts lists.
+func parseTOEIC(f File) error {
+	byID := map[string]Item{}
+	for _, it := range f.Items {
+		m := toeicPattern.FindStringSubmatch(it.ID)
+		if m == nil {
+			return fmt.Errorf("%s: a TOEIC id is toeic, the part and a number", it.ID)
+		}
+		if _, dup := byID[it.ID]; dup {
+			return fmt.Errorf("%s: used twice", it.ID)
+		}
+		part, _ := strconv.Atoi(m[1])
+		spec := ToeicParts[part-1]
+		if it.Part != part || it.Type != spec.Type {
+			return fmt.Errorf("%s: part %d is a %s item", it.ID, part, spec.Type)
+		}
+		if err := checkItem(it); err != nil {
+			return fmt.Errorf("%s: %w", it.ID, err)
+		}
+		if spec.Questions > 0 && len(it.Questions) != spec.Questions {
+			return fmt.Errorf("%s: part %d has %d questions a set", it.ID, part, spec.Questions)
+		}
+		byID[it.ID] = it
+	}
+	inTest := map[string]string{}
+	for _, t := range f.Tests {
+		if t.ID == "" || t.Title == "" || t.Minutes < 5 || !t.IsTOEIC() {
+			return fmt.Errorf("test %q: needs an id, a title, its minutes and its parts", t.ID)
+		}
+		if len(t.Parts) != len(ToeicParts) {
+			return fmt.Errorf("test %s: has %d parts, wants %d", t.ID, len(t.Parts), len(ToeicParts))
+		}
+		for _, spec := range ToeicParts {
+			ids := t.Parts[strconv.Itoa(spec.Part)]
+			if spec.Items > 0 && len(ids) != spec.Items {
+				return fmt.Errorf("test %s: part %d has %d items, wants %d", t.ID, spec.Part, len(ids), spec.Items)
+			}
+			questions := 0
+			for _, id := range ids {
+				it, ok := byID[id]
+				if !ok || it.Part != spec.Part {
+					return fmt.Errorf("test %s: %q is not a part %d item", t.ID, id, spec.Part)
+				}
+				if other, used := inTest[id]; used {
+					return fmt.Errorf("test %s: %s is already in test %s", t.ID, id, other)
+				}
+				inTest[id] = t.ID
+				questions += len(it.Questions)
+			}
+			if spec.Part == 7 && questions != ToeicPart7 {
+				return fmt.Errorf("test %s: part 7 has %d questions, wants %d", t.ID, questions, ToeicPart7)
+			}
+		}
+	}
+	return nil
+}
+
 func knownLevel(level string) bool {
 	for _, l := range Levels {
 		if l == level {
@@ -209,8 +374,11 @@ func checkItem(it Item) error {
 				}
 			}
 		}
-		if len(it.Questions) != Questions {
+		if it.Part == 0 && len(it.Questions) != Questions {
 			return fmt.Errorf("has %d questions, wants %d", len(it.Questions), Questions)
+		}
+		if it.Part > 0 && (len(it.Questions) < 2 || len(it.Questions) > 4) {
+			return fmt.Errorf("has %d questions, wants 2 to 4", len(it.Questions))
 		}
 		for i, q := range it.Questions {
 			if q.ID != fmt.Sprintf("%s-q%d", it.ID, i+1) {
@@ -243,6 +411,36 @@ func checkItem(it Item) error {
 			}
 		default:
 			return fmt.Errorf("mode is read or answer")
+		}
+	case TypeP1, TypeP2:
+		want := 4
+		if it.Type == TypeP2 {
+			want = 3
+			if strings.TrimSpace(it.Text) == "" {
+				return fmt.Errorf("needs the question heard")
+			}
+		} else if it.Image == "" || !vietnam.MatchString(strings.ToLower(it.Scene)) {
+			return fmt.Errorf("needs its photo, and the scene in Vietnamese")
+		}
+		if len(it.Lines) < want {
+			return fmt.Errorf("needs the lines read aloud")
+		}
+		return checkChoice(it.Options, it.Answer, it.Explain, want)
+	case TypeP6:
+		if it.Title == "" || len(it.Questions) == 0 {
+			return fmt.Errorf("needs a title and its gaps")
+		}
+		gaps := blank.FindAllStringSubmatch(it.Text, -1)
+		if len(gaps) != len(it.Questions) {
+			return fmt.Errorf("the text has %d gaps for %d questions", len(gaps), len(it.Questions))
+		}
+		for i, q := range it.Questions {
+			if gaps[i][1] != strconv.Itoa(i+1) || q.ID != fmt.Sprintf("%s-q%d", it.ID, i+1) {
+				return fmt.Errorf("gap %d: numbered in order, its question %s-q%d", i+1, it.ID, i+1)
+			}
+			if err := checkChoice(q.Options, q.Answer, q.Explain, 4); err != nil {
+				return fmt.Errorf("gap %d: %w", i+1, err)
+			}
 		}
 	default:
 		return fmt.Errorf("unknown type %q", it.Type)

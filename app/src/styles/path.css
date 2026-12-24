@@ -729,3 +729,39 @@ section[data-focus] .test-card {
   align-self: flex-start;
   border-radius: var(--radius-md);
 }
+
+/* TOEIC mini tests: the part 1 photo (or its scene in words), and the two
+   halves of the estimated score. */
+.toeic-photo {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+.toeic-scene {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  max-width: 560px;
+  padding: var(--space-3);
+  border: 1px dashed var(--color-divider);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.toeic-halves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.toeic-halves > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+}
+.toeic-halves strong {
+  font-size: 1.6rem;
+}

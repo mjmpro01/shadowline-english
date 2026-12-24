@@ -19,11 +19,13 @@ import {
   type Progress,
 } from '../lib/bankTest'
 import { explain } from '../lib/errors'
+import { Answer, Choice, Recording } from '../components/TestParts'
 import { canListen, useListener } from '../lib/listen'
 import { useRemote } from '../lib/remote'
-import { canSpeak, speak, stopSpeaking } from '../lib/speak'
+import { stopSpeaking } from '../lib/speak'
 import '../styles/path.css'
-import { repository, type BankItem, type BankQuestion, type BankResult, type BankTest } from '../repository'
+import { ToeicExam, ToeicResult } from './ToeicTest'
+import { repository, type BankItem, type BankQuestion, type BankResult, type BankSectionName, type BankTest } from '../repository'
 
 /** A full test of the question bank, at /tests/:id. */
 export function TestScreen() {
@@ -39,7 +41,11 @@ export function TestScreen() {
       {remote.state === 'loading' ? (
         <Loading />
       ) : remote.state === 'error' ? (
-        <div className="card-meta" role="alert">{remote.message}</div>
+        <div className="card-meta" role="alert">
+          {remote.message}
+        </div>
+      ) : remote.value.level === 'TOEIC' ? (
+        <ToeicExam key={remote.value.id} test={remote.value} t={t} />
       ) : (
         <Exam key={remote.value.id} test={remote.value} t={t} />
       )}
@@ -63,7 +69,11 @@ export function TestAttemptScreen() {
       {remote.state === 'loading' ? (
         <Loading />
       ) : remote.state === 'error' ? (
-        <div className="card-meta" role="alert">{remote.message}</div>
+        <div className="card-meta" role="alert">
+          {remote.message}
+        </div>
+      ) : remote.value.level === 'TOEIC' ? (
+        <ToeicResult result={remote.value} t={t} />
       ) : (
         <Result result={remote.value} pass={pass} t={t} />
       )}
@@ -133,17 +143,32 @@ function Exam({ test, t }: { test: BankTest; t: Translate }) {
           <span className="card-meta">{t('tests.introBody')}</span>
         </KnightNote>
         <ol className="test-intro-sections">
-          <li>{t('tests.section.gv')} — {t('tests.count', test.gv.length)}</li>
-          <li>{t('tests.section.reading')} — {t('tests.count', test.reading.questions.length)}</li>
-          <li>{t('tests.section.listening')} — {t('tests.count', test.listening.questions.length)}</li>
-          <li>{t('tests.section.speaking')} — {t('tests.count', test.speaking.length)}</li>
+          <li>
+            {t('tests.section.gv')} — {t('tests.count', test.gv.length)}
+          </li>
+          <li>
+            {t('tests.section.reading')} — {t('tests.count', test.reading.questions.length)}
+          </li>
+          <li>
+            {t('tests.section.listening')} — {t('tests.count', test.listening.questions.length)}
+          </li>
+          <li>
+            {t('tests.section.speaking')} — {t('tests.count', test.speaking.length)}
+          </li>
         </ol>
         <button
           type="button"
           className="btn btn-primary"
           style={{ alignSelf: 'flex-start' }}
           onClick={() =>
-            setProgress({ attemptKey: newAttemptKey(), startedAt: Date.now(), answers: {}, spoken: {}, section: 0, listens: 0 })
+            setProgress({
+              attemptKey: newAttemptKey(),
+              startedAt: Date.now(),
+              answers: {},
+              spoken: {},
+              section: 0,
+              listens: 0,
+            })
           }
         >
           <Icon name="play" size={16} />
@@ -153,8 +178,7 @@ function Exam({ test, t }: { test: BankTest; t: Translate }) {
     )
   }
 
-  const choose = (id: string, option: number) =>
-    setProgress((p) => p && { ...p, answers: { ...p.answers, [id]: option } })
+  const choose = (id: string, option: number) => setProgress((p) => p && { ...p, answers: { ...p.answers, [id]: option } })
   const go = (section: number) => {
     stopSpeaking()
     setProgress((p) => p && { ...p, section })
@@ -222,10 +246,12 @@ function Exam({ test, t }: { test: BankTest; t: Translate }) {
         )}
         {section === 'listening' && (
           <>
-            <Listening
-              test={test}
-              listens={progress.listens}
-              onListen={() => setProgress((p) => p && { ...p, listens: p.listens + 1 })}
+            <Recording
+              title={test.listening.title}
+              clipId={test.listening.clipId}
+              lines={test.listening.lines ?? []}
+              left={Math.max(0, LISTENS - progress.listens)}
+              onPlay={() => setProgress((p) => p && { ...p, listens: p.listens + 1 })}
               t={t}
             />
             {test.listening.questions.map((q, i) => (
@@ -278,47 +304,6 @@ function Exam({ test, t }: { test: BankTest; t: Translate }) {
   )
 }
 
-/** A question with its options, the chosen one pressed. */
-function Choice({
-  n,
-  id,
-  q,
-  gap,
-  options,
-  chosen,
-  onChoose,
-}: {
-  n: number
-  id: string
-  q: string
-  gap?: boolean
-  options: string[]
-  chosen: number | undefined
-  onChoose: (id: string, option: number) => void
-}) {
-  return (
-    <div className="card elev-sm stack gap-2 test-question" data-testid={`q-${id}`}>
-      <p className="test-stem">
-        <span className="test-n">{n}.</span> {gap ? <Gapped stem={q} /> : q}
-      </p>
-      <div className="test-options" role="group" aria-label={q}>
-        {options.map((option, i) => (
-          <button
-            key={option}
-            type="button"
-            className="test-option"
-            aria-pressed={chosen === i}
-            onClick={() => onChoose(id, i)}
-          >
-            <span className="test-letter">{String.fromCharCode(65 + i)}</span>
-            {option}
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 function Question({
   n,
   q,
@@ -347,79 +332,6 @@ function tfLabel(option: string, t: Translate): string {
       return t('tests.tf.Notgiven')
   }
   return option
-}
-
-/** A sentence with its gap drawn as a gap. */
-function Gapped({ stem, fill }: { stem: string; fill?: string }) {
-  const [before, after = ''] = stem.split('___')
-  return (
-    <>
-      {before}
-      <span className="test-gap">{fill ?? '\u00a0'}</span>
-      {after}
-    </>
-  )
-}
-
-/** The recording, played at most twice; read in the browser's voices while
- *  its audio is still being made. */
-function Listening({ test, listens, onListen, t }: { test: BankTest; listens: number; onListen: () => void; t: Translate }) {
-  const [url, setUrl] = useState<string | null>(null)
-  const [playing, setPlaying] = useState(false)
-  const audio = useRef<HTMLAudioElement>(null)
-  const clipId = test.listening.clipId
-  const lines = test.listening.lines ?? []
-
-  useEffect(() => {
-    if (!clipId) return
-    let wanted = true
-    repository
-      .clipAudioURL(clipId)
-      .then((u) => wanted && setUrl(u))
-      .catch(() => undefined)
-    return () => {
-      wanted = false
-    }
-  }, [clipId])
-
-  useEffect(() => () => stopSpeaking(), [])
-
-  const play = () => {
-    if (listens >= LISTENS || playing) return
-    onListen()
-    setPlaying(true)
-    if (url && audio.current) {
-      audio.current.currentTime = 0
-      void audio.current.play().catch(() => setPlaying(false))
-      return
-    }
-    const step = (i: number) => {
-      if (i >= lines.length) {
-        setPlaying(false)
-        return
-      }
-      speak(lines[i].text, { voice: lines[i].speaker === 'A' ? 0 : 1, onEnd: () => step(i + 1) })
-    }
-    step(0)
-  }
-
-  const can = !!url || (lines.length > 0 && canSpeak())
-  return (
-    <div className="card elev-sm stack gap-2 test-listen" data-testid="test-listen">
-      <strong>{test.listening.title}</strong>
-      {url && <audio ref={audio} src={url} preload="auto" onEnded={() => setPlaying(false)} />}
-      <div className="row gap-2 wrap" style={{ alignItems: 'center' }}>
-        <button type="button" className="btn btn-primary" disabled={!can || listens >= LISTENS || playing} onClick={play}>
-          <Icon name="volume" size={16} />
-          {playing ? t('tests.playing') : t('tests.play')}
-        </button>
-        <span className="card-meta" data-testid="test-listens">
-          {t('tests.listensLeft', Math.max(0, LISTENS - listens))}
-        </span>
-      </div>
-      {!can && <span className="card-meta">{t('tests.noAudio')}</span>}
-    </div>
-  )
 }
 
 /** Each speaking item: said aloud, and how much of it was heard. */
@@ -509,11 +421,17 @@ function Result({ result, pass, t }: { result: BankResult; pass: number; t: Tran
           {result.marked.sections.map((s) => (
             <li key={s.name} data-testid={`result-${s.name}`}>
               <span className="row between gap-2">
-                <span>{t(`tests.section.${s.name}`)}</span>
+                <span>{t(`tests.section.${s.name as BankSectionName}`)}</span>
                 <span className="mono">{s.counted ? `${s.percent}%` : t('tests.notCounted')}</span>
               </span>
               <span className="progress-track" aria-hidden="true">
-                <span className="progress-fill" style={{ width: `${s.counted ? s.percent : 0}%`, display: 'block' }} />
+                <span
+                  className="progress-fill"
+                  style={{
+                    width: `${s.counted ? s.percent : 0}%`,
+                    display: 'block',
+                  }}
+                />
               </span>
             </li>
           ))}
@@ -521,9 +439,7 @@ function Result({ result, pass, t }: { result: BankResult; pass: number; t: Tran
         {weak.length > 0 && (
           <div className="stack" style={{ gap: 4 }}>
             <strong>{t('tests.goOver')}</strong>
-            <span className="card-meta">
-              {weak.map(([tag, n]) => t('tests.weakTag', tag.replace(/-/g, ' '), n)).join(' · ')}
-            </span>
+            <span className="card-meta">{weak.map(([tag, n]) => t('tests.weakTag', tag.replace(/-/g, ' '), n)).join(' · ')}</span>
           </div>
         )}
         <div className="row gap-2 wrap">
@@ -596,41 +512,6 @@ function Result({ result, pass, t }: { result: BankResult; pass: number; t: Tran
           )
         })}
       </section>
-    </div>
-  )
-}
-
-function Answer({
-  n,
-  stem,
-  gap,
-  options,
-  right,
-  chosen,
-  explain,
-  t,
-}: {
-  n: number
-  stem: string
-  gap?: boolean
-  options: string[]
-  right: number
-  chosen: number | undefined
-  explain: string
-  t: Translate
-}) {
-  const ok = chosen === right
-  return (
-    <div className="card elev-sm stack gap-1 test-answer" data-right={ok || undefined}>
-      <p className="test-stem">
-        <span className="test-n">{n}.</span> {gap ? <Gapped stem={stem} fill={options[right]} /> : stem}
-      </p>
-      <span className="card-meta">
-        {ok ? '✓ ' : '✗ '}
-        {chosen === undefined ? t('tests.left') : t('tests.yours', options[chosen] ?? '')}
-        {!ok && ` · ${t('tests.right', options[right] ?? '')}`}
-      </span>
-      <span className="card-meta">{explain}</span>
     </div>
   )
 }

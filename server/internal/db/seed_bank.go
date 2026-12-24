@@ -22,10 +22,11 @@ var bankFiles embed.FS
 
 const bankMigration = "00065_bank"
 
-// BankContent is the embedded bank, a file a level, in level order.
+// BankContent is the embedded bank, a file a level in level order, then the
+// TOEIC practice.
 func BankContent() [][]byte {
-	out := make([][]byte, 0, len(bank.Levels))
-	for _, level := range bank.Levels {
+	out := make([][]byte, 0, len(bank.Files))
+	for _, level := range bank.Files {
 		raw, err := bankFiles.ReadFile("data/bank/" + strings.ToLower(level) + ".json")
 		if err != nil {
 			panic(err)

@@ -12,7 +12,8 @@ const LEVELS: BankLevel[] = ['A1', 'A2', 'B1', 'B2']
 /**
  * Đề thi: the question bank's full tests, three a level, each in four sections
  * — grammar and vocabulary, reading, listening, speaking — with the learner's
- * best score. `?level=A2` opens on one level, as the path's stages link here.
+ * best score, and the TOEIC mini tests above them. `?level=A2` opens on one
+ * level, as the path's stages link here.
  */
 export function TestsScreen() {
   const t = useT()
@@ -29,30 +30,55 @@ export function TestsScreen() {
       {remote.state === 'loading' ? (
         <Loading />
       ) : remote.state === 'error' ? (
-        <div className="card-meta" role="alert">{remote.message}</div>
+        <div className="card-meta" role="alert">
+          {remote.message}
+        </div>
       ) : (
-        LEVELS.map((level) => {
-          const tests = remote.value.tests.filter((c) => c.level === level)
-          if (tests.length === 0) return null
-          return (
+        <>
+          {remote.value.tests.some((c) => c.level === 'TOEIC') && (
             <section
-              key={level}
               className="stack gap-2"
-              aria-labelledby={`level-${level}`}
-              data-focus={focus === level || undefined}
+              aria-labelledby="level-TOEIC"
+              data-focus={focus === 'TOEIC' || undefined}
+              data-testid="tests-toeic"
             >
-              <h2 id={`level-${level}`} className="row gap-2" style={{ margin: 0 }}>
-                <span className="tag tag-outline">{level}</span>
-                {t(`tests.level.${level}`)}
+              <h2 id="level-TOEIC" className="row gap-2" style={{ margin: 0 }}>
+                <span className="tag tag-accent">TOEIC</span>
+                {t('toeic.title')}
               </h2>
+              <div className="card-meta">{t('toeic.intro')}</div>
               <div className="tests-grid">
-                {tests.map((c) => (
-                  <TestCard key={c.id} card={c} pass={remote.value.pass} />
-                ))}
+                {remote.value.tests
+                  .filter((c) => c.level === 'TOEIC')
+                  .map((c) => (
+                    <TestCard key={c.id} card={c} pass={remote.value.pass} />
+                  ))}
               </div>
             </section>
-          )
-        })
+          )}
+          {LEVELS.map((level) => {
+            const tests = remote.value.tests.filter((c) => c.level === level)
+            if (tests.length === 0) return null
+            return (
+              <section
+                key={level}
+                className="stack gap-2"
+                aria-labelledby={`level-${level}`}
+                data-focus={focus === level || undefined}
+              >
+                <h2 id={`level-${level}`} className="row gap-2" style={{ margin: 0 }}>
+                  <span className="tag tag-outline">{level}</span>
+                  {t(`tests.level.${level}`)}
+                </h2>
+                <div className="tests-grid">
+                  {tests.map((c) => (
+                    <TestCard key={c.id} card={c} pass={remote.value.pass} />
+                  ))}
+                </div>
+              </section>
+            )
+          })}
+        </>
       )}
     </div>
   )
@@ -60,19 +86,28 @@ export function TestsScreen() {
 
 function TestCard({ card, pass }: { card: BankTestCard; pass: number }) {
   const t = useT()
-  const verdict = card.best === null ? null : verdictOf(card.best, pass)
+  const toeic = card.level === 'TOEIC'
+  const verdict = card.best === null || toeic ? null : verdictOf(card.best, pass)
   return (
     <Link to={`/tests/${card.id}`} className="card elev-sm test-card" data-testid={`test-${card.id}`}>
       <span className="row between gap-2">
         <span className="card-title">{card.title}</span>
-        {verdict && <span className={verdict === 'pass' ? 'tag tag-accent' : 'tag tag-outline'}>{t(`tests.verdict.${verdict}`, card.level)}</span>}
+        {verdict && (
+          <span className={verdict === 'pass' ? 'tag tag-accent' : 'tag tag-outline'}>
+            {t(`tests.verdict.${verdict}`, card.level)}
+          </span>
+        )}
       </span>
       <span className="card-meta row gap-2">
         <Icon name="history" size={14} />
-        {t('tests.minutes', card.minutes)} · {t('tests.sections')}
+        {t('tests.minutes', card.minutes)} · {toeic ? t('toeic.card') : t('tests.sections')}
       </span>
       <span className="card-meta">
-        {card.best === null ? t('tests.notYet') : t('tests.best', card.best, card.attempts)}
+        {card.best === null
+          ? t('tests.notYet')
+          : toeic
+            ? t('toeic.best', card.best, card.attempts)
+            : t('tests.best', card.best, card.attempts)}
       </span>
     </Link>
   )
