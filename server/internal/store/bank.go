@@ -1,0 +1,352 @@
+package store
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"time"
+
+	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5"
+
+	"github.com/shadowline/server/internal/bank"
+)
+
+// The question bank's tests, as a learner takes them. The content is seeded
+// from the repository (db/seed_bank.go); the marking is the bank package's.
+
+// ActBankTest is a full test finished: the day's first counts toward the goal.
+const ActBankTest = "bank_test"
+
+// FromTest is a mistake made in one of the bank's tests.
+const FromTest = "test"
+
+// MistakeBank is a bank question answered wrong: asked again, as it was.
+const MistakeBank = "bank"
+
+// ErrUnknownAnswer is a sheet that answers a question the test does not have.
+var ErrUnknownAnswer = errors.New("the sheet answers a question that is not in the test")
+
+// BankTestCard is a test in the list, with how this learner has done on it.
+type BankTestCard struct {
+	ID       string `json:"id"`
+	Level    string `json:"level"`
+	Title    string `json:"title"`
+	Minutes  int    `json:"minutes"`
+	Attempts int    `json:"attempts"`
+	// Best is the learner's best total, or nil before a first attempt.
+	Best *int `json:"best"`
+}
+
+// BankTests is every test, in level order, with the learner's results.
+func (s *Store) BankTests(ctx context.Context, user uuid.UUID) ([]BankTestCard, error) {
+	rows, err := s.pool.Query(ctx, `
+		select t.id, t.level, t.title, t.minutes,
+		       (select count(*)::int from bank_attempts a where a.user_id = $1 and a.test_id = t.id),
+		       (select max(a.total) from bank_attempts a where a.user_id = $1 and a.test_id = t.id)
+		from bank_tests t order by t.level, t.position`, user)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []BankTestCard{}
+	for rows.Next() {
+		var c BankTestCard
+		if err := rows.Scan(&c.ID, &c.Level, &c.Title, &c.Minutes, &c.Attempts, &c.Best); err != nil {
+			return nil, err
+		}
+		out = append(out, c)
+	}
+	return out, rows.Err()
+}
+
+// BankQuestion is a question as it is asked: no answer, no explanation.
+type BankQuestion struct {
+	ID      string   `json:"id"`
+	Kind    string   `json:"kind"`
+	Q       string   `json:"q"`
+	Options []string `json:"options"`
+}
+
+// BankGV is a grammar or vocabulary item as it is asked.
+type BankGV struct {
+	ID      string   `json:"id"`
+	Skill   string   `json:"skill"`
+	Tag     string   `json:"tag"`
+	Stem    string   `json:"stem"`
+	Options []string `json:"options"`
+}
+
+// BankPassage is a reading passage, or a listening script, as it is asked.
+// A script's words are sent only while its audio is still being made, for the
+// browser to read it aloud instead; with audio, the learner hears it.
+type BankPassage struct {
+	ID        string         `json:"id"`
+	Title     string         `json:"title"`
+	Kind      string         `json:"kind,omitempty"`
+	Text      string         `json:"text,omitempty"`
+	ClipID    *uuid.UUID     `json:"clipId,omitempty"`
+	Lines     []bank.Line    `json:"lines,omitempty"`
+	Questions []BankQuestion `json:"questions"`
+}
+
+// BankSpeaking is a speaking item: what to say, or what to answer. An answer's
+// keywords go with it, for the browser to count the ones it hears.
+type BankSpeaking struct {
+	ID       string   `json:"id"`
+	Mode     string   `json:"mode"`
+	Text     string   `json:"text"`
+	Vi       string   `json:"vi"`
+	Keywords []string `json:"keywords,omitempty"`
+}
+
+// BankTest is a test to take.
+type BankTest struct {
+	ID        string         `json:"id"`
+	Level     string         `json:"level"`
+	Title     string         `json:"title"`
+	Minutes   int            `json:"minutes"`
+	GV        []BankGV       `json:"gv"`
+	Reading   BankPassage    `json:"reading"`
+	Listening BankPassage    `json:"listening"`
+	Speaking  []BankSpeaking `json:"speaking"`
+}
+
+// bankQuerier is the pool or a transaction: what loadBankTest reads with.
+type bankQuerier interface {
+	QueryRow(context.Context, string, ...any) pgx.Row
+	Query(context.Context, string, ...any) (pgx.Rows, error)
+}
+
+// loadBankTest reads a test and every item it uses.
+func loadBankTest(ctx context.Context, q bankQuerier, id string) (bank.Test, string, map[string]bank.Item, error) {
+	var t bank.Test
+	var level string
+	var raw []byte
+	if err := q.QueryRow(ctx, `select level, sections from bank_tests where id = $1`, id).Scan(&level, &raw); err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return t, "", nil, ErrNotFound
+		}
+		return t, "", nil, err
+	}
+	if err := json.Unmarshal(raw, &t); err != nil {
+		return t, "", nil, err
+	}
+	ids := append(append([]string{t.Reading, t.Listening}, t.GV...), t.Speaking...)
+	rows, err := q.Query(ctx, `select content from bank_items where id = any($1)`, ids)
+	if err != nil {
+		return t, "", nil, err
+	}
+	defer rows.Close()
+	items := map[string]bank.Item{}
+	for rows.Next() {
+		var c []byte
+		if err := rows.Scan(&c); err != nil {
+			return t, "", nil, err
+		}
+		var it bank.Item
+		if err := json.Unmarshal(c, &it); err != nil {
+			return t, "", nil, err
+		}
+		items[it.ID] = it
+	}
+	return t, level, items, rows.Err()
+}
+
+func asked(qs []bank.Question) []BankQuestion {
+	out := make([]BankQuestion, len(qs))
+	for i, q := range qs {
+		out[i] = BankQuestion{ID: q.ID, Kind: q.Kind, Q: q.Q, Options: q.Options}
+	}
+	return out
+}
+
+// BankTestToTake is a test as the learner sees it before answering.
+func (s *Store) BankTestToTake(ctx context.Context, id string) (BankTest, error) {
+	t, level, items, err := loadBankTest(ctx, s.pool, id)
+	if err != nil {
+		return BankTest{}, err
+	}
+	var title string
+	var minutes int
+	if err := s.pool.QueryRow(ctx, `select title, minutes from bank_tests where id = $1`, id).Scan(&title, &minutes); err != nil {
+		return BankTest{}, err
+	}
+	out := BankTest{ID: id, Level: level, Title: title, Minutes: minutes}
+	for _, gid := range t.GV {
+		it := items[gid]
+		out.GV = append(out.GV, BankGV{ID: it.ID, Skill: it.Skill, Tag: it.Tag, Stem: it.Stem, Options: it.Options})
+	}
+	r := items[t.Reading]
+	out.Reading = BankPassage{ID: r.ID, Title: r.Title, Kind: r.Kind, Text: r.Text, Questions: asked(r.Questions)}
+	l := items[t.Listening]
+	out.Listening = BankPassage{ID: l.ID, Title: l.Title, Questions: asked(l.Questions)}
+	var clip uuid.UUID
+	switch err := s.pool.QueryRow(ctx, `select clip_id from bank_audio where item_id = $1`, l.ID).Scan(&clip); {
+	case err == nil:
+		out.Listening.ClipID = &clip
+	case errors.Is(err, pgx.ErrNoRows):
+		out.Listening.Lines = l.Lines
+	default:
+		return BankTest{}, err
+	}
+	for _, sid := range t.Speaking {
+		it := items[sid]
+		out.Speaking = append(out.Speaking, BankSpeaking{ID: it.ID, Mode: it.Mode, Text: it.Text, Vi: it.Vi, Keywords: it.Keywords})
+	}
+	return out, nil
+}
+
+// BankAnswerKey is every answer of a test, by question id: for the end-to-end
+// tests only.
+func (s *Store) BankAnswerKey(ctx context.Context, id string) (map[string]int, error) {
+	t, _, items, err := loadBankTest(ctx, s.pool, id)
+	if err != nil {
+		return nil, err
+	}
+	key := map[string]int{}
+	for _, gid := range t.GV {
+		key[gid] = items[gid].Answer
+	}
+	for _, pid := range []string{t.Reading, t.Listening} {
+		for _, q := range items[pid].Questions {
+			key[q.ID] = q.Answer
+		}
+	}
+	return key, nil
+}
+
+// BankResult is a finished test: marked, with every item in full — answers,
+// explanations, the listening script — to look back over.
+type BankResult struct {
+	AttemptID int64       `json:"attemptId"`
+	TestID    string      `json:"testId"`
+	Level     string      `json:"level"`
+	Marked    bank.Marked `json:"marked"`
+	Sheet     bank.Sheet  `json:"sheet"`
+	Items     []bank.Item `json:"items"`
+	// First is the day's first test finished: the one that counts toward the
+	// goal. False for a second finish of the same attempt.
+	First bool `json:"first"`
+}
+
+func resultItems(t bank.Test, items map[string]bank.Item) []bank.Item {
+	ids := append(append(append([]string{}, t.GV...), t.Reading, t.Listening), t.Speaking...)
+	out := make([]bank.Item, 0, len(ids))
+	for _, id := range ids {
+		out = append(out, items[id])
+	}
+	return out
+}
+
+// FinishBankTest marks a learner's sheet, keeps the attempt, and remembers the
+// grammar and vocabulary items answered wrong for Ôn lỗi sai. The key the
+// browser made when the test started makes finishing twice one attempt: the
+// second call is answered with the first's result.
+func (s *Store) FinishBankTest(ctx context.Context, user uuid.UUID, testID string, key uuid.UUID,
+	startedAt *time.Time, sheet bank.Sheet, now time.Time) (BankResult, error) {
+	out := BankResult{TestID: testID}
+	err := s.inTx(ctx, func(tx pgx.Tx) error {
+		t, level, items, err := loadBankTest(ctx, tx, testID)
+		if err != nil {
+			return err
+		}
+		out.Level = level
+		known := map[string]bool{}
+		for _, id := range t.GV {
+			known[id] = true
+		}
+		for _, pid := range []string{t.Reading, t.Listening} {
+			for _, q := range items[pid].Questions {
+				known[q.ID] = true
+			}
+		}
+		for id := range sheet.Answers {
+			if !known[id] {
+				return ErrUnknownAnswer
+			}
+		}
+		spoken := map[string]bank.Spoken{}
+		for _, id := range t.Speaking {
+			if got, ok := sheet.Spoken[id]; ok {
+				spoken[id] = got
+			}
+		}
+		sheet.Spoken = spoken
+		if sheet.Answers == nil {
+			sheet.Answers = map[string]int{}
+		}
+		out.Sheet = sheet
+		out.Marked = bank.Mark(t, items, sheet)
+		out.Items = resultItems(t, items)
+
+		answers, _ := json.Marshal(sheet)
+		marked, _ := json.Marshal(out.Marked)
+		_, start, end := VietnamDay(now)
+		if err := tx.QueryRow(ctx, `
+			select not exists (select 1 from learning_events
+			  where user_id = $1 and kind = $2 and at >= $3 and at < $4)`,
+			user, ActBankTest, start, end).Scan(&out.First); err != nil {
+			return err
+		}
+		err = tx.QueryRow(ctx, `
+			insert into bank_attempts (user_id, test_id, attempt_key, started_at, finished_at, answers, marked, total)
+			values ($1, $2, $3, $4, $5, $6, $7, $8)
+			on conflict (user_id, attempt_key) do nothing
+			returning id`, user, testID, key, startedAt, now, answers, marked, out.Marked.Total).Scan(&out.AttemptID)
+		if errors.Is(err, pgx.ErrNoRows) {
+			// Finished already: the first finish's result stands.
+			out.First = false
+			var storedSheet, storedMarked []byte
+			if err := tx.QueryRow(ctx, `
+				select id, answers, marked from bank_attempts where user_id = $1 and attempt_key = $2`,
+				user, key).Scan(&out.AttemptID, &storedSheet, &storedMarked); err != nil {
+				return err
+			}
+			if err := json.Unmarshal(storedSheet, &out.Sheet); err != nil {
+				return err
+			}
+			return json.Unmarshal(storedMarked, &out.Marked)
+		}
+		if err != nil {
+			return err
+		}
+		var wrong []NewMistake
+		for _, id := range out.Marked.Wrong {
+			it := items[id]
+			wrong = append(wrong, NewMistake{Kind: MistakeBank, Item: id, Source: FromTest, Detail: MistakeDetail{
+				Prompt: it.Stem, Options: it.Options, Answer: it.Options[it.Answer], Explain: it.Explain,
+			}})
+		}
+		return recordMistakes(ctx, tx, user, wrong, now)
+	})
+	return out, err
+}
+
+// BankAttempt is one of a learner's attempts, looked back over.
+func (s *Store) BankAttempt(ctx context.Context, user uuid.UUID, id int64) (BankResult, error) {
+	out := BankResult{AttemptID: id}
+	var sheet, marked []byte
+	err := s.pool.QueryRow(ctx, `
+		select test_id, answers, marked from bank_attempts where id = $1 and user_id = $2`, id, user).
+		Scan(&out.TestID, &sheet, &marked)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return out, ErrNotFound
+	}
+	if err != nil {
+		return out, err
+	}
+	if err := json.Unmarshal(sheet, &out.Sheet); err != nil {
+		return out, err
+	}
+	if err := json.Unmarshal(marked, &out.Marked); err != nil {
+		return out, err
+	}
+	t, level, items, err := loadBankTest(ctx, s.pool, out.TestID)
+	if err != nil {
+		return out, err
+	}
+	out.Level = level
+	out.Items = resultItems(t, items)
+	return out, nil
+}

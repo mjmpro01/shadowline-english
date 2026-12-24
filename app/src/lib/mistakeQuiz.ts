@@ -95,6 +95,17 @@ export function reviewQuiz(items: Mistake[], { extras, mic, rand = Math.random }
       case 'spell':
         out.push({ mistake: m, kind: 'spell', word: m.item })
         break
+      case 'bank': {
+        // A test's question, asked again as it was, its options shuffled.
+        const { prompt, options, answer } = m.detail
+        if (!prompt || !answer || !options || options.length < 2) break
+        out.push({
+          mistake: m,
+          kind: 'choice',
+          q: { kind: 'cloze', prompt, word: m.item, answer, options: shuffle(options, rand) },
+        })
+        break
+      }
       case 'say': {
         if (mic) {
           out.push({ mistake: m, kind: 'say', word: m.item })

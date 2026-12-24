@@ -9,7 +9,7 @@ import { explain } from '../lib/errors'
 import { canListen, useListener } from '../lib/listen'
 import { choiceRight, reviewQuiz, sayRight, spellRight, type ReviewQuestion } from '../lib/mistakeQuiz'
 import { canSpeak, speak, stopSpeaking } from '../lib/speak'
-import { repository, type Mistake, type MistakeReview, type MistakeReviewDone } from '../repository'
+import { repository, type Mistake, type MistakeKind, type MistakeReview, type MistakeReviewDone } from '../repository'
 import '../styles/path.css'
 
 /** How long an answer's verdict shows before the next question. */
@@ -151,7 +151,7 @@ function Review() {
           <span className="card-meta">{t('review.howItWorks')}</span>
         </KnightNote>
         <ul className="review-kinds">
-          {(['meaning', 'line', 'spell', 'say'] as const).map(
+          {(['meaning', 'line', 'spell', 'say', 'bank'] as const).map(
             (k) =>
               kinds[k] > 0 && (
                 <li key={k}>
@@ -194,8 +194,8 @@ function Review() {
   )
 }
 
-function countKinds(quiz: ReviewQuestion[]): Record<'meaning' | 'line' | 'spell' | 'say', number> {
-  const out = { meaning: 0, line: 0, spell: 0, say: 0 }
+function countKinds(quiz: ReviewQuestion[]): Record<MistakeKind, number> {
+  const out = { meaning: 0, line: 0, spell: 0, say: 0, bank: 0 }
   for (const q of quiz) out[q.mistake.kind]++
   return out
 }
@@ -325,7 +325,12 @@ function Detail({ m }: { m: Mistake }) {
   const d = m.detail
   return (
     <div className="review-detail card-meta">
-      {m.kind === 'line' ? (
+      {m.kind === 'bank' ? (
+        <>
+          <strong>{d.prompt?.replace('___', d.answer ?? '___')}</strong>
+          {d.explain && <div className="review-example">{d.explain}</div>}
+        </>
+      ) : m.kind === 'line' ? (
         <>
           <strong>{m.item}</strong>
           {d.vi && <span> — {d.vi}</span>}

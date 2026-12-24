@@ -61,6 +61,12 @@ type MistakeDetail struct {
 	ExampleVi string     `json:"exampleVi,omitempty"`
 	Vi        string     `json:"vi,omitempty"`
 	ClipID    *uuid.UUID `json:"clipId,omitempty"`
+	// A bank question (kind bank): its sentence with the gap, the options,
+	// the right one, and why.
+	Prompt  string   `json:"prompt,omitempty"`
+	Options []string `json:"options,omitempty"`
+	Answer  string   `json:"answer,omitempty"`
+	Explain string   `json:"explain,omitempty"`
 }
 
 // NewMistake is one wrong answer to remember.

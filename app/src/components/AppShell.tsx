@@ -45,6 +45,7 @@ const PHONE_TABS = [PATH, LIBRARY, TRAIN, WORDS, ARENA, PROFILE]
 const STUDY_ROUTES = [
   '/path/placement',
   '/review',
+  '/tests/:id',
   '/path/lesson/:id',
   '/path/exam/:stage',
   '/library/:videoId/practice',

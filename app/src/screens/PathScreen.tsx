@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { Icon } from '../components/Icon'
+import { bankLevelOf } from '../lib/bankTest'
 import { Loading } from '../components/LoadState'
 import { LevelPicker, StageBadge, StageBanner, StageRoad } from '../components/PathParts'
 import { useText } from '../lib/pathText'
@@ -63,6 +65,10 @@ export function PathScreen() {
               {t(`path.state.${s.state}`)}
             </span>
           </div>
+          <Link className="link-button row gap-1" style={{ alignSelf: 'flex-start' }} to={`/tests?level=${bankLevelOf(s.level)}`}>
+            <Icon name="check-circle" size={14} />
+            {t('path.mockTest', bankLevelOf(s.level))}
+          </Link>
           {s.state !== 'locked' || s.exam.open ? (
             <>
               {s.state !== 'locked' && <StageRoad stage={s} />}

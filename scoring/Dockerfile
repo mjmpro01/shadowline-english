@@ -28,6 +28,12 @@ ARG TTS_VOICE_URL=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en
 ENV TTS_VOICE=/home/worker/piper/${TTS_VOICE_NAME}.onnx
 RUN mkdir -p /home/worker/piper \
  && python -c "import urllib.request as u, sys; [u.urlretrieve(f'${TTS_VOICE_URL}/${TTS_VOICE_NAME}.{x}', f'/home/worker/piper/${TTS_VOICE_NAME}.{x}') for x in ('onnx', 'onnx.json')]"
+# The second person of the question bank's listening scripts: "Joe", a US
+# English voice released into the public domain (CC0).
+ARG TTS_VOICE_B_NAME=en_US-joe-medium
+ARG TTS_VOICE_B_URL=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/joe/medium
+ENV TTS_VOICE_B=/home/worker/piper/${TTS_VOICE_B_NAME}.onnx
+RUN python -c "import urllib.request as u, sys; [u.urlretrieve(f'${TTS_VOICE_B_URL}/${TTS_VOICE_B_NAME}.{x}', f'/home/worker/piper/${TTS_VOICE_B_NAME}.{x}') for x in ('onnx', 'onnx.json')]"
 # Which code this image is, for the console's System page. Last, so a new
 # commit does not throw away the Whisper layer above it.
 ARG SHADOWLINE_VERSION=

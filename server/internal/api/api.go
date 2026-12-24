@@ -219,6 +219,10 @@ func (s *Server) Routes() http.Handler {
 			r.Post("/mistakes/review", s.handleFinishMistakeReview)
 			r.Get("/mistakes", s.handleMistakes)
 			r.Delete("/mistakes/{id}", s.handleDismissMistake)
+			r.Get("/bank/tests", s.handleBankTests)
+			r.Get("/bank/tests/{id}", s.handleBankTest)
+			r.Post("/bank/tests/{id}/finish", s.handleFinishBankTest)
+			r.Get("/bank/attempts/{id}", s.handleBankAttempt)
 			r.Get("/path", s.handlePath)
 			r.Put("/path/start", s.handlePathStart)
 			r.Get("/path/placement", s.handlePlacement)
@@ -293,6 +297,7 @@ func (s *Server) Routes() http.Handler {
 				r.Post("/test/arena/floor", s.handleTestFloor)
 				r.Post("/test/dictations/due", s.handleTestDictationsDue)
 				r.Post("/test/activity", s.handleTestActivity)
+				r.Get("/test/bank/{id}/key", s.handleTestBankKey)
 			}
 
 			r.Group(func(r chi.Router) {

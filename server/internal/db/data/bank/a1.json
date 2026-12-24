@@ -1,0 +1,2682 @@
+{
+ "level": "A1",
+ "items": [
+  {
+   "id": "a1-gv-001",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "to-be",
+   "stem": "My sister ___ a nurse.",
+   "options": [
+    "is",
+    "am",
+    "be",
+    "are"
+   ],
+   "answer": 0,
+   "explain": "Chủ ngữ số ít (my sister = she) đi với 'is'."
+  },
+  {
+   "id": "a1-gv-002",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "to-be",
+   "stem": "We ___ from Vietnam.",
+   "options": [
+    "are",
+    "be",
+    "am",
+    "is"
+   ],
+   "answer": 0,
+   "explain": "'We' đi với 'are'."
+  },
+  {
+   "id": "a1-gv-003",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "to-be",
+   "stem": "I ___ not hungry right now.",
+   "options": [
+    "be",
+    "is",
+    "are",
+    "am"
+   ],
+   "answer": 3,
+   "explain": "'I' luôn đi với 'am'."
+  },
+  {
+   "id": "a1-gv-004",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "to-be",
+   "stem": "___ your parents at home today?",
+   "options": [
+    "Is",
+    "Am",
+    "Do",
+    "Are"
+   ],
+   "answer": 3,
+   "explain": "Câu hỏi với 'to be': đảo 'are' lên trước chủ ngữ số nhiều 'your parents'."
+  },
+  {
+   "id": "a1-gv-005",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "to-be",
+   "stem": "The books ___ on the table.",
+   "options": [
+    "am",
+    "be",
+    "are",
+    "is"
+   ],
+   "answer": 2,
+   "explain": "'The books' là số nhiều nên dùng 'are'."
+  },
+  {
+   "id": "a1-gv-006",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "to-be",
+   "stem": "It ___ very cold in Hanoi in January.",
+   "options": [
+    "are",
+    "be",
+    "is",
+    "am"
+   ],
+   "answer": 2,
+   "explain": "'It' đi với 'is'."
+  },
+  {
+   "id": "a1-gv-007",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "to-be",
+   "stem": "Tom and I ___ good friends.",
+   "options": [
+    "am",
+    "are",
+    "be",
+    "is"
+   ],
+   "answer": 1,
+   "explain": "'Tom and I' = we, nên dùng 'are'."
+  },
+  {
+   "id": "a1-gv-008",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-simple",
+   "stem": "She ___ coffee every morning.",
+   "options": [
+    "is drink",
+    "drinks",
+    "drinking",
+    "drink"
+   ],
+   "answer": 1,
+   "explain": "Hiện tại đơn, chủ ngữ ngôi thứ ba số ít (she) thêm -s vào động từ."
+  },
+  {
+   "id": "a1-gv-009",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-simple",
+   "stem": "My brother ___ in a bank.",
+   "options": [
+    "work",
+    "works",
+    "is work",
+    "working"
+   ],
+   "answer": 1,
+   "explain": "Nói về công việc thường ngày dùng hiện tại đơn; 'my brother' (he) nên thêm -s."
+  },
+  {
+   "id": "a1-gv-010",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-simple",
+   "stem": "I ___ like fish very much.",
+   "options": [
+    "am not",
+    "doesn't",
+    "don't",
+    "not"
+   ],
+   "answer": 2,
+   "explain": "Phủ định hiện tại đơn với 'I': don't + động từ nguyên mẫu."
+  },
+  {
+   "id": "a1-gv-011",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-simple",
+   "stem": "___ he play football on Sundays?",
+   "options": [
+    "Does",
+    "Are",
+    "Do",
+    "Is"
+   ],
+   "answer": 0,
+   "explain": "Câu hỏi hiện tại đơn với 'he' dùng 'Does', động từ giữ nguyên mẫu."
+  },
+  {
+   "id": "a1-gv-012",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-simple",
+   "stem": "They ___ to school by bus.",
+   "options": [
+    "goes",
+    "go",
+    "are go",
+    "going"
+   ],
+   "answer": 1,
+   "explain": "'They' đi với động từ nguyên mẫu, không thêm -s."
+  },
+  {
+   "id": "a1-gv-013",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-simple",
+   "stem": "My mother ___ TV in the evening.",
+   "options": [
+    "watches",
+    "watching",
+    "watch",
+    "watchs"
+   ],
+   "answer": 0,
+   "explain": "Động từ tận cùng bằng -ch thêm -es: watch → watches."
+  },
+  {
+   "id": "a1-gv-014",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-simple",
+   "stem": "Linh doesn't ___ meat.",
+   "options": [
+    "ate",
+    "eating",
+    "eat",
+    "eats"
+   ],
+   "answer": 2,
+   "explain": "Sau 'doesn't' dùng động từ nguyên mẫu, không thêm -s."
+  },
+  {
+   "id": "a1-gv-015",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "can",
+   "stem": "I ___ swim, but I can't dive.",
+   "options": [
+    "cans",
+    "can to",
+    "am can",
+    "can"
+   ],
+   "answer": 3,
+   "explain": "'can' đi với mọi chủ ngữ, không thêm -s, theo sau là động từ nguyên mẫu."
+  },
+  {
+   "id": "a1-gv-016",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "can",
+   "stem": "She can ___ three languages.",
+   "options": [
+    "speaks",
+    "speaking",
+    "to speak",
+    "speak"
+   ],
+   "answer": 3,
+   "explain": "Sau 'can' là động từ nguyên mẫu không 'to'."
+  },
+  {
+   "id": "a1-gv-017",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "can",
+   "stem": "___ you help me with this bag, please?",
+   "options": [
+    "Are",
+    "Is",
+    "Do",
+    "Can"
+   ],
+   "answer": 3,
+   "explain": "Nhờ ai làm gì: 'Can you …, please?'."
+  },
+  {
+   "id": "a1-gv-018",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "can",
+   "stem": "My grandfather ___ use a computer. He never learned.",
+   "options": [
+    "can't",
+    "isn't can",
+    "can",
+    "doesn't can"
+   ],
+   "answer": 0,
+   "explain": "Phủ định của 'can' là 'can't' (cannot)."
+  },
+  {
+   "id": "a1-gv-019",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "can",
+   "stem": "You ___ park here. It's not allowed.",
+   "options": [
+    "aren't",
+    "can't",
+    "don't",
+    "can"
+   ],
+   "answer": 1,
+   "explain": "'can't' cũng dùng để nói điều không được phép."
+  },
+  {
+   "id": "a1-gv-020",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "there-is-are",
+   "stem": "There ___ a cat under the chair.",
+   "options": [
+    "is",
+    "am",
+    "are",
+    "be"
+   ],
+   "answer": 0,
+   "explain": "Một danh từ số ít (a cat) dùng 'There is'."
+  },
+  {
+   "id": "a1-gv-021",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "there-is-are",
+   "stem": "There ___ five people in my family.",
+   "options": [
+    "are",
+    "is",
+    "be",
+    "have"
+   ],
+   "answer": 0,
+   "explain": "Danh từ số nhiều (five people) dùng 'There are'."
+  },
+  {
+   "id": "a1-gv-022",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "there-is-are",
+   "stem": "___ there a bank near here?",
+   "options": [
+    "Does",
+    "Do",
+    "Are",
+    "Is"
+   ],
+   "answer": 3,
+   "explain": "Câu hỏi: 'Is there a …?' với danh từ số ít."
+  },
+  {
+   "id": "a1-gv-023",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "there-is-are",
+   "stem": "There aren't ___ apples in the fridge.",
+   "options": [
+    "any",
+    "a",
+    "some",
+    "an"
+   ],
+   "answer": 0,
+   "explain": "Câu phủ định với danh từ số nhiều dùng 'any'."
+  },
+  {
+   "id": "a1-gv-024",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "there-is-are",
+   "stem": "There ___ some milk in the bottle.",
+   "options": [
+    "is",
+    "have",
+    "are",
+    "be"
+   ],
+   "answer": 0,
+   "explain": "'Milk' là danh từ không đếm được, đi với 'There is'."
+  },
+  {
+   "id": "a1-gv-025",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "like-ing",
+   "stem": "I like ___ books in bed.",
+   "options": [
+    "reading",
+    "to reading",
+    "read",
+    "reads"
+   ],
+   "answer": 0,
+   "explain": "Sau 'like / love / enjoy' thường dùng V-ing."
+  },
+  {
+   "id": "a1-gv-026",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "like-ing",
+   "stem": "My dad enjoys ___ in the garden.",
+   "options": [
+    "work",
+    "to working",
+    "working",
+    "works"
+   ],
+   "answer": 2,
+   "explain": "'enjoy' luôn đi với V-ing."
+  },
+  {
+   "id": "a1-gv-027",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "like-ing",
+   "stem": "She hates ___ up early.",
+   "options": [
+    "gets",
+    "get",
+    "getting",
+    "to getting"
+   ],
+   "answer": 2,
+   "explain": "'hate' đi với V-ing để nói điều mình ghét làm."
+  },
+  {
+   "id": "a1-gv-028",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "like-ing",
+   "stem": "Do you like ___ to music?",
+   "options": [
+    "to listening",
+    "listen",
+    "listens",
+    "listening"
+   ],
+   "answer": 3,
+   "explain": "'like' + V-ing: listening. Chú ý 'listen to'."
+  },
+  {
+   "id": "a1-gv-029",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "prepositions-place",
+   "stem": "The keys are ___ the table.",
+   "options": [
+    "of",
+    "on",
+    "to",
+    "at"
+   ],
+   "answer": 1,
+   "explain": "Đồ vật nằm trên mặt bàn dùng 'on'."
+  },
+  {
+   "id": "a1-gv-030",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "prepositions-place",
+   "stem": "My phone is ___ my bag.",
+   "options": [
+    "on",
+    "in",
+    "to",
+    "at"
+   ],
+   "answer": 1,
+   "explain": "Bên trong một vật chứa (túi, hộp) dùng 'in'."
+  },
+  {
+   "id": "a1-gv-031",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "prepositions-place",
+   "stem": "The bank is ___ the post office and the café.",
+   "options": [
+    "in",
+    "between",
+    "next",
+    "under"
+   ],
+   "answer": 1,
+   "explain": "Ở giữa hai vật/nơi dùng 'between … and …'."
+  },
+  {
+   "id": "a1-gv-032",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "prepositions-place",
+   "stem": "The dog is sleeping ___ the bed.",
+   "options": [
+    "of",
+    "at",
+    "between",
+    "under"
+   ],
+   "answer": 3,
+   "explain": "Bên dưới dùng 'under'."
+  },
+  {
+   "id": "a1-gv-033",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "prepositions-place",
+   "stem": "The school is next ___ the park.",
+   "options": [
+    "with",
+    "to",
+    "at",
+    "of"
+   ],
+   "answer": 1,
+   "explain": "Bên cạnh: 'next to'."
+  },
+  {
+   "id": "a1-gv-034",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "articles-some-any",
+   "stem": "I have ___ apple in my bag.",
+   "options": [
+    "an",
+    "any",
+    "some",
+    "a"
+   ],
+   "answer": 0,
+   "explain": "Trước danh từ số ít bắt đầu bằng nguyên âm (apple) dùng 'an'."
+  },
+  {
+   "id": "a1-gv-035",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "articles-some-any",
+   "stem": "She is ___ doctor.",
+   "options": [
+    "a",
+    "an",
+    "some",
+    "the"
+   ],
+   "answer": 0,
+   "explain": "Nói nghề nghiệp với danh từ số ít bắt đầu bằng phụ âm dùng 'a'."
+  },
+  {
+   "id": "a1-gv-036",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "articles-some-any",
+   "stem": "Can I have ___ water, please?",
+   "options": [
+    "many",
+    "a",
+    "some",
+    "an"
+   ],
+   "answer": 2,
+   "explain": "Xin một ít thứ không đếm được (water) dùng 'some'."
+  },
+  {
+   "id": "a1-gv-037",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "articles-some-any",
+   "stem": "Do you have ___ brothers or sisters?",
+   "options": [
+    "a",
+    "an",
+    "any",
+    "much"
+   ],
+   "answer": 2,
+   "explain": "Câu hỏi với danh từ số nhiều dùng 'any'."
+  },
+  {
+   "id": "a1-gv-038",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "articles-some-any",
+   "stem": "It's ___ old house near the river.",
+   "options": [
+    "the",
+    "a",
+    "an",
+    "some"
+   ],
+   "answer": 2,
+   "explain": "'old' bắt đầu bằng nguyên âm nên dùng 'an'."
+  },
+  {
+   "id": "a1-gv-039",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-continuous",
+   "stem": "Be quiet! The baby ___.",
+   "options": [
+    "sleeping",
+    "sleep",
+    "sleeps",
+    "is sleeping"
+   ],
+   "answer": 3,
+   "explain": "Việc đang diễn ra ngay lúc nói dùng hiện tại tiếp diễn: is + V-ing."
+  },
+  {
+   "id": "a1-gv-040",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-continuous",
+   "stem": "Look! It ___ outside.",
+   "options": [
+    "raining",
+    "rains",
+    "is raining",
+    "rain"
+   ],
+   "answer": 2,
+   "explain": "'Look!' cho thấy việc đang xảy ra: is raining."
+  },
+  {
+   "id": "a1-gv-041",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-continuous",
+   "stem": "What ___ you doing now?",
+   "options": [
+    "do",
+    "is",
+    "does",
+    "are"
+   ],
+   "answer": 3,
+   "explain": "Câu hỏi tiếp diễn với 'you': What are you doing?"
+  },
+  {
+   "id": "a1-gv-042",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-continuous",
+   "stem": "They ___ playing football at the moment.",
+   "options": [
+    "is",
+    "am",
+    "are",
+    "do"
+   ],
+   "answer": 2,
+   "explain": "Chủ ngữ 'they' đi với 'are' + V-ing."
+  },
+  {
+   "id": "a1-gv-043",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "present-continuous",
+   "stem": "I'm not ___ TV. I'm reading.",
+   "options": [
+    "watching",
+    "watches",
+    "watched",
+    "watch"
+   ],
+   "answer": 0,
+   "explain": "Phủ định tiếp diễn: am not + V-ing."
+  },
+  {
+   "id": "a1-gv-044",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-be",
+   "stem": "I ___ at home yesterday evening.",
+   "options": [
+    "were",
+    "am",
+    "is",
+    "was"
+   ],
+   "answer": 3,
+   "explain": "Quá khứ của 'be' với 'I' là 'was'."
+  },
+  {
+   "id": "a1-gv-045",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-be",
+   "stem": "We ___ very tired after the trip.",
+   "options": [
+    "were",
+    "be",
+    "are",
+    "was"
+   ],
+   "answer": 0,
+   "explain": "Quá khứ của 'be' với 'we' là 'were'."
+  },
+  {
+   "id": "a1-gv-046",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-be",
+   "stem": "___ you at school last Monday?",
+   "options": [
+    "Were",
+    "Was",
+    "Did",
+    "Are"
+   ],
+   "answer": 0,
+   "explain": "Câu hỏi quá khứ với 'you': 'Were you …?'."
+  },
+  {
+   "id": "a1-gv-047",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-be",
+   "stem": "The film ___ very good. I didn't like it.",
+   "options": [
+    "wasn't",
+    "isn't",
+    "didn't",
+    "weren't"
+   ],
+   "answer": 0,
+   "explain": "'The film' số ít, quá khứ phủ định: wasn't."
+  },
+  {
+   "id": "a1-gv-048",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "past-be",
+   "stem": "Where ___ your keys this morning?",
+   "options": [
+    "are",
+    "were",
+    "did",
+    "was"
+   ],
+   "answer": 1,
+   "explain": "'your keys' số nhiều, quá khứ: were."
+  },
+  {
+   "id": "a1-gv-049",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "going-to",
+   "stem": "I'm going ___ visit my grandmother tomorrow.",
+   "options": [
+    "to",
+    "at",
+    "-",
+    "for"
+   ],
+   "answer": 0,
+   "explain": "Dự định tương lai: be going to + động từ nguyên mẫu."
+  },
+  {
+   "id": "a1-gv-050",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "going-to",
+   "stem": "She ___ going to buy a new phone.",
+   "options": [
+    "does",
+    "are",
+    "am",
+    "is"
+   ],
+   "answer": 3,
+   "explain": "Chủ ngữ 'she' dùng 'is going to'."
+  },
+  {
+   "id": "a1-gv-051",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "going-to",
+   "stem": "Are you going to ___ the party tonight?",
+   "options": [
+    "came to",
+    "comes to",
+    "come to",
+    "coming to"
+   ],
+   "answer": 2,
+   "explain": "Sau 'going to' là động từ nguyên mẫu."
+  },
+  {
+   "id": "a1-gv-052",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "going-to",
+   "stem": "Look at those clouds! It's going to ___.",
+   "options": [
+    "rain",
+    "rained",
+    "rains",
+    "raining"
+   ],
+   "answer": 0,
+   "explain": "Dự đoán dựa trên dấu hiệu trước mắt: going to + nguyên mẫu."
+  },
+  {
+   "id": "a1-gv-053",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "pronouns-possessives",
+   "stem": "This is my friend. ___ name is Minh.",
+   "options": [
+    "Him",
+    "He",
+    "His",
+    "He's"
+   ],
+   "answer": 2,
+   "explain": "Tính từ sở hữu của 'he' là 'his', đứng trước danh từ."
+  },
+  {
+   "id": "a1-gv-054",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "pronouns-possessives",
+   "stem": "Can you help ___? I'm lost.",
+   "options": [
+    "my",
+    "me",
+    "I",
+    "mine"
+   ],
+   "answer": 1,
+   "explain": "Sau động từ dùng đại từ tân ngữ: me."
+  },
+  {
+   "id": "a1-gv-055",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "pronouns-possessives",
+   "stem": "Anna and Ben love ___ dog.",
+   "options": [
+    "there",
+    "them",
+    "their",
+    "they"
+   ],
+   "answer": 2,
+   "explain": "Tính từ sở hữu của 'they' là 'their'."
+  },
+  {
+   "id": "a1-gv-056",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "pronouns-possessives",
+   "stem": "That isn't your bag. It's ___.",
+   "options": [
+    "I",
+    "me",
+    "my",
+    "mine"
+   ],
+   "answer": 3,
+   "explain": "Đại từ sở hữu đứng một mình: mine (của tôi)."
+  },
+  {
+   "id": "a1-gv-057",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "pronouns-possessives",
+   "stem": "I see Linh every day. I like ___ a lot.",
+   "options": [
+    "hers",
+    "she",
+    "his",
+    "her"
+   ],
+   "answer": 3,
+   "explain": "Tân ngữ của 'she' là 'her'."
+  },
+  {
+   "id": "a1-gv-058",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "question-words",
+   "stem": "___ is your birthday? — It's in May.",
+   "options": [
+    "Where",
+    "When",
+    "Who",
+    "What"
+   ],
+   "answer": 1,
+   "explain": "Hỏi về thời gian dùng 'When'."
+  },
+  {
+   "id": "a1-gv-059",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "question-words",
+   "stem": "___ do you live? — In Da Nang.",
+   "options": [
+    "How",
+    "Where",
+    "When",
+    "Why"
+   ],
+   "answer": 1,
+   "explain": "Hỏi nơi chốn dùng 'Where'."
+  },
+  {
+   "id": "a1-gv-060",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "question-words",
+   "stem": "___ old is your son? — He's six.",
+   "options": [
+    "Which",
+    "Who",
+    "What",
+    "How"
+   ],
+   "answer": 3,
+   "explain": "Hỏi tuổi: 'How old …?'."
+  },
+  {
+   "id": "a1-gv-061",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "question-words",
+   "stem": "___ is that man? — He's my teacher.",
+   "options": [
+    "Who",
+    "Whose",
+    "What",
+    "Where"
+   ],
+   "answer": 0,
+   "explain": "Hỏi về người dùng 'Who'."
+  },
+  {
+   "id": "a1-gv-062",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "question-words",
+   "stem": "___ much is this T-shirt?",
+   "options": [
+    "How",
+    "Who",
+    "What",
+    "Which"
+   ],
+   "answer": 0,
+   "explain": "Hỏi giá: 'How much …?'."
+  },
+  {
+   "id": "a1-gv-063",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "prepositions-time",
+   "stem": "The shop opens ___ 8 o'clock.",
+   "options": [
+    "on",
+    "by",
+    "at",
+    "in"
+   ],
+   "answer": 2,
+   "explain": "Giờ cụ thể dùng 'at'."
+  },
+  {
+   "id": "a1-gv-064",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "prepositions-time",
+   "stem": "My birthday is ___ June.",
+   "options": [
+    "in",
+    "on",
+    "to",
+    "at"
+   ],
+   "answer": 0,
+   "explain": "Tháng dùng 'in'."
+  },
+  {
+   "id": "a1-gv-065",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "prepositions-time",
+   "stem": "We have English ___ Monday.",
+   "options": [
+    "to",
+    "on",
+    "at",
+    "in"
+   ],
+   "answer": 1,
+   "explain": "Ngày trong tuần dùng 'on'."
+  },
+  {
+   "id": "a1-gv-066",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "prepositions-time",
+   "stem": "I usually read ___ the evening.",
+   "options": [
+    "in",
+    "on",
+    "by",
+    "at"
+   ],
+   "answer": 0,
+   "explain": "Buổi trong ngày: in the morning / afternoon / evening."
+  },
+  {
+   "id": "a1-gv-067",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "plurals",
+   "stem": "There are three ___ in the room.",
+   "options": [
+    "childs",
+    "children",
+    "child",
+    "childrens"
+   ],
+   "answer": 1,
+   "explain": "Số nhiều bất quy tắc: child → children."
+  },
+  {
+   "id": "a1-gv-068",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "plurals",
+   "stem": "I need two ___ for this sandwich.",
+   "options": [
+    "tomatoies",
+    "tomatos",
+    "tomatoes",
+    "tomato"
+   ],
+   "answer": 2,
+   "explain": "Danh từ tận cùng -o như tomato thêm -es: tomatoes."
+  },
+  {
+   "id": "a1-gv-069",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "plurals",
+   "stem": "She has two small ___.",
+   "options": [
+    "boxies",
+    "box",
+    "boxes",
+    "boxs"
+   ],
+   "answer": 2,
+   "explain": "Danh từ tận cùng -x thêm -es: boxes."
+  },
+  {
+   "id": "a1-gv-070",
+   "type": "gv",
+   "skill": "grammar",
+   "tag": "plurals",
+   "stem": "Brush your ___ before bed.",
+   "options": [
+    "tooth",
+    "tooths",
+    "teeths",
+    "teeth"
+   ],
+   "answer": 3,
+   "explain": "Số nhiều bất quy tắc: tooth → teeth."
+  },
+  {
+   "id": "a1-gv-071",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "family",
+   "stem": "My father's sister is my ___.",
+   "options": [
+    "niece",
+    "uncle",
+    "aunt",
+    "cousin"
+   ],
+   "answer": 2,
+   "explain": "Chị/em gái của bố là cô: aunt."
+  },
+  {
+   "id": "a1-gv-072",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "family",
+   "stem": "My mother's father is my ___.",
+   "options": [
+    "grandfather",
+    "brother",
+    "uncle",
+    "father-in-law"
+   ],
+   "answer": 0,
+   "explain": "Bố của mẹ là ông ngoại: grandfather."
+  },
+  {
+   "id": "a1-gv-073",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "family",
+   "stem": "My aunt's son is my ___.",
+   "options": [
+    "cousin",
+    "nephew",
+    "brother",
+    "uncle"
+   ],
+   "answer": 0,
+   "explain": "Con của cô/dì/chú/bác là anh chị em họ: cousin."
+  },
+  {
+   "id": "a1-gv-074",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "food",
+   "stem": "I eat ___ for breakfast with milk.",
+   "options": [
+    "plate",
+    "cereal",
+    "dinner",
+    "kitchen"
+   ],
+   "answer": 1,
+   "explain": "'cereal' là ngũ cốc ăn sáng, thường ăn với sữa."
+  },
+  {
+   "id": "a1-gv-075",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "food",
+   "stem": "Can I have a ___ of tea, please?",
+   "options": [
+    "slice",
+    "cup",
+    "plate",
+    "piece"
+   ],
+   "answer": 1,
+   "explain": "Đồ uống nóng: a cup of tea / coffee."
+  },
+  {
+   "id": "a1-gv-076",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "food",
+   "stem": "Bananas and oranges are ___.",
+   "options": [
+    "meat",
+    "drinks",
+    "fruit",
+    "vegetables"
+   ],
+   "answer": 2,
+   "explain": "Chuối và cam là trái cây: fruit."
+  },
+  {
+   "id": "a1-gv-077",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "food",
+   "stem": "I'm ___. Can we have lunch now?",
+   "options": [
+    "tired",
+    "thirsty",
+    "hungry",
+    "angry"
+   ],
+   "answer": 2,
+   "explain": "Đói: hungry. Khát mới là thirsty."
+  },
+  {
+   "id": "a1-gv-078",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "daily-routine",
+   "stem": "I ___ up at 6:30 every day.",
+   "options": [
+    "get",
+    "go",
+    "do",
+    "make"
+   ],
+   "answer": 0,
+   "explain": "'get up' = thức dậy."
+  },
+  {
+   "id": "a1-gv-079",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "daily-routine",
+   "stem": "After dinner, I ___ my homework.",
+   "options": [
+    "take",
+    "play",
+    "make",
+    "do"
+   ],
+   "answer": 3,
+   "explain": "Cụm cố định: do homework."
+  },
+  {
+   "id": "a1-gv-080",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "daily-routine",
+   "stem": "She ___ a shower every morning.",
+   "options": [
+    "gets",
+    "takes",
+    "does",
+    "makes"
+   ],
+   "answer": 1,
+   "explain": "'take a shower' = tắm vòi sen."
+  },
+  {
+   "id": "a1-gv-081",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "daily-routine",
+   "stem": "I go to ___ at 11 p.m.",
+   "options": [
+    "the bed",
+    "bed",
+    "home bed",
+    "sleep"
+   ],
+   "answer": 1,
+   "explain": "'go to bed' = đi ngủ, không có 'the'."
+  },
+  {
+   "id": "a1-gv-082",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "numbers-time",
+   "stem": "There are ___ days in a week.",
+   "options": [
+    "eight",
+    "seven",
+    "six",
+    "twelve"
+   ],
+   "answer": 1,
+   "explain": "Một tuần có bảy ngày."
+  },
+  {
+   "id": "a1-gv-083",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "numbers-time",
+   "stem": "It's 7:30. It's half ___ seven.",
+   "options": [
+    "to",
+    "after",
+    "past",
+    "on"
+   ],
+   "answer": 2,
+   "explain": "7:30 đọc là 'half past seven' (bảy giờ rưỡi)."
+  },
+  {
+   "id": "a1-gv-084",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "numbers-time",
+   "stem": "The day after Monday is ___.",
+   "options": [
+    "Sunday",
+    "Thursday",
+    "Wednesday",
+    "Tuesday"
+   ],
+   "answer": 3,
+   "explain": "Sau thứ Hai là thứ Ba: Tuesday."
+  },
+  {
+   "id": "a1-gv-085",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "places",
+   "stem": "You can borrow books from the ___.",
+   "options": [
+    "hospital",
+    "bakery",
+    "station",
+    "library"
+   ],
+   "answer": 3,
+   "explain": "Mượn sách ở thư viện: library."
+  },
+  {
+   "id": "a1-gv-086",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "places",
+   "stem": "We buy bread at the ___.",
+   "options": [
+    "museum",
+    "bakery",
+    "pharmacy",
+    "bank"
+   ],
+   "answer": 1,
+   "explain": "Bánh mì mua ở tiệm bánh: bakery."
+  },
+  {
+   "id": "a1-gv-087",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "places",
+   "stem": "I'm ill. I need to go to the ___.",
+   "options": [
+    "bookshop",
+    "post office",
+    "doctor's",
+    "cinema"
+   ],
+   "answer": 2,
+   "explain": "Ốm thì đi khám: the doctor's."
+  },
+  {
+   "id": "a1-gv-088",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "jobs",
+   "stem": "A ___ works in a school and teaches children.",
+   "options": [
+    "chef",
+    "pilot",
+    "teacher",
+    "farmer"
+   ],
+   "answer": 2,
+   "explain": "Người dạy học ở trường: teacher."
+  },
+  {
+   "id": "a1-gv-089",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "jobs",
+   "stem": "A ___ cooks food in a restaurant.",
+   "options": [
+    "nurse",
+    "waiter",
+    "chef",
+    "driver"
+   ],
+   "answer": 2,
+   "explain": "Người nấu ăn ở nhà hàng: chef (hoặc cook)."
+  },
+  {
+   "id": "a1-gv-090",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "clothes",
+   "stem": "It's cold. Put on your ___.",
+   "options": [
+    "jacket",
+    "shorts",
+    "sandals",
+    "T-shirt"
+   ],
+   "answer": 0,
+   "explain": "Trời lạnh thì mặc áo khoác: jacket."
+  },
+  {
+   "id": "a1-gv-091",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "clothes",
+   "stem": "The sky is ___ on a sunny day.",
+   "options": [
+    "pink",
+    "brown",
+    "green",
+    "blue"
+   ],
+   "answer": 3,
+   "explain": "Bầu trời ngày nắng có màu xanh: blue."
+  },
+  {
+   "id": "a1-gv-092",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "weather",
+   "stem": "Take an umbrella. It's ___.",
+   "options": [
+    "sunny",
+    "dry",
+    "hot",
+    "rainy"
+   ],
+   "answer": 3,
+   "explain": "Mang ô vì trời mưa: rainy."
+  },
+  {
+   "id": "a1-gv-093",
+   "type": "gv",
+   "skill": "vocab",
+   "tag": "weather",
+   "stem": "It's very ___ today — 38 degrees!",
+   "options": [
+    "snowy",
+    "cool",
+    "hot",
+    "cold"
+   ],
+   "answer": 2,
+   "explain": "38 độ là rất nóng: hot."
+  },
+  {
+   "id": "a1-rd-01",
+   "type": "reading",
+   "title": "A note on the fridge",
+   "kind": "note",
+   "text": "Hi Minh,\nI'm at the supermarket now. Your dinner is in the fridge — it's chicken and rice. Please put it in the microwave for two minutes. Don't forget to feed the cat! Her food is in the cupboard next to the window. Your sister is at her friend's house. She is coming home at eight o'clock. Please do your homework before you play games.\nSee you at seven.\nLove, Mum",
+   "questions": [
+    {
+     "id": "a1-rd-01-q1",
+     "kind": "choice",
+     "q": "Where is Minh's mother now?",
+     "options": [
+      "At her friend's house",
+      "At home",
+      "At the supermarket"
+     ],
+     "answer": 2,
+     "explain": "Câu đầu: 'I'm at the supermarket now'."
+    },
+    {
+     "id": "a1-rd-01-q2",
+     "kind": "choice",
+     "q": "What is for dinner?",
+     "options": [
+      "Fish and rice",
+      "Chicken and rice",
+      "Chicken soup"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: 'Your dinner … it's chicken and rice'."
+    },
+    {
+     "id": "a1-rd-01-q3",
+     "kind": "tf",
+     "q": "The cat's food is in the fridge.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Thức ăn của mèo ở trong tủ cạnh cửa sổ (cupboard), không phải tủ lạnh."
+    },
+    {
+     "id": "a1-rd-01-q4",
+     "kind": "tf",
+     "q": "Minh's sister is coming home at eight.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'She is coming home at eight o'clock'."
+    },
+    {
+     "id": "a1-rd-01-q5",
+     "kind": "choice",
+     "q": "What must Minh do before he plays games?",
+     "options": [
+      "His homework",
+      "Cook dinner",
+      "Feed the cat"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'Please do your homework before you play games'."
+    }
+   ]
+  },
+  {
+   "id": "a1-rd-02",
+   "type": "reading",
+   "title": "My best friend",
+   "kind": "text",
+   "text": "My best friend is Sara. She is eleven years old, the same as me. She lives in a small flat near my house with her parents and her little brother, Leo. Sara has long black hair and big brown eyes. She loves animals and she has two rabbits. At school, her favourite subject is art. She can draw very well. We walk to school together every day. On Saturdays we often go to the park and ride our bikes. Sara doesn't like football, but she loves swimming.",
+   "questions": [
+    {
+     "id": "a1-rd-02-q1",
+     "kind": "choice",
+     "q": "How old is Sara?",
+     "options": [
+      "Ten",
+      "Eleven",
+      "Twelve"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: 'She is eleven years old, the same as me'."
+    },
+    {
+     "id": "a1-rd-02-q2",
+     "kind": "choice",
+     "q": "Who is Leo?",
+     "options": [
+      "Sara's father",
+      "Sara's brother",
+      "Sara's friend"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: '… her little brother, Leo'."
+    },
+    {
+     "id": "a1-rd-02-q3",
+     "kind": "tf",
+     "q": "Sara has a dog.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Sara có hai con thỏ (two rabbits), không phải chó."
+    },
+    {
+     "id": "a1-rd-02-q4",
+     "kind": "choice",
+     "q": "What is Sara good at?",
+     "options": [
+      "Drawing",
+      "Football",
+      "Singing"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'She can draw very well'."
+    },
+    {
+     "id": "a1-rd-02-q5",
+     "kind": "tf",
+     "q": "Sara and the writer go to school by bus.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Hai bạn đi bộ đến trường: 'We walk to school together'."
+    }
+   ]
+  },
+  {
+   "id": "a1-rd-03",
+   "type": "reading",
+   "title": "City Swimming Pool",
+   "kind": "notice",
+   "text": "CITY SWIMMING POOL\nOpen every day from 6 a.m. to 9 p.m. (Sundays: 8 a.m. to 6 p.m.) Tickets: Adults $4. Children under 12: $2. Children under 3: free. Swimming lessons for children: Tuesday and Thursday, 4 p.m. to 5 p.m. Please bring your own towel. You must wear a swimming cap in the pool. No food or drink near the water. The café is open from 10 a.m.",
+   "questions": [
+    {
+     "id": "a1-rd-03-q1",
+     "kind": "choice",
+     "q": "What time does the pool close on Sundays?",
+     "options": [
+      "9 p.m.",
+      "6 p.m.",
+      "8 a.m."
+     ],
+     "answer": 1,
+     "explain": "Chủ nhật mở từ 8 giờ sáng đến 6 giờ chiều."
+    },
+    {
+     "id": "a1-rd-03-q2",
+     "kind": "choice",
+     "q": "How much is a ticket for a child of eight?",
+     "options": [
+      "$2",
+      "$4",
+      "Free"
+     ],
+     "answer": 0,
+     "explain": "Trẻ dưới 12 tuổi: $2."
+    },
+    {
+     "id": "a1-rd-03-q3",
+     "kind": "choice",
+     "q": "When are the children's lessons?",
+     "options": [
+      "Saturday and Sunday",
+      "Tuesday and Thursday",
+      "Every day"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: 'Tuesday and Thursday, 4 p.m. to 5 p.m.'"
+    },
+    {
+     "id": "a1-rd-03-q4",
+     "kind": "tf",
+     "q": "The pool gives you a towel.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "'Please bring your own towel' — phải tự mang khăn."
+    },
+    {
+     "id": "a1-rd-03-q5",
+     "kind": "tf",
+     "q": "You can eat next to the pool.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: 'No food or drink near the water'."
+    }
+   ]
+  },
+  {
+   "id": "a1-rd-04",
+   "type": "reading",
+   "title": "A day in Hoa's life",
+   "kind": "text",
+   "text": "Hoa is a nurse in a big hospital in Ho Chi Minh City. She gets up at five o'clock every morning because she starts work at six thirty. She has a quick breakfast — usually bread and a coffee — and then she goes to work by motorbike. At the hospital, she looks after old people. The work is hard, but she likes it. She finishes work at three in the afternoon. In the evening she cooks dinner with her husband and they watch TV. She goes to bed early,\nat about nine thirty.",
+   "questions": [
+    {
+     "id": "a1-rd-04-q1",
+     "kind": "choice",
+     "q": "What is Hoa's job?",
+     "options": [
+      "A doctor",
+      "A cook",
+      "A nurse"
+     ],
+     "answer": 2,
+     "explain": "Bài đọc có câu: 'Hoa is a nurse in a big hospital'."
+    },
+    {
+     "id": "a1-rd-04-q2",
+     "kind": "choice",
+     "q": "Why does she get up at five?",
+     "options": [
+      "She likes the morning",
+      "She starts work at six thirty",
+      "She goes running"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: '… because she starts work at six thirty'."
+    },
+    {
+     "id": "a1-rd-04-q3",
+     "kind": "choice",
+     "q": "How does she go to work?",
+     "options": [
+      "By bus",
+      "On foot",
+      "By motorbike"
+     ],
+     "answer": 2,
+     "explain": "Bài đọc có câu: 'she goes to work by motorbike'."
+    },
+    {
+     "id": "a1-rd-04-q4",
+     "kind": "tf",
+     "q": "Hoa doesn't like her job.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: 'The work is hard, but she likes it'."
+    },
+    {
+     "id": "a1-rd-04-q5",
+     "kind": "tf",
+     "q": "Hoa has two children.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 2,
+     "explain": "Bài không nói Hoa có con hay không."
+    }
+   ]
+  },
+  {
+   "id": "a1-rd-05",
+   "type": "reading",
+   "title": "Message from a new friend",
+   "kind": "email",
+   "text": "Hi! My name is Ana and I'm from Brazil. I'm twelve years old and I live in São Paulo, a very big city. I have one sister. Her name is Clara and she's fifteen. My father is a taxi driver and my mother works in a shop. I love music and I play the guitar. I'm learning English at school and I want to practise with a friend. What about you? What do you like doing? Please write back soon!\nAna",
+   "questions": [
+    {
+     "id": "a1-rd-05-q1",
+     "kind": "choice",
+     "q": "Where is Ana from?",
+     "options": [
+      "Brazil",
+      "Spain",
+      "Portugal"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'I'm from Brazil'."
+    },
+    {
+     "id": "a1-rd-05-q2",
+     "kind": "choice",
+     "q": "How old is Clara?",
+     "options": [
+      "Fifteen",
+      "Twelve",
+      "Thirteen"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'Her name is Clara and she's fifteen'."
+    },
+    {
+     "id": "a1-rd-05-q3",
+     "kind": "choice",
+     "q": "What does Ana's father do?",
+     "options": [
+      "He's a teacher",
+      "He's a taxi driver",
+      "He works in a shop"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: 'My father is a taxi driver'."
+    },
+    {
+     "id": "a1-rd-05-q4",
+     "kind": "tf",
+     "q": "Ana plays the piano.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Ana chơi guitar: 'I play the guitar'."
+    },
+    {
+     "id": "a1-rd-05-q5",
+     "kind": "choice",
+     "q": "Why is Ana writing?",
+     "options": [
+      "She wants a guitar",
+      "She wants an English-speaking friend",
+      "She is visiting Vietnam"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: 'I want to practise with a friend … Please write back soon'."
+    }
+   ]
+  },
+  {
+   "id": "a1-rd-06",
+   "type": "reading",
+   "title": "The weekend market",
+   "kind": "text",
+   "text": "Every Sunday morning there is a market in the main square of our town. It starts at seven and finishes at one. You can buy fresh fruit and vegetables, fish, flowers and clothes. There is also a man who sells old books. My family goes there every week. My mother buys vegetables and my father buys fish. I always look at the books. The prices are cheaper than in the supermarket, and the people are friendly. At eleven o'clock there is music in the square.",
+   "questions": [
+    {
+     "id": "a1-rd-06-q1",
+     "kind": "choice",
+     "q": "When is the market?",
+     "options": [
+      "Every evening",
+      "On Sunday mornings",
+      "On Saturdays"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: 'Every Sunday morning'."
+    },
+    {
+     "id": "a1-rd-06-q2",
+     "kind": "choice",
+     "q": "What does the writer's father buy?",
+     "options": [
+      "Books",
+      "Fish",
+      "Vegetables"
+     ],
+     "answer": 1,
+     "explain": "Bài đọc có câu: 'my father buys fish'."
+    },
+    {
+     "id": "a1-rd-06-q3",
+     "kind": "tf",
+     "q": "The market finishes at one o'clock.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 0,
+     "explain": "Bài đọc có câu: 'It starts at seven and finishes at one'."
+    },
+    {
+     "id": "a1-rd-06-q4",
+     "kind": "tf",
+     "q": "Things at the market are more expensive than at the supermarket.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Giá ở chợ rẻ hơn siêu thị: 'cheaper than in the supermarket'."
+    },
+    {
+     "id": "a1-rd-06-q5",
+     "kind": "choice",
+     "q": "What happens at eleven o'clock?",
+     "options": [
+      "The books arrive",
+      "The market closes",
+      "There is music"
+     ],
+     "answer": 2,
+     "explain": "Bài đọc có câu: 'At eleven o'clock there is music in the square'."
+    }
+   ]
+  },
+  {
+   "id": "a1-ls-01",
+   "type": "listening",
+   "title": "At the café",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Waiter",
+     "text": "Hello! What would you like?"
+    },
+    {
+     "speaker": "B",
+     "name": "Lan",
+     "text": "Can I have a hot chocolate, please?"
+    },
+    {
+     "speaker": "A",
+     "name": "Waiter",
+     "text": "Small or large?"
+    },
+    {
+     "speaker": "B",
+     "name": "Lan",
+     "text": "Large, please. And a piece of chocolate cake."
+    },
+    {
+     "speaker": "A",
+     "name": "Waiter",
+     "text": "Sorry, we don't have any chocolate cake today. We have apple cake."
+    },
+    {
+     "speaker": "B",
+     "name": "Lan",
+     "text": "OK, apple cake then. How much is that?"
+    },
+    {
+     "speaker": "A",
+     "name": "Waiter",
+     "text": "That's five dollars fifty."
+    },
+    {
+     "speaker": "B",
+     "name": "Lan",
+     "text": "Here you are. Thank you!"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a1-ls-01-q1",
+     "kind": "choice",
+     "q": "What drink does Lan order?",
+     "options": [
+      "Tea",
+      "Coffee",
+      "Hot chocolate"
+     ],
+     "answer": 2,
+     "explain": "Lan gọi 'a hot chocolate'."
+    },
+    {
+     "id": "a1-ls-01-q2",
+     "kind": "choice",
+     "q": "What size is her drink?",
+     "options": [
+      "Large",
+      "Small",
+      "Medium"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'Large, please'."
+    },
+    {
+     "id": "a1-ls-01-q3",
+     "kind": "choice",
+     "q": "Why can't Lan have chocolate cake?",
+     "options": [
+      "It's too expensive",
+      "They don't have any today",
+      "She doesn't like it"
+     ],
+     "answer": 1,
+     "explain": "Người phục vụ nói hôm nay hết bánh sô-cô-la."
+    },
+    {
+     "id": "a1-ls-01-q4",
+     "kind": "choice",
+     "q": "What cake does she get?",
+     "options": [
+      "Banana cake",
+      "Lemon cake",
+      "Apple cake"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'OK, apple cake then'."
+    },
+    {
+     "id": "a1-ls-01-q5",
+     "kind": "choice",
+     "q": "How much does she pay?",
+     "options": [
+      "$5.15",
+      "$5.50",
+      "$15.50"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'That's five dollars fifty'."
+    }
+   ]
+  },
+  {
+   "id": "a1-ls-02",
+   "type": "listening",
+   "title": "Where is the station?",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Tourist",
+     "text": "Excuse me, is there a train station near here?"
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Yes, there is. Go straight on and turn left at the bank."
+    },
+    {
+     "speaker": "A",
+     "name": "Tourist",
+     "text": "Turn left at the bank. Then what?"
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "The station is on the right, next to a big hotel."
+    },
+    {
+     "speaker": "A",
+     "name": "Tourist",
+     "text": "Is it far?"
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "No, it's about five minutes on foot."
+    },
+    {
+     "speaker": "A",
+     "name": "Tourist",
+     "text": "Great. Thanks a lot!"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a1-ls-02-q1",
+     "kind": "choice",
+     "q": "What is the tourist looking for?",
+     "options": [
+      "A bank",
+      "The train station",
+      "A hotel"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'Is there a train station near here?'"
+    },
+    {
+     "id": "a1-ls-02-q2",
+     "kind": "choice",
+     "q": "Where must the tourist turn left?",
+     "options": [
+      "At the park",
+      "At the bank",
+      "At the hotel"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'turn left at the bank'."
+    },
+    {
+     "id": "a1-ls-02-q3",
+     "kind": "tf",
+     "q": "The station is on the left.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Nhà ga ở bên phải: 'on the right'."
+    },
+    {
+     "id": "a1-ls-02-q4",
+     "kind": "choice",
+     "q": "What is next to the station?",
+     "options": [
+      "A café",
+      "A bank",
+      "A big hotel"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'next to a big hotel'."
+    },
+    {
+     "id": "a1-ls-02-q5",
+     "kind": "choice",
+     "q": "How long does it take to walk there?",
+     "options": [
+      "About fifteen minutes",
+      "About an hour",
+      "About five minutes"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'about five minutes on foot'."
+    }
+   ]
+  },
+  {
+   "id": "a1-ls-03",
+   "type": "listening",
+   "title": "A phone call",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Mai",
+     "text": "Hi, Tom. Are you busy on Saturday?"
+    },
+    {
+     "speaker": "B",
+     "name": "Tom",
+     "text": "In the morning, yes. I have a football match."
+    },
+    {
+     "speaker": "A",
+     "name": "Mai",
+     "text": "What about the afternoon? I'm going to the cinema."
+    },
+    {
+     "speaker": "B",
+     "name": "Tom",
+     "text": "Sounds good. What time does the film start?"
+    },
+    {
+     "speaker": "A",
+     "name": "Mai",
+     "text": "At four o'clock. Let's meet at the cinema at half past three."
+    },
+    {
+     "speaker": "B",
+     "name": "Tom",
+     "text": "OK. Can my sister come too?"
+    },
+    {
+     "speaker": "A",
+     "name": "Mai",
+     "text": "Of course! See you on Saturday."
+    }
+   ],
+   "questions": [
+    {
+     "id": "a1-ls-03-q1",
+     "kind": "choice",
+     "q": "What is Tom doing on Saturday morning?",
+     "options": [
+      "Playing football",
+      "Going to the cinema",
+      "Visiting his sister"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'I have a football match'."
+    },
+    {
+     "id": "a1-ls-03-q2",
+     "kind": "choice",
+     "q": "What time does the film start?",
+     "options": [
+      "3:30",
+      "4:30",
+      "4:00"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'At four o'clock'."
+    },
+    {
+     "id": "a1-ls-03-q3",
+     "kind": "choice",
+     "q": "Where are they going to meet?",
+     "options": [
+      "At Tom's house",
+      "At the cinema",
+      "At the football match"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'Let's meet at the cinema'."
+    },
+    {
+     "id": "a1-ls-03-q4",
+     "kind": "choice",
+     "q": "When are they going to meet?",
+     "options": [
+      "At three o'clock",
+      "At half past three",
+      "At four o'clock"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'at half past three'."
+    },
+    {
+     "id": "a1-ls-03-q5",
+     "kind": "tf",
+     "q": "Tom's sister can't come.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Mai nói 'Of course!' — em gái Tom đi cùng được."
+    }
+   ]
+  },
+  {
+   "id": "a1-ls-04",
+   "type": "listening",
+   "title": "At the clothes shop",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Assistant",
+     "text": "Hello. Can I help you?"
+    },
+    {
+     "speaker": "B",
+     "name": "Hung",
+     "text": "Yes, I'm looking for a white shirt."
+    },
+    {
+     "speaker": "A",
+     "name": "Assistant",
+     "text": "What size are you?"
+    },
+    {
+     "speaker": "B",
+     "name": "Hung",
+     "text": "Medium, I think."
+    },
+    {
+     "speaker": "A",
+     "name": "Assistant",
+     "text": "Here's a medium. The changing room is over there."
+    },
+    {
+     "speaker": "B",
+     "name": "Hung",
+     "text": "Thanks. It's a bit small. Do you have a large?"
+    },
+    {
+     "speaker": "A",
+     "name": "Assistant",
+     "text": "Yes, here you are. It's twenty dollars."
+    },
+    {
+     "speaker": "B",
+     "name": "Hung",
+     "text": "Perfect. I'll take it."
+    }
+   ],
+   "questions": [
+    {
+     "id": "a1-ls-04-q1",
+     "kind": "choice",
+     "q": "What is Hung looking for?",
+     "options": [
+      "A white shirt",
+      "A white jacket",
+      "A blue shirt"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'I'm looking for a white shirt'."
+    },
+    {
+     "id": "a1-ls-04-q2",
+     "kind": "choice",
+     "q": "What size does he try first?",
+     "options": [
+      "Small",
+      "Medium",
+      "Large"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'Medium, I think'."
+    },
+    {
+     "id": "a1-ls-04-q3",
+     "kind": "choice",
+     "q": "What is wrong with the first shirt?",
+     "options": [
+      "It's too big",
+      "It's the wrong colour",
+      "It's too small"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'It's a bit small'."
+    },
+    {
+     "id": "a1-ls-04-q4",
+     "kind": "choice",
+     "q": "How much is the shirt?",
+     "options": [
+      "$30",
+      "$12",
+      "$20"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'It's twenty dollars'."
+    },
+    {
+     "id": "a1-ls-04-q5",
+     "kind": "tf",
+     "q": "Hung buys the shirt.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'Perfect. I'll take it.'"
+    }
+   ]
+  },
+  {
+   "id": "a1-ls-05",
+   "type": "listening",
+   "title": "School announcement",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Teacher",
+     "text": "Good morning, everyone. Here is some news for this week."
+    },
+    {
+     "speaker": "A",
+     "name": "Teacher",
+     "text": "On Wednesday there is no school because of the teachers' meeting."
+    },
+    {
+     "speaker": "A",
+     "name": "Teacher",
+     "text": "On Friday we are going to the zoo. The bus leaves at eight o'clock."
+    },
+    {
+     "speaker": "A",
+     "name": "Teacher",
+     "text": "Please bring a hat, some water and your lunch."
+    },
+    {
+     "speaker": "A",
+     "name": "Teacher",
+     "text": "We are coming back at three in the afternoon."
+    },
+    {
+     "speaker": "A",
+     "name": "Teacher",
+     "text": "And don't forget: the library is closed on Thursday."
+    }
+   ],
+   "questions": [
+    {
+     "id": "a1-ls-05-q1",
+     "kind": "choice",
+     "q": "Why is there no school on Wednesday?",
+     "options": [
+      "The school is closed for cleaning",
+      "It's a holiday",
+      "The teachers have a meeting"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'because of the teachers' meeting'."
+    },
+    {
+     "id": "a1-ls-05-q2",
+     "kind": "choice",
+     "q": "Where are the students going on Friday?",
+     "options": [
+      "To the library",
+      "To the beach",
+      "To the zoo"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'On Friday we are going to the zoo'."
+    },
+    {
+     "id": "a1-ls-05-q3",
+     "kind": "choice",
+     "q": "What time does the bus leave?",
+     "options": [
+      "9:00",
+      "8:00",
+      "3:00"
+     ],
+     "answer": 1,
+     "explain": "Trong bài nghe: 'The bus leaves at eight o'clock'."
+    },
+    {
+     "id": "a1-ls-05-q4",
+     "kind": "tf",
+     "q": "Students must buy lunch at the zoo.",
+     "options": [
+      "True",
+      "False",
+      "Not given"
+     ],
+     "answer": 1,
+     "explain": "Học sinh phải mang theo bữa trưa: 'bring … your lunch'."
+    },
+    {
+     "id": "a1-ls-05-q5",
+     "kind": "choice",
+     "q": "When is the library closed?",
+     "options": [
+      "Friday",
+      "Wednesday",
+      "Thursday"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'the library is closed on Thursday'."
+    }
+   ]
+  },
+  {
+   "id": "a1-ls-06",
+   "type": "listening",
+   "title": "A new neighbour",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Mrs Lee",
+     "text": "Hello! Are you the new family in number twelve?"
+    },
+    {
+     "speaker": "B",
+     "name": "Nam",
+     "text": "Yes, we are. I'm Nam. Nice to meet you."
+    },
+    {
+     "speaker": "A",
+     "name": "Mrs Lee",
+     "text": "Nice to meet you too. Where are you from?"
+    },
+    {
+     "speaker": "B",
+     "name": "Nam",
+     "text": "We're from Hue. We moved here last week."
+    },
+    {
+     "speaker": "A",
+     "name": "Mrs Lee",
+     "text": "Do you have any children?"
+    },
+    {
+     "speaker": "B",
+     "name": "Nam",
+     "text": "Yes, two daughters. They're seven and nine."
+    },
+    {
+     "speaker": "A",
+     "name": "Mrs Lee",
+     "text": "Lovely! The school is very near, just behind the park."
+    }
+   ],
+   "questions": [
+    {
+     "id": "a1-ls-06-q1",
+     "kind": "choice",
+     "q": "Where does Nam's family live now?",
+     "options": [
+      "At number twenty",
+      "At number two",
+      "At number twelve"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'the new family in number twelve'."
+    },
+    {
+     "id": "a1-ls-06-q2",
+     "kind": "choice",
+     "q": "Where are they from?",
+     "options": [
+      "Hanoi",
+      "Hoi An",
+      "Hue"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'We're from Hue'."
+    },
+    {
+     "id": "a1-ls-06-q3",
+     "kind": "choice",
+     "q": "When did they move?",
+     "options": [
+      "Last week",
+      "Yesterday",
+      "Last month"
+     ],
+     "answer": 0,
+     "explain": "Trong bài nghe: 'We moved here last week'."
+    },
+    {
+     "id": "a1-ls-06-q4",
+     "kind": "choice",
+     "q": "How many children does Nam have?",
+     "options": [
+      "One",
+      "Three",
+      "Two"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'Yes, two daughters'."
+    },
+    {
+     "id": "a1-ls-06-q5",
+     "kind": "choice",
+     "q": "Where is the school?",
+     "options": [
+      "Next to the park",
+      "In front of the park",
+      "Behind the park"
+     ],
+     "answer": 2,
+     "explain": "Trong bài nghe: 'just behind the park'."
+    }
+   ]
+  },
+  {
+   "id": "a1-sp-01",
+   "type": "speaking",
+   "mode": "read",
+   "text": "My name is Linh and I live in Hanoi.",
+   "vi": "Tên tôi là Linh và tôi sống ở Hà Nội."
+  },
+  {
+   "id": "a1-sp-02",
+   "type": "speaking",
+   "mode": "read",
+   "text": "I get up at six o'clock every morning.",
+   "vi": "Tôi thức dậy lúc sáu giờ mỗi sáng."
+  },
+  {
+   "id": "a1-sp-03",
+   "type": "speaking",
+   "mode": "read",
+   "text": "There are four people in my family.",
+   "vi": "Gia đình tôi có bốn người."
+  },
+  {
+   "id": "a1-sp-04",
+   "type": "speaking",
+   "mode": "read",
+   "text": "Can I have a glass of water, please?",
+   "vi": "Cho tôi xin một cốc nước nhé."
+  },
+  {
+   "id": "a1-sp-05",
+   "type": "speaking",
+   "mode": "read",
+   "text": "My brother likes playing football after school.",
+   "vi": "Em trai tôi thích chơi bóng đá sau giờ học."
+  },
+  {
+   "id": "a1-sp-06",
+   "type": "speaking",
+   "mode": "read",
+   "text": "The bank is next to the post office.",
+   "vi": "Ngân hàng ở cạnh bưu điện."
+  },
+  {
+   "id": "a1-sp-07",
+   "type": "speaking",
+   "mode": "read",
+   "text": "We are going to visit our grandparents on Sunday.",
+   "vi": "Chúng tôi sẽ đi thăm ông bà vào Chủ nhật."
+  },
+  {
+   "id": "a1-sp-08",
+   "type": "speaking",
+   "mode": "read",
+   "text": "She is reading a book in the living room.",
+   "vi": "Cô ấy đang đọc sách trong phòng khách."
+  },
+  {
+   "id": "a1-sp-09",
+   "type": "speaking",
+   "mode": "read",
+   "text": "It was very cold yesterday, so I stayed at home.",
+   "vi": "Hôm qua trời rất lạnh nên tôi ở nhà."
+  },
+  {
+   "id": "a1-sp-10",
+   "type": "speaking",
+   "mode": "read",
+   "text": "How much are these shoes?",
+   "vi": "Đôi giày này bao nhiêu tiền?"
+  },
+  {
+   "id": "a1-sp-11",
+   "type": "speaking",
+   "mode": "read",
+   "text": "I don't eat meat, but I love fish.",
+   "vi": "Tôi không ăn thịt nhưng tôi rất thích cá."
+  },
+  {
+   "id": "a1-sp-12",
+   "type": "speaking",
+   "mode": "read",
+   "text": "Excuse me, where is the train station?",
+   "vi": "Xin lỗi, nhà ga ở đâu ạ?"
+  },
+  {
+   "id": "a1-sp-13",
+   "type": "speaking",
+   "mode": "answer",
+   "text": "What do you usually have for breakfast?",
+   "vi": "Bạn thường ăn gì vào bữa sáng?",
+   "model": "I usually have bread and milk for breakfast.",
+   "keywords": [
+    "breakfast",
+    "usually"
+   ]
+  },
+  {
+   "id": "a1-sp-14",
+   "type": "speaking",
+   "mode": "answer",
+   "text": "Where do you live?",
+   "vi": "Bạn sống ở đâu?",
+   "model": "I live in a small house in Da Nang.",
+   "keywords": [
+    "live",
+    "in"
+   ]
+  },
+  {
+   "id": "a1-sp-15",
+   "type": "speaking",
+   "mode": "answer",
+   "text": "What do you like doing at the weekend?",
+   "vi": "Cuối tuần bạn thích làm gì?",
+   "model": "I like playing badminton and watching films at the weekend.",
+   "keywords": [
+    "like",
+    "weekend"
+   ]
+  },
+  {
+   "id": "a1-sp-16",
+   "type": "speaking",
+   "mode": "answer",
+   "text": "Tell me about your family.",
+   "vi": "Hãy kể về gia đình bạn.",
+   "model": "There are four people in my family: my parents, my sister and me.",
+   "keywords": [
+    "family",
+    "my"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "a1-t1",
+   "title": "Đề A1 số 1",
+   "minutes": 20,
+   "gv": [
+    "a1-gv-004",
+    "a1-gv-006",
+    "a1-gv-011",
+    "a1-gv-013",
+    "a1-gv-020",
+    "a1-gv-025",
+    "a1-gv-031",
+    "a1-gv-036",
+    "a1-gv-038",
+    "a1-gv-039",
+    "a1-gv-045",
+    "a1-gv-048",
+    "a1-gv-052",
+    "a1-gv-057",
+    "a1-gv-061",
+    "a1-gv-069",
+    "a1-gv-076",
+    "a1-gv-080",
+    "a1-gv-082",
+    "a1-gv-083"
+   ],
+   "reading": "a1-rd-01",
+   "listening": "a1-ls-01",
+   "speaking": [
+    "a1-sp-01",
+    "a1-sp-02",
+    "a1-sp-03",
+    "a1-sp-13"
+   ]
+  },
+  {
+   "id": "a1-t2",
+   "title": "Đề A1 số 2",
+   "minutes": 20,
+   "gv": [
+    "a1-gv-003",
+    "a1-gv-005",
+    "a1-gv-007",
+    "a1-gv-008",
+    "a1-gv-009",
+    "a1-gv-012",
+    "a1-gv-015",
+    "a1-gv-018",
+    "a1-gv-021",
+    "a1-gv-033",
+    "a1-gv-037",
+    "a1-gv-041",
+    "a1-gv-046",
+    "a1-gv-050",
+    "a1-gv-053",
+    "a1-gv-060",
+    "a1-gv-064",
+    "a1-gv-067",
+    "a1-gv-070",
+    "a1-gv-093"
+   ],
+   "reading": "a1-rd-02",
+   "listening": "a1-ls-02",
+   "speaking": [
+    "a1-sp-04",
+    "a1-sp-05",
+    "a1-sp-06",
+    "a1-sp-14"
+   ]
+  },
+  {
+   "id": "a1-t3",
+   "title": "Đề A1 số 3",
+   "minutes": 20,
+   "gv": [
+    "a1-gv-002",
+    "a1-gv-014",
+    "a1-gv-016",
+    "a1-gv-022",
+    "a1-gv-023",
+    "a1-gv-026",
+    "a1-gv-027",
+    "a1-gv-032",
+    "a1-gv-034",
+    "a1-gv-035",
+    "a1-gv-054",
+    "a1-gv-063",
+    "a1-gv-072",
+    "a1-gv-073",
+    "a1-gv-077",
+    "a1-gv-081",
+    "a1-gv-084",
+    "a1-gv-087",
+    "a1-gv-089",
+    "a1-gv-092"
+   ],
+   "reading": "a1-rd-03",
+   "listening": "a1-ls-03",
+   "speaking": [
+    "a1-sp-07",
+    "a1-sp-08",
+    "a1-sp-09",
+    "a1-sp-15"
+   ]
+  }
+ ]
+}

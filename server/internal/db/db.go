@@ -78,6 +78,9 @@ func Migrate(ctx context.Context, pool *pgxpool.Pool) error {
 	if err := seedPath(ctx, pool); err != nil {
 		return fmt.Errorf("migration %s: %w", pathMigration, err)
 	}
+	if err := seedBank(ctx, pool); err != nil {
+		return fmt.Errorf("migration %s: %w", bankMigration, err)
+	}
 	return nil
 }
 
