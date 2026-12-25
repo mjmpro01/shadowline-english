@@ -70,6 +70,13 @@ type Line struct {
 	Text    string `json:"text"`
 }
 
+// Passage is one text of a multiple-passage set.
+type Passage struct {
+	Kind  string `json:"kind"`
+	Title string `json:"title"`
+	Text  string `json:"text"`
+}
+
 // Item is one entry of the bank. Which fields it has depends on its type.
 type Item struct {
 	ID    string `json:"id"`
@@ -92,6 +99,9 @@ type Item struct {
 
 	// reading: the passage; speaking: the sentence, or the question asked
 	Text string `json:"text,omitempty"`
+	// reading, TOEIC part 7 of a full test: the two or three texts of a
+	// multiple-passage set, read together, in place of Text.
+	Texts []Passage `json:"texts,omitempty"`
 
 	// speaking
 	Mode     string   `json:"mode,omitempty"`
@@ -119,16 +129,33 @@ type Test struct {
 	Speaking  []string `json:"speaking,omitempty"`
 	// Parts is a TOEIC test's items, by part ("1" to "7").
 	Parts map[string][]string `json:"parts,omitempty"`
+	// Form is a TOEIC test's: FormFull for the whole test, empty for a mini
+	// test.
+	Form string `json:"form,omitempty"`
 }
 
-// IsTOEIC is a TOEIC mini test, made of parts rather than sections.
+// FormFull is a full TOEIC test: 200 questions in two hours, as the real one.
+const FormFull = "full"
+
+// IsTOEIC is a TOEIC test, made of parts rather than sections.
 func (t Test) IsTOEIC() bool { return len(t.Parts) > 0 }
+
+// IsFull is a full TOEIC test.
+func (t Test) IsFull() bool { return t.Form == FormFull }
+
+// PartsOf is the parts a TOEIC test is made of, by its form.
+func PartsOf(t Test) []ToeicPart {
+	if t.IsFull() {
+		return ToeicFullParts
+	}
+	return ToeicParts
+}
 
 // ItemIDs is every item a test uses, in the order it is taken.
 func (t Test) ItemIDs() []string {
 	if t.IsTOEIC() {
 		var out []string
-		for _, p := range ToeicParts {
+		for _, p := range PartsOf(t) {
 			out = append(out, t.Parts[strconv.Itoa(p.Part)]...)
 		}
 		return out
@@ -158,8 +185,54 @@ var ToeicParts = []ToeicPart{
 	{Part: 7, Type: TypeReading},
 }
 
-// ToeicPart7 is how many questions part 7 has in all.
+// ToeicFullParts is the full test: 200 questions, 100 heard and 100 read,
+// as the real TOEIC Listening and Reading test has them.
+var ToeicFullParts = []ToeicPart{
+	{Part: 1, Type: TypeP1, Listening: true, Items: 6},
+	{Part: 2, Type: TypeP2, Listening: true, Items: 25},
+	{Part: 3, Type: TypeListening, Listening: true, Items: 13, Questions: 3},
+	{Part: 4, Type: TypeListening, Listening: true, Items: 10, Questions: 3},
+	{Part: 5, Type: TypeGV, Items: 30},
+	{Part: 6, Type: TypeP6, Items: 4, Questions: 4},
+	{Part: 7, Type: TypeReading},
+}
+
+// ToeicPart7 is how many questions part 7 has in all, in a mini test.
 const ToeicPart7 = 9
+
+// Part 7 of a full test: its single passages' questions, and its
+// multiple-passage sets (two double, three triple) of five questions each.
+const (
+	ToeicFullSingle  = 29
+	ToeicFullDoubles = 2
+	ToeicFullTriples = 3
+	ToeicMultiAsked  = 5
+)
+
+// The time a full test takes, and each half alone.
+const (
+	ToeicFullMinutes      = 120
+	ToeicListeningMinutes = 45
+	ToeicReadingMinutes   = 75
+)
+
+// The halves a full test can be taken in alone.
+const (
+	HalfListening = "listening"
+	HalfReading   = "reading"
+)
+
+// InHalf says whether a part belongs to the half asked for; every part does
+// when the whole test is taken.
+func InHalf(p ToeicPart, half string) bool {
+	switch half {
+	case HalfListening:
+		return p.Listening
+	case HalfReading:
+		return !p.Listening
+	}
+	return true
+}
 
 // Asked is one question a test asks: its id (an item's for parts 1, 2 and 5
 // and the level tests' grammar items, otherwise a question's), its answer, and
@@ -300,6 +373,9 @@ func parseTOEIC(f File) error {
 		if spec.Questions > 0 && len(it.Questions) != spec.Questions {
 			return fmt.Errorf("%s: part %d has %d questions a set", it.ID, part, spec.Questions)
 		}
+		if len(it.Texts) > 0 && part != 7 {
+			return fmt.Errorf("%s: only part 7 has sets of several texts", it.ID)
+		}
 		byID[it.ID] = it
 	}
 	inTest := map[string]string{}
@@ -307,10 +383,17 @@ func parseTOEIC(f File) error {
 		if t.ID == "" || t.Title == "" || t.Minutes < 5 || !t.IsTOEIC() {
 			return fmt.Errorf("test %q: needs an id, a title, its minutes and its parts", t.ID)
 		}
-		if len(t.Parts) != len(ToeicParts) {
-			return fmt.Errorf("test %s: has %d parts, wants %d", t.ID, len(t.Parts), len(ToeicParts))
+		if t.Form != "" && !t.IsFull() {
+			return fmt.Errorf("test %s: form is %q or none", t.ID, FormFull)
 		}
-		for _, spec := range ToeicParts {
+		if t.IsFull() && t.Minutes != ToeicFullMinutes {
+			return fmt.Errorf("test %s: a full test is %d minutes", t.ID, ToeicFullMinutes)
+		}
+		specs := PartsOf(t)
+		if len(t.Parts) != len(specs) {
+			return fmt.Errorf("test %s: has %d parts, wants %d", t.ID, len(t.Parts), len(specs))
+		}
+		for _, spec := range specs {
 			ids := t.Parts[strconv.Itoa(spec.Part)]
 			if spec.Items > 0 && len(ids) != spec.Items {
 				return fmt.Errorf("test %s: part %d has %d items, wants %d", t.ID, spec.Part, len(ids), spec.Items)
@@ -326,9 +409,33 @@ func parseTOEIC(f File) error {
 				}
 				inTest[id] = t.ID
 				questions += len(it.Questions)
+				if len(it.Texts) > 0 && !t.IsFull() {
+					return fmt.Errorf("test %s: %s is a set of several texts, for a full test", t.ID, id)
+				}
 			}
-			if spec.Part == 7 && questions != ToeicPart7 {
-				return fmt.Errorf("test %s: part 7 has %d questions, wants %d", t.ID, questions, ToeicPart7)
+			if spec.Part != 7 {
+				continue
+			}
+			if !t.IsFull() {
+				if questions != ToeicPart7 {
+					return fmt.Errorf("test %s: part 7 has %d questions, wants %d", t.ID, questions, ToeicPart7)
+				}
+				continue
+			}
+			single, doubles, triples := 0, 0, 0
+			for _, id := range ids {
+				switch it := byID[id]; len(it.Texts) {
+				case 0:
+					single += len(it.Questions)
+				case 2:
+					doubles++
+				case 3:
+					triples++
+				}
+			}
+			if single != ToeicFullSingle || doubles != ToeicFullDoubles || triples != ToeicFullTriples {
+				return fmt.Errorf("test %s: part 7 has %d single-passage questions, %d double and %d triple sets; wants %d, %d and %d",
+					t.ID, single, doubles, triples, ToeicFullSingle, ToeicFullDoubles, ToeicFullTriples)
 			}
 		}
 	}
@@ -361,7 +468,16 @@ func checkItem(it Item) error {
 		if it.Title == "" {
 			return fmt.Errorf("needs a title")
 		}
-		if it.Type == TypeReading && strings.TrimSpace(it.Text) == "" {
+		if it.Type == TypeReading && len(it.Texts) > 0 {
+			if it.Text != "" || len(it.Texts) < 2 || len(it.Texts) > 3 {
+				return fmt.Errorf("a set of several texts has two or three, and no text of its own")
+			}
+			for i, p := range it.Texts {
+				if strings.TrimSpace(p.Kind) == "" || strings.TrimSpace(p.Title) == "" || strings.TrimSpace(p.Text) == "" {
+					return fmt.Errorf("text %d: needs its kind, title and words", i+1)
+				}
+			}
+		} else if it.Type == TypeReading && strings.TrimSpace(it.Text) == "" {
 			return fmt.Errorf("a passage needs its text")
 		}
 		if it.Type == TypeListening {
@@ -377,7 +493,10 @@ func checkItem(it Item) error {
 		if it.Part == 0 && len(it.Questions) != Questions {
 			return fmt.Errorf("has %d questions, wants %d", len(it.Questions), Questions)
 		}
-		if it.Part > 0 && (len(it.Questions) < 2 || len(it.Questions) > 4) {
+		if it.Part > 0 && len(it.Texts) > 0 && len(it.Questions) != ToeicMultiAsked {
+			return fmt.Errorf("a set of several texts has %d questions, wants %d", len(it.Questions), ToeicMultiAsked)
+		}
+		if it.Part > 0 && len(it.Texts) == 0 && (len(it.Questions) < 2 || len(it.Questions) > 4) {
 			return fmt.Errorf("has %d questions, wants 2 to 4", len(it.Questions))
 		}
 		for i, q := range it.Questions {

@@ -94,3 +94,108 @@ func TestATOEICMiniTestIsHeardMarkedAndScored(t *testing.T) {
 		t.Fatalf("%d mistakes", mistakes)
 	}
 }
+
+// A full TOEIC test: 200 questions in two hours, its multiple-passage sets
+// sent with their texts, and each half takeable alone with its own estimate.
+// The list shows the best whole test apart from the best of each half.
+func TestAFullTOEICTestCanBeTakenWholeOrByHalf(t *testing.T) {
+	h := newHarness(t)
+	ctx := context.Background()
+	learner := h.login("learner@example.com")
+
+	test := expect[store.BankTest](t, learner.do("GET", "/api/bank/tests/toeic-full-1", "", nil), http.StatusOK)
+	if test.Form != "full" || test.Minutes != 120 || len(test.Parts) != 7 || len(test.Parts[1].Items) != 25 {
+		t.Fatalf("the test: %s %d minutes, %d parts", test.Form, test.Minutes, len(test.Parts))
+	}
+	sets := 0
+	for _, it := range test.Parts[6].Items {
+		if len(it.Texts) > 0 {
+			sets++
+			if it.Text != "" || len(it.Questions) != 5 || it.Texts[0].Text == "" {
+				t.Fatalf("a set of texts: %+v", it)
+			}
+		}
+	}
+	if sets != 5 {
+		t.Fatalf("%d sets of several texts", sets)
+	}
+
+	key, err := h.store.BankAnswerKey(ctx, "toeic-full-1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(key) != 200 {
+		t.Fatalf("%d questions", len(key))
+	}
+	reading := map[string]int{}
+	listening := map[string]int{}
+	for _, part := range test.Parts {
+		for _, it := range part.Items {
+			ids := []string{it.ID}
+			if len(it.Questions) > 0 {
+				ids = ids[:0]
+				for _, q := range it.Questions {
+					ids = append(ids, q.ID)
+				}
+			}
+			for _, id := range ids {
+				if part.Listening {
+					listening[id] = key[id]
+				} else {
+					reading[id] = key[id]
+				}
+			}
+		}
+	}
+
+	finish := func(half string, answers map[string]int) *http.Response {
+		return learner.json("POST", "/api/bank/tests/toeic-full-1/finish",
+			map[string]any{"attemptKey": uuid.NewString(), "answers": answers, "half": half})
+	}
+	// The reading half alone, all right: its own estimate, and only its parts.
+	done := expect[bankResultJSON](t, finish("reading", reading), http.StatusOK)
+	s := done.Marked.Score
+	if s.Reading != 495 || s.Listening != 0 || s.Half != "reading" || done.Marked.Total != 495 ||
+		len(done.Marked.Sections) != 3 || len(done.Items) != 30+4+15 {
+		t.Fatalf("reading alone: %+v, %d parts, %d items", s, len(done.Marked.Sections), len(done.Items))
+	}
+	// A half answers its own parts only, and a half is for a full test only.
+	expectCode(t, finish("reading", listening), http.StatusBadRequest, "test.badSheet")
+	expectCode(t, finish("both", reading), http.StatusBadRequest, "test.badHalf")
+	expectCode(t, learner.json("POST", "/api/bank/tests/toeic-t1/finish",
+		map[string]any{"attemptKey": uuid.NewString(), "answers": map[string]int{}, "half": "reading"}),
+		http.StatusBadRequest, "test.badHalf")
+
+	card := func() store.BankTestCard {
+		list := expect[struct {
+			Tests []store.BankTestCard `json:"tests"`
+		}](t, learner.do("GET", "/api/bank/tests", "", nil), http.StatusOK)
+		for _, c := range list.Tests {
+			if c.ID == "toeic-full-1" {
+				return c
+			}
+		}
+		t.Fatal("no card for the full test")
+		return store.BankTestCard{}
+	}
+	if c := card(); c.Form != "full" || c.Best != nil || c.BestReading == nil || *c.BestReading != 495 ||
+		c.BestListening != nil || c.Attempts != 1 {
+		t.Fatalf("after the reading half: %+v", c)
+	}
+
+	// The whole test, the listening all wrong: a total, which is the best.
+	whole := map[string]int{}
+	for id, a := range reading {
+		whole[id] = a
+	}
+	for id, a := range listening {
+		whole[id] = (a + 1) % 3
+	}
+	done = expect[bankResultJSON](t, finish("", whole), http.StatusOK)
+	if done.Marked.Score.Listening != 5 || done.Marked.Total != 500 || len(done.Items) != len(test.Parts[0].Items)+25+13+10+30+4+15 {
+		t.Fatalf("whole: %d %+v", done.Marked.Total, done.Marked.Score)
+	}
+	if c := card(); c.Best == nil || *c.Best != 500 || *c.BestReading != 495 || c.BestListening == nil || *c.BestListening != 5 {
+		t.Fatalf("after the whole test: %+v", c)
+	}
+}
