@@ -47,6 +47,16 @@ export function TestsScreen() {
                 {t('toeic.title')}
               </h2>
               <div className="card-meta">{t('toeic.intro')}</div>
+              <Link className="card elev-sm daily-entry" to="/vocabulary/toeic" data-testid="tests-toeic-words">
+                <span className="daily-entry-mark" aria-hidden="true">
+                  💼
+                </span>
+                <span className="stack gap-1">
+                  <strong>{t('toeicWords.fromTests')}</strong>
+                  <span className="card-meta">{t('toeicWords.entry')}</span>
+                </span>
+                <Icon name="chevron-right" size={18} />
+              </Link>
               {(['full', 'mini'] as const).map((form) => {
                 const cards = remote.value.tests.filter(
                   (c) => c.level === 'TOEIC' && (c.form === 'full') === (form === 'full'),

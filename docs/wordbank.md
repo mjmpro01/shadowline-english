@@ -47,11 +47,12 @@ everyday, leisure, technology. Từ ngữ pháp và từ dùng chung dùng `gene
 **Trình độ:** lấy thứ hạng tần suất làm gốc, rồi chỉnh theo cảm nhận người dạy.
 Ví dụ `banana` xếp hạng thấp nhưng vẫn là A1.
 
-Số lượng lúc tạo:
+Số lượng lúc tạo, và sau khi thêm 260 từ công việc cho Từ vựng TOEIC:
 
-| A1 | A2 | B1 | B2 | Tổng |
-| --- | --- | --- | --- | --- |
-| 602 | 652 | 1.015 | 756 | 3.025 |
+| | A1 | A2 | B1 | B2 | Tổng |
+| --- | --- | --- | --- | --- | --- |
+| Lúc tạo | 602 | 652 | 1.015 | 756 | 3.025 |
+| Hiện nay | 602 | 654 | 1.067 | 962 | 3.285 |
 
 ## Sửa một từ
 
@@ -161,6 +162,41 @@ Màn hình "Từ mới hôm nay" (lúc xong bài và khi mở lại trong ngày)
 
 Khi giọng đọc của câu chưa có, nút Shadowing chờ và hiện "Đang tạo giọng đọc…";
 app hỏi lại mỗi 5 giây trong một phút.
+
+## Từ vựng TOEIC
+
+600 từ hay gặp trong đề TOEIC, chia thành **12 chủ đề công việc, mỗi chủ đề 50
+từ**. Mở ở **Từ vựng → Từ vựng TOEIC** (`/vocabulary/toeic`) hoặc từ mục TOEIC
+trong Luyện đề.
+
+- **Danh sách:** [`server/internal/db/data/toeic_words.tsv`](../server/internal/db/data/toeic_words.tsv),
+  hai cột `word` và `topic`. Mỗi từ phải có trong `wordbank.tsv`, nên nghĩa, câu ví
+  dụ, IPA và giọng đọc là của bộ từ. 260 từ chưa có trong bộ từ (`invoice`,
+  `itinerary`, `warranty`, `shipment`…) đã được viết thêm vào `wordbank.tsv`,
+  theo đúng quy tắc của bộ từ và chính tả Anh–Anh như phần còn lại.
+  Danh sách do Shadowline tự chọn, không chép từ sách hay danh sách nào.
+- **Chủ đề:** `office` (Văn phòng), `meetings` (Họp và hội nghị), `hiring`
+  (Tuyển dụng, nhân sự), `finance` (Tài chính, kế toán), `marketing` (Tiếp thị, bán
+  hàng), `shopping` (Mua sắm, chăm sóc khách hàng), `shipping` (Vận chuyển, kho
+  hàng), `manufacturing` (Sản xuất, nhà máy), `travel` (Đi công tác), `dining` (Ăn
+  uống, sự kiện), `property` (Nhà cửa, tòa nhà), `technology` (Công nghệ, máy tính).
+  Trong một chủ đề, từ dễ (A1) đứng trước.
+- **Học:** mỗi lượt là **10 từ** chưa có trong sổ từ vựng, theo thứ tự danh sách.
+  Thẻ từ và bài kiểm tra giống "Từ mới hôm nay" (dùng chung `WordStudy`). Xong lượt:
+  - các từ vào sổ từ vựng với nghĩa tiếng Việt và lịch ôn như Từ mới hôm nay;
+  - từ làm sai vào Ôn lỗi sai, nguồn "Từ vựng TOEIC" (`toeic`);
+  - lượt đầu tiên mỗi ngày được **+5 điểm**.
+- **Trạng thái mỗi từ:** "Chưa học" (chưa có trong sổ), "Đang học", "Đã thuộc"
+  (đánh dấu đã biết, hoặc đã lên tới lịch ôn 30 ngày).
+- **Sửa danh sách:** sửa `toeic_words.tsv`, rồi chạy
+  `cd server && go test ./internal/db -run TOEICWord`. Test báo chủ đề nào không đủ
+  50 từ, từ nào trùng hoặc không có trong bộ từ. Lần khởi động sau, API tự nạp lại
+  bảng `toeic_words` (migration `00069`) khi danh sách hoặc bộ từ đổi.
+- **API:** `GET /api/toeic-words` (các chủ đề và tiến độ),
+  `GET /api/toeic-words/{topic}` (các từ, trạng thái, 10 từ tiếp theo),
+  `POST /api/toeic-words/{topic}/finish` (`{results: [{word, known, right}]}`).
+- **Giọng đọc:** worker đọc câu ví dụ của từ TOEIC ngay sau các từ đã giao trong
+  Từ mới hôm nay, trước phần còn lại của bộ từ.
 
 ## Đấu trường
 

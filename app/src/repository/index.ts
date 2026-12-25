@@ -88,6 +88,10 @@ export interface Repository {
   saveDailyPrefs(perDay: number, level: WordLevel): Promise<DailyPrefs>
   /** Puts the day's words in the vocabulary, scheduled by how the quiz went. */
   finishDailyWords(results: DailyResult[], wrong?: WrongAnswer[]): Promise<{ added: number; first: boolean }>
+  /** "Từ vựng TOEIC": the topics, a topic's words, and the end of a set. */
+  toeicTopics(): Promise<{ topics: ToeicTopicCard[]; setSize: number }>
+  toeicTopic(topic: string): Promise<ToeicTopicWords>
+  finishToeicWords(topic: string, results: DailyResult[]): Promise<{ added: number; first: boolean }>
   finishDailyDictation(right: number, total: number, missed?: string[]): Promise<{ first: boolean }>
   /** The day's review of the learner's mistakes: what is due, and words for wrong options. */
   mistakeReview(): Promise<MistakeReview>
@@ -867,7 +871,7 @@ export interface DailyWords extends DailyPrefs {
   day: string
   finished: boolean
   words: BankWord[]
-  extras: { word: string; meaningVi: string }[]
+  extras: DailyExtra[]
   /** Words of the bank this learner has not been given yet. */
   left: number
   /** A question from the question bank about one of the day's words, if any. */
@@ -878,6 +882,53 @@ export interface DailyResult {
   word: string
   known: boolean
   right: boolean
+}
+
+/** Another word, for a wrong answer in a quiz. */
+export interface DailyExtra {
+  word: string
+  meaningVi: string
+}
+
+/** The TOEIC word list's topics, in the order they are shown. */
+export const TOEIC_TOPICS = [
+  'office',
+  'meetings',
+  'hiring',
+  'finance',
+  'marketing',
+  'shopping',
+  'shipping',
+  'manufacturing',
+  'travel',
+  'dining',
+  'property',
+  'technology',
+] as const
+export type ToeicTopic = (typeof TOEIC_TOPICS)[number]
+
+/** A TOEIC topic and how far the learner has come with it. */
+export interface ToeicTopicCard {
+  topic: ToeicTopic
+  total: number
+  /** Its words in the learner's notebook. */
+  started: number
+  known: number
+  /** Of those, due for review now. */
+  due: number
+}
+
+/** Where a learner is with a word: not in the notebook, learning, known. */
+export type ToeicWordStatus = 'new' | 'learning' | 'known'
+
+/** A TOEIC topic's words, and the next set to learn. */
+export interface ToeicTopicWords extends ToeicTopicCard {
+  words: (BankWord & { status: ToeicWordStatus })[]
+  /** The next new words, at most a set. */
+  next: BankWord[]
+  extras: DailyExtra[]
+  /** A set was finished today: its points have been counted. */
+  finishedToday: boolean
 }
 
 /** A published article in the blog's list. */
@@ -1430,6 +1481,22 @@ class ApiRepository implements Repository {
 
   finishDailyDictation(right: number, total: number, missed: string[] = []) {
     return api.send<{ first: boolean }>('POST', '/api/daily-words/dictation', { right, total, missed })
+  }
+
+  toeicTopics() {
+    return api.get<{ topics: ToeicTopicCard[]; setSize: number }>('/api/toeic-words')
+  }
+
+  toeicTopic(topic: string) {
+    return api.get<ToeicTopicWords>(`/api/toeic-words/${encodeURIComponent(topic)}`)
+  }
+
+  finishToeicWords(topic: string, results: DailyResult[]) {
+    return api.send<{ added: number; first: boolean }>(
+      'POST',
+      `/api/toeic-words/${encodeURIComponent(topic)}/finish`,
+      { results },
+    )
   }
 
   mistakeReview() {

@@ -22,12 +22,12 @@ async function recordATake(page: import('@playwright/test').Page): Promise<void>
 test('a take fills the day and starts the streak', async ({ page }) => {
   await publishLesson(page)
   await asLearner(page)
-  await expect(page.getByRole('heading', { name: 'Today' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Today', exact: true })).toHaveCount(0)
 
   await recordATake(page)
   await page.goto('/dashboard')
   const card = page.locator('.today-card')
-  await expect(card.getByRole('heading', { name: 'Today' })).toBeVisible()
+  await expect(card.getByRole('heading', { name: 'Today', exact: true })).toBeVisible()
   await expect(card.getByRole('progressbar', { name: '2 of 20 points today' })).toBeVisible()
   await expect(card.getByTestId('today-status')).toHaveText("18 more points to reach today's goal.")
   await expect(card.getByTestId('today-streak')).toContainText('1-day streak')

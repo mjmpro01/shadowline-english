@@ -5,21 +5,15 @@ import { DailyPractice } from '../components/DailyPractice'
 import { DailyWordsPrefs } from '../components/DailyWordsPrefs'
 import { Icon } from '../components/Icon'
 import { Loading } from '../components/LoadState'
-import { QuestionBody } from '../components/QuestionBody'
-import { Say, WordCard } from '../components/WordCard'
+import { Say } from '../components/WordCard'
+import { WordStudy, type StudyDone } from '../components/WordStudy'
 import { useT } from '../i18n'
-import { buildQuiz, type QuizQuestion } from '../lib/dailyQuiz'
 import { bankQuestion } from '../lib/path'
 import { explain } from '../lib/errors'
-import { repository, type DailyResult, type DailyWords } from '../repository'
+import { repository, type DailyWords } from '../repository'
 import { useApp } from '../store/context'
 
-type Stage = 'setup' | 'learn' | 'quiz' | 'done'
-
-/** How long a quiz answer stays on screen before the next question. */
-const FEEDBACK_MS = 1100
-/** How long a wrong bank question's explanation stays up. */
-const EXPLAIN_MS = 3600
+type Stage = 'setup' | 'learn' | 'done'
 
 /**
  * "Từ mới hôm nay": the day's new words from the word bank, one card each,
@@ -34,11 +28,7 @@ export function DailyWordsScreen() {
   const [error, setError] = useState<string | null>(null)
   const [stage, setStage] = useState<Stage>('learn')
   const [editing, setEditing] = useState(false)
-  const [index, setIndex] = useState(0)
-  const [known, setKnown] = useState<Set<string>>(new Set())
-  const [quiz, setQuiz] = useState<QuizQuestion[]>([])
-  const [answers, setAnswers] = useState<Record<string, boolean>>({})
-  const [feedback, setFeedback] = useState<{ right: boolean; answer: string; explain?: string } | null>(null)
+  const [studied, setStudied] = useState<StudyDone | null>(null)
   const [finish, setFinish] = useState<{ first: boolean } | null>(null)
   const finishing = useRef(false)
 
@@ -47,7 +37,6 @@ export function DailyWordsScreen() {
       const next = await repository.dailyWords()
       setDay(next)
       setStage(next.chosen ? 'learn' : 'setup')
-      setIndex(0)
       setError(null)
     } catch (err) {
       setError(explain(err, t, t('common.loadFailed')))
@@ -61,56 +50,27 @@ export function DailyWordsScreen() {
     void load()
   }, [load])
 
-  const startQuiz = () => {
-    if (!day) return
-    // The words' questions, then the bank's about one of them, if any.
-    const grammar = (day.bank ?? []).slice(0, 1).flatMap((b) => bankQuestion(b, Math.random) ?? [])
-    const questions = buildQuiz(day, known)
-    if (questions.length > 0) questions.push(...grammar)
-    setQuiz(questions)
-    setIndex(0)
-    setStage(questions.length > 0 ? 'quiz' : 'done')
-  }
+  // The quiz asks one question from the bank too, about one of the words.
+  const grammar = (day?.bank ?? []).slice(0, 1).flatMap((b) => bankQuestion(b, Math.random) ?? [])
 
-  const answer = (q: QuizQuestion, chosen: string) => {
-    const right = chosen === q.answer
-    setAnswers((a) => ({ ...a, [q.word]: right }))
-    const why = right ? undefined : q.explain
-    setFeedback({ right, answer: q.answer, explain: why })
-    window.setTimeout(
-      () => {
-        setFeedback(null)
-        if (index + 1 < quiz.length) setIndex(index + 1)
-        else setStage('done')
-      },
-      why ? EXPLAIN_MS : FEEDBACK_MS,
-    )
-  }
-
-  // Each new step starts at the top, the card or question in view.
-  useEffect(() => {
+  // Once, at the end: the words go into the vocabulary.
+  const done = (got: StudyDone) => {
+    setStudied(got)
+    setStage('done')
     window.scrollTo({ top: 0 })
-  }, [stage])
-
-  // Once, on reaching the end: the words go into the vocabulary.
-  useEffect(() => {
-    if (stage !== 'done' || !day || finishing.current || day.finished) return
+    if (!day || finishing.current || day.finished) return
     finishing.current = true
-    const results: DailyResult[] = day.words.map((w) => ({
-      word: w.word,
-      known: known.has(w.word),
-      right: known.has(w.word) || answers[w.word] === true,
-    }))
-    const wrong = quiz.filter((q) => q.bank && answers[q.word] === false).map((q) => ({ kind: 'bank' as const, item: q.bank! }))
+    const wrong = got.quiz
+      .filter((q) => q.bank && got.answers[q.word] === false)
+      .map((q) => ({ kind: 'bank' as const, item: q.bank! }))
     repository
-      .finishDailyWords(results, wrong)
-      .then((done) => {
-        setFinish(done)
+      .finishDailyWords(got.results, wrong)
+      .then((res) => {
+        setFinish(res)
         void refreshVocab()
       })
       .catch((err: unknown) => setError(explain(err, t, t('common.loadFailed'))))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stage])
+  }
 
   const header = (
     <div className="row between wrap gap-2">
@@ -209,65 +169,17 @@ export function DailyWordsScreen() {
   }
 
   if (stage === 'learn') {
-    const w = day.words[index]
-    const last = index === day.words.length - 1
     return (
       <div className="stack gap-4 daily">
         {header}
-        {settings}
-        <WordCard
-          w={w}
-          position={t('daily.position', index + 1, day.words.length)}
-          known={known.has(w.word)}
-          onKnown={() =>
-            setKnown((k) => {
-              const next = new Set(k)
-              if (next.has(w.word)) next.delete(w.word)
-              else next.add(w.word)
-              return next
-            })
-          }
-        />
-        <div className="row gap-2 wrap">
-          {index > 0 && (
-            <button type="button" className="btn btn-ghost" onClick={() => setIndex(index - 1)}>
-              {t('daily.back')}
-            </button>
-          )}
-          <button type="button" className="btn btn-primary" onClick={() => (last ? startQuiz() : setIndex(index + 1))}>
-            {last ? t('daily.toQuiz') : t('daily.next')}
-          </button>
-        </div>
-      </div>
-    )
-  }
-
-  if (stage === 'quiz') {
-    const q = quiz[index]
-    return (
-      <div className="stack gap-4 daily">
-        {header}
-        <div className="card elev-sm daily-quiz">
-          <div className="card-kicker">{t('daily.quizPosition', index + 1, quiz.length)}</div>
-          <QuestionBody key={index} q={q} busy={feedback !== null} onAnswer={(a) => answer(q, a)} />
-          {feedback && (
-            <p className="daily-feedback" role="status" data-right={feedback.right ? '' : undefined}>
-              {feedback.right ? t('daily.right') : t('daily.wrong', feedback.answer)}
-            </p>
-          )}
-          {feedback?.explain && (
-            <p className="path-explain" data-testid="daily-explain">
-              {feedback.explain}
-            </p>
-          )}
-        </div>
+        <WordStudy words={day.words} extras={day.extras} more={grammar} aside={settings} onDone={done} />
       </div>
     )
   }
 
   // Done.
-  const asked = quiz.length
-  const right = quiz.filter((q) => answers[q.word]).length
+  const asked = studied?.quiz.length ?? 0
+  const right = studied?.quiz.filter((q) => studied.answers[q.word]).length ?? 0
   return (
     <div className="stack gap-4 daily">
       {header}
