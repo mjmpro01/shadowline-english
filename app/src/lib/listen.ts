@@ -51,8 +51,9 @@ export interface Listener {
    *  microphone was refused. */
   failed: string | null
   /** Listens for one thing said, and resolves with all of it once the speaker
-   *  stops — empty when nothing was heard. */
-  listen(): Promise<string>
+   *  stops — empty when nothing was heard. In US English unless told
+   *  otherwise ("vi-VN" for a question asked in Vietnamese). */
+  listen(lang?: string): Promise<string>
   stop(): void
 }
 
@@ -64,13 +65,13 @@ export function useListener(): Listener {
 
   useEffect(() => () => active.current?.abort(), [])
 
-  const listen = useCallback(() => {
+  const listen = useCallback((lang = 'en-US') => {
     active.current?.abort()
     const Class = recognitionClass()
     if (!Class) return Promise.resolve('')
     return new Promise<string>((resolve) => {
       const recognition = new Class()
-      recognition.lang = 'en-US'
+      recognition.lang = lang
       recognition.interimResults = true
       recognition.continuous = false
       recognition.maxAlternatives = 1

@@ -3013,6 +3013,99 @@ h1.shelf-title.shelf-title {
   color: var(--color-accent-700);
 }
 
+/* Talking with the tutor: which language you speak, and a call-like mode
+   that listens again after each answer. */
+.tutor-voicebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) 0;
+  border-top: 1px solid var(--color-divider);
+}
+.tutor-voicebar + .tutor-compose,
+.tutor-voicebar + .tutor-failure + .tutor-compose {
+  border-top: 0;
+}
+.tutor-voicelang {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+}
+.tutor-voicelang button {
+  border: 0;
+  background: transparent;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.tutor-voicelang button[aria-pressed='true'] {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+.tutor-talk {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-accent-ink);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tutor-talk[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.tutor-voice-state {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+.tutor-mic {
+  min-width: 44px;
+  padding-inline: 10px;
+}
+.tutor-mic-on {
+  animation: tutor-mic-pulse 1.2s ease-in-out infinite;
+}
+@keyframes tutor-mic-pulse {
+  50% {
+    box-shadow: 0 0 0 6px var(--color-accent-100);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tutor-mic-on {
+    animation: none;
+  }
+}
+.tutor-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--space-1);
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-accent-ink);
+  cursor: pointer;
+}
+.tutor-replay[aria-pressed='true'] {
+  text-decoration: underline;
+}
+
 .tutor-compose {
   display: flex;
   gap: var(--space-2);

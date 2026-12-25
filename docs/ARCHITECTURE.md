@@ -822,6 +822,23 @@ giọng người học ngay trong trình duyệt; file mp4 chỉ để tải v�
    - chỉ chủ sở hữu thấy, người khác nhận 404;
    - có trong "Tải dữ liệu của tôi", và bị xoá theo khi xoá tài khoản.
 
+7. Nói chuyện bằng giọng, hoàn toàn trong trình duyệt (Web Speech API, không
+   tốn gì thêm và không gửi âm thanh lên server):
+   - nút micro nghe một câu hỏi (`useListener`, `en-US` hoặc `vi-VN` theo nút
+     chọn "Tiếng Anh / Tiếng Việt", lưu ở `localStorage`
+     `shadowline.tutorVoiceLang`), rồi gửi chữ nghe được kèm `voice: true`;
+   - với `voice: true`, server thêm `tutor.Spoken` vào cuối system prompt: trả
+     lời 1–3 câu ngắn như nói chuyện, không Markdown hay IPA, tiếng Anh thì hỏi
+     lại một câu để cuộc trò chuyện tiếp tục, tiếng Việt thì để tiếng Anh trong
+     ngoặc kép;
+   - app đọc câu trả lời theo từng câu ngay khi đang stream (`ReplySpeaker` trong
+     `lib/speak.ts`): câu có tiếng Việt đọc bằng giọng `vi-VN`, phần trong ngoặc
+     kép và câu tiếng Anh đọc bằng giọng `en-US`;
+   - "Trò chuyện bằng giọng nói" nghe lại sau mỗi câu trả lời, như một cuộc gọi;
+     im lặng một lượt thì kết thúc;
+   - câu trả lời nào cũng có nút "Nghe câu trả lời". Firefox không có nhận dạng
+     giọng nói nên không hiện micro, nhưng vẫn đọc được câu trả lời.
+
 Nếu `TUTOR_API_KEY` rỗng, `GET /api/tutor` báo tắt và app ẩn khung chat.
 
 ### 12.6 Phiên bản và heartbeat
