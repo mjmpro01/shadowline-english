@@ -17645,6 +17645,4361 @@
      "explain": "Bữa ăn không có trong giá khách sạn được thanh toán tối đa 40 đô mỗi ngày."
     }
    ]
+  },
+  {
+   "id": "toeic-p1-43",
+   "type": "p1",
+   "part": 1,
+   "image": "toeic-p1-43",
+   "scene": "Một người đàn ông đang lau cửa kính của cửa hàng.",
+   "photo": "A man cleaning the large front window of a small shop with a squeegee, standing on the sidewalk",
+   "options": [
+    "He's washing a window.",
+    "He's opening a shop door.",
+    "He's putting up a sign.",
+    "He's painting a wall."
+   ],
+   "answer": 0,
+   "explain": "Người đàn ông đang lau cửa kính: 'washing a window'. Anh ấy không treo biển hay sơn tường.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. He's washing a window."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. He's opening a shop door."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. He's putting up a sign."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. He's painting a wall."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p1-44",
+   "type": "p1",
+   "part": 1,
+   "image": "toeic-p1-44",
+   "scene": "Hai người phụ nữ đang bắt tay ở quầy lễ tân.",
+   "photo": "Two businesswomen shaking hands across a reception counter in a modern office lobby",
+   "options": [
+    "They're signing a contract.",
+    "They're shaking hands.",
+    "They're exchanging business cards.",
+    "They're waiting in line."
+   ],
+   "answer": 1,
+   "explain": "Hai người đang bắt tay: 'shaking hands'. Không ai ký hợp đồng hay trao danh thiếp.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. They're signing a contract."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. They're shaking hands."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. They're exchanging business cards."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. They're waiting in line."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p1-45",
+   "type": "p1",
+   "part": 1,
+   "image": "toeic-p1-45",
+   "scene": "Xe đẩy hàng được xếp chồng trước siêu thị.",
+   "photo": "A long row of shopping carts stacked together in front of a supermarket entrance, no people",
+   "options": [
+    "A woman is pushing a cart.",
+    "Groceries are being unloaded.",
+    "Shopping carts have been lined up.",
+    "The store entrance is blocked by boxes."
+   ],
+   "answer": 2,
+   "explain": "Không có người, xe đẩy đã được xếp thành hàng: 'have been lined up'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. A woman is pushing a cart."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. Groceries are being unloaded."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. Shopping carts have been lined up."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. The store entrance is blocked by boxes."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p1-46",
+   "type": "p1",
+   "part": 1,
+   "image": "toeic-p1-46",
+   "scene": "Một người phụ nữ đang gõ bàn phím, bên cạnh có cốc cà phê.",
+   "photo": "A woman typing on a laptop keyboard at a café table with a cup of coffee next to the laptop",
+   "options": [
+    "She's pouring some coffee.",
+    "She's closing a laptop.",
+    "She's reading a newspaper.",
+    "She's typing on a keyboard."
+   ],
+   "answer": 3,
+   "explain": "Cô ấy đang gõ phím máy tính: 'typing on a keyboard'. Cô ấy không rót cà phê.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. She's pouring some coffee."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. She's closing a laptop."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. She's reading a newspaper."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. She's typing on a keyboard."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p1-47",
+   "type": "p1",
+   "part": 1,
+   "image": "toeic-p1-47",
+   "scene": "Một công nhân đang lái xe nâng chở các thùng hàng trong kho.",
+   "photo": "A warehouse worker driving a forklift that carries a pallet of boxes between tall storage shelves",
+   "options": [
+    "A worker is operating a forklift.",
+    "A worker is climbing a shelf.",
+    "Boxes are being opened.",
+    "Shelves are being painted."
+   ],
+   "answer": 0,
+   "explain": "Công nhân đang điều khiển xe nâng: 'operating a forklift'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. A worker is operating a forklift."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. A worker is climbing a shelf."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. Boxes are being opened."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. Shelves are being painted."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p1-48",
+   "type": "p1",
+   "part": 1,
+   "image": "toeic-p1-48",
+   "scene": "Đèn treo trên trần một phòng họp trống, ghế được xếp sát bàn.",
+   "photo": "Empty meeting room with chairs neatly pushed in around a long table and lamps hanging from the ceiling",
+   "options": [
+    "People are sitting around a table.",
+    "Lights are hanging above a table.",
+    "Chairs are stacked in a corner.",
+    "A table is being cleaned."
+   ],
+   "answer": 1,
+   "explain": "Đèn treo phía trên bàn: 'hanging above a table'. Phòng không có người.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "A. People are sitting around a table."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "B. Lights are hanging above a table."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "C. Chairs are stacked in a corner."
+    },
+    {
+     "speaker": "A",
+     "name": "Narrator",
+     "text": "D. A table is being cleaned."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-110",
+   "type": "p2",
+   "part": 2,
+   "text": "When is the new branch opening?",
+   "options": [
+    "In early September.",
+    "On Main Street.",
+    "The bank manager."
+   ],
+   "answer": 0,
+   "explain": "Câu hỏi 'When' cần thời gian: đầu tháng Chín.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "When is the new branch opening?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. In early September."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. On Main Street."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. The bank manager."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-111",
+   "type": "p2",
+   "part": 2,
+   "text": "Who signed for the package this morning?",
+   "options": [
+    "It's a large package.",
+    "I think the receptionist did.",
+    "Please sign here."
+   ],
+   "answer": 1,
+   "explain": "Câu hỏi 'Who' cần người: lễ tân đã ký nhận.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Who signed for the package this morning?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It's a large package."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. I think the receptionist did."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Please sign here."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-112",
+   "type": "p2",
+   "part": 2,
+   "text": "Where are the safety goggles kept?",
+   "options": [
+    "Yes, they're required.",
+    "Every morning.",
+    "In the cabinet by the door."
+   ],
+   "answer": 2,
+   "explain": "Câu hỏi 'Where' cần vị trí: tủ cạnh cửa.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Where are the safety goggles kept?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. Yes, they're required."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Every morning."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. In the cabinet by the door."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-113",
+   "type": "p2",
+   "part": 2,
+   "text": "Why is the elevator out of service?",
+   "options": [
+    "It's being inspected.",
+    "On the fifth floor.",
+    "Yes, it's very fast."
+   ],
+   "answer": 0,
+   "explain": "Câu hỏi 'Why' cần lý do: thang máy đang được kiểm tra.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Why is the elevator out of service?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It's being inspected."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. On the fifth floor."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Yes, it's very fast."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-114",
+   "type": "p2",
+   "part": 2,
+   "text": "How much does the express shipping cost?",
+   "options": [
+    "It arrives tomorrow.",
+    "Twelve dollars extra.",
+    "By air."
+   ],
+   "answer": 1,
+   "explain": "Câu hỏi 'How much' cần giá: thêm 12 đô.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "How much does the express shipping cost?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It arrives tomorrow."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Twelve dollars extra."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. By air."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-115",
+   "type": "p2",
+   "part": 2,
+   "text": "Do you want me to review your report before you send it?",
+   "options": [
+    "I sent it by e-mail.",
+    "It's a long view.",
+    "That would be very helpful."
+   ],
+   "answer": 2,
+   "explain": "Lời đề nghị giúp: đáp cảm ơn, rất hữu ích.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Do you want me to review your report before you send it?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. I sent it by e-mail."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. It's a long view."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. That would be very helpful."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-116",
+   "type": "p2",
+   "part": 2,
+   "text": "Is the meeting in Room A or Room B?",
+   "options": [
+    "It was moved to Room C.",
+    "Yes, it's a big meeting.",
+    "At ten thirty."
+   ],
+   "answer": 0,
+   "explain": "Câu hỏi lựa chọn có thể trả lời bằng phương án thứ ba: đã chuyển sang phòng C.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Is the meeting in Room A or Room B?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It was moved to Room C."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Yes, it's a big meeting."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. At ten thirty."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-117",
+   "type": "p2",
+   "part": 2,
+   "text": "Could you help me move these boxes?",
+   "options": [
+    "They're cardboard boxes.",
+    "Sure, where do they go?",
+    "I moved last year."
+   ],
+   "answer": 1,
+   "explain": "Lời nhờ: đồng ý và hỏi thêm chuyển đến đâu.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Could you help me move these boxes?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. They're cardboard boxes."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Sure, where do they go?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. I moved last year."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-118",
+   "type": "p2",
+   "part": 2,
+   "text": "The client wants to meet earlier than planned.",
+   "options": [
+    "The plan is on my desk.",
+    "We met at the airport.",
+    "I can be ready by nine."
+   ],
+   "answer": 2,
+   "explain": "Câu thông báo: đáp bằng khả năng sẵn sàng sớm hơn.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "The client wants to meet earlier than planned."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. The plan is on my desk."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. We met at the airport."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. I can be ready by nine."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-119",
+   "type": "p2",
+   "part": 2,
+   "text": "Which bus goes to the convention center?",
+   "options": [
+    "Number 14.",
+    "It's a large center.",
+    "About twenty minutes."
+   ],
+   "answer": 0,
+   "explain": "Câu hỏi 'Which' cần chọn: tuyến số 14.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Which bus goes to the convention center?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. Number 14."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. It's a large center."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. About twenty minutes."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-120",
+   "type": "p2",
+   "part": 2,
+   "text": "Didn't Mr. Brooks approve the new design?",
+   "options": [
+    "The design is blue.",
+    "He wants a few more changes.",
+    "Yes, he moved."
+   ],
+   "answer": 1,
+   "explain": "Câu hỏi phủ định trả lời gián tiếp: ông ấy muốn sửa thêm, tức chưa duyệt.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Didn't Mr. Brooks approve the new design?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. The design is blue."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. He wants a few more changes."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Yes, he moved."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-121",
+   "type": "p2",
+   "part": 2,
+   "text": "What's the password for the guest Wi-Fi?",
+   "options": [
+    "The signal is strong.",
+    "Please be my guest.",
+    "It's printed on the card at reception."
+   ],
+   "answer": 2,
+   "explain": "Hỏi mật khẩu: chỉ chỗ tìm — tấm thẻ ở quầy lễ tân.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "What's the password for the guest Wi-Fi?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. The signal is strong."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Please be my guest."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. It's printed on the card at reception."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-122",
+   "type": "p2",
+   "part": 2,
+   "text": "Would you like a copy of the agenda?",
+   "options": [
+    "Yes, please.",
+    "I agree with you.",
+    "It's a coffee shop."
+   ],
+   "answer": 0,
+   "explain": "Lời mời nhận tài liệu: 'Yes, please'.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Would you like a copy of the agenda?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. Yes, please."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. I agree with you."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. It's a coffee shop."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-123",
+   "type": "p2",
+   "part": 2,
+   "text": "How did the product launch go?",
+   "options": [
+    "It launched at noon.",
+    "Better than we expected.",
+    "By the main door."
+   ],
+   "answer": 1,
+   "explain": "Câu hỏi 'How did … go' hỏi kết quả: tốt hơn mong đợi.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "How did the product launch go?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It launched at noon."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Better than we expected."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. By the main door."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-124",
+   "type": "p2",
+   "part": 2,
+   "text": "Aren't you supposed to be on vacation this week?",
+   "options": [
+    "The weather was great.",
+    "Yes, it's a nice station.",
+    "I postponed it until next month."
+   ],
+   "answer": 2,
+   "explain": "Câu hỏi phủ định: giải thích đã hoãn kỳ nghỉ sang tháng sau.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Aren't you supposed to be on vacation this week?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. The weather was great."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Yes, it's a nice station."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. I postponed it until next month."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-125",
+   "type": "p2",
+   "part": 2,
+   "text": "The printer on the third floor is out of paper.",
+   "options": [
+    "I'll bring some up.",
+    "It printed in color.",
+    "The third chapter."
+   ],
+   "answer": 0,
+   "explain": "Câu báo vấn đề: đáp bằng hành động — mang giấy lên.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "The printer on the third floor is out of paper."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. I'll bring some up."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. It printed in color."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. The third chapter."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-126",
+   "type": "p2",
+   "part": 2,
+   "text": "Whose car is parked in the loading zone?",
+   "options": [
+    "It's a new model.",
+    "It belongs to the delivery driver.",
+    "Load it carefully."
+   ],
+   "answer": 1,
+   "explain": "Câu hỏi 'Whose' cần chủ sở hữu: của tài xế giao hàng.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Whose car is parked in the loading zone?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. It's a new model."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. It belongs to the delivery driver."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Load it carefully."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-127",
+   "type": "p2",
+   "part": 2,
+   "text": "Why don't we order lunch for the team?",
+   "options": [
+    "I ordered it online.",
+    "The team won.",
+    "Good idea, I'll get some menus."
+   ],
+   "answer": 2,
+   "explain": "Lời gợi ý: đồng ý và đề nghị lấy thực đơn.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Why don't we order lunch for the team?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. I ordered it online."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. The team won."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Good idea, I'll get some menus."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-128",
+   "type": "p2",
+   "part": 2,
+   "text": "Has the plumber fixed the leak yet?",
+   "options": [
+    "He's working on it now.",
+    "The pipe is metal.",
+    "Yes, he's a fixed rate."
+   ],
+   "answer": 0,
+   "explain": "Câu hỏi 'Has … yet': đang sửa.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Has the plumber fixed the leak yet?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. He's working on it now."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. The pipe is metal."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Yes, he's a fixed rate."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-129",
+   "type": "p2",
+   "part": 2,
+   "text": "Where should I send the signed contract?",
+   "options": [
+    "I signed it yesterday.",
+    "To our legal department.",
+    "It's a two-year contract."
+   ],
+   "answer": 1,
+   "explain": "Câu hỏi 'Where' cần nơi nhận: phòng pháp chế.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Where should I send the signed contract?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. I signed it yesterday."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. To our legal department."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. It's a two-year contract."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-130",
+   "type": "p2",
+   "part": 2,
+   "text": "Are you attending the awards dinner on Friday?",
+   "options": [
+    "The award was a trophy.",
+    "It was a great dinner.",
+    "I haven't decided yet."
+   ],
+   "answer": 2,
+   "explain": "Câu Yes/No trả lời gián tiếp: chưa quyết định.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Are you attending the awards dinner on Friday?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. The award was a trophy."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. It was a great dinner."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. I haven't decided yet."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-131",
+   "type": "p2",
+   "part": 2,
+   "text": "Who's responsible for ordering new uniforms?",
+   "options": [
+    "The operations manager handles that.",
+    "They're blue and white.",
+    "Order number 52."
+   ],
+   "answer": 0,
+   "explain": "Câu hỏi 'Who' cần người: quản lý vận hành.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Who's responsible for ordering new uniforms?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. The operations manager handles that."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. They're blue and white."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. Order number 52."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-132",
+   "type": "p2",
+   "part": 2,
+   "text": "How often is the newsletter published?",
+   "options": [
+    "About ten pages.",
+    "Once a month.",
+    "In the lobby."
+   ],
+   "answer": 1,
+   "explain": "Câu hỏi 'How often' cần tần suất: mỗi tháng một lần.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "How often is the newsletter published?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. About ten pages."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Once a month."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. In the lobby."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-133",
+   "type": "p2",
+   "part": 2,
+   "text": "We're running low on business cards.",
+   "options": [
+    "They're very low prices.",
+    "Here's my card.",
+    "I'll order more today."
+   ],
+   "answer": 2,
+   "explain": "Câu báo sắp hết: đáp sẽ đặt thêm hôm nay.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "We're running low on business cards."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. They're very low prices."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. Here's my card."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. I'll order more today."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p2-134",
+   "type": "p2",
+   "part": 2,
+   "text": "Would you rather meet in person or by video call?",
+   "options": [
+    "A video call is easier for me.",
+    "I'd rather not say.",
+    "It was a long call."
+   ],
+   "answer": 0,
+   "explain": "Câu hỏi lựa chọn: chọn gọi video.",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Question",
+     "text": "Would you rather meet in person or by video call?"
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "A. A video call is easier for me."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "B. I'd rather not say."
+    },
+    {
+     "speaker": "B",
+     "name": "Reply",
+     "text": "C. It was a long call."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p3-50",
+   "type": "listening",
+   "part": 3,
+   "title": "Opening a bank account",
+   "lines": [
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Good morning. I'd like to open a business account for my new company."
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Certainly. Do you have your business registration certificate with you?"
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Yes, and my passport too."
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Great. It will take about twenty minutes. Would you also like to apply for a company credit card while you're here?"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p3-50-q1",
+     "kind": "choice",
+     "q": "Where does the conversation most likely take place?",
+     "options": [
+      "At a bank",
+      "At a post office",
+      "At a law firm",
+      "At a travel agency"
+     ],
+     "answer": 0,
+     "explain": "Người đàn ông muốn mở tài khoản doanh nghiệp — ở ngân hàng."
+    },
+    {
+     "id": "toeic-p3-50-q2",
+     "kind": "choice",
+     "q": "What does the woman ask for?",
+     "options": [
+      "A tax form",
+      "A registration certificate",
+      "A phone bill",
+      "A reference letter"
+     ],
+     "answer": 1,
+     "explain": "Cô ấy hỏi giấy chứng nhận đăng ký kinh doanh."
+    },
+    {
+     "id": "toeic-p3-50-q3",
+     "kind": "choice",
+     "q": "What does the woman offer?",
+     "options": [
+      "A free consultation",
+      "A lower fee",
+      "A credit card application",
+      "A faster service"
+     ],
+     "answer": 2,
+     "explain": "Cô ấy hỏi anh có muốn đăng ký thẻ tín dụng công ty không."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p3-51",
+   "type": "listening",
+   "part": 3,
+   "title": "Looking at an apartment",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "This is the apartment I mentioned on the phone. It has two bedrooms and a large balcony."
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "It's bright. How much is the rent?"
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "It's two thousand a month, and that includes water and Internet."
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "That's a bit more than I planned. Is there any parking?"
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Yes, one space in the underground garage comes with it."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p3-51-q1",
+     "kind": "choice",
+     "q": "Who most likely is the woman?",
+     "options": [
+      "A bank clerk",
+      "A hotel manager",
+      "A builder",
+      "A real estate agent"
+     ],
+     "answer": 3,
+     "explain": "Cô ấy dẫn khách xem căn hộ và nói về giá thuê."
+    },
+    {
+     "id": "toeic-p3-51-q2",
+     "kind": "choice",
+     "q": "What is included in the rent?",
+     "options": [
+      "Water and Internet",
+      "Electricity",
+      "Furniture",
+      "Cleaning"
+     ],
+     "answer": 0,
+     "explain": "Giá thuê bao gồm nước và Internet."
+    },
+    {
+     "id": "toeic-p3-51-q3",
+     "kind": "choice",
+     "q": "What does the man say about the rent?",
+     "options": [
+      "It is very cheap.",
+      "It is higher than he planned.",
+      "It should be paid weekly.",
+      "It includes parking fees."
+     ],
+     "answer": 1,
+     "explain": "'A bit more than I planned' — cao hơn dự tính."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p3-52",
+   "type": "listening",
+   "part": 3,
+   "title": "Password reset",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "IT help desk, this is Grace speaking."
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Hi, I'm locked out of my e-mail account. I think I typed the wrong password too many times."
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "I can reset it for you. Can you confirm your employee number?"
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Sure, it's 4-4-7-1-9."
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Thanks. I've sent a temporary password to your phone. Please change it when you log in."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p3-52-q1",
+     "kind": "choice",
+     "q": "What is the man's problem?",
+     "options": [
+      "His phone is broken.",
+      "His computer will not start.",
+      "He cannot access his e-mail.",
+      "He lost his ID card."
+     ],
+     "answer": 2,
+     "explain": "Anh ấy bị khóa tài khoản email."
+    },
+    {
+     "id": "toeic-p3-52-q2",
+     "kind": "choice",
+     "q": "What does the woman ask for?",
+     "options": [
+      "A manager's name",
+      "A phone model",
+      "An office number",
+      "An employee number"
+     ],
+     "answer": 3,
+     "explain": "Cô ấy hỏi số nhân viên để xác nhận."
+    },
+    {
+     "id": "toeic-p3-52-q3",
+     "kind": "choice",
+     "q": "What should the man do when he logs in?",
+     "options": [
+      "Change his password",
+      "Call the help desk",
+      "Restart his computer",
+      "Update his phone"
+     ],
+     "answer": 0,
+     "explain": "Đổi mật khẩu tạm khi đăng nhập."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p3-53",
+   "type": "listening",
+   "part": 3,
+   "title": "Late shipment to a customer",
+   "lines": [
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Janet, the customer in Denver called again. Their order still hasn't arrived."
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "I checked the tracking. The truck was delayed by snow in the mountains."
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Should we offer them something for the trouble?"
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Let's give them free shipping on their next order. I'll call them myself this afternoon."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p3-53-q1",
+     "kind": "choice",
+     "q": "What problem are the speakers discussing?",
+     "options": [
+      "A damaged product",
+      "A late delivery",
+      "A wrong invoice",
+      "A canceled order"
+     ],
+     "answer": 1,
+     "explain": "Đơn hàng của khách ở Denver chưa đến."
+    },
+    {
+     "id": "toeic-p3-53-q2",
+     "kind": "choice",
+     "q": "What caused the problem?",
+     "options": [
+      "A wrong address",
+      "A strike",
+      "Bad weather",
+      "A computer error"
+     ],
+     "answer": 2,
+     "explain": "Xe tải bị chậm vì tuyết trên núi."
+    },
+    {
+     "id": "toeic-p3-53-q3",
+     "kind": "choice",
+     "q": "What will the woman do this afternoon?",
+     "options": [
+      "Visit the warehouse",
+      "Track another order",
+      "Send a refund",
+      "Call the customer"
+     ],
+     "answer": 3,
+     "explain": "Cô ấy sẽ tự gọi cho khách chiều nay."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p3-54",
+   "type": "listening",
+   "part": 3,
+   "title": "Safety training",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Hi, Marcus. Did you sign up for the fire safety training next week?"
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Not yet. Is it required for everyone?"
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Yes, all staff on the production floor have to complete it every year."
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "OK. Is there a session on Thursday? I'm off on Wednesday."
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "There's one at nine on Thursday. You can register on the intranet."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p3-54-q1",
+     "kind": "choice",
+     "q": "What are the speakers discussing?",
+     "options": [
+      "A safety training",
+      "A product launch",
+      "A fire at the factory",
+      "A schedule change"
+     ],
+     "answer": 0,
+     "explain": "Họ nói về khóa đào tạo an toàn phòng cháy."
+    },
+    {
+     "id": "toeic-p3-54-q2",
+     "kind": "choice",
+     "q": "Who must complete the training?",
+     "options": [
+      "Only managers",
+      "Production floor staff",
+      "New employees only",
+      "Visitors"
+     ],
+     "answer": 1,
+     "explain": "Mọi nhân viên khu sản xuất phải hoàn thành hằng năm."
+    },
+    {
+     "id": "toeic-p3-54-q3",
+     "kind": "choice",
+     "q": "How can the man register?",
+     "options": [
+      "By phone",
+      "At the front desk",
+      "On the intranet",
+      "By e-mail"
+     ],
+     "answer": 2,
+     "explain": "Đăng ký trên mạng nội bộ (intranet)."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p3-55",
+   "type": "listening",
+   "part": 3,
+   "title": "Choosing a printer",
+   "lines": [
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "We need a new printer for the design team. Any suggestions?"
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "The Vexa 500 prints large posters, which the designers need for client presentations."
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "How much is it?"
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "About nine hundred dollars, but the ink is cheaper than our current model's, so we'd save money over time."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p3-55-q1",
+     "kind": "choice",
+     "q": "Who is the printer for?",
+     "options": [
+      "The sales team",
+      "A client",
+      "The reception desk",
+      "The design team"
+     ],
+     "answer": 3,
+     "explain": "Máy in dành cho nhóm thiết kế."
+    },
+    {
+     "id": "toeic-p3-55-q2",
+     "kind": "choice",
+     "q": "What feature of the Vexa 500 does the woman mention?",
+     "options": [
+      "It prints large posters.",
+      "It is very small.",
+      "It scans quickly.",
+      "It works without a cable."
+     ],
+     "answer": 0,
+     "explain": "Máy in được áp phích khổ lớn."
+    },
+    {
+     "id": "toeic-p3-55-q3",
+     "kind": "choice",
+     "q": "Why does the woman think the printer would save money?",
+     "options": [
+      "It uses less paper.",
+      "Its ink is cheaper.",
+      "It is on sale.",
+      "It uses less electricity."
+     ],
+     "answer": 1,
+     "explain": "Mực in rẻ hơn máy hiện tại."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p3-56",
+   "type": "listening",
+   "part": 3,
+   "title": "Rescheduling a dental appointment",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Hello, I have an appointment with Dr. Fischer tomorrow at three, but I need to change it."
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "No problem. Would Monday morning work for you?"
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "I have meetings all morning on Monday. Is anything available in the late afternoon?"
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "We have an opening at four thirty on Monday."
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "That's perfect, thank you."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p3-56-q1",
+     "kind": "choice",
+     "q": "Why is the woman calling?",
+     "options": [
+      "To ask about a bill",
+      "To make a complaint",
+      "To change an appointment",
+      "To find a new dentist"
+     ],
+     "answer": 2,
+     "explain": "Cô ấy cần đổi lịch hẹn."
+    },
+    {
+     "id": "toeic-p3-56-q2",
+     "kind": "choice",
+     "q": "Why can't the woman come on Monday morning?",
+     "options": [
+      "She is traveling.",
+      "She is working from home.",
+      "The office is closed.",
+      "She has meetings."
+     ],
+     "answer": 3,
+     "explain": "Sáng thứ Hai cô ấy họp cả buổi."
+    },
+    {
+     "id": "toeic-p3-56-q3",
+     "kind": "choice",
+     "q": "When will the woman see the dentist?",
+     "options": [
+      "Monday at four thirty",
+      "Tomorrow at three",
+      "Monday at nine",
+      "Tuesday afternoon"
+     ],
+     "answer": 0,
+     "explain": "Chọn khung 4:30 chiều thứ Hai."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p3-57",
+   "type": "listening",
+   "part": 3,
+   "title": "A new coffee machine",
+   "lines": [
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Have you tried the new coffee machine in the break room?"
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Yes, it's great, but it takes a while to learn all the buttons."
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "I know. I accidentally made hot water three times this morning."
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "There are instructions on the side. I'll print a bigger copy and put it on the wall."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p3-57-q1",
+     "kind": "choice",
+     "q": "What are the speakers discussing?",
+     "options": [
+      "A new break room",
+      "A coffee machine",
+      "A cooking class",
+      "A broken kettle"
+     ],
+     "answer": 1,
+     "explain": "Họ nói về máy pha cà phê mới."
+    },
+    {
+     "id": "toeic-p3-57-q2",
+     "kind": "choice",
+     "q": "What problem does the man mention?",
+     "options": [
+      "The machine is broken.",
+      "There is no coffee.",
+      "He pressed the wrong button.",
+      "The cups are dirty."
+     ],
+     "answer": 2,
+     "explain": "Anh ấy lỡ pha ra nước nóng ba lần — bấm nhầm nút."
+    },
+    {
+     "id": "toeic-p3-57-q3",
+     "kind": "choice",
+     "q": "What will the woman do?",
+     "options": [
+      "Call a technician",
+      "Buy more coffee",
+      "Order a new machine",
+      "Print larger instructions"
+     ],
+     "answer": 3,
+     "explain": "Cô ấy sẽ in bản hướng dẫn to hơn dán lên tường."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p3-58",
+   "type": "listening",
+   "part": 3,
+   "title": "Hiring a temporary worker",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Paul, our receptionist is going on maternity leave next month. We need someone to cover for her."
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "How long will she be away?"
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "About four months. I was thinking of contacting a staffing agency."
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "That's a good idea. The agency we used last year sent us someone very reliable. I'll find their number."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p3-58-q1",
+     "kind": "choice",
+     "q": "Why does the company need a temporary worker?",
+     "options": [
+      "An employee is taking leave.",
+      "The office is getting busier.",
+      "A worker has retired.",
+      "A new branch is opening."
+     ],
+     "answer": 0,
+     "explain": "Lễ tân nghỉ thai sản."
+    },
+    {
+     "id": "toeic-p3-58-q2",
+     "kind": "choice",
+     "q": "How long will the receptionist be away?",
+     "options": [
+      "One month",
+      "About four months",
+      "Two weeks",
+      "A year"
+     ],
+     "answer": 1,
+     "explain": "Khoảng bốn tháng."
+    },
+    {
+     "id": "toeic-p3-58-q3",
+     "kind": "choice",
+     "q": "What will the man do?",
+     "options": [
+      "Interview candidates",
+      "Answer the phones",
+      "Find an agency's phone number",
+      "Post a job ad"
+     ],
+     "answer": 2,
+     "explain": "Anh ấy sẽ tìm số điện thoại của công ty cung ứng nhân sự."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p3-59",
+   "type": "listening",
+   "part": 3,
+   "title": "Checking in at a hotel",
+   "lines": [
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Hi, I'm checking in. The reservation is under Mendes."
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Welcome, Mr. Mendes. You're in room 815 for two nights. Breakfast is served from six thirty in the restaurant on the ground floor."
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Thanks. Is there somewhere I can print my boarding pass?"
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Yes, there's a business center next to the elevators. Your room key will open the door."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p3-59-q1",
+     "kind": "choice",
+     "q": "How long will Mr. Mendes stay?",
+     "options": [
+      "One night",
+      "Three nights",
+      "A week",
+      "Two nights"
+     ],
+     "answer": 3,
+     "explain": "Phòng 815 trong hai đêm."
+    },
+    {
+     "id": "toeic-p3-59-q2",
+     "kind": "choice",
+     "q": "What does the man want to do?",
+     "options": [
+      "Print a document",
+      "Change rooms",
+      "Book a taxi",
+      "Order breakfast"
+     ],
+     "answer": 0,
+     "explain": "Anh ấy muốn in thẻ lên máy bay."
+    },
+    {
+     "id": "toeic-p3-59-q3",
+     "kind": "choice",
+     "q": "Where is the business center?",
+     "options": [
+      "On the eighth floor",
+      "Next to the elevators",
+      "In the restaurant",
+      "Behind the front desk"
+     ],
+     "answer": 1,
+     "explain": "Trung tâm dịch vụ ở cạnh thang máy."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p3-60",
+   "type": "listening",
+   "part": 3,
+   "title": "Budget for a marketing campaign",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Hassan, have you finished the budget for the summer advertising campaign?"
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Almost. The online ads are within budget, but the radio ads cost more than we expected."
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Could we run the radio ads for two weeks instead of four?"
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "That would work. I'll update the numbers and send them to you before lunch."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p3-60-q1",
+     "kind": "choice",
+     "q": "What are the speakers discussing?",
+     "options": [
+      "A summer holiday",
+      "A radio interview",
+      "An advertising budget",
+      "A sales report"
+     ],
+     "answer": 2,
+     "explain": "Ngân sách chiến dịch quảng cáo mùa hè."
+    },
+    {
+     "id": "toeic-p3-60-q2",
+     "kind": "choice",
+     "q": "What problem does the man mention?",
+     "options": [
+      "Online ads are late.",
+      "The campaign was canceled.",
+      "A client complained.",
+      "Radio ads cost more than expected."
+     ],
+     "answer": 3,
+     "explain": "Quảng cáo radio đắt hơn dự kiến."
+    },
+    {
+     "id": "toeic-p3-60-q3",
+     "kind": "choice",
+     "q": "What does the woman suggest?",
+     "options": [
+      "Shortening the radio campaign",
+      "Canceling the online ads",
+      "Hiring an agency",
+      "Asking for more money"
+     ],
+     "answer": 0,
+     "explain": "Chạy quảng cáo radio hai tuần thay vì bốn."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p3-61",
+   "type": "listening",
+   "part": 3,
+   "title": "A lost item at a gym",
+   "lines": [
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Excuse me, I think I left my headphones in the locker room yesterday."
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Let me check the lost-and-found box. What do they look like?"
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "They're black, with a red case."
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Here they are. Could you sign this form to show that you've picked them up?"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p3-61-q1",
+     "kind": "choice",
+     "q": "Where does the conversation take place?",
+     "options": [
+      "At a library",
+      "At a gym",
+      "At an airport",
+      "At an electronics store"
+     ],
+     "answer": 1,
+     "explain": "Anh ấy để quên tai nghe ở phòng thay đồ — tại phòng tập."
+    },
+    {
+     "id": "toeic-p3-61-q2",
+     "kind": "choice",
+     "q": "What did the man lose?",
+     "options": [
+      "A wallet",
+      "A water bottle",
+      "Headphones",
+      "A towel"
+     ],
+     "answer": 2,
+     "explain": "Anh ấy làm mất tai nghe."
+    },
+    {
+     "id": "toeic-p3-61-q3",
+     "kind": "choice",
+     "q": "What does the woman ask the man to do?",
+     "options": [
+      "Show his ID",
+      "Pay a fee",
+      "Come back tomorrow",
+      "Sign a form"
+     ],
+     "answer": 3,
+     "explain": "Ký vào mẫu xác nhận đã nhận lại đồ."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p3-62",
+   "type": "listening",
+   "part": 3,
+   "title": "Preparing a factory visit",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "The inspectors from the health department are visiting our kitchen on Tuesday."
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "Do we need to prepare anything special?"
+    },
+    {
+     "speaker": "A",
+     "name": "Woman",
+     "text": "Make sure all the food storage temperatures are recorded, and the cleaning log is up to date."
+    },
+    {
+     "speaker": "B",
+     "name": "Man",
+     "text": "I'll go through the logs today and ask the night staff to fill in anything that's missing."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p3-62-q1",
+     "kind": "choice",
+     "q": "Who will visit on Tuesday?",
+     "options": [
+      "Health inspectors",
+      "New employees",
+      "Customers",
+      "Equipment suppliers"
+     ],
+     "answer": 0,
+     "explain": "Thanh tra của sở y tế sẽ đến."
+    },
+    {
+     "id": "toeic-p3-62-q2",
+     "kind": "choice",
+     "q": "What should be recorded?",
+     "options": [
+      "Staff working hours",
+      "Food storage temperatures",
+      "Customer complaints",
+      "Delivery times"
+     ],
+     "answer": 1,
+     "explain": "Nhiệt độ bảo quản thực phẩm phải được ghi lại."
+    },
+    {
+     "id": "toeic-p3-62-q3",
+     "kind": "choice",
+     "q": "What will the man do today?",
+     "options": [
+      "Clean the kitchen",
+      "Order food",
+      "Check the logs",
+      "Call the inspectors"
+     ],
+     "answer": 2,
+     "explain": "Anh ấy sẽ rà soát sổ ghi chép hôm nay."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p4-35",
+   "type": "listening",
+   "part": 4,
+   "title": "Bank advertisement",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "Saving for something special? At Pinecrest Bank, our new Goal Saver account pays three percent interest, our highest rate ever."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "There's no monthly fee, and you can open an account online in just ten minutes."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "Open an account before the end of May and we'll add a fifty-dollar bonus once you've saved five hundred dollars."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "Pinecrest Bank. Your goals, our priority."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p4-35-q1",
+     "kind": "choice",
+     "q": "What is being advertised?",
+     "options": [
+      "A home loan",
+      "A credit card",
+      "A new bank branch",
+      "A savings account"
+     ],
+     "answer": 3,
+     "explain": "Quảng cáo tài khoản tiết kiệm Goal Saver."
+    },
+    {
+     "id": "toeic-p4-35-q2",
+     "kind": "choice",
+     "q": "According to the speaker, how long does it take to open an account online?",
+     "options": [
+      "Ten minutes",
+      "One day",
+      "A week",
+      "Three minutes"
+     ],
+     "answer": 0,
+     "explain": "Mở tài khoản trực tuyến 'in just ten minutes'."
+    },
+    {
+     "id": "toeic-p4-35-q3",
+     "kind": "choice",
+     "q": "How can customers receive a bonus?",
+     "options": [
+      "By paying a monthly fee",
+      "By saving five hundred dollars",
+      "By visiting a branch",
+      "By opening two accounts"
+     ],
+     "answer": 1,
+     "explain": "Thưởng 50 đô khi đã tiết kiệm được 500 đô."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p4-36",
+   "type": "listening",
+   "part": 4,
+   "title": "Telephone message about a job interview",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Caller",
+     "text": "Hello, this is a message for Ms. Ruth Alvarez. My name is Owen Clark, and I'm the hiring manager at Tidewater Engineering."
+    },
+    {
+     "speaker": "A",
+     "name": "Caller",
+     "text": "We were very impressed with your interview last Friday, and we'd like you to come back for a second interview with our director."
+    },
+    {
+     "speaker": "A",
+     "name": "Caller",
+     "text": "She's available on Wednesday or Thursday afternoon."
+    },
+    {
+     "speaker": "A",
+     "name": "Caller",
+     "text": "Please call me back at 555-0193 to let me know which day suits you."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p4-36-q1",
+     "kind": "choice",
+     "q": "Who is the speaker?",
+     "options": [
+      "A director",
+      "A job applicant",
+      "A hiring manager",
+      "A receptionist"
+     ],
+     "answer": 2,
+     "explain": "Owen Clark là quản lý tuyển dụng."
+    },
+    {
+     "id": "toeic-p4-36-q2",
+     "kind": "choice",
+     "q": "What is the purpose of the call?",
+     "options": [
+      "To offer a job",
+      "To cancel an interview",
+      "To ask for references",
+      "To arrange a second interview"
+     ],
+     "answer": 3,
+     "explain": "Mời phỏng vấn vòng hai với giám đốc."
+    },
+    {
+     "id": "toeic-p4-36-q3",
+     "kind": "choice",
+     "q": "What is the listener asked to do?",
+     "options": [
+      "Choose a day",
+      "Send a résumé",
+      "Prepare a presentation",
+      "Visit the website"
+     ],
+     "answer": 0,
+     "explain": "Gọi lại để cho biết ngày nào phù hợp."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p4-37",
+   "type": "listening",
+   "part": 4,
+   "title": "Weather report",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Forecaster",
+     "text": "Good evening. Heavy rain is expected across the region tomorrow morning, with up to five centimeters in some areas."
+    },
+    {
+     "speaker": "A",
+     "name": "Forecaster",
+     "text": "Drivers should allow extra time for the morning commute."
+    },
+    {
+     "speaker": "A",
+     "name": "Forecaster",
+     "text": "The rain should stop by early afternoon, and the rest of the week will be sunny and warm."
+    },
+    {
+     "speaker": "A",
+     "name": "Forecaster",
+     "text": "Organizers of Saturday's harbor festival say the event will go ahead as planned."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p4-37-q1",
+     "kind": "choice",
+     "q": "What is expected tomorrow morning?",
+     "options": [
+      "Snow",
+      "Heavy rain",
+      "Strong winds",
+      "Fog"
+     ],
+     "answer": 1,
+     "explain": "Mưa lớn vào sáng mai."
+    },
+    {
+     "id": "toeic-p4-37-q2",
+     "kind": "choice",
+     "q": "What does the speaker advise drivers to do?",
+     "options": [
+      "Use public transport",
+      "Avoid the highway",
+      "Allow extra time",
+      "Drive slowly at night"
+     ],
+     "answer": 2,
+     "explain": "Tài xế nên dành thêm thời gian."
+    },
+    {
+     "id": "toeic-p4-37-q3",
+     "kind": "choice",
+     "q": "What is said about the harbor festival?",
+     "options": [
+      "It has been canceled.",
+      "It was moved indoors.",
+      "It will start later.",
+      "It will take place as planned."
+     ],
+     "answer": 3,
+     "explain": "Lễ hội vẫn diễn ra như kế hoạch."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p4-38",
+   "type": "listening",
+   "part": 4,
+   "title": "Announcement at a train station",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "Attention, passengers waiting for the eight-fifteen express to Milton."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "Due to a signal problem near Ashford, this train is running approximately twenty minutes late."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "Passengers traveling to Ashford may take the local train on platform 3, which departs in five minutes."
+    },
+    {
+     "speaker": "A",
+     "name": "Announcer",
+     "text": "We apologize for any inconvenience and thank you for your patience."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p4-38-q1",
+     "kind": "choice",
+     "q": "What is the problem?",
+     "options": [
+      "A train is delayed.",
+      "A platform is closed.",
+      "Tickets are sold out.",
+      "A station is being repaired."
+     ],
+     "answer": 0,
+     "explain": "Tàu tốc hành trễ khoảng 20 phút."
+    },
+    {
+     "id": "toeic-p4-38-q2",
+     "kind": "choice",
+     "q": "What caused the problem?",
+     "options": [
+      "Bad weather",
+      "A signal problem",
+      "A staff shortage",
+      "A broken door"
+     ],
+     "answer": 1,
+     "explain": "Do sự cố tín hiệu gần Ashford."
+    },
+    {
+     "id": "toeic-p4-38-q3",
+     "kind": "choice",
+     "q": "What can passengers going to Ashford do?",
+     "options": [
+      "Take a bus",
+      "Get a refund",
+      "Take a local train",
+      "Wait at platform 5"
+     ],
+     "answer": 2,
+     "explain": "Đi tàu địa phương ở sân ga số 3."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p4-39",
+   "type": "listening",
+   "part": 4,
+   "title": "Talk at a staff meeting about a new client",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Director",
+     "text": "I have some exciting news. We've signed a three-year contract with Horizon Hotels to supply all the furniture for their new resorts."
+    },
+    {
+     "speaker": "A",
+     "name": "Director",
+     "text": "This is our largest contract ever, and it means we'll need to increase production by about thirty percent."
+    },
+    {
+     "speaker": "A",
+     "name": "Director",
+     "text": "We'll be hiring twenty new factory workers over the next two months."
+    },
+    {
+     "speaker": "A",
+     "name": "Director",
+     "text": "If you know anyone who might be interested, please ask them to apply on our website."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p4-39-q1",
+     "kind": "choice",
+     "q": "What news does the speaker announce?",
+     "options": [
+      "A merger",
+      "A new director",
+      "A product recall",
+      "A new contract"
+     ],
+     "answer": 3,
+     "explain": "Ký hợp đồng ba năm với Horizon Hotels."
+    },
+    {
+     "id": "toeic-p4-39-q2",
+     "kind": "choice",
+     "q": "What will the company need to do?",
+     "options": [
+      "Increase production",
+      "Move to a new factory",
+      "Lower its prices",
+      "Design a new logo"
+     ],
+     "answer": 0,
+     "explain": "Tăng sản lượng khoảng 30%."
+    },
+    {
+     "id": "toeic-p4-39-q3",
+     "kind": "choice",
+     "q": "What are listeners encouraged to do?",
+     "options": [
+      "Work overtime",
+      "Tell people about job openings",
+      "Visit the resorts",
+      "Attend a training"
+     ],
+     "answer": 1,
+     "explain": "Giới thiệu người quen ứng tuyển trên website."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p4-40",
+   "type": "listening",
+   "part": 4,
+   "title": "Tour of an office building",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Guide",
+     "text": "Welcome to your first day at Corvel Insurance. I'll show you around the building before your training starts."
+    },
+    {
+     "speaker": "A",
+     "name": "Guide",
+     "text": "The ground floor has the cafeteria, which serves breakfast and lunch at a discount for employees."
+    },
+    {
+     "speaker": "A",
+     "name": "Guide",
+     "text": "Your department, customer claims, is on the fourth floor."
+    },
+    {
+     "speaker": "A",
+     "name": "Guide",
+     "text": "Please remember to wear your ID badge at all times; you'll need it to use the elevators."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p4-40-q1",
+     "kind": "choice",
+     "q": "Who most likely are the listeners?",
+     "options": [
+      "Insurance customers",
+      "Building visitors",
+      "New employees",
+      "Job applicants"
+     ],
+     "answer": 2,
+     "explain": "Ngày làm việc đầu tiên — nhân viên mới."
+    },
+    {
+     "id": "toeic-p4-40-q2",
+     "kind": "choice",
+     "q": "What is mentioned about the cafeteria?",
+     "options": [
+      "It is closed in the morning.",
+      "It is on the fourth floor.",
+      "It was recently opened.",
+      "It offers a discount to employees."
+     ],
+     "answer": 3,
+     "explain": "Căng-tin giảm giá cho nhân viên."
+    },
+    {
+     "id": "toeic-p4-40-q3",
+     "kind": "choice",
+     "q": "Why should listeners wear their ID badges?",
+     "options": [
+      "To use the elevators",
+      "To get a discount",
+      "To enter the parking lot",
+      "To print documents"
+     ],
+     "answer": 0,
+     "explain": "Cần thẻ để đi thang máy."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p4-41",
+   "type": "listening",
+   "part": 4,
+   "title": "Radio news about a city project",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Reporter",
+     "text": "In local news, the city council has approved a plan to build a new public library on Grant Street."
+    },
+    {
+     "speaker": "A",
+     "name": "Reporter",
+     "text": "The three-story building will include a children's area, a computer lab, and meeting rooms that residents can book for free."
+    },
+    {
+     "speaker": "A",
+     "name": "Reporter",
+     "text": "Construction will begin in March and is expected to take eighteen months."
+    },
+    {
+     "speaker": "A",
+     "name": "Reporter",
+     "text": "Residents can view the design at City Hall until the end of the month."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p4-41-q1",
+     "kind": "choice",
+     "q": "What has the city council approved?",
+     "options": [
+      "A new park",
+      "A new library",
+      "A road repair",
+      "A sports center"
+     ],
+     "answer": 1,
+     "explain": "Hội đồng thành phố duyệt xây thư viện mới."
+    },
+    {
+     "id": "toeic-p4-41-q2",
+     "kind": "choice",
+     "q": "What will residents be able to book for free?",
+     "options": [
+      "Computers",
+      "Parking spaces",
+      "Meeting rooms",
+      "Books"
+     ],
+     "answer": 2,
+     "explain": "Phòng họp có thể đặt miễn phí."
+    },
+    {
+     "id": "toeic-p4-41-q3",
+     "kind": "choice",
+     "q": "Where can residents see the design?",
+     "options": [
+      "On Grant Street",
+      "In the newspaper",
+      "At the old library",
+      "At City Hall"
+     ],
+     "answer": 3,
+     "explain": "Bản thiết kế được trưng bày ở Tòa thị chính."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p4-42",
+   "type": "listening",
+   "part": 4,
+   "title": "Instructions before a workshop",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Trainer",
+     "text": "Good morning, everyone, and welcome to today's workshop on writing better business e-mails."
+    },
+    {
+     "speaker": "A",
+     "name": "Trainer",
+     "text": "We'll start by looking at some common mistakes, and then you'll practice writing your own messages in small groups."
+    },
+    {
+     "speaker": "A",
+     "name": "Trainer",
+     "text": "There will be a fifteen-minute break at ten thirty, with coffee in the hallway."
+    },
+    {
+     "speaker": "A",
+     "name": "Trainer",
+     "text": "Before we begin, please write your name on the badge in front of you."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p4-42-q1",
+     "kind": "choice",
+     "q": "What is the workshop about?",
+     "options": [
+      "Writing business e-mails",
+      "Giving presentations",
+      "Using new software",
+      "Managing a team"
+     ],
+     "answer": 0,
+     "explain": "Hội thảo về viết email công việc tốt hơn."
+    },
+    {
+     "id": "toeic-p4-42-q2",
+     "kind": "choice",
+     "q": "What will listeners do in small groups?",
+     "options": [
+      "Discuss a case study",
+      "Practice writing messages",
+      "Play a game",
+      "Prepare a speech"
+     ],
+     "answer": 1,
+     "explain": "Thực hành viết email theo nhóm nhỏ."
+    },
+    {
+     "id": "toeic-p4-42-q3",
+     "kind": "choice",
+     "q": "What are listeners asked to do first?",
+     "options": [
+      "Turn off phones",
+      "Get some coffee",
+      "Write their names on badges",
+      "Read a handout"
+     ],
+     "answer": 2,
+     "explain": "Viết tên lên thẻ đeo trước mặt."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p4-43",
+   "type": "listening",
+   "part": 4,
+   "title": "Message from a car repair shop",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Mechanic",
+     "text": "Hi, Mr. Wong, this is Sandra from Quickfix Auto. We've finished checking your car."
+    },
+    {
+     "speaker": "A",
+     "name": "Mechanic",
+     "text": "The brakes need new pads, which will cost about two hundred dollars including labor."
+    },
+    {
+     "speaker": "A",
+     "name": "Mechanic",
+     "text": "Everything else looks fine, and we've already done the oil change you asked for."
+    },
+    {
+     "speaker": "A",
+     "name": "Mechanic",
+     "text": "If you'd like us to replace the brake pads, please call before four, and the car will be ready tomorrow morning."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p4-43-q1",
+     "kind": "choice",
+     "q": "Why is the speaker calling?",
+     "options": [
+      "To sell a new car",
+      "To change an appointment",
+      "To ask for a payment",
+      "To report on a car inspection"
+     ],
+     "answer": 3,
+     "explain": "Báo kết quả kiểm tra xe."
+    },
+    {
+     "id": "toeic-p4-43-q2",
+     "kind": "choice",
+     "q": "What work has already been done?",
+     "options": [
+      "An oil change",
+      "A brake repair",
+      "A tire change",
+      "A car wash"
+     ],
+     "answer": 0,
+     "explain": "Đã thay dầu như khách yêu cầu."
+    },
+    {
+     "id": "toeic-p4-43-q3",
+     "kind": "choice",
+     "q": "What should Mr. Wong do if he wants the brake work?",
+     "options": [
+      "Bring the car tomorrow",
+      "Call before four",
+      "Pay online",
+      "Visit the shop today"
+     ],
+     "answer": 1,
+     "explain": "Gọi trước 4 giờ để xe sẵn sàng sáng mai."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p4-44",
+   "type": "listening",
+   "part": 4,
+   "title": "Speech at a retirement party",
+   "lines": [
+    {
+     "speaker": "A",
+     "name": "Speaker",
+     "text": "Thank you all for coming tonight to celebrate Helen Murray's retirement."
+    },
+    {
+     "speaker": "A",
+     "name": "Speaker",
+     "text": "Helen joined our company thirty-two years ago as a sales assistant and went on to lead our international sales division."
+    },
+    {
+     "speaker": "A",
+     "name": "Speaker",
+     "text": "Under her leadership, we opened offices in six countries."
+    },
+    {
+     "speaker": "A",
+     "name": "Speaker",
+     "text": "Helen, on behalf of everyone here, please accept this painting by a local artist as a small thank-you."
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p4-44-q1",
+     "kind": "choice",
+     "q": "What is the purpose of the event?",
+     "options": [
+      "To open a new office",
+      "To welcome a new manager",
+      "To celebrate a retirement",
+      "To present sales results"
+     ],
+     "answer": 2,
+     "explain": "Mừng bà Helen Murray nghỉ hưu."
+    },
+    {
+     "id": "toeic-p4-44-q2",
+     "kind": "choice",
+     "q": "What was Helen's first job at the company?",
+     "options": [
+      "Division leader",
+      "Artist",
+      "Office manager",
+      "Sales assistant"
+     ],
+     "answer": 3,
+     "explain": "Bà vào công ty với vị trí trợ lý bán hàng."
+    },
+    {
+     "id": "toeic-p4-44-q3",
+     "kind": "choice",
+     "q": "What will Helen receive?",
+     "options": [
+      "A painting",
+      "A watch",
+      "A trip abroad",
+      "A book"
+     ],
+     "answer": 0,
+     "explain": "Bà nhận một bức tranh của họa sĩ địa phương."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p5-175",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "word-form",
+   "stem": "The company received ___ feedback from customers about its new app.",
+   "options": [
+    "positive",
+    "positively",
+    "positivity",
+    "positives"
+   ],
+   "answer": 0,
+   "explain": "Trước danh từ 'feedback' cần tính từ: positive."
+  },
+  {
+   "id": "toeic-p5-176",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "word-form",
+   "stem": "Mr. Patel was praised for his ___ to the project.",
+   "options": [
+    "contribute",
+    "contribution",
+    "contributed",
+    "contributing"
+   ],
+   "answer": 1,
+   "explain": "Sau tính từ sở hữu 'his' cần danh từ: contribution."
+  },
+  {
+   "id": "toeic-p5-177",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "word-form",
+   "stem": "The instructions should be written as ___ as possible.",
+   "options": [
+    "clear",
+    "clarity",
+    "clearly",
+    "clearness"
+   ],
+   "answer": 2,
+   "explain": "'As … as' bổ nghĩa cho động từ 'be written' cần trạng từ: clearly."
+  },
+  {
+   "id": "toeic-p5-178",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "word-form",
+   "stem": "Our technicians are highly ___ and can repair most models.",
+   "options": [
+    "skill",
+    "skillfully",
+    "skills",
+    "skilled"
+   ],
+   "answer": 3,
+   "explain": "Sau trạng từ 'highly' và động từ 'are' cần tính từ: skilled."
+  },
+  {
+   "id": "toeic-p5-179",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "word-form",
+   "stem": "Please read the safety guidelines ___ before using the machine.",
+   "options": [
+    "carefully",
+    "careful",
+    "care",
+    "cared"
+   ],
+   "answer": 0,
+   "explain": "Bổ nghĩa cho động từ 'read' cần trạng từ: carefully."
+  },
+  {
+   "id": "toeic-p5-180",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "tenses",
+   "stem": "The CEO ___ the new strategy at next week's meeting.",
+   "options": [
+    "presented",
+    "will present",
+    "has presented",
+    "presenting"
+   ],
+   "answer": 1,
+   "explain": "'Next week' chỉ tương lai: will present."
+  },
+  {
+   "id": "toeic-p5-181",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "tenses",
+   "stem": "When the fire alarm rang, the staff ___ a training session.",
+   "options": [
+    "attend",
+    "have attended",
+    "were attending",
+    "will attend"
+   ],
+   "answer": 2,
+   "explain": "Hành động đang diễn ra thì bị cắt ngang trong quá khứ: quá khứ tiếp diễn."
+  },
+  {
+   "id": "toeic-p5-182",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "tenses",
+   "stem": "Sales ___ steadily since the new manager joined the team.",
+   "options": [
+    "increase",
+    "will increase",
+    "increasing",
+    "have increased"
+   ],
+   "answer": 3,
+   "explain": "'Since + mốc quá khứ': hiện tại hoàn thành."
+  },
+  {
+   "id": "toeic-p5-183",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "passive",
+   "stem": "The conference room ___ every evening by the cleaning staff.",
+   "options": [
+    "is cleaned",
+    "cleans",
+    "is cleaning",
+    "has cleaned"
+   ],
+   "answer": 0,
+   "explain": "Phòng họp 'được' lau dọn — bị động hiện tại đơn."
+  },
+  {
+   "id": "toeic-p5-184",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "passive",
+   "stem": "The new policy has ___ to all employees by e-mail.",
+   "options": [
+    "sent",
+    "been sent",
+    "sending",
+    "be sent"
+   ],
+   "answer": 1,
+   "explain": "Hiện tại hoàn thành bị động: has been sent."
+  },
+  {
+   "id": "toeic-p5-185",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "prepositions",
+   "stem": "The seminar will be held ___ the second floor.",
+   "options": [
+    "in",
+    "at",
+    "on",
+    "by"
+   ],
+   "answer": 2,
+   "explain": "Tầng nhà dùng 'on': on the second floor."
+  },
+  {
+   "id": "toeic-p5-186",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "prepositions",
+   "stem": "All orders placed ___ 3 p.m. will be shipped the same day.",
+   "options": [
+    "during",
+    "between",
+    "since",
+    "before"
+   ],
+   "answer": 3,
+   "explain": "Mốc giờ hạn: before 3 p.m. — trước 3 giờ."
+  },
+  {
+   "id": "toeic-p5-187",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "prepositions",
+   "stem": "___ his busy schedule, Mr. Ito agreed to speak at the event.",
+   "options": [
+    "Despite",
+    "Although",
+    "Even",
+    "However"
+   ],
+   "answer": 0,
+   "explain": "Sau là cụm danh từ 'his busy schedule': Despite."
+  },
+  {
+   "id": "toeic-p5-188",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "conjunctions",
+   "stem": "Please call the help desk ___ you have trouble logging in.",
+   "options": [
+    "unless",
+    "if",
+    "whereas",
+    "so"
+   ],
+   "answer": 1,
+   "explain": "Điều kiện: nếu gặp khó khăn khi đăng nhập."
+  },
+  {
+   "id": "toeic-p5-189",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "conjunctions",
+   "stem": "The store will remain open ___ the renovation work is being done.",
+   "options": [
+    "during",
+    "until of",
+    "while",
+    "since of"
+   ],
+   "answer": 2,
+   "explain": "Theo sau là mệnh đề, nghĩa 'trong khi': while. 'During' cần danh từ."
+  },
+  {
+   "id": "toeic-p5-190",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "conjunctions",
+   "stem": "Both the manager ___ her assistant will attend the trade fair.",
+   "options": [
+    "or",
+    "nor",
+    "but",
+    "and"
+   ],
+   "answer": 3,
+   "explain": "Cấu trúc 'both … and'."
+  },
+  {
+   "id": "toeic-p5-191",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "pronouns",
+   "stem": "Ms. Russo asked ___ assistant to book a hotel.",
+   "options": [
+    "her",
+    "she",
+    "hers",
+    "herself"
+   ],
+   "answer": 0,
+   "explain": "Trước danh từ 'assistant' cần tính từ sở hữu: her."
+  },
+  {
+   "id": "toeic-p5-192",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "pronouns",
+   "stem": "The two companies agreed to share research data with ___.",
+   "options": [
+    "themselves of",
+    "each other",
+    "itself",
+    "one"
+   ],
+   "answer": 1,
+   "explain": "Hành động qua lại giữa hai bên: each other."
+  },
+  {
+   "id": "toeic-p5-193",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "relative",
+   "stem": "The client ___ order was delayed has received a full refund.",
+   "options": [
+    "who",
+    "which",
+    "whose",
+    "whom"
+   ],
+   "answer": 2,
+   "explain": "Chỉ sở hữu (đơn hàng của khách): whose."
+  },
+  {
+   "id": "toeic-p5-194",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "relative",
+   "stem": "This is the report ___ the director asked for yesterday.",
+   "options": [
+    "who",
+    "where",
+    "what",
+    "that"
+   ],
+   "answer": 3,
+   "explain": "Đại từ quan hệ chỉ vật, làm tân ngữ: that."
+  },
+  {
+   "id": "toeic-p5-195",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "comparison",
+   "stem": "The new model is ___ lighter than the previous one.",
+   "options": [
+    "much",
+    "more",
+    "most",
+    "very"
+   ],
+   "answer": 0,
+   "explain": "Nhấn mạnh so sánh hơn dùng 'much': much lighter."
+  },
+  {
+   "id": "toeic-p5-196",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "comparison",
+   "stem": "Of all the candidates, Ms. Diaz has the ___ experience.",
+   "options": [
+    "more",
+    "most",
+    "many",
+    "much more"
+   ],
+   "answer": 1,
+   "explain": "So sánh nhất 'of all': the most experience."
+  },
+  {
+   "id": "toeic-p5-197",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "modals",
+   "stem": "Employees ___ wear safety helmets in the construction area.",
+   "options": [
+    "may not",
+    "would",
+    "must",
+    "might have"
+   ],
+   "answer": 2,
+   "explain": "Quy định bắt buộc: must."
+  },
+  {
+   "id": "toeic-p5-198",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "gerund-infinitive",
+   "stem": "The manager suggested ___ the meeting until Friday.",
+   "options": [
+    "to postpone",
+    "postpone",
+    "postponed",
+    "postponing"
+   ],
+   "answer": 3,
+   "explain": "Cấu trúc 'suggest + V-ing': postponing."
+  },
+  {
+   "id": "toeic-p5-199",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "gerund-infinitive",
+   "stem": "We are pleased ___ that our sales have doubled.",
+   "options": [
+    "to announce",
+    "announcing",
+    "announce",
+    "announced"
+   ],
+   "answer": 0,
+   "explain": "Cấu trúc 'be pleased + to V': to announce."
+  },
+  {
+   "id": "toeic-p5-200",
+   "type": "gv",
+   "part": 5,
+   "skill": "grammar",
+   "tag": "quantifiers",
+   "stem": "There is ___ time left to finish the report, so please hurry.",
+   "options": [
+    "few",
+    "little",
+    "many",
+    "a few"
+   ],
+   "answer": 1,
+   "explain": "'Time' không đếm được và ý tiêu cực (còn ít): little."
+  },
+  {
+   "id": "toeic-p5-201",
+   "type": "gv",
+   "part": 5,
+   "skill": "vocab",
+   "tag": "business",
+   "stem": "The hotel offers a 15 percent ___ for group bookings.",
+   "options": [
+    "account",
+    "amount",
+    "discount",
+    "receipt"
+   ],
+   "answer": 2,
+   "explain": "'Discount' = giảm giá."
+  },
+  {
+   "id": "toeic-p5-202",
+   "type": "gv",
+   "part": 5,
+   "skill": "vocab",
+   "tag": "business",
+   "stem": "Applicants must have a valid driver's ___.",
+   "options": [
+    "permission",
+    "allowance",
+    "certificate of",
+    "license"
+   ],
+   "answer": 3,
+   "explain": "Cụm cố định: driver's license = bằng lái xe."
+  },
+  {
+   "id": "toeic-p5-203",
+   "type": "gv",
+   "part": 5,
+   "skill": "vocab",
+   "tag": "collocations",
+   "stem": "The company plans to ___ a new advertising campaign in May.",
+   "options": [
+    "launch",
+    "rise",
+    "arrive",
+    "occur"
+   ],
+   "answer": 0,
+   "explain": "'Launch a campaign' = phát động chiến dịch."
+  },
+  {
+   "id": "toeic-p5-204",
+   "type": "gv",
+   "part": 5,
+   "skill": "vocab",
+   "tag": "collocations",
+   "stem": "Ms. Chen will ___ charge of the project while Mr. Lee is away.",
+   "options": [
+    "make",
+    "take",
+    "do",
+    "have on"
+   ],
+   "answer": 1,
+   "explain": "Cụm cố định: take charge of = phụ trách."
+  },
+  {
+   "id": "toeic-p6-17",
+   "type": "p6",
+   "part": 6,
+   "title": "E-mail to customers",
+   "kind": "email",
+   "text": "Dear Valued Customer,\n\nWe are writing to let you know that our online banking service will be [1] unavailable on Sunday, June 9, from 1 a.m. to 5 a.m. During this time, we will be upgrading our systems to make them faster and more secure. [2] You can still use your card at ATMs and in stores as usual. We are sorry for any inconvenience this may [3]. If you have questions, our customer service team is available [4] the clock.\n\nSincerely,\nNorthgate Bank",
+   "questions": [
+    {
+     "id": "toeic-p6-17-q1",
+     "kind": "choice",
+     "q": "[1]",
+     "options": [
+      "temporary",
+      "temporarily",
+      "temporaries",
+      "temper"
+     ],
+     "answer": 1,
+     "explain": "Bổ nghĩa cho tính từ 'unavailable' cần trạng từ: temporarily."
+    },
+    {
+     "id": "toeic-p6-17-q2",
+     "kind": "choice",
+     "q": "[2]",
+     "options": [
+      "Our branches close at noon on Saturdays.",
+      "Please change your password every day.",
+      "We have chosen these hours because few customers bank online at night.",
+      "Online banking is free for students."
+     ],
+     "answer": 2,
+     "explain": "Câu phù hợp: giải thích vì sao chọn khung giờ đêm."
+    },
+    {
+     "id": "toeic-p6-17-q3",
+     "kind": "choice",
+     "q": "[3]",
+     "options": [
+      "causes",
+      "caused",
+      "causing",
+      "cause"
+     ],
+     "answer": 3,
+     "explain": "Sau động từ khuyết thiếu 'may' dùng động từ nguyên mẫu: cause."
+    },
+    {
+     "id": "toeic-p6-17-q4",
+     "kind": "choice",
+     "q": "[4]",
+     "options": [
+      "around",
+      "over",
+      "through",
+      "across"
+     ],
+     "answer": 0,
+     "explain": "Cụm cố định: around the clock = suốt ngày đêm."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p6-18",
+   "type": "p6",
+   "part": 6,
+   "title": "Notice at a fitness club",
+   "kind": "notice",
+   "text": "Pool Closure\n\nThe swimming pool will be closed for [1] maintenance from Monday, April 7, to Friday, April 11. During this time, members may use the pool at our Westside branch [2] charge. Simply show your membership card at the front desk. [3] We expect the work to be finished on schedule, and the pool will reopen on Saturday morning. Thank you for your [4].",
+   "questions": [
+    {
+     "id": "toeic-p6-18-q1",
+     "kind": "choice",
+     "q": "[1]",
+     "options": [
+      "routinely",
+      "routine",
+      "routines",
+      "routed"
+     ],
+     "answer": 1,
+     "explain": "Trước danh từ 'maintenance' cần tính từ: routine (định kỳ)."
+    },
+    {
+     "id": "toeic-p6-18-q2",
+     "kind": "choice",
+     "q": "[2]",
+     "options": [
+      "free to",
+      "free from of",
+      "free of",
+      "freely"
+     ],
+     "answer": 2,
+     "explain": "Cụm cố định: free of charge = miễn phí."
+    },
+    {
+     "id": "toeic-p6-18-q3",
+     "kind": "choice",
+     "q": "[3]",
+     "options": [
+      "Membership fees will increase next year.",
+      "The Westside branch is closed on Mondays.",
+      "Swimming lessons are very popular.",
+      "The gym and sauna will remain open as usual."
+     ],
+     "answer": 3,
+     "explain": "Câu phù hợp: thông báo các khu khác vẫn mở cửa bình thường."
+    },
+    {
+     "id": "toeic-p6-18-q4",
+     "kind": "choice",
+     "q": "[4]",
+     "options": [
+      "understanding",
+      "understand",
+      "understood",
+      "understandable"
+     ],
+     "answer": 0,
+     "explain": "Sau 'your' cần danh từ: understanding."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p6-19",
+   "type": "p6",
+   "part": 6,
+   "title": "Memo about a new policy",
+   "kind": "memo",
+   "text": "To: All employees\nFrom: Human Resources\n\nBeginning next month, employees will be able to work from home up to two days per week. [1] wishing to do so should first discuss a schedule with their manager. Remote workers are expected to be available by phone and e-mail [2] regular office hours. [3] The company will provide a laptop to anyone who does not already have one. We believe this change will help staff balance work and [4] lives.",
+   "questions": [
+    {
+     "id": "toeic-p6-19-q1",
+     "kind": "choice",
+     "q": "[1]",
+     "options": [
+      "This",
+      "Those",
+      "Who",
+      "Them"
+     ],
+     "answer": 1,
+     "explain": "Chủ ngữ số nhiều chỉ người 'những ai muốn': Those."
+    },
+    {
+     "id": "toeic-p6-19-q2",
+     "kind": "choice",
+     "q": "[2]",
+     "options": [
+      "while",
+      "when",
+      "during",
+      "among"
+     ],
+     "answer": 2,
+     "explain": "Trước cụm danh từ 'regular office hours': during."
+    },
+    {
+     "id": "toeic-p6-19-q3",
+     "kind": "choice",
+     "q": "[3]",
+     "options": [
+      "The office cafeteria will close early.",
+      "Managers will receive a pay raise.",
+      "The new building opens in June.",
+      "Requests for equipment can be made through the IT portal."
+     ],
+     "answer": 3,
+     "explain": "Câu phù hợp: dẫn sang việc công ty cung cấp laptop."
+    },
+    {
+     "id": "toeic-p6-19-q4",
+     "kind": "choice",
+     "q": "[4]",
+     "options": [
+      "personal",
+      "person",
+      "personally",
+      "personality"
+     ],
+     "answer": 0,
+     "explain": "Trước danh từ 'lives' cần tính từ: personal."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p6-20",
+   "type": "p6",
+   "part": 6,
+   "title": "Advertisement for a cleaning service",
+   "kind": "ad",
+   "text": "Sparkle Office Cleaning\n\nIs your office ready to impress clients? Sparkle provides [1] cleaning services for businesses of all sizes. Our trained staff work in the evenings, so your team can work without [2]. We use only environmentally friendly products. [3] Call us today for a free quote, and receive 20 percent off your first month if you sign a contract [4] the end of March.",
+   "questions": [
+    {
+     "id": "toeic-p6-20-q1",
+     "kind": "choice",
+     "q": "[1]",
+     "options": [
+      "profession",
+      "professional",
+      "professionally",
+      "professionals"
+     ],
+     "answer": 1,
+     "explain": "Trước cụm danh từ 'cleaning services' cần tính từ: professional."
+    },
+    {
+     "id": "toeic-p6-20-q2",
+     "kind": "choice",
+     "q": "[2]",
+     "options": [
+      "interrupt",
+      "interrupted",
+      "interruption",
+      "interrupting of"
+     ],
+     "answer": 2,
+     "explain": "Sau giới từ 'without' cần danh từ: interruption."
+    },
+    {
+     "id": "toeic-p6-20-q3",
+     "kind": "choice",
+     "q": "[3]",
+     "options": [
+      "Our office is closed on weekends.",
+      "We also sell office furniture.",
+      "Many clients prefer morning cleaning.",
+      "They are safe for both people and plants."
+     ],
+     "answer": 3,
+     "explain": "Câu phù hợp: nói thêm về sản phẩm thân thiện môi trường."
+    },
+    {
+     "id": "toeic-p6-20-q4",
+     "kind": "choice",
+     "q": "[4]",
+     "options": [
+      "before",
+      "since",
+      "during",
+      "between"
+     ],
+     "answer": 0,
+     "explain": "Hạn chót: ký hợp đồng trước cuối tháng Ba."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-52",
+   "type": "reading",
+   "part": 7,
+   "title": "Text messages",
+   "kind": "chat",
+   "text": "Carla Mendes (10:02 a.m.): Ivan, the projector in Room 5 isn't turning on. The training starts at 10:30.\nIvan Petrov (10:04 a.m.): Did you check that it's plugged in? The cable sometimes comes loose.\nCarla Mendes (10:06 a.m.): That was it. It's working now. Thanks!\nIvan Petrov (10:07 a.m.): No problem. Let me know if you need anything else.",
+   "questions": [
+    {
+     "id": "toeic-p7-52-q1",
+     "kind": "choice",
+     "q": "What problem does Ms. Mendes have?",
+     "options": [
+      "A room is locked.",
+      "A projector is not working.",
+      "A training was canceled.",
+      "Her laptop is missing."
+     ],
+     "answer": 1,
+     "explain": "Máy chiếu ở phòng 5 không bật được."
+    },
+    {
+     "id": "toeic-p7-52-q2",
+     "kind": "choice",
+     "q": "At 10:06 a.m., what does Ms. Mendes mean when she writes, \"That was it\"?",
+     "options": [
+      "The training is over.",
+      "She found the room.",
+      "The cable was the problem.",
+      "She will buy a new projector."
+     ],
+     "answer": 2,
+     "explain": "Nguyên nhân đúng là dây cáp bị lỏng."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-53",
+   "type": "reading",
+   "part": 7,
+   "title": "Notice",
+   "kind": "notice",
+   "text": "Parking Garage Notice\nFrom Monday, October 6, the east entrance of the parking garage will be closed for two weeks while the ramp is repaired. Please use the west entrance on Fulton Street. Monthly permit holders may also park at the City Center Garage at no extra cost during this period.",
+   "questions": [
+    {
+     "id": "toeic-p7-53-q1",
+     "kind": "choice",
+     "q": "Why will the east entrance be closed?",
+     "options": [
+      "A street is being widened.",
+      "An event is taking place.",
+      "New lights are being installed.",
+      "A ramp is being repaired."
+     ],
+     "answer": 3,
+     "explain": "Lối vào phía đông đóng để sửa đường dốc."
+    },
+    {
+     "id": "toeic-p7-53-q2",
+     "kind": "choice",
+     "q": "Which entrance should drivers use?",
+     "options": [
+      "The west entrance",
+      "The east entrance",
+      "The north entrance",
+      "The City Center entrance"
+     ],
+     "answer": 0,
+     "explain": "Dùng lối vào phía tây trên phố Fulton."
+    },
+    {
+     "id": "toeic-p7-53-q3",
+     "kind": "choice",
+     "q": "What is offered to permit holders?",
+     "options": [
+      "A refund",
+      "Free parking at another garage",
+      "A new permit",
+      "A reserved space"
+     ],
+     "answer": 1,
+     "explain": "Được đỗ xe ở City Center Garage mà không mất thêm phí."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-54",
+   "type": "reading",
+   "part": 7,
+   "title": "Advertisement",
+   "kind": "ad",
+   "text": "LANGUAGE EXPRESS — Business English Courses\nSmall classes (maximum 8 students)\nEvening and weekend options\nCourses for meetings, presentations, and e-mail writing\nFree level test online — start this week!\nCompanies enrolling five or more employees receive a 10% discount.",
+   "questions": [
+    {
+     "id": "toeic-p7-54-q1",
+     "kind": "choice",
+     "q": "What is indicated about the classes?",
+     "options": [
+      "They are held only on weekends.",
+      "They are free.",
+      "They are small.",
+      "They are online only."
+     ],
+     "answer": 2,
+     "explain": "Lớp nhỏ, tối đa 8 học viên."
+    },
+    {
+     "id": "toeic-p7-54-q2",
+     "kind": "choice",
+     "q": "How can a company get a discount?",
+     "options": [
+      "By taking the level test",
+      "By paying in advance",
+      "By choosing evening classes",
+      "By enrolling five or more employees"
+     ],
+     "answer": 3,
+     "explain": "Đăng ký từ năm nhân viên trở lên được giảm 10%."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-55",
+   "type": "reading",
+   "part": 7,
+   "title": "E-mail",
+   "kind": "email",
+   "text": "To: Lena Weiss\nFrom: Arturo Cruz\nSubject: Your visit next week\n\nDear Ms. Weiss,\nWe look forward to welcoming you to our factory in Monterrey on Tuesday. A driver will meet you at the airport when your flight arrives at 9:40 a.m. and bring you directly to the factory. After a tour of the production line, we will have lunch with our quality control team. Please let me know if you have any dietary requirements.\nBest regards,\nArturo Cruz, Plant Manager",
+   "questions": [
+    {
+     "id": "toeic-p7-55-q1",
+     "kind": "choice",
+     "q": "What is the purpose of the e-mail?",
+     "options": [
+      "To give details of a visit",
+      "To cancel a tour",
+      "To ask for a product sample",
+      "To introduce a new manager"
+     ],
+     "answer": 0,
+     "explain": "Email cung cấp chi tiết chuyến thăm nhà máy."
+    },
+    {
+     "id": "toeic-p7-55-q2",
+     "kind": "choice",
+     "q": "What will happen when Ms. Weiss arrives at the airport?",
+     "options": [
+      "She will take a taxi.",
+      "A driver will meet her.",
+      "Mr. Cruz will call her.",
+      "She will rent a car."
+     ],
+     "answer": 1,
+     "explain": "Một tài xế sẽ đón cô ở sân bay."
+    },
+    {
+     "id": "toeic-p7-55-q3",
+     "kind": "choice",
+     "q": "What does Mr. Cruz ask Ms. Weiss about?",
+     "options": [
+      "Her flight number",
+      "Her hotel",
+      "Her dietary needs",
+      "Her return date"
+     ],
+     "answer": 2,
+     "explain": "Ông ấy hỏi cô có yêu cầu gì về ăn uống không."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-56",
+   "type": "reading",
+   "part": 7,
+   "title": "Article",
+   "kind": "article",
+   "text": "COFFEE CHAIN GOES GREEN\nBrewpoint Coffee announced on Monday that all of its 120 cafés will stop using plastic cups by the end of the year. Customers who bring their own cups will receive a 25-cent discount on every drink. The company also plans to install recycling stations in each café. A spokesperson said that the changes will cost about $2 million but are expected to attract more customers who care about the environment.",
+   "questions": [
+    {
+     "id": "toeic-p7-56-q1",
+     "kind": "choice",
+     "q": "What has Brewpoint Coffee announced?",
+     "options": [
+      "It will open 120 new cafés.",
+      "It will raise its prices.",
+      "It will sell new drinks.",
+      "It will stop using plastic cups."
+     ],
+     "answer": 3,
+     "explain": "Ngừng dùng cốc nhựa trước cuối năm."
+    },
+    {
+     "id": "toeic-p7-56-q2",
+     "kind": "choice",
+     "q": "How can customers get a discount?",
+     "options": [
+      "By bringing their own cups",
+      "By recycling bottles",
+      "By joining a club",
+      "By ordering online"
+     ],
+     "answer": 0,
+     "explain": "Mang cốc riêng được giảm 25 xu mỗi ly."
+    },
+    {
+     "id": "toeic-p7-56-q3",
+     "kind": "choice",
+     "q": "Why is the company making the changes?",
+     "options": [
+      "To save money",
+      "To attract environmentally conscious customers",
+      "To follow a new law",
+      "To open more cafés"
+     ],
+     "answer": 1,
+     "explain": "Kỳ vọng thu hút khách quan tâm đến môi trường."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-57",
+   "type": "reading",
+   "part": 7,
+   "title": "Form",
+   "kind": "form",
+   "text": "EQUIPMENT REQUEST FORM\nEmployee: Kofi Mensah\nDepartment: Accounting\nItem requested: Second computer monitor\nReason: To compare spreadsheets more easily during month-end reporting\nManager approval: Yes — S. Tanaka\nDate needed: Before March 28\nIT use only: Delivered on ________",
+   "questions": [
+    {
+     "id": "toeic-p7-57-q1",
+     "kind": "choice",
+     "q": "What has Mr. Mensah requested?",
+     "options": [
+      "A new laptop",
+      "A software license",
+      "A computer monitor",
+      "A desk"
+     ],
+     "answer": 2,
+     "explain": "Yêu cầu màn hình máy tính thứ hai."
+    },
+    {
+     "id": "toeic-p7-57-q2",
+     "kind": "choice",
+     "q": "Why does Mr. Mensah need the item?",
+     "options": [
+      "To replace a broken one",
+      "To give presentations",
+      "To work from home",
+      "To compare spreadsheets"
+     ],
+     "answer": 3,
+     "explain": "Để so sánh bảng tính dễ hơn khi lập báo cáo cuối tháng."
+    },
+    {
+     "id": "toeic-p7-57-q3",
+     "kind": "choice",
+     "q": "What is suggested about the request?",
+     "options": [
+      "It has been approved by a manager.",
+      "It was delivered on March 28.",
+      "It was rejected by IT.",
+      "It is for the sales department."
+     ],
+     "answer": 0,
+     "explain": "Quản lý S. Tanaka đã duyệt; phần giao hàng còn để trống."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-58",
+   "type": "reading",
+   "part": 7,
+   "title": "Letter",
+   "kind": "letter",
+   "text": "Dear Ms. Andersson,\nThank you for staying at the Grand Fjord Hotel last month. We are sorry that your room was not ready when you arrived and that you had to wait more than an hour. This is not the standard of service we aim to provide. As an apology, we have added 5,000 points to your Fjord Rewards account, which can be used for a free night at any of our hotels. We hope to welcome you again soon.\nSincerely,\nPer Lund, Guest Relations Manager",
+   "questions": [
+    {
+     "id": "toeic-p7-58-q1",
+     "kind": "choice",
+     "q": "Why did Mr. Lund write the letter?",
+     "options": [
+      "To confirm a reservation",
+      "To apologize for a problem",
+      "To offer a job",
+      "To request payment"
+     ],
+     "answer": 1,
+     "explain": "Xin lỗi vì phòng chưa sẵn sàng khi khách đến."
+    },
+    {
+     "id": "toeic-p7-58-q2",
+     "kind": "choice",
+     "q": "What happened to Ms. Andersson?",
+     "options": [
+      "She lost her luggage.",
+      "She was charged twice.",
+      "She had to wait for her room.",
+      "Her room was noisy."
+     ],
+     "answer": 2,
+     "explain": "Cô phải chờ hơn một giờ."
+    },
+    {
+     "id": "toeic-p7-58-q3",
+     "kind": "choice",
+     "q": "What has the hotel done for Ms. Andersson?",
+     "options": [
+      "Refunded her stay",
+      "Upgraded her next booking",
+      "Sent her a gift",
+      "Added points to her account"
+     ],
+     "answer": 3,
+     "explain": "Cộng 5.000 điểm vào tài khoản thành viên."
+    },
+    {
+     "id": "toeic-p7-58-q4",
+     "kind": "choice",
+     "q": "What can the points be used for?",
+     "options": [
+      "A free night",
+      "Meals at the hotel",
+      "Airport transport",
+      "A spa treatment"
+     ],
+     "answer": 0,
+     "explain": "Điểm dùng cho một đêm miễn phí."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-59",
+   "type": "reading",
+   "part": 7,
+   "title": "Web page",
+   "kind": "web page",
+   "text": "GREENLEAF GARDEN CENTER — Services\nPlant delivery: Free for orders over $75 within 20 km.\nGarden design: Our designers visit your home and prepare a plan. Consultation fee: $60, refunded if you order plants worth $300 or more.\nTree planting: Available April to October.\nWorkshops: Free monthly workshops on Saturdays. Registration required; space is limited to 15 people.",
+   "questions": [
+    {
+     "id": "toeic-p7-59-q1",
+     "kind": "choice",
+     "q": "What is stated about plant delivery?",
+     "options": [
+      "It is available only in April.",
+      "It is free for some orders.",
+      "It costs $60.",
+      "It is not offered."
+     ],
+     "answer": 1,
+     "explain": "Miễn phí cho đơn trên 75 đô trong bán kính 20 km."
+    },
+    {
+     "id": "toeic-p7-59-q2",
+     "kind": "choice",
+     "q": "When is the garden design fee refunded?",
+     "options": [
+      "When a customer attends a workshop",
+      "When the customer lives nearby",
+      "When a customer orders $300 of plants",
+      "When the plan is not used"
+     ],
+     "answer": 2,
+     "explain": "Hoàn phí tư vấn khi mua cây từ 300 đô trở lên."
+    },
+    {
+     "id": "toeic-p7-59-q3",
+     "kind": "choice",
+     "q": "What is true about the workshops?",
+     "options": [
+      "They cost $15.",
+      "They are held every week.",
+      "They take place on Sundays.",
+      "People must register."
+     ],
+     "answer": 3,
+     "explain": "Cần đăng ký trước, tối đa 15 người."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-60",
+   "type": "reading",
+   "part": 7,
+   "title": "Online chat",
+   "kind": "chat",
+   "text": "Ramon Ortiz (1:15 p.m.): Hi team, the client wants the brochure in Spanish too.\nAiko Sato (1:16 p.m.): When do they need it?\nRamon Ortiz (1:17 p.m.): By Friday, the same day as the English version.\nBen Clarke (1:19 p.m.): I can ask our translator. She usually needs three days.\nAiko Sato (1:20 p.m.): Then we have to send her the final text today.\nRamon Ortiz (1:21 p.m.): I'll finish my last edits within the hour and send it to Ben.",
+   "questions": [
+    {
+     "id": "toeic-p7-60-q1",
+     "kind": "choice",
+     "q": "What does the client want?",
+     "options": [
+      "A Spanish version of a brochure",
+      "A shorter brochure",
+      "More photos",
+      "An earlier meeting"
+     ],
+     "answer": 0,
+     "explain": "Khách muốn thêm bản tiếng Tây Ban Nha."
+    },
+    {
+     "id": "toeic-p7-60-q2",
+     "kind": "choice",
+     "q": "Who will contact the translator?",
+     "options": [
+      "Ms. Sato",
+      "Mr. Clarke",
+      "Mr. Ortiz",
+      "The client"
+     ],
+     "answer": 1,
+     "explain": "Ben Clarke sẽ hỏi người dịch."
+    },
+    {
+     "id": "toeic-p7-60-q3",
+     "kind": "choice",
+     "q": "Why must the text be sent today?",
+     "options": [
+      "The client is leaving.",
+      "The printer closes on Friday.",
+      "The translator needs three days.",
+      "The English version is late."
+     ],
+     "answer": 2,
+     "explain": "Người dịch cần ba ngày, hạn là thứ Sáu."
+    },
+    {
+     "id": "toeic-p7-60-q4",
+     "kind": "choice",
+     "q": "What will Mr. Ortiz do next?",
+     "options": [
+      "Call the client",
+      "Print the brochure",
+      "Hire another translator",
+      "Finish editing the text"
+     ],
+     "answer": 3,
+     "explain": "Anh ấy sẽ sửa nốt trong vòng một giờ rồi gửi cho Ben."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-61",
+   "type": "reading",
+   "part": 7,
+   "title": "Schedule",
+   "kind": "schedule",
+   "text": "CITY MARATHON — Race Day Schedule, Sunday, May 18\n6:00 a.m. Runner check-in opens (Lincoln Park)\n7:00 a.m. Full marathon starts\n7:30 a.m. Half marathon starts\n8:00 a.m. 5 km fun run starts\n12:00 p.m. Awards ceremony (main stage)\nNote: Roads along the river will be closed from 6:00 a.m. to 1:00 p.m.",
+   "questions": [
+    {
+     "id": "toeic-p7-61-q1",
+     "kind": "choice",
+     "q": "When does the half marathon start?",
+     "options": [
+      "7:30 a.m.",
+      "7:00 a.m.",
+      "8:00 a.m.",
+      "6:00 a.m."
+     ],
+     "answer": 0,
+     "explain": "Bán marathon xuất phát lúc 7:30."
+    },
+    {
+     "id": "toeic-p7-61-q2",
+     "kind": "choice",
+     "q": "What will happen at noon?",
+     "options": [
+      "Runner check-in",
+      "An awards ceremony",
+      "A fun run",
+      "Road closures"
+     ],
+     "answer": 1,
+     "explain": "Lễ trao giải lúc 12 giờ trưa ở sân khấu chính."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-62",
+   "type": "reading",
+   "part": 7,
+   "title": "Advertisement and e-mail",
+   "texts": [
+    {
+     "kind": "ad",
+     "title": "Office space for rent",
+     "text": "OFFICE SPACE FOR RENT — Harbor Tower, 12th floor\n150 square meters, ideal for 10–15 staff. Two meeting rooms, a kitchen, and city views. Rent: $4,500 per month, utilities included. Parking available at $100 per space per month. Minimum lease: two years. Contact Dana Kraus, Coastal Properties."
+    },
+    {
+     "kind": "email",
+     "title": "Inquiry",
+     "text": "To: Dana Kraus\nFrom: Tomás Rivera\nSubject: Harbor Tower office\n\nDear Ms. Kraus,\nI saw your advertisement for the office in Harbor Tower. My company has twelve employees, so the size seems right. We would need three parking spaces. However, we are looking for a one-year lease because we may move to a larger office as we grow. Would the owner consider a shorter lease? I would also like to see the office next week if possible.\nTomás Rivera"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p7-62-q1",
+     "kind": "choice",
+     "q": "What is included in the rent?",
+     "options": [
+      "Parking",
+      "Furniture",
+      "Utilities",
+      "Cleaning"
+     ],
+     "answer": 2,
+     "explain": "Giá thuê đã bao gồm điện nước."
+    },
+    {
+     "id": "toeic-p7-62-q2",
+     "kind": "choice",
+     "q": "How much would Mr. Rivera pay for parking each month?",
+     "options": [
+      "$100",
+      "$4,500",
+      "$4,800",
+      "$300"
+     ],
+     "answer": 3,
+     "explain": "Ba chỗ đỗ, mỗi chỗ 100 đô: 300 đô một tháng."
+    },
+    {
+     "id": "toeic-p7-62-q3",
+     "kind": "choice",
+     "q": "What concern does Mr. Rivera have?",
+     "options": [
+      "The minimum lease is too long.",
+      "The office is too small.",
+      "The rent is too high.",
+      "There is no kitchen."
+     ],
+     "answer": 0,
+     "explain": "Quảng cáo yêu cầu thuê tối thiểu hai năm; anh ấy muốn một năm."
+    },
+    {
+     "id": "toeic-p7-62-q4",
+     "kind": "choice",
+     "q": "Why might Mr. Rivera's company move later?",
+     "options": [
+      "The rent will increase.",
+      "It may need more space.",
+      "It is closing an office.",
+      "The building will be sold."
+     ],
+     "answer": 1,
+     "explain": "Có thể chuyển đến văn phòng lớn hơn khi phát triển."
+    },
+    {
+     "id": "toeic-p7-62-q5",
+     "kind": "choice",
+     "q": "What does Mr. Rivera ask to do?",
+     "options": [
+      "Sign a contract",
+      "Meet the owner",
+      "See the office",
+      "Pay a deposit"
+     ],
+     "answer": 2,
+     "explain": "Muốn xem văn phòng vào tuần sau."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-63",
+   "type": "reading",
+   "part": 7,
+   "title": "Article and letter",
+   "texts": [
+    {
+     "kind": "article",
+     "title": "Award winner",
+     "text": "LOCAL FIRM WINS DESIGN AWARD\nBrightline Studio, a small architecture firm based in Elmwood, has won this year's National Green Building Award for its design of the Elmwood Community Center. The building uses solar panels for 80 percent of its energy and collects rainwater for its gardens. Brightline's founder, Grace Obi, will receive the award at a ceremony in Washington on November 12."
+    },
+    {
+     "kind": "letter",
+     "title": "Letter to the editor",
+     "text": "To the Editor:\nI was delighted to read about Brightline Studio's award. As the manager of the Elmwood Community Center, I can say that the building is not only beautiful but also practical. Our electricity bills are less than half of what we paid in our old building, and the rain garden has become a favorite place for local families. However, your article did not mention that the center's design was also shaped by suggestions from residents at public meetings. They deserve credit too.\nMartin Healy"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p7-63-q1",
+     "kind": "choice",
+     "q": "What is the article mainly about?",
+     "options": [
+      "The opening of a center",
+      "A new energy law",
+      "A ceremony in Elmwood",
+      "An award won by a firm"
+     ],
+     "answer": 3,
+     "explain": "Bài báo về giải thưởng của Brightline Studio."
+    },
+    {
+     "id": "toeic-p7-63-q2",
+     "kind": "choice",
+     "q": "What does the community center use solar panels for?",
+     "options": [
+      "Most of its energy",
+      "Heating water only",
+      "Its gardens",
+      "Its lights at night"
+     ],
+     "answer": 0,
+     "explain": "Tấm pin mặt trời cung cấp 80% năng lượng."
+    },
+    {
+     "id": "toeic-p7-63-q3",
+     "kind": "choice",
+     "q": "Who is Mr. Healy?",
+     "options": [
+      "The founder of Brightline Studio",
+      "The manager of the community center",
+      "A newspaper editor",
+      "An award judge"
+     ],
+     "answer": 1,
+     "explain": "Ông ấy là quản lý trung tâm cộng đồng."
+    },
+    {
+     "id": "toeic-p7-63-q4",
+     "kind": "choice",
+     "q": "What is suggested about the center's energy costs?",
+     "options": [
+      "They have increased.",
+      "They are paid by Brightline.",
+      "They have fallen.",
+      "They are the same as before."
+     ],
+     "answer": 2,
+     "explain": "Hóa đơn điện chưa bằng một nửa so với tòa nhà cũ."
+    },
+    {
+     "id": "toeic-p7-63-q5",
+     "kind": "choice",
+     "q": "What does Mr. Healy say the article left out?",
+     "options": [
+      "The date of the ceremony",
+      "The cost of the building",
+      "The name of the founder",
+      "The residents' role in the design"
+     ],
+     "answer": 3,
+     "explain": "Bài báo không nhắc đến góp ý của cư dân trong các buổi họp."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-64",
+   "type": "reading",
+   "part": 7,
+   "title": "Web page, e-mail, and review",
+   "texts": [
+    {
+     "kind": "web page",
+     "title": "Rental plans",
+     "text": "QUICKCAR RENTALS — Plans\nEconomy: small car, $39/day\nComfort: mid-size car, $55/day\nFamily: 7-seat van, $79/day\nAll plans include unlimited kilometers. GPS units are available for $8/day. Cars returned with a full fuel tank receive a $10 credit toward the next rental."
+    },
+    {
+     "kind": "email",
+     "title": "Booking confirmation",
+     "text": "To: Hye-jin Kang\nFrom: QuickCar Rentals\nSubject: Booking #77812\n\nDear Ms. Kang,\nThank you for booking a 7-seat van from June 3 to June 6 (3 days). You also requested a GPS unit. Please bring your driver's license and the credit card used for the booking when you pick up the vehicle at our airport office."
+    },
+    {
+     "kind": "review",
+     "title": "Customer review",
+     "text": "We rented a van from QuickCar for a family trip to the mountains. The van was clean and comfortable for all six of us. We didn't actually need the GPS, since our phones worked fine, so I'd skip it next time. The staff at the airport office were friendly, and we returned the van with a full tank, which saved us some money on our next rental. — Hye-jin Kang"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p7-64-q1",
+     "kind": "choice",
+     "q": "What is included in all rental plans?",
+     "options": [
+      "Unlimited kilometers",
+      "A GPS unit",
+      "A full tank of fuel",
+      "Free insurance"
+     ],
+     "answer": 0,
+     "explain": "Mọi gói đều không giới hạn số km."
+    },
+    {
+     "id": "toeic-p7-64-q2",
+     "kind": "choice",
+     "q": "How much did Ms. Kang pay per day for the vehicle?",
+     "options": [
+      "$55",
+      "$79",
+      "$39",
+      "$8"
+     ],
+     "answer": 1,
+     "explain": "Xe 7 chỗ thuộc gói Family: 79 đô mỗi ngày."
+    },
+    {
+     "id": "toeic-p7-64-q3",
+     "kind": "choice",
+     "q": "What should Ms. Kang bring when she picks up the vehicle?",
+     "options": [
+      "Her passport",
+      "A printed map",
+      "Her driver's license",
+      "Her flight ticket"
+     ],
+     "answer": 2,
+     "explain": "Mang bằng lái và thẻ tín dụng đã dùng để đặt."
+    },
+    {
+     "id": "toeic-p7-64-q4",
+     "kind": "choice",
+     "q": "What does Ms. Kang say about the GPS?",
+     "options": [
+      "It was broken.",
+      "It was very useful.",
+      "It was free.",
+      "It was unnecessary."
+     ],
+     "answer": 3,
+     "explain": "Điện thoại đủ dùng nên không cần GPS."
+    },
+    {
+     "id": "toeic-p7-64-q5",
+     "kind": "choice",
+     "q": "What will Ms. Kang most likely receive on her next rental?",
+     "options": [
+      "A $10 credit",
+      "A free GPS",
+      "A larger car",
+      "A free day"
+     ],
+     "answer": 0,
+     "explain": "Trả xe đầy bình được tín dụng 10 đô cho lần thuê sau."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-65",
+   "type": "reading",
+   "part": 7,
+   "title": "Memo, schedule, and e-mail",
+   "texts": [
+    {
+     "kind": "memo",
+     "title": "Building maintenance",
+     "text": "MEMO — Elevator Maintenance\nThe elevators in Building B will be serviced next week, one at a time. While an elevator is being serviced, please use the stairs or the other elevator. Staff with mobility difficulties may contact Facilities to arrange temporary work space in Building A."
+    },
+    {
+     "kind": "schedule",
+     "title": "Service dates",
+     "text": "Elevator 1: Monday and Tuesday\nElevator 2: Wednesday and Thursday\nElevator 3 (freight elevator): Friday only\nWork will take place from 8 a.m. to 5 p.m. each day."
+    },
+    {
+     "kind": "email",
+     "title": "A request",
+     "text": "To: Facilities\nFrom: Naomi Fischer\nSubject: Elevator work\n\nHello,\nOur team is receiving a delivery of heavy printing equipment on Friday morning, and we planned to bring it up to the sixth floor using the freight elevator. Could the work on that elevator be moved to another day, or could the delivery use another elevator? Please let me know as soon as possible so that I can contact the supplier.\nNaomi Fischer"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p7-65-q1",
+     "kind": "choice",
+     "q": "What is the memo mainly about?",
+     "options": [
+      "A new building",
+      "Elevator maintenance",
+      "An office move",
+      "A safety drill"
+     ],
+     "answer": 1,
+     "explain": "Bảo trì thang máy ở tòa B."
+    },
+    {
+     "id": "toeic-p7-65-q2",
+     "kind": "choice",
+     "q": "What can employees with mobility difficulties do?",
+     "options": [
+      "Work from home",
+      "Use the freight elevator",
+      "Arrange space in another building",
+      "Leave work early"
+     ],
+     "answer": 2,
+     "explain": "Liên hệ bộ phận Cơ sở vật chất để có chỗ làm tạm ở tòa A."
+    },
+    {
+     "id": "toeic-p7-65-q3",
+     "kind": "choice",
+     "q": "Which elevator will be serviced on Wednesday?",
+     "options": [
+      "Elevator 1",
+      "Elevator 3",
+      "All of them",
+      "Elevator 2"
+     ],
+     "answer": 3,
+     "explain": "Thang máy số 2 bảo trì thứ Tư và thứ Năm."
+    },
+    {
+     "id": "toeic-p7-65-q4",
+     "kind": "choice",
+     "q": "Why did Ms. Fischer write the e-mail?",
+     "options": [
+      "Her delivery conflicts with the work.",
+      "She cannot climb stairs.",
+      "She wants to move to Building A.",
+      "An elevator is broken."
+     ],
+     "answer": 0,
+     "explain": "Thứ Sáu thang máy chở hàng bảo trì, trùng ngày nhận thiết bị nặng."
+    },
+    {
+     "id": "toeic-p7-65-q5",
+     "kind": "choice",
+     "q": "What will Ms. Fischer most likely do after she hears from Facilities?",
+     "options": [
+      "Cancel the order",
+      "Contact the supplier",
+      "Carry the equipment upstairs",
+      "Change offices"
+     ],
+     "answer": 1,
+     "explain": "Cô ấy sẽ liên hệ nhà cung cấp."
+    }
+   ]
+  },
+  {
+   "id": "toeic-p7-66",
+   "type": "reading",
+   "part": 7,
+   "title": "Notice, form, and e-mail",
+   "texts": [
+    {
+     "kind": "notice",
+     "title": "Volunteer day",
+     "text": "COMMUNITY VOLUNTEER DAY — Saturday, September 20\nJoin your colleagues to help at local organizations. Choose from three projects: planting trees at Riverside Park, painting classrooms at Oak Hill School, or sorting donations at the City Food Bank. Lunch and T-shirts are provided. Sign up by September 12."
+    },
+    {
+     "kind": "form",
+     "title": "Sign-up form",
+     "text": "Name: Leo Banerjee\nDepartment: Marketing\nProject: Oak Hill School\nT-shirt size: L\nWill you bring a guest? Yes (1)\nDietary needs: Vegetarian"
+    },
+    {
+     "kind": "email",
+     "title": "Change of plans",
+     "text": "To: Leo Banerjee\nFrom: Volunteer Committee\nSubject: Volunteer Day update\n\nHi Leo,\nThank you for signing up. Unfortunately, the school has asked us to delay the painting project until October because new floors are being installed. Since you signed up for that project, you may switch to one of the other two projects on September 20, or join the school project in October. Please reply by Friday.\nVolunteer Committee"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-p7-66-q1",
+     "kind": "choice",
+     "q": "What is provided to volunteers?",
+     "options": [
+      "Transportation",
+      "A day's pay",
+      "Lunch and T-shirts",
+      "Gardening tools"
+     ],
+     "answer": 2,
+     "explain": "Có bữa trưa và áo phông."
+    },
+    {
+     "id": "toeic-p7-66-q2",
+     "kind": "choice",
+     "q": "What project did Mr. Banerjee choose?",
+     "options": [
+      "Planting trees",
+      "Sorting donations",
+      "Installing floors",
+      "Painting classrooms"
+     ],
+     "answer": 3,
+     "explain": "Anh ấy chọn Oak Hill School — sơn lớp học."
+    },
+    {
+     "id": "toeic-p7-66-q3",
+     "kind": "choice",
+     "q": "What is indicated about Mr. Banerjee?",
+     "options": [
+      "He plans to bring a guest.",
+      "He works in Human Resources.",
+      "He signed up late.",
+      "He needs a small T-shirt."
+     ],
+     "answer": 0,
+     "explain": "Mẫu đăng ký ghi sẽ mang theo một khách."
+    },
+    {
+     "id": "toeic-p7-66-q4",
+     "kind": "choice",
+     "q": "Why was a project delayed?",
+     "options": [
+      "Too few people signed up.",
+      "New floors are being installed.",
+      "The weather was bad.",
+      "The paint was not delivered."
+     ],
+     "answer": 1,
+     "explain": "Trường đang lắp sàn mới."
+    },
+    {
+     "id": "toeic-p7-66-q5",
+     "kind": "choice",
+     "q": "What is Mr. Banerjee asked to do?",
+     "options": [
+      "Bring his own paint",
+      "Sign up again in October",
+      "Reply by Friday",
+      "Call the school"
+     ],
+     "answer": 2,
+     "explain": "Trả lời trước thứ Sáu."
+    }
+   ]
   }
  ],
  "tests": [
@@ -18394,6 +22749,131 @@
      "toeic-p7-49",
      "toeic-p7-50",
      "toeic-p7-51"
+    ]
+   }
+  },
+  {
+   "id": "toeic-full-2",
+   "title": "TOEIC full test 2",
+   "minutes": 120,
+   "form": "full",
+   "parts": {
+    "1": [
+     "toeic-p1-43",
+     "toeic-p1-44",
+     "toeic-p1-45",
+     "toeic-p1-46",
+     "toeic-p1-47",
+     "toeic-p1-48"
+    ],
+    "2": [
+     "toeic-p2-110",
+     "toeic-p2-111",
+     "toeic-p2-112",
+     "toeic-p2-113",
+     "toeic-p2-114",
+     "toeic-p2-115",
+     "toeic-p2-116",
+     "toeic-p2-117",
+     "toeic-p2-118",
+     "toeic-p2-119",
+     "toeic-p2-120",
+     "toeic-p2-121",
+     "toeic-p2-122",
+     "toeic-p2-123",
+     "toeic-p2-124",
+     "toeic-p2-125",
+     "toeic-p2-126",
+     "toeic-p2-127",
+     "toeic-p2-128",
+     "toeic-p2-129",
+     "toeic-p2-130",
+     "toeic-p2-131",
+     "toeic-p2-132",
+     "toeic-p2-133",
+     "toeic-p2-134"
+    ],
+    "3": [
+     "toeic-p3-50",
+     "toeic-p3-51",
+     "toeic-p3-52",
+     "toeic-p3-53",
+     "toeic-p3-54",
+     "toeic-p3-55",
+     "toeic-p3-56",
+     "toeic-p3-57",
+     "toeic-p3-58",
+     "toeic-p3-59",
+     "toeic-p3-60",
+     "toeic-p3-61",
+     "toeic-p3-62"
+    ],
+    "4": [
+     "toeic-p4-35",
+     "toeic-p4-36",
+     "toeic-p4-37",
+     "toeic-p4-38",
+     "toeic-p4-39",
+     "toeic-p4-40",
+     "toeic-p4-41",
+     "toeic-p4-42",
+     "toeic-p4-43",
+     "toeic-p4-44"
+    ],
+    "5": [
+     "toeic-p5-175",
+     "toeic-p5-176",
+     "toeic-p5-177",
+     "toeic-p5-178",
+     "toeic-p5-179",
+     "toeic-p5-180",
+     "toeic-p5-181",
+     "toeic-p5-182",
+     "toeic-p5-183",
+     "toeic-p5-184",
+     "toeic-p5-185",
+     "toeic-p5-186",
+     "toeic-p5-187",
+     "toeic-p5-188",
+     "toeic-p5-189",
+     "toeic-p5-190",
+     "toeic-p5-191",
+     "toeic-p5-192",
+     "toeic-p5-193",
+     "toeic-p5-194",
+     "toeic-p5-195",
+     "toeic-p5-196",
+     "toeic-p5-197",
+     "toeic-p5-198",
+     "toeic-p5-199",
+     "toeic-p5-200",
+     "toeic-p5-201",
+     "toeic-p5-202",
+     "toeic-p5-203",
+     "toeic-p5-204"
+    ],
+    "6": [
+     "toeic-p6-17",
+     "toeic-p6-18",
+     "toeic-p6-19",
+     "toeic-p6-20"
+    ],
+    "7": [
+     "toeic-p7-52",
+     "toeic-p7-53",
+     "toeic-p7-54",
+     "toeic-p7-55",
+     "toeic-p7-56",
+     "toeic-p7-57",
+     "toeic-p7-58",
+     "toeic-p7-59",
+     "toeic-p7-60",
+     "toeic-p7-61",
+     "toeic-p7-62",
+     "toeic-p7-63",
+     "toeic-p7-64",
+     "toeic-p7-65",
+     "toeic-p7-66"
     ]
    }
   }
