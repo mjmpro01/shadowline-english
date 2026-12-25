@@ -144,6 +144,24 @@ def test_words_a_learner_has_been_given_come_first(db, blobs):
 
 
 @needs_ffmpeg
+def test_toeic_words_come_after_the_given_ones_and_before_the_rest(db, blobs):
+    store, _ = blobs
+    for i, word in enumerate(["apple", "bread", "chair"]):
+        a_word(db, word, f"The {word} is on the table.", rank=i + 1)
+    db.execute("insert into toeic_words (word, topic, position) values ('chair', 'office', 1)")
+    user = db.execute("insert into users (email) values ('a@example.com') returning id").fetchone()[0]
+    db.execute("insert into daily_words (user_id, day, position, word) values (%s, current_date, 1, 'bread')",
+               (user,))
+
+    narrator = Narrator(ToneSpeaker())
+    assert synthesize_batch(db, store, narrator, limit=1) == 1
+    assert audio_of(db, "bread") is not None
+    assert synthesize_batch(db, store, narrator, limit=1) == 1
+    assert audio_of(db, "chair") is not None
+    assert audio_of(db, "apple") is None
+
+
+@needs_ffmpeg
 def test_only_the_given_words_when_asked(db, blobs):
     store, _ = blobs
     a_word(db, "apple", "An apple a day.", rank=1)
