@@ -118,7 +118,7 @@ each with its answer and explanation.
 
 ## Luyện đề TOEIC (`toeic.json`)
 
-Six **mini tests of 50 questions**, 30 minutes each, in the seven parts of the
+Twelve **mini tests of 50 questions**, 30 minutes each, in the seven parts of the
 TOEIC Listening and Reading test and in its proportions. They were written for
 Shadowline: none of them is taken from ETS's books or from another site. They
 are seeded with the levels (level `TOEIC`, migration `00066_bank_toeic`).

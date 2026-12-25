@@ -18,11 +18,11 @@ func toeic(t *testing.T) (bank.File, map[string]bank.Item) {
 	return f, items
 }
 
-// The TOEIC file holds six mini tests of 50 questions, 25 to listen to and 25
+// The TOEIC file holds twelve mini tests of 50 questions, 25 to listen to and 25
 // to read, in the real test's seven parts.
-func TestTheTOEICFileHoldsSixMiniTestsOfFifty(t *testing.T) {
+func TestTheTOEICFileHoldsTwelveMiniTestsOfFifty(t *testing.T) {
 	f, items := toeic(t)
-	if len(f.Tests) != 6 {
+	if len(f.Tests) != 12 {
 		t.Fatalf("%d tests", len(f.Tests))
 	}
 	for _, test := range f.Tests {

@@ -44,7 +44,7 @@ func TestTheBankIsLoadedOncePerVersion(t *testing.T) {
 		(select count(distinct level) from bank_items)`).Scan(&items, &tests, &levels); err != nil {
 		t.Fatal(err)
 	}
-	if items < 600 || tests != 18 || levels != 5 { // four levels and the TOEIC practice
+	if items < 600 || tests != 24 || levels != 5 { // four levels and the TOEIC practice
 		t.Fatalf("loaded %d items, %d tests, %d levels", items, tests, levels)
 	}
 	if loaded, err := db.SeedBank(ctx, pool, db.BankContent()); err != nil || loaded {
