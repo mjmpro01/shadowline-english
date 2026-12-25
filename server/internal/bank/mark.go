@@ -28,6 +28,9 @@ type Spoken struct {
 type Sheet struct {
 	Answers map[string]int    `json:"answers"`
 	Spoken  map[string]Spoken `json:"spoken"`
+	// Half is the half of a full TOEIC test taken alone (HalfListening or
+	// HalfReading); empty for the whole test.
+	Half string `json:"half,omitempty"`
 }
 
 // Section is how a learner did on one section.
@@ -62,6 +65,8 @@ type Score struct {
 	ListeningRight int `json:"listeningRight"`
 	ReadingRight   int `json:"readingRight"`
 	Out            int `json:"out"` // questions in each half
+	// Half is the half taken alone, when it was; the other's score is 0.
+	Half string `json:"half,omitempty"`
 }
 
 // Mark marks a sheet against a test, its items looked up by id. Every section
@@ -160,15 +165,19 @@ func ToeicScaled(right, out int, listening bool) int {
 func MarkTOEIC(t Test, items map[string]Item, sheet Sheet) Marked {
 	m := Marked{Wrong: []string{}, Tags: map[string]int{}}
 	parts := map[int]*Section{}
-	for _, p := range ToeicParts {
-		parts[p.Part] = &Section{Name: "p" + strconv.Itoa(p.Part), Counted: true}
+	specs := PartsOf(t)
+	for _, p := range specs {
+		parts[p.Part] = &Section{Name: "p" + strconv.Itoa(p.Part), Counted: InHalf(p, sheet.Half)}
 	}
 	score := Score{}
 	listenOut, readOut := 0, 0
 	for _, q := range AskedIn(t, items) {
 		s := parts[q.Part]
+		if !s.Counted {
+			continue
+		}
 		s.Total++
-		listening := ToeicParts[q.Part-1].Listening
+		listening := specs[q.Part-1].Listening
 		if listening {
 			listenOut++
 		} else {
@@ -188,16 +197,26 @@ func MarkTOEIC(t Test, items map[string]Item, sheet Sheet) Marked {
 			m.Tags[items[q.ID].Tag]++
 		}
 	}
-	for _, p := range ToeicParts {
+	for _, p := range specs {
 		s := parts[p.Part]
+		if !s.Counted {
+			continue
+		}
 		if s.Total > 0 {
 			s.Percent = int(math.Round(100 * float64(s.Right) / float64(s.Total)))
 		}
 		m.Sections = append(m.Sections, *s)
 	}
 	score.Out = max(listenOut, readOut)
-	score.Listening = ToeicScaled(score.ListeningRight, listenOut, true)
-	score.Reading = ToeicScaled(score.ReadingRight, readOut, false)
+	score.Half = sheet.Half
+	// A half taken alone has its own estimate, 5 to 495, and no total out of
+	// 990: the other half was not taken, which is not the same as all wrong.
+	if listenOut > 0 {
+		score.Listening = ToeicScaled(score.ListeningRight, listenOut, true)
+	}
+	if readOut > 0 {
+		score.Reading = ToeicScaled(score.ReadingRight, readOut, false)
+	}
 	m.Score = &score
 	m.Total = score.Listening + score.Reading
 	return m

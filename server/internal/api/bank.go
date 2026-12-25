@@ -49,12 +49,14 @@ func (s *Server) handleFinishBankTest(w http.ResponseWriter, r *http.Request) {
 		StartedAt  *time.Time             `json:"startedAt"`
 		Answers    map[string]int         `json:"answers"`
 		Spoken     map[string]bank.Spoken `json:"spoken"`
+		// half: a full TOEIC test's listening or reading taken alone.
+		Half string `json:"half"`
 	}
 	if err := decodeJSON(r, &body); err != nil {
 		fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	if body.AttemptKey == uuid.Nil || len(body.Answers) > 100 || len(body.Spoken) > 20 {
+	if body.AttemptKey == uuid.Nil || len(body.Answers) > 200 || len(body.Spoken) > 20 {
 		failCode(w, http.StatusBadRequest, "test.badSheet", "an attempt key, and at most a test's worth of answers")
 		return
 	}
@@ -63,13 +65,16 @@ func (s *Server) handleFinishBankTest(w http.ResponseWriter, r *http.Request) {
 		body.StartedAt = nil
 	}
 	result, err := s.Store.FinishBankTest(r.Context(), u.ID, chi.URLParam(r, "id"), body.AttemptKey, body.StartedAt,
-		bank.Sheet{Answers: body.Answers, Spoken: body.Spoken}, now)
+		bank.Sheet{Answers: body.Answers, Spoken: body.Spoken, Half: body.Half}, now)
 	switch {
 	case errors.Is(err, store.ErrNotFound):
 		fail(w, http.StatusNotFound, "no such test")
 		return
 	case errors.Is(err, store.ErrUnknownAnswer):
 		failCode(w, http.StatusBadRequest, "test.badSheet", err.Error())
+		return
+	case errors.Is(err, store.ErrBadHalf):
+		failCode(w, http.StatusBadRequest, "test.badHalf", err.Error())
 		return
 	case err != nil:
 		s.failErr(w, err, "finish bank test")

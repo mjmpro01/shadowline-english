@@ -765,6 +765,31 @@ section[data-focus] .test-card {
 .toeic-halves strong {
   font-size: 1.6rem;
 }
+/* A full test's half taken alone shows only its own estimate. */
+.toeic-halves:has(> div:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 280px;
+}
+.toeic-half-choice {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+/* A part 7 set of two or three texts, stacked; on a wide screen the stack,
+   not each text, stays in view beside the questions. */
+.toeic-passages .test-passage {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+@media (min-width: 900px) {
+  .toeic-passages {
+    position: sticky;
+    top: 84px;
+    max-height: calc(100vh - 100px);
+    overflow: auto;
+  }
+}
 
 /* Why a grammar question's answer is right, after a wrong one. */
 .path-explain {

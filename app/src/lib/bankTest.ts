@@ -1,5 +1,5 @@
 import { reading } from './dialogue'
-import type { BankLevel, BankSectionName, BankSpoken, BankTest } from '../repository'
+import type { BankLevel, BankSectionName, BankSpoken, BankTest, ToeicHalf } from '../repository'
 
 /**
  * The question bank's tests, as the app takes them: the sections in order, the
@@ -89,6 +89,8 @@ export interface Progress {
   heard?: Record<string, number>
   /** TOEIC: practice, with replays, rather than the real test's one hearing. */
   practice?: boolean
+  /** TOEIC: a full test's half taken alone. */
+  half?: ToeicHalf
 }
 
 const progressKey = (id: string) => `shadowline.test.${id}`

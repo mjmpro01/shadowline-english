@@ -426,7 +426,13 @@ export interface BankTestCard {
   title: string
   minutes: number
   attempts: number
+  /** The best whole test: a level test's percent, a TOEIC test's estimate. */
   best: number | null
+  /** A full TOEIC test, of 200 questions; a mini test has none. */
+  form?: 'full'
+  /** A full TOEIC test's best Listening and best Reading, whole or alone. */
+  bestListening?: number
+  bestReading?: number
 }
 
 export interface BankQuestion {
@@ -439,6 +445,13 @@ export interface BankQuestion {
 export interface BankLine {
   speaker: 'A' | 'B'
   name: string
+  text: string
+}
+
+/** One of the two or three texts of a TOEIC part 7 set. */
+export interface BankPassage {
+  kind: string
+  title: string
   text: string
 }
 
@@ -458,10 +471,12 @@ export interface BankToeicItem {
   options?: string[]
   clipId?: string
   lines?: BankLine[]
+  /** A part 7 set of several texts, in place of text. */
+  texts?: BankPassage[]
   questions?: BankQuestion[]
 }
 
-/** One of a TOEIC mini test's seven parts. */
+/** One of a TOEIC test's seven parts. */
 export interface BankPart {
   part: number
   listening: boolean
@@ -474,6 +489,8 @@ export interface BankTest {
   level: BankTestLevel
   title: string
   minutes: number
+  /** A full TOEIC test, which can also be taken one half at a time. */
+  form?: 'full'
   gv: { id: string; skill: 'grammar' | 'vocab'; tag: string; stem: string; options: string[] }[]
   reading: { id: string; title: string; kind?: string; text: string; questions: BankQuestion[] }
   /** Heard from its clip; read by the browser from its lines while the clip is being made. */
@@ -492,7 +509,12 @@ export interface BankSheet {
   startedAt?: string
   answers: Record<string, number>
   spoken: Record<string, BankSpoken>
+  /** A full TOEIC test's half taken alone. */
+  half?: ToeicHalf
 }
+
+/** A full TOEIC test's half: its Listening (parts 1–4) or Reading (5–7). */
+export type ToeicHalf = 'listening' | 'reading'
 
 export type BankSectionName = 'gv' | 'reading' | 'listening' | 'speaking'
 
@@ -522,6 +544,7 @@ export interface BankItem {
   kind?: string
   text?: string
   lines?: BankLine[]
+  texts?: BankPassage[]
   questions?: (BankQuestion & { answer: number; explain: string })[]
   mode?: 'read' | 'answer'
   vi?: string
@@ -534,7 +557,10 @@ export interface BankToeicScore {
   reading: number
   listeningRight: number
   readingRight: number
+  /** Questions in each half: 25 in a mini test, 100 in a full one. */
   out: number
+  /** The half taken alone, which then has its own estimate and no total. */
+  half?: ToeicHalf
 }
 
 export interface BankResult {

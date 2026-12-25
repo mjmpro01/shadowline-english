@@ -28,6 +28,10 @@ const MistakeBank = "bank"
 // ErrUnknownAnswer is a sheet that answers a question the test does not have.
 var ErrUnknownAnswer = errors.New("the sheet answers a question that is not in the test")
 
+// ErrBadHalf is a half asked of a test that cannot be taken in halves, or a
+// half that is not listening or reading.
+var ErrBadHalf = errors.New("only a full TOEIC test is taken in halves: listening or reading")
+
 // BankTestCard is a test in the list, with how this learner has done on it.
 type BankTestCard struct {
 	ID       string `json:"id"`
@@ -35,16 +39,28 @@ type BankTestCard struct {
 	Title    string `json:"title"`
 	Minutes  int    `json:"minutes"`
 	Attempts int    `json:"attempts"`
-	// Best is the learner's best total, or nil before a first attempt.
+	// Best is the learner's best total, or nil before a first attempt. For a
+	// full TOEIC test it counts the whole test only, not a half taken alone.
 	Best *int `json:"best"`
+	// Form is a TOEIC test's ("full" or empty for a mini test).
+	Form string `json:"form,omitempty"`
+	// A full test's best listening and reading estimates, from the whole test
+	// or a half taken alone; nil before one.
+	BestListening *int `json:"bestListening,omitempty"`
+	BestReading   *int `json:"bestReading,omitempty"`
 }
 
 // BankTests is every test, in level order, with the learner's results.
 func (s *Store) BankTests(ctx context.Context, user uuid.UUID) ([]BankTestCard, error) {
 	rows, err := s.pool.Query(ctx, `
-		select t.id, t.level, t.title, t.minutes,
+		select t.id, t.level, t.title, t.minutes, coalesce(t.sections->>'form', ''),
 		       (select count(*)::int from bank_attempts a where a.user_id = $1 and a.test_id = t.id),
-		       (select max(a.total) from bank_attempts a where a.user_id = $1 and a.test_id = t.id)
+		       (select max(a.total) from bank_attempts a where a.user_id = $1 and a.test_id = t.id
+		          and coalesce(a.marked->'score'->>'half', '') = ''),
+		       (select max(nullif((a.marked->'score'->>'listening')::int, 0)) from bank_attempts a
+		          where a.user_id = $1 and a.test_id = t.id and t.sections->>'form' = 'full'),
+		       (select max(nullif((a.marked->'score'->>'reading')::int, 0)) from bank_attempts a
+		          where a.user_id = $1 and a.test_id = t.id and t.sections->>'form' = 'full')
 		from bank_tests t order by t.level, t.position`, user)
 	if err != nil {
 		return nil, err
@@ -53,7 +69,8 @@ func (s *Store) BankTests(ctx context.Context, user uuid.UUID) ([]BankTestCard, 
 	out := []BankTestCard{}
 	for rows.Next() {
 		var c BankTestCard
-		if err := rows.Scan(&c.ID, &c.Level, &c.Title, &c.Minutes, &c.Attempts, &c.Best); err != nil {
+		if err := rows.Scan(&c.ID, &c.Level, &c.Title, &c.Minutes, &c.Form, &c.Attempts, &c.Best,
+			&c.BestListening, &c.BestReading); err != nil {
 			return nil, err
 		}
 		out = append(out, c)
@@ -108,6 +125,7 @@ type BankTest struct {
 	Level     string         `json:"level"`
 	Title     string         `json:"title"`
 	Minutes   int            `json:"minutes"`
+	Form      string         `json:"form,omitempty"`
 	GV        []BankGV       `json:"gv"`
 	Reading   BankPassage    `json:"reading"`
 	Listening BankPassage    `json:"listening"`
@@ -133,6 +151,7 @@ type BankToeicItem struct {
 	Title     string         `json:"title,omitempty"`
 	Kind      string         `json:"kind,omitempty"`
 	Text      string         `json:"text,omitempty"`
+	Texts     []bank.Passage `json:"texts,omitempty"`
 	Stem      string         `json:"stem,omitempty"`
 	Image     string         `json:"image,omitempty"`
 	Scene     string         `json:"scene,omitempty"`
@@ -165,7 +184,7 @@ func (s *Store) toeicToTake(ctx context.Context, t bank.Test, items map[string]b
 		return nil, err
 	}
 	var out []BankPart
-	for _, spec := range bank.ToeicParts {
+	for _, spec := range bank.PartsOf(t) {
 		part := BankPart{Part: spec.Part, Listening: spec.Listening}
 		for _, id := range t.Parts[strconv.Itoa(spec.Part)] {
 			it := items[id]
@@ -179,7 +198,7 @@ func (s *Store) toeicToTake(ctx context.Context, t bank.Test, items map[string]b
 			case bank.TypeGV:
 				a.Stem, a.Options = it.Stem, it.Options
 			case bank.TypeReading, bank.TypeP6:
-				a.Text = it.Text
+				a.Text, a.Texts = it.Text, it.Texts
 			}
 			if spec.Listening {
 				if clip, ok := clips[id]; ok {
@@ -254,7 +273,7 @@ func (s *Store) BankTestToTake(ctx context.Context, id string) (BankTest, error)
 	if err := s.pool.QueryRow(ctx, `select title, minutes from bank_tests where id = $1`, id).Scan(&title, &minutes); err != nil {
 		return BankTest{}, err
 	}
-	out := BankTest{ID: id, Level: level, Title: title, Minutes: minutes}
+	out := BankTest{ID: id, Level: level, Title: title, Minutes: minutes, Form: t.Form}
 	if t.IsTOEIC() {
 		out.Parts, err = s.toeicToTake(ctx, t, items)
 		return out, err
@@ -311,11 +330,16 @@ type BankResult struct {
 	First bool `json:"first"`
 }
 
-func resultItems(t bank.Test, items map[string]bank.Item) []bank.Item {
+func resultItems(t bank.Test, items map[string]bank.Item, half string) []bank.Item {
 	ids := t.ItemIDs()
 	out := make([]bank.Item, 0, len(ids))
+	specs := bank.PartsOf(t)
 	for _, id := range ids {
-		out = append(out, items[id])
+		it := items[id]
+		if t.IsTOEIC() && !bank.InHalf(specs[it.Part-1], half) {
+			continue
+		}
+		out = append(out, it)
 	}
 	return out
 }
@@ -333,9 +357,15 @@ func (s *Store) FinishBankTest(ctx context.Context, user uuid.UUID, testID strin
 			return err
 		}
 		out.Level = level
+		if sheet.Half != "" && (!t.IsFull() || (sheet.Half != bank.HalfListening && sheet.Half != bank.HalfReading)) {
+			return ErrBadHalf
+		}
+		// A half taken alone answers only its own parts.
 		known := map[string]bool{}
 		for _, q := range bank.AskedIn(t, items) {
-			known[q.ID] = true
+			if !t.IsTOEIC() || bank.InHalf(bank.PartsOf(t)[q.Part-1], sheet.Half) {
+				known[q.ID] = true
+			}
 		}
 		for id := range sheet.Answers {
 			if !known[id] {
@@ -354,7 +384,7 @@ func (s *Store) FinishBankTest(ctx context.Context, user uuid.UUID, testID strin
 		}
 		out.Sheet = sheet
 		out.Marked = bank.Mark(t, items, sheet)
-		out.Items = resultItems(t, items)
+		out.Items = resultItems(t, items, sheet.Half)
 
 		answers, _ := json.Marshal(sheet)
 		marked, _ := json.Marshal(out.Marked)
@@ -423,6 +453,6 @@ func (s *Store) BankAttempt(ctx context.Context, user uuid.UUID, id int64) (Bank
 		return out, err
 	}
 	out.Level = level
-	out.Items = resultItems(t, items)
+	out.Items = resultItems(t, items, out.Sheet.Half)
 	return out, nil
 }

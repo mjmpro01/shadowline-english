@@ -262,3 +262,129 @@ Thêm vào cuối mỗi prompt: *"Photorealistic photo, 4:3 aspect ratio, natura
 - **Prompt:** A tidy hotel room with white towels folded on the end of a made bed, no people.
 - **Phải đúng với:** "Towels have been folded on a bed."
 - **Phải sai với:** "A guest is unpacking a suitcase."; "A housekeeper is making the bed."; "Curtains are being opened."
+
+## `toeic-p1-37` · Đề đầy đủ 1
+
+- **Cảnh:** Một người phụ nữ đang tưới cây trong văn phòng.
+- **Prompt:** A woman in business clothes watering a row of potted plants on a windowsill in a sunny open-plan office.
+- **Phải đúng với:** "She's watering some plants."
+- **Phải sai với:** "She's opening a window."; "She's arranging some flowers in a vase."; "She's sweeping the floor."
+
+## `toeic-p1-38` · Đề đầy đủ 1
+
+- **Cảnh:** Hai công nhân đội mũ bảo hộ đang đo một tấm gỗ.
+- **Prompt:** Two construction workers wearing hard hats measuring a long wooden board with a tape measure on a building site.
+- **Phải đúng với:** "They're measuring a board."
+- **Phải sai với:** "They're painting a wall."; "They're climbing a ladder."; "They're taking off their helmets."
+
+## `toeic-p1-39` · Đề đầy đủ 1
+
+- **Cảnh:** Một hàng ghế trống trong phòng chờ sân bay, có cửa kính lớn.
+- **Prompt:** Empty rows of seats in an airport waiting area in front of large windows showing an airplane outside, no people.
+- **Phải đúng với:** "Rows of seats are unoccupied."
+- **Phải sai với:** "Passengers are boarding a plane."; "A man is carrying his luggage."; "The windows are being cleaned."
+
+## `toeic-p1-40` · Đề đầy đủ 1
+
+- **Cảnh:** Một người đàn ông đang chọn trái cây ở chợ.
+- **Prompt:** A man at an outdoor market stall picking up an orange from a pile of fruit, with a shopping bag on his arm.
+- **Phải đúng với:** "He's selecting some fruit."
+- **Phải sai với:** "He's paying a cashier."; "He's setting up a stall."; "He's peeling an orange."
+
+## `toeic-p1-41` · Đề đầy đủ 1
+
+- **Cảnh:** Các tập hồ sơ được xếp trên kệ trong phòng lưu trữ.
+- **Prompt:** Rows of labeled binders and file boxes neatly arranged on metal shelves in a small archive room, no people.
+- **Phải đúng với:** "Files have been arranged on shelves."
+- **Phải sai với:** "A woman is labeling some boxes."; "Some shelves are being assembled."; "Documents are scattered on the floor."
+
+## `toeic-p1-42` · Đề đầy đủ 1
+
+- **Cảnh:** Một nhóm người đang ngồi quanh bàn họp, một người đứng chỉ vào màn hình.
+- **Prompt:** A woman standing and pointing at a chart on a large wall screen while four colleagues sit around a meeting table.
+- **Phải đúng với:** "A woman is pointing at a screen."
+- **Phải sai với:** "Some people are leaving a room."; "A man is turning off a projector."; "They're moving a table."
+
+## `toeic-p1-43` · Đề đầy đủ 2
+
+- **Cảnh:** Một người đàn ông đang lau cửa kính của cửa hàng.
+- **Prompt:** A man cleaning the large front window of a small shop with a squeegee, standing on the sidewalk.
+- **Phải đúng với:** "He's washing a window."
+- **Phải sai với:** "He's opening a shop door."; "He's putting up a sign."; "He's painting a wall."
+
+## `toeic-p1-44` · Đề đầy đủ 2
+
+- **Cảnh:** Hai người phụ nữ đang bắt tay ở quầy lễ tân.
+- **Prompt:** Two businesswomen shaking hands across a reception counter in a modern office lobby.
+- **Phải đúng với:** "They're shaking hands."
+- **Phải sai với:** "They're signing a contract."; "They're exchanging business cards."; "They're waiting in line."
+
+## `toeic-p1-45` · Đề đầy đủ 2
+
+- **Cảnh:** Xe đẩy hàng được xếp chồng trước siêu thị.
+- **Prompt:** A long row of shopping carts stacked together in front of a supermarket entrance, no people.
+- **Phải đúng với:** "Shopping carts have been lined up."
+- **Phải sai với:** "A woman is pushing a cart."; "Groceries are being unloaded."; "The store entrance is blocked by boxes."
+
+## `toeic-p1-46` · Đề đầy đủ 2
+
+- **Cảnh:** Một người phụ nữ đang gõ bàn phím, bên cạnh có cốc cà phê.
+- **Prompt:** A woman typing on a laptop keyboard at a café table with a cup of coffee next to the laptop.
+- **Phải đúng với:** "She's typing on a keyboard."
+- **Phải sai với:** "She's pouring some coffee."; "She's closing a laptop."; "She's reading a newspaper."
+
+## `toeic-p1-47` · Đề đầy đủ 2
+
+- **Cảnh:** Một công nhân đang lái xe nâng chở các thùng hàng trong kho.
+- **Prompt:** A warehouse worker driving a forklift that carries a pallet of boxes between tall storage shelves.
+- **Phải đúng với:** "A worker is operating a forklift."
+- **Phải sai với:** "A worker is climbing a shelf."; "Boxes are being opened."; "Shelves are being painted."
+
+## `toeic-p1-48` · Đề đầy đủ 2
+
+- **Cảnh:** Đèn treo trên trần một phòng họp trống, ghế được xếp sát bàn.
+- **Prompt:** Empty meeting room with chairs neatly pushed in around a long table and lamps hanging from the ceiling.
+- **Phải đúng với:** "Lights are hanging above a table."
+- **Phải sai với:** "People are sitting around a table."; "Chairs are stacked in a corner."; "A table is being cleaned."
+
+## `toeic-p1-49` · Đề đầy đủ 3
+
+- **Cảnh:** Một người phụ nữ đang xếp sách lên kệ trong thư viện.
+- **Prompt:** A librarian placing books onto a tall wooden bookshelf in a quiet library, holding a small stack in one arm.
+- **Phải đúng với:** "She's putting books on a shelf."
+- **Phải sai với:** "She's reading at a table."; "She's carrying a box upstairs."; "She's using a computer."
+
+## `toeic-p1-50` · Đề đầy đủ 3
+
+- **Cảnh:** Một người đàn ông đang đạp xe trên làn đường dành cho xe đạp.
+- **Prompt:** A man in a helmet riding a bicycle along a marked bike lane beside a city street with trees.
+- **Phải đúng với:** "He's riding along a bike lane."
+- **Phải sai với:** "He's fixing a bicycle."; "He's crossing the street on foot."; "He's locking his bike to a post."
+
+## `toeic-p1-51` · Đề đầy đủ 3
+
+- **Cảnh:** Các ghế gấp được xếp thành hàng trong một hội trường trống.
+- **Prompt:** Rows of folding chairs set up facing a small stage in an empty hall, no people.
+- **Phải đúng với:** "Chairs have been arranged in rows."
+- **Phải sai với:** "An audience is watching a show."; "Workers are folding the chairs."; "A man is standing on the stage."
+
+## `toeic-p1-52` · Đề đầy đủ 3
+
+- **Cảnh:** Một đầu bếp đang thái rau trên thớt.
+- **Prompt:** A chef in a white uniform chopping vegetables on a wooden cutting board in a restaurant kitchen.
+- **Phải đúng với:** "A chef is cutting vegetables."
+- **Phải sai với:** "A chef is washing dishes."; "A chef is serving a meal."; "A chef is opening an oven."
+
+## `toeic-p1-53` · Đề đầy đủ 3
+
+- **Cảnh:** Hai người đang xem bản đồ trên một con phố du lịch.
+- **Prompt:** Two tourists, a man and a woman, standing on a sidewalk and studying a folded paper map together.
+- **Phải đúng với:** "They're looking at a map."
+- **Phải sai với:** "They're taking a photograph."; "They're buying tickets."; "They're getting into a taxi."
+
+## `toeic-p1-54` · Đề đầy đủ 3
+
+- **Cảnh:** Thuyền được neo dọc bến cảng, không có người.
+- **Prompt:** Several small sailboats tied up along a wooden dock in a calm harbor on a sunny day, no people.
+- **Phải đúng với:** "Some boats are docked in a harbor."
+- **Phải sai với:** "People are swimming near the boats."; "A boat is being repaired."; "Sailors are raising the sails."

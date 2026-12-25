@@ -12,7 +12,7 @@ const LEVELS: BankLevel[] = ['A1', 'A2', 'B1', 'B2']
 /**
  * Đề thi: the question bank's full tests, three a level, each in four sections
  * — grammar and vocabulary, reading, listening, speaking — with the learner's
- * best score, and the TOEIC mini tests above them. `?level=A2` opens on one
+ * best score, and the TOEIC tests above them: the full ones, then the minis. `?level=A2` opens on one
  * level, as the path's stages link here.
  */
 export function TestsScreen() {
@@ -47,13 +47,23 @@ export function TestsScreen() {
                 {t('toeic.title')}
               </h2>
               <div className="card-meta">{t('toeic.intro')}</div>
-              <div className="tests-grid">
-                {remote.value.tests
-                  .filter((c) => c.level === 'TOEIC')
-                  .map((c) => (
-                    <TestCard key={c.id} card={c} pass={remote.value.pass} />
-                  ))}
-              </div>
+              {(['full', 'mini'] as const).map((form) => {
+                const cards = remote.value.tests.filter(
+                  (c) => c.level === 'TOEIC' && (c.form === 'full') === (form === 'full'),
+                )
+                if (cards.length === 0) return null
+                return (
+                  <div key={form} className="stack gap-2" data-testid={`tests-toeic-${form}`}>
+                    <h3 style={{ margin: '8px 0 0' }}>{form === 'full' ? t('toeic.fullTitle') : t('toeic.miniTitle')}</h3>
+                    {form === 'full' && <div className="card-meta">{t('toeic.fullIntro')}</div>}
+                    <div className="tests-grid">
+                      {cards.map((c) => (
+                        <TestCard key={c.id} card={c} pass={remote.value.pass} />
+                      ))}
+                    </div>
+                  </div>
+                )
+              })}
             </section>
           )}
           {LEVELS.map((level) => {
@@ -88,6 +98,10 @@ function TestCard({ card, pass }: { card: BankTestCard; pass: number }) {
   const t = useT()
   const toeic = card.level === 'TOEIC'
   const verdict = card.best === null || toeic ? null : verdictOf(card.best, pass)
+  const halves = [
+    card.bestListening !== undefined && t('toeic.bestListening', card.bestListening),
+    card.bestReading !== undefined && t('toeic.bestReading', card.bestReading),
+  ].filter((h): h is string => !!h)
   return (
     <Link to={`/tests/${card.id}`} className="card elev-sm test-card" data-testid={`test-${card.id}`}>
       <span className="row between gap-2">
@@ -100,15 +114,21 @@ function TestCard({ card, pass }: { card: BankTestCard; pass: number }) {
       </span>
       <span className="card-meta row gap-2">
         <Icon name="history" size={14} />
-        {t('tests.minutes', card.minutes)} · {toeic ? t('toeic.card') : t('tests.sections')}
+        {t('tests.minutes', card.minutes)} ·{' '}
+        {card.form === 'full' ? t('toeic.fullCard') : toeic ? t('toeic.card') : t('tests.sections')}
       </span>
       <span className="card-meta">
-        {card.best === null
-          ? t('tests.notYet')
-          : toeic
+        {card.best !== null
+          ? toeic
             ? t('toeic.best', card.best, card.attempts)
-            : t('tests.best', card.best, card.attempts)}
+            : t('tests.best', card.best, card.attempts)
+          : halves.length === 0 && t('tests.notYet')}
       </span>
+      {halves.length > 0 && (
+        <span className="card-meta" data-testid="test-halves">
+          {halves.join(' · ')}
+        </span>
+      )}
     </Link>
   )
 }

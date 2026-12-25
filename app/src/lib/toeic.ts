@@ -1,14 +1,27 @@
-import type { BankPart, BankTest } from '../repository'
+import type { BankPart, BankTest, ToeicHalf } from '../repository'
 
 /**
- * The TOEIC mini tests, as the app takes them: 50 questions in the real
- * test's seven parts, 25 heard and 25 read. As in the real test each
- * recording plays once, unless the learner chose to practise with replays.
- * Marking, and the estimated score, are the server's.
+ * The TOEIC tests, as the app takes them, in the real test's seven parts:
+ * mini tests of 50 questions in 30 minutes, and full tests of 200 in two
+ * hours, which can also be taken one half at a time (Listening in 45
+ * minutes, Reading in 75). As in the real test each recording plays once,
+ * unless the learner chose to practise with replays. Marking, and the
+ * estimated score, are the server's.
  */
 
-/** Questions in each half of a mini test. */
-export const TOEIC_HALF = 25
+/** Minutes for a full test's half taken alone, as in the real test. */
+export const HALF_MINUTES: Record<ToeicHalf, number> = { listening: 45, reading: 75 }
+
+/** The parts asked: all of them, or a full test's half. */
+export function halfParts(parts: BankPart[], half?: ToeicHalf): BankPart[] {
+  if (!half) return parts
+  return parts.filter((p) => p.listening === (half === 'listening'))
+}
+
+/** The time allowed: the test's, or a full test's half's. */
+export function halfMinutes(test: BankTest, half?: ToeicHalf): number {
+  return test.form === 'full' && half ? HALF_MINUTES[half] : test.minutes
+}
 
 /** How the photo of a part 1 item is found: app/public/toeic/p1. Until it is
  *  there, the scene is shown in words. */
@@ -22,9 +35,13 @@ export function answerIds(part: BankPart): string[] {
   return part.items.flatMap((it) => (it.questions && it.questions.length > 0 ? it.questions.map((q) => q.id) : [it.id]))
 }
 
-/** How many of a mini test's questions have an answer, and how many there are. */
-export function toeicAnswered(test: BankTest, answers: Record<string, number>): { done: number; total: number } {
-  const ids = (test.parts ?? []).flatMap(answerIds)
+/** How many of a test's (or half's) questions have an answer, and how many there are. */
+export function toeicAnswered(
+  test: BankTest,
+  answers: Record<string, number>,
+  half?: ToeicHalf,
+): { done: number; total: number } {
+  const ids = halfParts(test.parts ?? [], half).flatMap(answerIds)
   return { done: ids.filter((id) => id in answers).length, total: ids.length }
 }
 

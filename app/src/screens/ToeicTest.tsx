@@ -7,15 +7,26 @@ import { Answer, Choice, Recording } from '../components/TestParts'
 import { clearProgress, clock, loadProgress, newAttemptKey, saveProgress, secondsLeft, type Progress } from '../lib/bankTest'
 import { explain } from '../lib/errors'
 import { stopSpeaking } from '../lib/speak'
-import { TOEIC_HALF, gapsOf, playsLeft, toeicAnswered, toeicPhoto } from '../lib/toeic'
-import { repository, type BankItem, type BankResult, type BankTest, type BankToeicItem } from '../repository'
+import { answerIds, gapsOf, halfMinutes, halfParts, playsLeft, toeicAnswered, toeicPhoto } from '../lib/toeic'
+import {
+  repository,
+  type BankItem,
+  type BankPassage,
+  type BankResult,
+  type BankTest,
+  type BankToeicItem,
+  type ToeicHalf,
+} from '../repository'
 
-/** A TOEIC mini test: the seven parts, heard once each as in the real test
- *  (or replayed, in practice), handed in by the learner or by the clock. */
+/** A TOEIC test: the seven parts, heard once each as in the real test (or
+ *  replayed, in practice), handed in by the learner or by the clock. A full
+ *  test can be taken whole, or only its Listening or its Reading half. */
 export function ToeicExam({ test, t }: { test: BankTest; t: Translate }) {
   const parts = test.parts ?? []
+  const full = test.form === 'full'
   const [progress, setProgress] = useState<Progress | null>(() => loadProgress(test.id))
   const [practice, setPractice] = useState(false)
+  const [half, setHalf] = useState<ToeicHalf | ''>('')
   const [result, setResult] = useState<BankResult | null>(null)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
@@ -43,6 +54,7 @@ export function ToeicExam({ test, t }: { test: BankTest; t: Translate }) {
         startedAt: new Date(progress.startedAt).toISOString(),
         answers: progress.answers,
         spoken: {},
+        ...(progress.half ? { half: progress.half } : {}),
       })
       clearProgress(test.id)
       setResult(done)
@@ -54,7 +66,7 @@ export function ToeicExam({ test, t }: { test: BankTest; t: Translate }) {
     }
   }, [progress, sending, t, test.id])
 
-  const left = progress ? secondsLeft(progress.startedAt, test.minutes, now) : test.minutes * 60
+  const left = progress ? secondsLeft(progress.startedAt, halfMinutes(test, progress.half), now) : test.minutes * 60
   useEffect(() => {
     if (progress && !result && !sending && left === 0) void submit()
   }, [left, progress, result, sending, submit])
@@ -62,29 +74,54 @@ export function ToeicExam({ test, t }: { test: BankTest; t: Translate }) {
   if (result) return <ToeicResult result={result} t={t} />
 
   if (!progress) {
+    const chosen = half || undefined
+    const questions = halfParts(parts, chosen).flatMap(answerIds).length
     return (
       <section className="card elev-sm stack gap-3" data-testid="test-intro">
         <h1 style={{ margin: 0 }}>{test.title}</h1>
         <KnightNote mood="search">
-          <strong>{t('toeic.introTitle', test.minutes)}</strong>
+          <strong>{t('toeic.introTitle', halfMinutes(test, chosen), questions)}</strong>
           <span className="card-meta">{t('toeic.introBody')}</span>
         </KnightNote>
+        {full && (
+          <fieldset className="stack gap-2 toeic-half-choice" data-testid="toeic-half">
+            <legend className="card-kicker">{t('toeic.halfLabel')}</legend>
+            {(['', 'listening', 'reading'] as const).map((h) => (
+              <label key={h || 'whole'} className="row gap-2" style={{ alignItems: 'center' }}>
+                <input
+                  type="radio"
+                  name="toeic-half"
+                  value={h || 'whole'}
+                  checked={half === h}
+                  onChange={() => setHalf(h)}
+                />
+                <span>
+                  {h === ''
+                    ? t('toeic.half.whole', test.minutes)
+                    : t(`toeic.half.${h}`, halfMinutes(test, h))}
+                </span>
+              </label>
+            ))}
+          </fieldset>
+        )}
         <ol className="test-intro-sections">
-          {parts.map((p) => (
+          {halfParts(parts, chosen).map((p) => (
             <li key={p.part}>
               {t('toeic.partName', p.part)} · {t(`toeic.part.${p.part}` as 'toeic.part.1')}
             </li>
           ))}
         </ol>
-        <label className="row gap-2" style={{ alignItems: 'center' }}>
-          <input
-            type="checkbox"
-            checked={practice}
-            onChange={(e) => setPractice(e.target.checked)}
-            data-testid="toeic-practice"
-          />
-          <span>{t('toeic.practice')}</span>
-        </label>
+        {chosen !== 'reading' && (
+          <label className="row gap-2" style={{ alignItems: 'center' }}>
+            <input
+              type="checkbox"
+              checked={practice}
+              onChange={(e) => setPractice(e.target.checked)}
+              data-testid="toeic-practice"
+            />
+            <span>{t('toeic.practice')}</span>
+          </label>
+        )}
         <button
           type="button"
           className="btn btn-primary"
@@ -98,7 +135,8 @@ export function ToeicExam({ test, t }: { test: BankTest; t: Translate }) {
               section: 0,
               listens: 0,
               heard: {},
-              practice,
+              practice: practice && chosen !== 'reading',
+              ...(chosen ? { half: chosen } : {}),
             })
           }
         >
@@ -116,16 +154,20 @@ export function ToeicExam({ test, t }: { test: BankTest; t: Translate }) {
     setProgress((p) => p && { ...p, section })
     top.current?.scrollIntoView({ block: 'start' })
   }
-  const count = toeicAnswered(test, progress.answers)
-  const part = parts[progress.section] ?? parts[0]
-  const last = progress.section === parts.length - 1
+  const asked = halfParts(parts, progress.half)
+  const count = toeicAnswered(test, progress.answers, progress.half)
+  const part = asked[progress.section] ?? asked[0]
+  const last = progress.section === asked.length - 1
   const left1 = (id: string) => playsLeft(progress.heard?.[id], !!progress.practice)
 
   return (
     <div className="stack gap-4" ref={top}>
       <header className="test-bar card elev-sm">
         <div className="stack" style={{ gap: 2, minWidth: 0 }}>
-          <strong>{test.title}</strong>
+          <strong>
+            {test.title}
+            {progress.half && ` · ${t(progress.half === 'listening' ? 'toeic.listening' : 'toeic.reading')}`}
+          </strong>
           <span className="card-meta" data-testid="test-answered">
             {t('tests.answered', count.done, count.total)}
           </span>
@@ -136,7 +178,7 @@ export function ToeicExam({ test, t }: { test: BankTest; t: Translate }) {
       </header>
 
       <nav className="board-tabs test-tabs" role="tablist" aria-label={t('tests.sectionsLabel')}>
-        {parts.map((p, i) => (
+        {asked.map((p, i) => (
           <button
             key={p.part}
             type="button"
@@ -226,6 +268,19 @@ function Photo({ image, scene, t }: { image?: string; scene?: string; t: Transla
   return <img className="toeic-photo" src={toeicPhoto(image ?? '')} alt={scene ?? ''} onError={() => setMissing(true)} />
 }
 
+/** One text of a part 7 set: its number, kind and title, then the text. */
+function PassageCard({ passage, n }: { passage: BankPassage; n: number }) {
+  return (
+    <article className="card elev-sm test-passage">
+      <span className="card-kicker">
+        {n}. {passage.kind}
+      </span>
+      <h3 style={{ margin: 0 }}>{passage.title}</h3>
+      <p className="test-passage-text">{passage.text}</p>
+    </article>
+  )
+}
+
 /** Part 6's text, its gaps numbered. */
 function GappedText({ text }: { text: string }) {
   return (
@@ -312,6 +367,21 @@ function ToeicItem({
         />
       )
     default:
+      if (item.texts && item.texts.length > 0) {
+        return (
+          <div className="test-reading" data-testid={`toeic-${item.id}`}>
+            <div className="stack gap-2 toeic-passages" data-testid="toeic-passages">
+              <span className="card-kicker">
+                {item.title} · {t('toeic.passages', item.texts.length)}
+              </span>
+              {item.texts.map((text, k) => (
+                <PassageCard key={k} passage={text} n={k + 1} />
+              ))}
+            </div>
+            <div className="stack gap-3">{questions}</div>
+          </div>
+        )
+      }
       return (
         <div className="test-reading" data-testid={`toeic-${item.id}`}>
           <article className="card elev-sm test-passage">
@@ -324,10 +394,11 @@ function ToeicItem({
   }
 }
 
-/** A marked mini test: the estimated score, each part, every answer with what
- *  was heard. */
+/** A marked TOEIC test: the estimated score (of the half alone, when a full
+ *  test's half was taken), each part, every answer with what was heard. */
 export function ToeicResult({ result, t }: { result: BankResult; t: Translate }) {
   const score = result.marked.score
+  const half = score?.half
   const answers = result.sheet.answers
   const weak = Object.entries(result.marked.tags)
     .sort((a, b) => b[1] - a[1])
@@ -340,22 +411,28 @@ export function ToeicResult({ result, t }: { result: BankResult; t: Translate })
       <section className="card elev-sm stack gap-3">
         <KnightNote mood="done">
           <strong className="test-total" data-testid="test-total">
-            {t('toeic.total', result.marked.total)}
+            {half ? t('toeic.halfTotal', result.marked.total) : t('toeic.total', result.marked.total)}
           </strong>
-          <span className="card-meta">{t('toeic.estimate')}</span>
+          <span className="card-meta">
+            {half ? t('toeic.halfEstimate', t(half === 'listening' ? 'toeic.listening' : 'toeic.reading')) : t('toeic.estimate')}
+          </span>
         </KnightNote>
         {score && (
           <div className="toeic-halves">
-            <div data-testid="toeic-listening">
-              <span className="card-kicker">{t('toeic.listening')}</span>
-              <strong className="mono">{score.listening}</strong>
-              <span className="card-meta">{t('toeic.right', score.listeningRight, TOEIC_HALF)}</span>
-            </div>
-            <div data-testid="toeic-reading">
-              <span className="card-kicker">{t('toeic.reading')}</span>
-              <strong className="mono">{score.reading}</strong>
-              <span className="card-meta">{t('toeic.right', score.readingRight, TOEIC_HALF)}</span>
-            </div>
+            {half !== 'reading' && (
+              <div data-testid="toeic-listening">
+                <span className="card-kicker">{t('toeic.listening')}</span>
+                <strong className="mono">{score.listening}</strong>
+                <span className="card-meta">{t('toeic.right', score.listeningRight, score.out)}</span>
+              </div>
+            )}
+            {half !== 'listening' && (
+              <div data-testid="toeic-reading">
+                <span className="card-kicker">{t('toeic.reading')}</span>
+                <strong className="mono">{score.reading}</strong>
+                <span className="card-meta">{t('toeic.right', score.readingRight, score.out)}</span>
+              </div>
+            )}
           </div>
         )}
         <ul className="test-sections">
@@ -488,7 +565,18 @@ function ToeicAnswer({ item, n, answers, t }: { item: BankItem; n: number; answe
         <div className="stack gap-2">
           <details className="card elev-sm">
             <summary>{item.title}</summary>
-            <p className="test-passage-text">{item.text}</p>
+            {item.texts && item.texts.length > 0 ? (
+              item.texts.map((text, k) => (
+                <div key={k} className="stack" style={{ gap: 2, marginTop: 8 }}>
+                  <strong>
+                    {k + 1}. {text.title}
+                  </strong>
+                  <p className="test-passage-text">{text.text}</p>
+                </div>
+              ))
+            ) : (
+              <p className="test-passage-text">{item.text}</p>
+            )}
           </details>
           {questions}
         </div>

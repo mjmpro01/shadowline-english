@@ -192,6 +192,10 @@ export function ProfileScreen() {
             <Icon name="play" size={16} />
             {t('tour.replay')}
           </button>
+          <Link className="btn btn-secondary profile-arena" to="/arena">
+            <Icon name="sword" size={16} />
+            {t('nav.arena')}
+          </Link>
           <Link className="btn btn-secondary" to="/guide">
             <Icon name="circle-help" size={16} />
             {t('guide.title')}
