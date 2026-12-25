@@ -32,6 +32,7 @@ export const vi: Messages = {
   'nav.tests': 'Luyện đề',
   'nav.train': 'Luyện tập',
   'nav.tab.train': 'Luyện',
+  'nav.tab.tests': 'Luyện đề',
   'nav.tagline': 'HÀNH TRÌNH RỪNG',
   'nav.quest': 'HÀNH TRÌNH',
   'nav.here': 'Ở ĐÂY',

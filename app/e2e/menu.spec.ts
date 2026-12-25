@@ -73,6 +73,14 @@ test('the phone gets the same menu lying down', async ({ page }) => {
   await expect(tabs).toHaveCount(6)
   // "Shadowing" is cut short on a narrow phone; the tab says "Shadow".
   await expect(tabs.filter({ hasText: 'Shadow' })).toHaveAttribute('aria-current', 'page')
+
+  // The tests have their own tab; the Arena is under Profile.
+  await tabs.filter({ hasText: 'Tests' }).click()
+  await expect(page).toHaveURL(/\/tests$/)
+  await expect(tabs.filter({ hasText: 'Tests' })).toHaveAttribute('aria-current', 'page')
+  await tabs.filter({ hasText: 'Profile' }).click()
+  await page.getByRole('link', { name: 'Arena' }).click()
+  await expect(page).toHaveURL(/\/arena$/)
 })
 
 // Each name whole, on the narrow phones too: at 12px "Vocabulary" was wider

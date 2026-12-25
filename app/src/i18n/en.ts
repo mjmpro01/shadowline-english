@@ -30,6 +30,7 @@ export const en = {
   'nav.tests': 'Tests',
   'nav.train': 'Practice',
   'nav.tab.train': 'Practice',
+  'nav.tab.tests': 'Tests',
   'nav.tagline': 'FOREST QUEST',
   'nav.quest': 'QUEST',
   'nav.here': 'HERE',
