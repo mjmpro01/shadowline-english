@@ -44,12 +44,33 @@ export function deleteConversation(id: string) {
 /** Whether this server has a tutor at all. Off unless TUTOR_API_KEY is set, and
  *  the chat is left out entirely rather than offering one that cannot answer. */
 export async function tutorEnabled(): Promise<boolean> {
+  return (await tutorStatus()).enabled
+}
+
+/** Whether there is a tutor, and whether its answers can be read by the
+ *  server's cloud voice rather than only the browser's. */
+export async function tutorStatus(): Promise<{ enabled: boolean; voice: boolean }> {
   try {
-    const { enabled } = await api.get<{ enabled: boolean }>('/api/tutor')
-    return enabled
+    const { enabled, voice } = await api.get<{ enabled: boolean; voice?: boolean }>('/api/tutor')
+    return { enabled, voice: Boolean(voice) }
   } catch {
-    return false
+    return { enabled: false, voice: false }
   }
+}
+
+/** A piece of an answer read by the cloud voice, as audio. Throws when the
+ *  server says no — no voice, the day's allowance used up, the provider down
+ *  — and the browser's voice reads it instead. */
+export async function tutorSpeech(text: string, signal: AbortSignal): Promise<Blob> {
+  const response = await fetch(`${API_URL}/api/tutor/speech`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+    signal,
+  })
+  if (!response.ok) throw await errorFrom(response)
+  return response.blob()
 }
 
 /** What the question is about, beyond its words. */

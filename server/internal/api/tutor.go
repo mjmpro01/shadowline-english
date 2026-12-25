@@ -46,7 +46,9 @@ var languageTag = regexp.MustCompile(`^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,2}$`)
 // handleTutorStatus says whether there is a tutor at all, so the app can leave
 // the chat out rather than offer one that answers every message with an error.
 func (s *Server) handleTutorStatus(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, http.StatusOK, map[string]any{"enabled": s.Tutor != nil})
+	// voice: the answers can be read by the cloud voice, not only the
+	// browser's.
+	writeJSON(w, http.StatusOK, map[string]any{"enabled": s.Tutor != nil, "voice": s.Tutor != nil && s.Voice != nil})
 }
 
 // handleTutorChat streams the tutor's answer to the learner's latest message.

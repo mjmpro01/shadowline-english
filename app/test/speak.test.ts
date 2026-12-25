@@ -120,3 +120,104 @@ describe('ReplySpeaker', () => {
     expect(done).toHaveBeenCalledOnce()
   })
 })
+
+describe('ReplySpeaker with the cloud voice', () => {
+  const browser: string[] = []
+  let played: string[] = []
+  let element: {
+    src: string
+    onended: (() => void) | null
+    onerror: (() => void) | null
+    play: () => Promise<void>
+    pause: () => void
+  }
+  const install = () => {
+    played = []
+    element = {
+      src: '',
+      onended: null,
+      onerror: null,
+      play: () => {
+        played.push(element.src)
+        return Promise.resolve()
+      },
+      pause: () => {},
+    }
+    vi.stubGlobal('Audio', function Audio() {
+      return element
+    })
+    vi.stubGlobal('URL', { createObjectURL: (b: Blob & { text?: string }) => `blob:${(b as unknown as { said: string }).said}` })
+    class Utterance {
+      text: string
+      lang = ''
+      rate = 1
+      volume = 1
+      voice: unknown = null
+      onend: (() => void) | null = null
+      onerror: (() => void) | null = null
+      constructor(text: string) {
+        this.text = text
+      }
+    }
+    vi.stubGlobal('SpeechSynthesisUtterance', Utterance)
+    vi.stubGlobal('window', {
+      speechSynthesis: {
+        getVoices: () => [],
+        speak: (u: Utterance) => {
+          browser.push(u.text)
+          setTimeout(() => u.onend?.(), 0)
+        },
+        cancel: vi.fn(),
+      },
+    })
+  }
+  const tick = () => new Promise((r) => setTimeout(r, 0))
+  afterEach(() => {
+    browser.length = 0
+    vi.unstubAllGlobals()
+  })
+
+  it('plays each piece in turn, without its Markdown, and is done after the last', async () => {
+    install()
+    const asked: string[] = []
+    const fetcher = (text: string) => {
+      asked.push(text)
+      return Promise.resolve({ said: text } as unknown as Blob)
+    }
+    const done = vi.fn()
+    const speaker = new ReplySpeaker(done, fetcher)
+    speaker.feed('Say **cloud one**. Then')
+    speaker.feed('Say **cloud one**. Then cloud two!', true)
+    await tick()
+    expect(asked).toEqual(['Say cloud one.', 'Then cloud two!'])
+    expect(played).toEqual(['blob:Say cloud one.'])
+    element.onended?.()
+    await tick()
+    expect(played).toEqual(['blob:Say cloud one.', 'blob:Then cloud two!'])
+    expect(done).not.toHaveBeenCalled()
+    element.onended?.()
+    await tick()
+    expect(done).toHaveBeenCalledOnce()
+    expect(browser).toEqual([])
+  })
+
+  it('says a piece the cloud could not read, and the rest, in the browser voice', async () => {
+    install()
+    let calls = 0
+    const fetcher = () => {
+      calls += 1
+      return Promise.reject(new Error('the day is used up'))
+    }
+    const done = vi.fn()
+    const speaker = new ReplySpeaker(done, fetcher)
+    speaker.feed('Failing piece one. ')
+    await tick()
+    await tick()
+    speaker.feed('Failing piece one. Then two.', true)
+    for (let i = 0; i < 6; i++) await tick()
+    expect(calls).toBe(1)
+    expect(browser).toEqual(['Failing piece one.', 'Then two.'])
+    expect(played).toEqual([])
+    expect(done).toHaveBeenCalledOnce()
+  })
+})

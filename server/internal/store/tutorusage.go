@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"sort"
 	"time"
 
 	"github.com/google/uuid"
@@ -131,6 +132,9 @@ type TutorDay struct {
 	Failed           int       `json:"failed"`
 	PromptTokens     int64     `json:"promptTokens"`
 	CompletionTokens int64     `json:"completionTokens"`
+	// VoiceChars is how many characters the cloud voice read that day, which
+	// is what it is paid by.
+	VoiceChars int64 `json:"voiceChars"`
 }
 
 // TutorLearner is one learner's use of the tutor over a period.
@@ -170,6 +174,43 @@ func (s *Store) TutorUsage(ctx context.Context, days, learners int) ([]TutorDay,
 	if err != nil {
 		return nil, nil, err
 	}
+
+	// The voice's characters by the same UTC days. A day the voice read on
+	// with no question asked — an old answer read again — gets a row of its own.
+	rows, err = s.pool.Query(ctx, `
+		select date_trunc('day', created_at at time zone 'UTC'), sum(chars)
+		from tutor_speech
+		where created_at > `+since+`
+		group by 1`, days)
+	if err != nil {
+		return nil, nil, err
+	}
+	type voiceDay struct {
+		day   time.Time
+		chars int64
+	}
+	voiced, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (voiceDay, error) {
+		var v voiceDay
+		err := row.Scan(&v.day, &v.chars)
+		return v, err
+	})
+	if err != nil {
+		return nil, nil, err
+	}
+	for _, v := range voiced {
+		found := false
+		for i := range byDay {
+			if byDay[i].Day.Equal(v.day) {
+				byDay[i].VoiceChars = v.chars
+				found = true
+				break
+			}
+		}
+		if !found {
+			byDay = append(byDay, TutorDay{Day: v.day, VoiceChars: v.chars})
+		}
+	}
+	sort.Slice(byDay, func(i, j int) bool { return byDay[i].Day.After(byDay[j].Day) })
 
 	rows, err = s.pool.Query(ctx, `
 		select u.id, u.email, u.name, count(*),

@@ -766,6 +766,7 @@ export const vi: Messages = {
   'tutor.learners': 'Người học',
   'tutor.inputTokens': 'Token vào',
   'tutor.outputTokens': 'Token ra',
+  'tutor.voiceChars': 'Ký tự đọc bằng giọng',
   'tutor.failed': 'Lỗi',
   'tutor.day': 'Ngày',
   'tutor.learner': 'Người học',

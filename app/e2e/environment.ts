@@ -111,5 +111,8 @@ export function serverEnv(): NodeJS.ProcessEnv {
     TUTOR_API_URL: `${ROUTER_URL}/v1`,
     TUTOR_API_KEY: 'e2e-router-key',
     TUTOR_MODEL: 'e2e/fake-model',
+    // The tutor's cloud voice, from the same stand-in.
+    TUTOR_VOICE_API_URL: `${ROUTER_URL}/v1`,
+    TUTOR_VOICE_API_KEY: 'e2e-voice-key',
   }
 }

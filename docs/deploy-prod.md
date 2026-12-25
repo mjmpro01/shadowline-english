@@ -88,6 +88,12 @@ TUTOR_API_URL=http://host.docker.internal:20128/v1
 TUTOR_API_KEY=...
 TUTOR_MODEL=cc/claude-haiku-4-5-20251001   # a model id or combo from 9router's list
 TUTOR_DAILY_TOTAL=2000
+
+# The tutor's natural voice (optional). Blank = the browser's own voice.
+TUTOR_VOICE_API_KEY=...                         # an OpenAI API key, only here
+# TUTOR_VOICE_NAME=coral                        # or nova, shimmer, sage…
+# TUTOR_VOICE_DAILY_CHARS_PER_LEARNER=30000
+# TUTOR_VOICE_DAILY_CHARS_TOTAL=1000000         # the voice's daily ceiling
 ```
 
 `VITE_API_URL` stays empty: the app and the API share `app.<domain>`.

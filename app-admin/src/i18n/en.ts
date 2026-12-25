@@ -777,6 +777,7 @@ export const en = {
   'tutor.learners': 'Learners',
   'tutor.inputTokens': 'Tokens in',
   'tutor.outputTokens': 'Tokens out',
+  'tutor.voiceChars': 'Characters read aloud',
   'tutor.failed': 'Failed',
   'tutor.day': 'Day',
   'tutor.learner': 'Learner',

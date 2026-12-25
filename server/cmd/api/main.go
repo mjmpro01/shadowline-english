@@ -142,6 +142,20 @@ func run(log *slog.Logger) error {
 	} else {
 		log.Info("tutor off — set TUTOR_API_KEY and TUTOR_MODEL to give learners a chat")
 	}
+	if cfg.VoiceConfigured() {
+		instructions := cfg.TutorVoiceInstructions
+		if instructions == "" && strings.HasPrefix(cfg.TutorVoiceModel, "gpt-4o") {
+			instructions = tutor.DefaultVoiceInstructions
+		}
+		srv.Voice = &tutor.Voice{
+			BaseURL: cfg.TutorVoiceURL, APIKey: cfg.TutorVoiceKey, Model: cfg.TutorVoiceModel,
+			Name: cfg.TutorVoiceName, Instructions: instructions,
+		}
+		srv.VoiceLimit = store.SpeechAllowance{Daily: cfg.TutorVoiceDailyChars, TotalDaily: cfg.TutorVoiceDailyCharsTotal}
+		log.Info("tutor voice enabled", "url", cfg.TutorVoiceURL, "model", cfg.TutorVoiceModel, "voice", cfg.TutorVoiceName)
+	} else {
+		log.Info("tutor voice off — set TUTOR_VOICE_API_KEY for a natural voice; the browser's is used meanwhile")
+	}
 
 	go sweepSessions(ctx, st, log)
 

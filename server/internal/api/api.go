@@ -61,6 +61,12 @@ type Server struct {
 	SiteCheck *http.Client
 	// TutorLimit caps questions per learner; every one is paid for.
 	TutorLimit tutor.Limit
+	// Voice reads the tutor's answers aloud with a cloud voice. Nil when
+	// TUTOR_VOICE_API_KEY is unset, and the app then uses the browser's voice.
+	Voice *tutor.Voice
+	// VoiceLimit caps the characters the voice reads a day; it is paid by the
+	// character.
+	VoiceLimit store.SpeechAllowance
 	// limits are the API's own allowances: password guesses, mails, new words.
 	limits *limits
 	Log    *slog.Logger
@@ -150,6 +156,9 @@ func (s *Server) Routes() http.Handler {
 		r.Group(func(r chi.Router) {
 			r.Use(middleware.Timeout(streamTimeout))
 			r.Post("/tutor/chat", s.handleTutorChat)
+			// A sentence read aloud: a few seconds at most, but more than a
+			// quick route's deadline when the provider is slow.
+			r.Post("/tutor/speech", s.handleTutorSpeech)
 			// A drafted dialogue is a long answer, waited for whole.
 			r.With(s.requireAdmin).Post("/admin/dialogues/draft", s.handleDraftDialogue)
 			// Each turn of a role-play waits for the tutor's whole answer.
