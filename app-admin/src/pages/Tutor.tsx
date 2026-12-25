@@ -82,6 +82,7 @@ export function Tutor() {
                     <th className="num">{t('tutor.learners')}</th>
                     <th className="num">{t('tutor.inputTokens')}</th>
                     <th className="num">{t('tutor.outputTokens')}</th>
+                    <th className="num">{t('tutor.voiceChars')}</th>
                     <th className="num">{t('tutor.failed')}</th>
                   </tr>
                 </thead>
@@ -98,6 +99,7 @@ export function Tutor() {
                       <td className="num">{count(day.learners)}</td>
                       <td className="num">{count(day.promptTokens)}</td>
                       <td className="num">{count(day.completionTokens)}</td>
+                      <td className="num">{day.voiceChars > 0 ? count(day.voiceChars) : '—'}</td>
                       <td className="num">{day.failed > 0 ? count(day.failed) : '—'}</td>
                     </tr>
                   ))}

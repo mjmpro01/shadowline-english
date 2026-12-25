@@ -11,6 +11,30 @@ import { createServer } from 'node:http'
 const port = Number(process.env.FAKE_ROUTER_PORT ?? 8199)
 let last = null
 
+// The tutor's cloud voice: /v1/audio/speech answers with a tenth of a second
+// of silence, and keeps what it was asked to read. A test can make it refuse,
+// to see the app fall back to the browser's voice.
+let speech = []
+let speechFails = false
+const silence = (() => {
+  const samples = 800
+  const wav = Buffer.alloc(44 + samples)
+  wav.write('RIFF', 0)
+  wav.writeUInt32LE(36 + samples, 4)
+  wav.write('WAVEfmt ', 8)
+  wav.writeUInt32LE(16, 16)
+  wav.writeUInt16LE(1, 20)
+  wav.writeUInt16LE(1, 22)
+  wav.writeUInt32LE(8000, 24)
+  wav.writeUInt32LE(8000, 28)
+  wav.writeUInt16LE(1, 32)
+  wav.writeUInt16LE(8, 34)
+  wav.write('data', 36)
+  wav.writeUInt32LE(samples, 40)
+  wav.fill(128, 44)
+  return wav
+})()
+
 createServer((req, res) => {
   if (req.method === 'GET' && req.url === '/health') {
     res.writeHead(200).end('ok')
@@ -18,6 +42,34 @@ createServer((req, res) => {
   }
   if (req.method === 'GET' && req.url === '/last') {
     res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(last))
+    return
+  }
+  if (req.method === 'GET' && req.url === '/speech') {
+    res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(speech))
+    return
+  }
+  if (req.method === 'POST' && req.url === '/speech/reset') {
+    let raw = ''
+    req.on('data', (chunk) => (raw += chunk))
+    req.on('end', () => {
+      speech = []
+      speechFails = raw === 'fail'
+      res.writeHead(204).end()
+    })
+    return
+  }
+  if (req.method === 'POST' && req.url === '/v1/audio/speech') {
+    let raw = ''
+    req.on('data', (chunk) => (raw += chunk))
+    req.on('end', () => {
+      const body = JSON.parse(raw)
+      speech.push({ authorization: req.headers.authorization, ...body })
+      if (speechFails) {
+        res.writeHead(503).end('overloaded')
+        return
+      }
+      res.writeHead(200, { 'Content-Type': 'audio/wav' }).end(silence)
+    })
     return
   }
   if (req.method !== 'POST' || req.url !== '/v1/chat/completions') {

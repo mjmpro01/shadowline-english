@@ -94,6 +94,19 @@ type Config struct {
 	TutorDailyPerLearner int
 	TutorDailyTotal      int
 
+	// The tutor's voice: any OpenAI-compatible /v1/audio/speech endpoint
+	// (OpenAI by default). Empty key means the app reads answers with the
+	// browser's own voice. The allowances are characters read in any 24
+	// hours, per learner and from everybody, since the voice is paid by the
+	// character; zero turns a cap off.
+	TutorVoiceURL             string
+	TutorVoiceKey             string
+	TutorVoiceModel           string
+	TutorVoiceName            string
+	TutorVoiceInstructions    string
+	TutorVoiceDailyChars      int
+	TutorVoiceDailyCharsTotal int
+
 	// Study reminders by Web Push: the VAPID key pair `go run ./cmd/vapid`
 	// prints, and a mailto: or https: address the push services can write to.
 	// All three or none: without them push is off and the app does not offer
@@ -105,58 +118,69 @@ type Config struct {
 
 func Load() (Config, error) {
 	c := Config{
-		Addr:                 env("ADDR", ":8080"),
-		DatabaseURL:          env("DATABASE_URL", ""),
-		GoogleClientID:       env("GOOGLE_CLIENT_ID", ""),
-		GoogleClientSecret:   env("GOOGLE_CLIENT_SECRET", ""),
-		OAuthRedirectURL:     env("OAUTH_REDIRECT_URL", "http://localhost:8080/auth/google/callback"),
-		SessionSecret:        env("SESSION_SECRET", ""),
-		AuthFake:             env("AUTH_FAKE", "") == "1",
-		RequireVerifiedEmail: env("REQUIRE_VERIFIED_EMAIL", "") == "1",
-		AdminEmails:          emailSet(env("ADMIN_EMAILS", "")),
-		KeycloakURL:          strings.TrimRight(env("KEYCLOAK_URL", ""), "/"),
-		KeycloakPublicURL:    strings.TrimRight(env("KEYCLOAK_PUBLIC_URL", ""), "/"),
-		KeycloakRealm:        env("KEYCLOAK_REALM", "shadowline"),
-		KeycloakClientID:     env("KEYCLOAK_CLIENT_ID", ""),
-		KeycloakClientSecret: env("KEYCLOAK_CLIENT_SECRET", ""),
-		KeycloakRedirectURL:  env("KEYCLOAK_REDIRECT_URL", "http://localhost:8080/auth/keycloak/callback"),
-		KeycloakAdmin:        env("KEYCLOAK_ADMIN", "admin"),
-		KeycloakAdminPass:    env("KEYCLOAK_ADMIN_PASSWORD", ""),
-		S3Endpoint:           env("S3_ENDPOINT", ""),
-		S3PublicEndpoint:     env("S3_PUBLIC_ENDPOINT", ""),
-		S3AccessKey:          env("S3_ACCESS_KEY", ""),
-		S3SecretKey:          env("S3_SECRET_KEY", ""),
-		S3UseSSL:             env("S3_USE_SSL", "") == "1",
-		S3Region:             env("S3_REGION", "us-east-1"),
-		ClipsBucket:          env("S3_CLIPS_BUCKET", "clips"),
-		TakesBucket:          env("S3_TAKES_BUCKET", "takes"),
-		DiskRoot:             env("DISK_ROOT", ""),
-		AppOrigin:            env("APP_ORIGIN", "http://localhost:5173"),
-		SiteOrigin:           strings.TrimRight(env("SITE_ORIGIN", "https://shadowline-english.com"), "/"),
-		RedditClientID:       env("REDDIT_CLIENT_ID", ""),
-		RedditClientSecret:   env("REDDIT_CLIENT_SECRET", ""),
-		RedditUsername:       env("REDDIT_USERNAME", ""),
-		RedditSubreddits:     names(env("REDDIT_SUBREDDITS", "EnglishLearning,grammar,ENGLISH")),
-		StackExchangeKey:     env("STACKEXCHANGE_KEY", ""),
-		StackExchangeSites:   names(env("STACKEXCHANGE_SITES", "ell")),
-		SearchConsoleKey:     env("GSC_CREDENTIALS_FILE", ""),
-		SearchConsoleSite:    env("GSC_SITE", ""),
-		IndexNow:             env("INDEXNOW", "on") != "off",
-		IndexNowEndpoint:     env("INDEXNOW_ENDPOINT", "https://api.indexnow.org/indexnow"),
-		WriterModel:          env("WRITER_MODEL", ""),
-		WriterDailyTokens:    atoi(env("WRITER_DAILY_TOKENS", "150000")),
-		TutorAPIURL:          strings.TrimRight(env("TUTOR_API_URL", "http://localhost:20128/v1"), "/"),
-		TutorAPIKey:          env("TUTOR_API_KEY", ""),
-		TutorModel:           env("TUTOR_MODEL", ""),
-		VAPIDPublicKey:       env("VAPID_PUBLIC_KEY", ""),
-		VAPIDPrivateKey:      env("VAPID_PRIVATE_KEY", ""),
-		VAPIDSubject:         env("VAPID_SUBJECT", ""),
+		Addr:                   env("ADDR", ":8080"),
+		DatabaseURL:            env("DATABASE_URL", ""),
+		GoogleClientID:         env("GOOGLE_CLIENT_ID", ""),
+		GoogleClientSecret:     env("GOOGLE_CLIENT_SECRET", ""),
+		OAuthRedirectURL:       env("OAUTH_REDIRECT_URL", "http://localhost:8080/auth/google/callback"),
+		SessionSecret:          env("SESSION_SECRET", ""),
+		AuthFake:               env("AUTH_FAKE", "") == "1",
+		RequireVerifiedEmail:   env("REQUIRE_VERIFIED_EMAIL", "") == "1",
+		AdminEmails:            emailSet(env("ADMIN_EMAILS", "")),
+		KeycloakURL:            strings.TrimRight(env("KEYCLOAK_URL", ""), "/"),
+		KeycloakPublicURL:      strings.TrimRight(env("KEYCLOAK_PUBLIC_URL", ""), "/"),
+		KeycloakRealm:          env("KEYCLOAK_REALM", "shadowline"),
+		KeycloakClientID:       env("KEYCLOAK_CLIENT_ID", ""),
+		KeycloakClientSecret:   env("KEYCLOAK_CLIENT_SECRET", ""),
+		KeycloakRedirectURL:    env("KEYCLOAK_REDIRECT_URL", "http://localhost:8080/auth/keycloak/callback"),
+		KeycloakAdmin:          env("KEYCLOAK_ADMIN", "admin"),
+		KeycloakAdminPass:      env("KEYCLOAK_ADMIN_PASSWORD", ""),
+		S3Endpoint:             env("S3_ENDPOINT", ""),
+		S3PublicEndpoint:       env("S3_PUBLIC_ENDPOINT", ""),
+		S3AccessKey:            env("S3_ACCESS_KEY", ""),
+		S3SecretKey:            env("S3_SECRET_KEY", ""),
+		S3UseSSL:               env("S3_USE_SSL", "") == "1",
+		S3Region:               env("S3_REGION", "us-east-1"),
+		ClipsBucket:            env("S3_CLIPS_BUCKET", "clips"),
+		TakesBucket:            env("S3_TAKES_BUCKET", "takes"),
+		DiskRoot:               env("DISK_ROOT", ""),
+		AppOrigin:              env("APP_ORIGIN", "http://localhost:5173"),
+		SiteOrigin:             strings.TrimRight(env("SITE_ORIGIN", "https://shadowline-english.com"), "/"),
+		RedditClientID:         env("REDDIT_CLIENT_ID", ""),
+		RedditClientSecret:     env("REDDIT_CLIENT_SECRET", ""),
+		RedditUsername:         env("REDDIT_USERNAME", ""),
+		RedditSubreddits:       names(env("REDDIT_SUBREDDITS", "EnglishLearning,grammar,ENGLISH")),
+		StackExchangeKey:       env("STACKEXCHANGE_KEY", ""),
+		StackExchangeSites:     names(env("STACKEXCHANGE_SITES", "ell")),
+		SearchConsoleKey:       env("GSC_CREDENTIALS_FILE", ""),
+		SearchConsoleSite:      env("GSC_SITE", ""),
+		IndexNow:               env("INDEXNOW", "on") != "off",
+		IndexNowEndpoint:       env("INDEXNOW_ENDPOINT", "https://api.indexnow.org/indexnow"),
+		WriterModel:            env("WRITER_MODEL", ""),
+		WriterDailyTokens:      atoi(env("WRITER_DAILY_TOKENS", "150000")),
+		TutorAPIURL:            strings.TrimRight(env("TUTOR_API_URL", "http://localhost:20128/v1"), "/"),
+		TutorAPIKey:            env("TUTOR_API_KEY", ""),
+		TutorModel:             env("TUTOR_MODEL", ""),
+		TutorVoiceURL:          strings.TrimRight(env("TUTOR_VOICE_API_URL", "https://api.openai.com/v1"), "/"),
+		TutorVoiceKey:          env("TUTOR_VOICE_API_KEY", ""),
+		TutorVoiceModel:        env("TUTOR_VOICE_MODEL", "gpt-4o-mini-tts"),
+		TutorVoiceName:         env("TUTOR_VOICE_NAME", "coral"),
+		TutorVoiceInstructions: env("TUTOR_VOICE_INSTRUCTIONS", ""),
+		VAPIDPublicKey:         env("VAPID_PUBLIC_KEY", ""),
+		VAPIDPrivateKey:        env("VAPID_PRIVATE_KEY", ""),
+		VAPIDSubject:           env("VAPID_SUBJECT", ""),
 	}
 	var err error
 	if c.TutorDailyPerLearner, err = envCount("TUTOR_DAILY_PER_LEARNER", 100); err != nil {
 		return c, err
 	}
 	if c.TutorDailyTotal, err = envCount("TUTOR_DAILY_TOTAL", 2000); err != nil {
+		return c, err
+	}
+	if c.TutorVoiceDailyChars, err = envCount("TUTOR_VOICE_DAILY_CHARS_PER_LEARNER", 30000); err != nil {
+		return c, err
+	}
+	if c.TutorVoiceDailyCharsTotal, err = envCount("TUTOR_VOICE_DAILY_CHARS_TOTAL", 1000000); err != nil {
 		return c, err
 	}
 	if c.KeycloakPublicURL == "" {
@@ -214,14 +238,21 @@ func Load() (Config, error) {
 	return c, nil
 }
 
-// TutorConfigured reports whether the chat tutor has somewhere to send
-// messages. Off by default: it spends money per message.
 // PushConfigured is whether study reminders can be sent: all three VAPID
 // settings are there.
 func (c Config) PushConfigured() bool {
 	return c.VAPIDPublicKey != "" && c.VAPIDPrivateKey != "" && c.VAPIDSubject != ""
 }
 
+// VoiceConfigured reports whether the tutor's answers can be read by a cloud
+// voice; without it the app uses the browser's. Off by default: it is paid by
+// the character.
+func (c Config) VoiceConfigured() bool {
+	return c.TutorVoiceKey != ""
+}
+
+// TutorConfigured reports whether the chat tutor has somewhere to send
+// messages. Off by default: it spends money per message.
 func (c Config) TutorConfigured() bool {
 	return c.TutorAPIKey != ""
 }

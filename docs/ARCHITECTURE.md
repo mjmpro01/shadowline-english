@@ -562,6 +562,7 @@ Giới hạn mặc định:
 | `00065_bank` | Ngân hàng đề: `bank_items`, `bank_tests`, `bank_audio`, `bank_attempts`; `clips.kind` thêm `bank`, `mistakes` thêm kind `bank` và nguồn `test` — xem `docs/bank.md` |
 | `00066_bank_toeic` | Luyện đề TOEIC: `bank_items`/`bank_tests` thêm level `TOEIC` và loại `p1`, `p2`, `p6` — xem `docs/bank.md` |
 | `00067_daily_question` | Câu hỏi hôm nay: `daily_questions` (user, ngày, câu của ngân hàng đề, lựa chọn) — xem `docs/bank.md` |
+| `00068_tutor_speech` | Giọng đọc cloud của gia sư: `tutor_speech` (user, số ký tự, model) — để đếm hạn mức ký tự mỗi ngày |
 | `00051_wordbank` | Bộ từ vựng chuẩn: `wordbank` (~3.000 từ A1–B2, chủ đề, nghĩa tiếng Việt, câu ví dụ và bản dịch), nạp từ `server/internal/db/data/wordbank.tsv` mỗi khi file đổi — xem `docs/wordbank.md` |
 | `00050_writer` | Agent viết bài: `writer_settings` (bật/tắt, số bài mỗi tuần, ngày và giờ đăng, tự đăng), `writer_runs` (mỗi lượt viết: đề tài, kết quả, lỗi cần sửa, token); mỗi khung giờ chỉ viết một lần — xem `docs/blog.md` |
 | `00049_questions` | Câu hỏi của người học cho blog: `question_topics` (đề tài đã gom và xếp hạng), `questions` (chỉ chữ và số liệu, không lưu người hỏi), `question_runs`; dịch vụ `writer` thu thập mỗi ngày — xem `docs/blog.md` |
@@ -838,6 +839,25 @@ giọng người học ngay trong trình duyệt; file mp4 chỉ để tải v�
      im lặng một lượt thì kết thúc;
    - câu trả lời nào cũng có nút "Nghe câu trả lời". Firefox không có nhận dạng
      giọng nói nên không hiện micro, nhưng vẫn đọc được câu trả lời.
+8. Giọng đọc tự nhiên trên cloud (tuỳ chọn, `TUTOR_VOICE_API_KEY`):
+   - `POST /api/tutor/speech {text}` gửi một đoạn (≤ 800 ký tự) tới endpoint
+     `/audio/speech` kiểu OpenAI (`internal/tutor/voice.go`, mặc định OpenAI
+     `gpt-4o-mini-tts`, giọng `coral`, kèm hướng dẫn "gia sư thân thiện, tiếng
+     Việt giọng Việt, tiếng Anh giọng Mỹ") và trả về MP3. Key chỉ nằm ở server;
+   - tính tiền theo ký tự nên mỗi đoạn được đếm trước khi gửi
+     (`store.SpeakTutor`, bảng `tutor_speech`, khoá dòng user như `AskTutor`):
+     `TUTOR_VOICE_DAILY_CHARS_PER_LEARNER` (30 000) và
+     `TUTOR_VOICE_DAILY_CHARS_TOTAL` (1 000 000) trong 24 giờ; đoạn nào đọc lỗi
+     thì được trả lại hạn mức;
+   - `GET /api/tutor` có `voice: true` khi bật. `ReplySpeaker` lúc đó gửi câu
+     trả lời theo từng nhóm câu (đoạn đầu ngay khi stream được câu đầu), tải
+     trước và phát lần lượt qua một `<audio>` duy nhất (được "mở khoá" từ cú
+     chạm, cho iPhone), nhớ âm thanh đã đọc để "Nghe câu trả lời" không trả tiền
+     hai lần;
+   - server từ chối (hết hạn mức, nhà cung cấp lỗi, không bật) thì đoạn đó và
+     phần còn lại đọc bằng giọng của trình duyệt như mục 7 — người học không mất
+     gì ngoài giọng hay hơn;
+   - trang Gia sư trong console có cột "Ký tự đọc bằng giọng" theo ngày.
 
 Nếu `TUTOR_API_KEY` rỗng, `GET /api/tutor` báo tắt và app ẩn khung chat.
 

@@ -410,6 +410,8 @@ export interface TutorDay {
   failed: number
   promptTokens: number
   completionTokens: number
+  /** Characters the cloud voice read: what it is paid by. */
+  voiceChars: number
 }
 
 export interface TutorLearner {

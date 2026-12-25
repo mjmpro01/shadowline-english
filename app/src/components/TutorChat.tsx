@@ -8,7 +8,8 @@ import {
   deleteConversation,
   listConversations,
   openConversation,
-  tutorEnabled,
+  tutorSpeech,
+  tutorStatus,
   type TutorConversation,
   type TutorTurn,
 } from '../lib/tutor'
@@ -57,6 +58,9 @@ function savedVoiceLang(): VoiceLang {
 export function TutorChat() {
   const { t, locale } = useI18n()
   const [enabled, setEnabled] = useState(false)
+  // The server reads answers with a natural cloud voice; without one, the
+  // browser's own voice does.
+  const [cloudVoice, setCloudVoice] = useState(false)
   const [open, setOpen] = useState(false)
   const [turns, setTurns] = useState<TutorTurn[]>([])
   const [draft, setDraft] = useState('')
@@ -93,8 +97,10 @@ export function TutorChat() {
 
   useEffect(() => {
     let wanted = true
-    void tutorEnabled().then((on) => {
-      if (wanted) setEnabled(on)
+    void tutorStatus().then(({ enabled: on, voice }) => {
+      if (!wanted) return
+      setEnabled(on)
+      setCloudVoice(voice)
     })
     return () => {
       wanted = false
@@ -153,7 +159,7 @@ export function TutorChat() {
       speaker.current = null
       setSpeakingTurn(null)
       then?.()
-    })
+    }, cloudVoice ? tutorSpeech : null)
     speaker.current = voice
     setSpeakingTurn(turn)
     return voice
@@ -201,7 +207,7 @@ export function TutorChat() {
     setTurns([...asked, { role: 'assistant', content: '' }])
     // A spoken question is answered aloud, sentence by sentence as it arrives.
     let answer = ''
-    const voice = spoken && canSpeak() ? sayAloud(asked.length, () => {
+    const voice = spoken && (canSpeak() || cloudVoice) ? sayAloud(asked.length, () => {
       if (talkingRef.current) void latest.current?.hear()
     }) : null
     let answered = false
@@ -447,7 +453,7 @@ export function TutorChat() {
                   turn.content ? (
                     <>
                       <Rendered text={turn.content} listen={t('tutor.listen')} />
-                      {canSpeak() && !(busy && i === turns.length - 1) && (
+                      {(canSpeak() || cloudVoice) && !(busy && i === turns.length - 1) && (
                         <button
                           type="button"
                           className="tutor-replay"

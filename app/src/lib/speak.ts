@@ -144,14 +144,68 @@ function vietnameseVoice(): SpeechSynthesisVoice | undefined {
 
 let unlocked = false
 
+/** A tenth of a second of silence, to wake the player from a tap. */
+const SILENCE =
+  'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
+
+/** The one player the cloud voice uses. One element for every sentence: a
+ *  phone lets a page play sound from an element a tap has started once, and
+ *  a new element each time would need a new tap. */
+let player: HTMLAudioElement | null = null
+function audio(): HTMLAudioElement | null {
+  if (typeof Audio === 'undefined') return null
+  player ??= new Audio()
+  return player
+}
+
 /** Called from a tap: a phone's browser only lets a page speak once the
  *  person has touched it, and a reply is said seconds after the tap. */
 export function unlockSpeech() {
-  if (unlocked || !canSpeak()) return
+  if (unlocked) return
   unlocked = true
+  const element = audio()
+  if (element) {
+    element.src = SILENCE
+    void element.play().catch(() => {})
+  }
+  if (!canSpeak()) return
   const silent = new SpeechSynthesisUtterance(' ')
   silent.volume = 0
   window.speechSynthesis.speak(silent)
+}
+
+/** Fetches a piece of a reply read by the cloud voice, as audio. Throws when
+ *  it cannot: the reply is then said by the browser's voice. */
+export type SpeechFetcher = (text: string, signal: AbortSignal) => Promise<Blob>
+
+/** The longest piece sent to the cloud voice at once; longer ones are cut at
+ *  sentences. */
+const CLOUD_PIECE = 600
+
+/** Pieces already read, so reading an answer again does not pay twice. */
+const heardBefore = new Map<string, Promise<string>>()
+const HEARD_BEFORE_MAX = 60
+
+function cloudPieces(text: string): string[] {
+  const out: string[] = []
+  let piece = ''
+  for (const sentence of speakable(text).split(/(?<=[.!?…])\s+|\n+/)) {
+    if (!/[\p{L}\p{N}]/u.test(sentence)) continue
+    if (piece && piece.length + sentence.length + 1 > CLOUD_PIECE) {
+      out.push(piece)
+      piece = ''
+    }
+    piece = piece ? `${piece} ${sentence}` : sentence
+  }
+  if (piece) out.push(piece.slice(0, CLOUD_PIECE * 2))
+  return out
+}
+
+/** One piece waiting its turn: its audio on the way, and what to say if it
+ *  never comes. */
+interface CloudItem {
+  url: Promise<string | null>
+  text: string
 }
 
 /**
@@ -165,9 +219,16 @@ export class ReplySpeaker {
   private finished = false
   private stopped = false
   private readonly onDone: () => void
+  // The cloud voice, while it works; null once it has failed, and the rest of
+  // the reply is said by the browser.
+  private fetcher: SpeechFetcher | null
+  private readonly cloud: CloudItem[] = []
+  private playing = false
+  private readonly aborts = new AbortController()
 
-  constructor(onDone: () => void = () => {}) {
+  constructor(onDone: () => void = () => {}, fetcher: SpeechFetcher | null = null) {
     this.onDone = onDone
+    this.fetcher = audio() ? fetcher : null
   }
 
   /** The reply so far; `final` once it is all there. */
@@ -185,7 +246,8 @@ export class ReplySpeaker {
     const chunk = reply.slice(this.queued, upTo)
     this.queued = upTo
     if (final) this.finished = true
-    if (canSpeak()) for (const segment of voiceSegments(chunk)) this.say(segment)
+    if (this.fetcher) for (const piece of cloudPieces(chunk)) this.fetch(piece)
+    else this.sayInBrowser(chunk)
     this.settle()
   }
 
@@ -193,15 +255,90 @@ export class ReplySpeaker {
   stop() {
     if (this.stopped) return
     this.stopped = true
+    this.aborts.abort()
+    if (this.playing) audio()?.pause()
     if (this.pending > 0 && canSpeak()) window.speechSynthesis.cancel()
     this.pending = 0
+    this.cloud.length = 0
+  }
+
+  private sayInBrowser(text: string, then?: () => void) {
+    const segments = canSpeak() ? voiceSegments(text) : []
+    if (!segments.length) {
+      then?.()
+      return
+    }
+    let left = segments.length
+    for (const segment of segments)
+      this.say(segment, () => {
+        left -= 1
+        if (left === 0) then?.()
+      })
+  }
+
+  /** Asks the cloud voice for a piece now, so it is ready by its turn. */
+  private fetch(text: string) {
+    const fetcher = this.fetcher
+    if (!fetcher) return
+    let url = heardBefore.get(text)
+    if (!url) {
+      url = fetcher(text, this.aborts.signal).then((blob) => URL.createObjectURL(blob))
+      heardBefore.set(text, url)
+      url.catch(() => heardBefore.delete(text))
+      if (heardBefore.size > HEARD_BEFORE_MAX) {
+        const [oldest] = heardBefore.keys()
+        heardBefore.delete(oldest)
+      }
+    }
+    this.pending += 1
+    this.cloud.push({ url: url.catch(() => null), text })
+    void this.playNext()
+  }
+
+  /** Plays the pieces in order, one at a time. A piece whose audio did not
+   *  come is said by the browser, and so is the rest of the reply. */
+  private async playNext() {
+    if (this.playing || this.stopped) return
+    const item = this.cloud.shift()
+    if (!item) return
+    this.playing = true
+    const url = await item.url
+    if (this.stopped) return
+    const element = audio()
+    const finish = () => {
+      if (this.stopped) return
+      this.playing = false
+      this.pending -= 1
+      this.settle()
+      void this.playNext()
+    }
+    if (!url || !element) {
+      this.fetcher = null
+      this.sayInBrowser(item.text, finish)
+      return
+    }
+    element.onended = finish
+    element.onerror = () => {
+      this.fetcher = null
+      this.sayInBrowser(item.text, finish)
+    }
+    element.src = url
+    try {
+      await element.play()
+    } catch {
+      if (this.stopped) return
+      element.onended = null
+      element.onerror = null
+      this.fetcher = null
+      this.sayInBrowser(item.text, finish)
+    }
   }
 
   get speaking(): boolean {
     return !this.stopped && (this.pending > 0 || !this.finished)
   }
 
-  private say({ text, lang }: VoiceSegment) {
+  private say({ text, lang }: VoiceSegment, then?: () => void) {
     const utterance = new SpeechSynthesisUtterance(text)
     if (lang === 'vi') {
       utterance.lang = 'vi-VN'
@@ -217,6 +354,7 @@ export class ReplySpeaker {
       if (this.stopped) return
       this.pending -= 1
       this.settle()
+      then?.()
     }
     utterance.onend = done
     utterance.onerror = done

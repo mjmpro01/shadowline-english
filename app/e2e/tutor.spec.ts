@@ -237,8 +237,17 @@ async function withVoice(page: import('@playwright/test').Page) {
   })
 }
 
+/** What the stand-in cloud voice was asked to read; `fail` makes it refuse. */
+async function resetSpeech(page: import('@playwright/test').Page, fail = false) {
+  await page.request.post(`${ROUTER_URL}/speech/reset`, { data: fail ? 'fail' : '' })
+}
+async function cloudRead(page: import('@playwright/test').Page): Promise<{ input: string; authorization: string }[]> {
+  return (await page.request.get(`${ROUTER_URL}/speech`)).json()
+}
+
 test('a question said aloud is answered aloud, and a conversation goes on until silence', async ({ page }) => {
   await withVoice(page)
+  await resetSpeech(page)
   await page.goto('/library')
   await page.evaluate(() => (window as unknown as { __heard: string[] }).__heard.push('I go to the beach yesterday', 'It was fun'))
   await launcher(page).click()
@@ -251,13 +260,14 @@ test('a question said aloud is answered aloud, and a conversation goes on until 
   await expect(panel.locator('.tutor-assistant').first()).toContainText('You asked: I go to the beach yesterday', {
     timeout: 20_000,
   })
-  // The answer is said, in English, without its Markdown.
-  await expect
-    .poll(() => page.evaluate(() => (window as unknown as { __said: { text: string }[] }).__said.map((s) => s.text).join(' ')))
-    .toContain('You asked: I go to the beach yesterday')
-  const said = await page.evaluate(() => (window as unknown as { __said: { text: string; lang: string }[] }).__said)
-  expect(said.every((s) => !s.text.includes('*'))).toBe(true)
-  expect(said[0].lang).toBe('en-US')
+  // The answer is read by the cloud voice, through the server and with its
+  // key, without its Markdown — and not by the browser's voice.
+  await expect.poll(async () => (await cloudRead(page)).map((r) => r.input).join(' ')).toContain(
+    'You asked: I go to the beach yesterday',
+  )
+  const read = await cloudRead(page)
+  expect(read.every((r) => !r.input.includes('*') && r.authorization === 'Bearer e2e-voice-key')).toBe(true)
+  expect(await page.evaluate(() => (window as unknown as { __said: unknown[] }).__said.length)).toBe(0)
 
   // Then it listens again by itself: the second thing said is the next question.
   await expect(panel.locator('.tutor-user').nth(1)).toHaveText('It was fun', { timeout: 20_000 })
@@ -275,6 +285,7 @@ test('a question said aloud is answered aloud, and a conversation goes on until 
 
 test('a question can be said in Vietnamese, and a typed answer read aloud', async ({ page }) => {
   await withVoice(page)
+  await resetSpeech(page)
   await page.goto('/library')
   await page.evaluate(() => (window as unknown as { __heard: string[] }).__heard.push('Nối âm là gì'))
   await launcher(page).click()
@@ -289,18 +300,37 @@ test('a question can be said in Vietnamese, and a typed answer read aloud', asyn
 
   // A typed question is not read aloud by itself, and its prompt is the written one…
   await expect(panel.getByText('The tutor is speaking…')).toHaveCount(0)
-  await page.evaluate(() => ((window as unknown as { __said: unknown[] }).__said.length = 0))
+  await resetSpeech(page)
   await panel.getByLabel('Ask the tutor…').fill('Typed question')
   await panel.getByRole('button', { name: 'Send' }).click()
   const typed = panel.locator('.tutor-assistant').nth(1)
   await expect(typed).toContainText('You asked: Typed question', { timeout: 20_000 })
   const sent = await (await page.request.get(`${ROUTER_URL}/last`)).json()
   expect(sent.body.messages[0].content).not.toContain('Spoken conversation:')
-  expect(await page.evaluate(() => (window as unknown as { __said: unknown[] }).__said.length)).toBe(0)
+  expect(await cloudRead(page)).toEqual([])
 
   // …but it can be.
   await typed.getByRole('button', { name: 'Read it aloud' }).click()
+  await expect.poll(async () => (await cloudRead(page)).map((r) => r.input).join(' ')).toContain(
+    'You asked: Typed question',
+  )
+})
+
+test('when the cloud voice cannot read, the browser reads the answer instead', async ({ page }) => {
+  await withVoice(page)
+  await resetSpeech(page, true)
+  await page.goto('/library')
+  await page.evaluate(() => (window as unknown as { __heard: string[] }).__heard.push('Hello tutor'))
+  await launcher(page).click()
+  const panel = page.getByRole('dialog', { name: 'Tutor' })
+
+  await panel.getByRole('button', { name: 'Say your question' }).click()
+  await expect(panel.locator('.tutor-assistant').first()).toContainText('You asked: Hello tutor', { timeout: 20_000 })
+  // The cloud was asked once, refused, and the browser's voice said it all.
   await expect
     .poll(() => page.evaluate(() => (window as unknown as { __said: { text: string }[] }).__said.map((s) => s.text).join(' ')))
-    .toContain('You asked: Typed question')
+    .toContain('You asked: Hello tutor')
+  expect((await cloudRead(page)).length).toBe(1)
+  await expect(panel.getByText('The tutor is speaking…')).toHaveCount(0)
+  await resetSpeech(page)
 })
