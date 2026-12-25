@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { answerIds, gapsOf, playsLeft, toeicAnswered, toeicPhoto } from '../src/lib/toeic'
+import { answerIds, gapsOf, halfMinutes, halfParts, playsLeft, toeicAnswered, toeicPhoto } from '../src/lib/toeic'
 import type { BankPart, BankTest } from '../src/repository'
 
 const parts: BankPart[] = [
@@ -41,5 +41,29 @@ describe('the TOEIC mini tests', () => {
 
   it('finds a photo by its image id', () => {
     expect(toeicPhoto('toeic-p1-01')).toBe('/toeic/p1/toeic-p1-01.webp')
+  })
+
+  it("asks a full test's half alone, in its own time", () => {
+    const reading: BankPart = {
+      part: 5,
+      listening: false,
+      items: [{ id: 'toeic-p5-145', type: 'gv', part: 5, options: ['a', 'b', 'c', 'd'] }],
+    }
+    const all = [...parts, reading]
+    expect(halfParts(all).map((p) => p.part)).toEqual([1, 3, 5])
+    expect(halfParts(all, 'listening').map((p) => p.part)).toEqual([1, 3])
+    expect(halfParts(all, 'reading').map((p) => p.part)).toEqual([5])
+
+    const full = { form: 'full', minutes: 120, parts: all } as BankTest
+    expect(halfMinutes(full)).toBe(120)
+    expect(halfMinutes(full, 'listening')).toBe(45)
+    expect(halfMinutes(full, 'reading')).toBe(75)
+    // A mini test has no halves: its own time, whatever is asked.
+    expect(halfMinutes({ minutes: 30, parts } as BankTest, 'reading')).toBe(30)
+
+    const answers = { 'toeic-p1-01': 1, 'toeic-p5-145': 2 }
+    expect(toeicAnswered(full, answers)).toEqual({ done: 2, total: 4 })
+    expect(toeicAnswered(full, answers, 'reading')).toEqual({ done: 1, total: 1 })
+    expect(toeicAnswered(full, answers, 'listening')).toEqual({ done: 1, total: 3 })
   })
 })

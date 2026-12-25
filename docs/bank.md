@@ -118,7 +118,7 @@ each with its answer and explanation.
 
 ## Luyện đề TOEIC (`toeic.json`)
 
-Twelve **mini tests of 50 questions**, 30 minutes each, in the seven parts of the
+Twelve **mini tests of 50 questions**, 30 minutes each, and three full tests (below), in the seven parts of the
 TOEIC Listening and Reading test and in its proportions. They were written for
 Shadowline: none of them is taken from ETS's books or from another site. They
 are seeded with the levels (level `TOEIC`, migration `00066_bank_toeic`).
@@ -150,3 +150,34 @@ That is 25 questions to listen to and 25 to read. Ids are `toeic-p<part>-<n>`;
   out of 25 read off a table to 5–495, the total 10–990. ETS's conversion is
   not published and changes with each form, so the app always says "ước tính".
 - Part 5 sentences answered wrong become `bank` mistakes for Ôn lỗi sai.
+
+### Full tests
+
+Three **full tests of 200 questions** (`toeic-full-1`…`3`, `"form": "full"`,
+120 minutes) follow the real test's shape (`bank.ToeicFullParts`):
+
+| Part | Per test |
+| --- | --- |
+| 1 | 6 photos |
+| 2 | 25 questions |
+| 3 | 13 conversations × 3 |
+| 4 | 10 talks × 3 |
+| 5 | 30 sentences |
+| 6 | 4 texts × 4 gaps |
+| 7 | 10 single texts (29 questions), 2 double and 3 triple sets of 5 |
+
+- **Multiple-passage sets** are `reading` items with `texts` (two or three
+  `{kind, title, text}`) in place of `text`, and exactly five questions; only
+  a full test may have them. The app shows the texts stacked, numbered, beside
+  the questions.
+- **By half.** A learner can take the whole test, or only its Listening (parts
+  1–4, 45 minutes) or Reading (parts 5–7, 75 minutes). `finish` then carries
+  `"half": "listening"` or `"reading"`: only that half's answers are accepted
+  (`test.badSheet` otherwise), only its parts are marked and shown, and its
+  estimate stands alone (5–495), with no total out of 990. A half on a mini
+  test is refused (`test.badHalf`).
+- **The list** shows a full test's best whole score (`best`), and its best
+  Listening and best Reading from whole tests or halves (`bestListening`,
+  `bestReading`).
+- Ids carry on from the minis (`toeic-p1-37`…, `toeic-p5-145`…); the worker
+  reads their recordings like the minis', by item type.
