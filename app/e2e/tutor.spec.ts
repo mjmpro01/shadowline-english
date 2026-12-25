@@ -177,3 +177,130 @@ test('past conversations can be opened again, carried on, and deleted', async ({
   await expect(panel.locator('.tutor-history-item')).toHaveCount(0)
   await expect(panel.getByText('No conversations yet.', { exact: false })).toBeVisible()
 })
+
+/**
+ * A browser that can listen and speak, in a headless one that can do neither:
+ * what it "hears" is queued by the test, and what it says is written down.
+ */
+async function withVoice(page: import('@playwright/test').Page) {
+  await page.addInitScript(() => {
+    const w = window as unknown as Record<string, unknown>
+    const heard: string[] = []
+    const said: { text: string; lang: string }[] = []
+    w.__heard = heard
+    w.__said = said
+    w.__langs = [] as string[]
+    class Recognition {
+      lang = ''
+      interimResults = false
+      continuous = false
+      maxAlternatives = 1
+      onresult: ((e: unknown) => void) | null = null
+      onerror: ((e: unknown) => void) | null = null
+      onend: (() => void) | null = null
+      start() {
+        ;(w.__langs as string[]).push(this.lang)
+        const text = heard.shift() ?? ''
+        setTimeout(() => {
+          if (text) this.onresult?.({ results: { length: 1, 0: { length: 1, 0: { transcript: text } } } })
+          this.onend?.()
+        }, 200)
+      }
+      stop() {}
+      abort() {}
+    }
+    w.SpeechRecognition = Recognition
+    class Utterance {
+      text: string
+      lang = ''
+      rate = 1
+      pitch = 1
+      volume = 1
+      voice: unknown = null
+      onend: (() => void) | null = null
+      onerror: (() => void) | null = null
+      constructor(text: string) {
+        this.text = text
+      }
+    }
+    w.SpeechSynthesisUtterance = Utterance
+    Object.defineProperty(window, 'speechSynthesis', {
+      value: {
+        getVoices: () => [],
+        cancel: () => {},
+        speak: (u: Utterance) => {
+          if (u.volume > 0) said.push({ text: u.text, lang: u.lang })
+          setTimeout(() => u.onend?.(), 50)
+        },
+      },
+    })
+  })
+}
+
+test('a question said aloud is answered aloud, and a conversation goes on until silence', async ({ page }) => {
+  await withVoice(page)
+  await page.goto('/library')
+  await page.evaluate(() => (window as unknown as { __heard: string[] }).__heard.push('I go to the beach yesterday', 'It was fun'))
+  await launcher(page).click()
+  const panel = page.getByRole('dialog', { name: 'Tutor' })
+
+  await panel.getByRole('button', { name: 'Talk with your voice' }).click()
+
+  // What was heard is the question, sent as a spoken one.
+  await expect(panel.locator('.tutor-user').first()).toHaveText('I go to the beach yesterday')
+  await expect(panel.locator('.tutor-assistant').first()).toContainText('You asked: I go to the beach yesterday', {
+    timeout: 20_000,
+  })
+  // The answer is said, in English, without its Markdown.
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { __said: { text: string }[] }).__said.map((s) => s.text).join(' ')))
+    .toContain('You asked: I go to the beach yesterday')
+  const said = await page.evaluate(() => (window as unknown as { __said: { text: string; lang: string }[] }).__said)
+  expect(said.every((s) => !s.text.includes('*'))).toBe(true)
+  expect(said[0].lang).toBe('en-US')
+
+  // Then it listens again by itself: the second thing said is the next question.
+  await expect(panel.locator('.tutor-user').nth(1)).toHaveText('It was fun', { timeout: 20_000 })
+  await expect(panel.locator('.tutor-assistant').nth(1)).toContainText('You asked: It was fun', { timeout: 20_000 })
+  // And silence ends the conversation.
+  await expect(panel.getByRole('button', { name: 'Talk with your voice' })).toHaveAttribute('aria-pressed', 'false', {
+    timeout: 20_000,
+  })
+
+  // The server was told the question was spoken.
+  const sent = await (await page.request.get(`${ROUTER_URL}/last`)).json()
+  expect(sent.body.messages[0].content).toContain('Spoken conversation:')
+  expect(await page.evaluate(() => (window as unknown as { __langs: string[] }).__langs)).toEqual(['en-US', 'en-US', 'en-US'])
+})
+
+test('a question can be said in Vietnamese, and a typed answer read aloud', async ({ page }) => {
+  await withVoice(page)
+  await page.goto('/library')
+  await page.evaluate(() => (window as unknown as { __heard: string[] }).__heard.push('Nối âm là gì'))
+  await launcher(page).click()
+  const panel = page.getByRole('dialog', { name: 'Tutor' })
+
+  await panel.getByRole('group', { name: 'The language you speak' }).getByRole('button', { name: 'Vietnamese' }).click()
+  await panel.getByRole('button', { name: 'Say your question' }).click()
+  await expect(panel.locator('.tutor-assistant').first()).toContainText('You asked: Nối âm là gì', { timeout: 20_000 })
+  expect(await page.evaluate(() => (window as unknown as { __langs: string[] }).__langs)).toEqual(['vi-VN'])
+  // The choice is kept for next time.
+  expect(await page.evaluate(() => localStorage.getItem('shadowline.tutorVoiceLang'))).toBe('vi-VN')
+
+  // A typed question is not read aloud by itself, and its prompt is the written one…
+  await expect(panel.getByText('The tutor is speaking…')).toHaveCount(0)
+  await page.evaluate(() => ((window as unknown as { __said: unknown[] }).__said.length = 0))
+  await panel.getByLabel('Ask the tutor…').fill('Typed question')
+  await panel.getByRole('button', { name: 'Send' }).click()
+  const typed = panel.locator('.tutor-assistant').nth(1)
+  await expect(typed).toContainText('You asked: Typed question', { timeout: 20_000 })
+  const sent = await (await page.request.get(`${ROUTER_URL}/last`)).json()
+  expect(sent.body.messages[0].content).not.toContain('Spoken conversation:')
+  expect(await page.evaluate(() => (window as unknown as { __said: unknown[] }).__said.length)).toBe(0)
+
+  // …but it can be.
+  await typed.getByRole('button', { name: 'Read it aloud' }).click()
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { __said: { text: string }[] }).__said.map((s) => s.text).join(' ')))
+    .toContain('You asked: Typed question')
+})

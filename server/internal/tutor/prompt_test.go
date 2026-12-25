@@ -35,3 +35,20 @@ func TestThePromptKeepsTheTutorOnEnglish(t *testing.T) {
 		}
 	}
 }
+
+// The spoken rules come after everything else, so they win where they differ,
+// and only when asked for.
+func TestTheSpokenPromptEndsWithTheSpokenRules(t *testing.T) {
+	spoken := SpokenSystem("vi", nil, nil).Content
+	if !strings.HasSuffix(spoken, Spoken) {
+		t.Fatal("the spoken rules are not the last thing in the spoken prompt")
+	}
+	for _, want := range []string{"No Markdown", "double quotes", "ask them to say it again"} {
+		if !strings.Contains(spoken, want) {
+			t.Errorf("the spoken rules no longer say %q", want)
+		}
+	}
+	if strings.Contains(System("vi", nil, nil).Content, "Spoken conversation:") {
+		t.Fatal("a typed question is given the spoken rules")
+	}
+}

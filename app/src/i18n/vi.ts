@@ -71,6 +71,18 @@ export const vi: Messages = {
   'tutor.restart': 'Cuộc trò chuyện mới',
   'tutor.thinking': 'Đang nghĩ…',
   'tutor.failed': 'Gia sư chưa trả lời được lúc này. Thử lại sau chút nhé.',
+  'tutor.readAloud': 'Nghe câu trả lời',
+  'tutor.stopReading': 'Dừng đọc',
+  'tutor.voiceLang': 'Bạn nói bằng tiếng gì',
+  'tutor.voiceEnglish': 'Tiếng Anh',
+  'tutor.voiceVietnamese': 'Tiếng Việt',
+  'tutor.talkStart': 'Trò chuyện bằng giọng nói',
+  'tutor.talkEnd': 'Kết thúc trò chuyện',
+  'tutor.listening': 'Đang nghe bạn nói…',
+  'tutor.speaking': 'Gia sư đang nói…',
+  'tutor.micStart': 'Nói câu hỏi',
+  'tutor.micStop': 'Nói xong',
+  'tutor.micDenied': 'App chưa được dùng micro. Bật quyền micro cho trang này trong trình duyệt để nói với gia sư.',
   'tutor.note': 'Gia sư là AI và có thể sai — điểm của bạn là do app đo, không phải do gia sư.',
 
   // --- native language (asked on the first sign-in) -------------------------

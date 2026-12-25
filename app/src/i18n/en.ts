@@ -69,6 +69,18 @@ export const en = {
   'tutor.deleteConfirm': 'Delete this conversation? It cannot be brought back.',
   'tutor.thinking': 'Thinking…',
   'tutor.failed': 'The tutor could not answer just now. Try again in a moment.',
+  'tutor.readAloud': 'Read it aloud',
+  'tutor.stopReading': 'Stop reading',
+  'tutor.voiceLang': 'The language you speak',
+  'tutor.voiceEnglish': 'English',
+  'tutor.voiceVietnamese': 'Vietnamese',
+  'tutor.talkStart': 'Talk with your voice',
+  'tutor.talkEnd': 'End the conversation',
+  'tutor.listening': 'Listening…',
+  'tutor.speaking': 'The tutor is speaking…',
+  'tutor.micStart': 'Say your question',
+  'tutor.micStop': 'Done speaking',
+  'tutor.micDenied': 'The app may not use the microphone. Allow it for this site in your browser to talk with the tutor.',
   'tutor.note': 'An AI tutor. It can be wrong — your scores come from the app, not from it.',
 
   // --- native language (asked on the first sign-in) -------------------------

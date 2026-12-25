@@ -82,6 +82,9 @@ func (s *Server) handleTutorChat(w http.ResponseWriter, r *http.Request) {
 		// the question; this is for a message that does not have one, like a
 		// bare English sentence to correct.
 		Locale string `json:"locale"`
+		// The question was said into the microphone and the answer will be
+		// read aloud, so the tutor answers in a few spoken sentences.
+		Voice bool `json:"voice"`
 	}
 	if err := decodeJSON(r, &body); err != nil {
 		fail(w, http.StatusBadRequest, err.Error())
@@ -216,7 +219,11 @@ func (s *Server) handleTutorChat(w http.ResponseWriter, r *http.Request) {
 		}
 	}()
 
-	messages := append([]tutor.Message{tutor.System(body.Locale, clip, practice)}, history...)
+	system := tutor.System(body.Locale, clip, practice)
+	if body.Voice {
+		system = tutor.SpokenSystem(body.Locale, clip, practice)
+	}
+	messages := append([]tutor.Message{system}, history...)
 	messages = append(messages, tutor.Message{Role: "user", Content: asked})
 
 	control := http.NewResponseController(w)

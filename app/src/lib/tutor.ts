@@ -69,6 +69,9 @@ export interface TutorContext {
    *  sentence to correct — which a learner reading the app in Vietnamese wants
    *  explained in Vietnamese. */
   locale: string
+  /** The question was said, and the answer will be heard: the tutor answers
+   *  in a few spoken sentences rather than a written explanation. */
+  voice?: boolean
 }
 
 /**
@@ -82,7 +85,7 @@ export interface TutorContext {
  */
 export async function askTutor(
   message: string,
-  { conversationId, onConversation, clipId, locale }: TutorContext,
+  { conversationId, onConversation, clipId, locale, voice }: TutorContext,
   onDelta: (text: string) => void,
   signal: AbortSignal,
 ): Promise<void> {
@@ -97,6 +100,7 @@ export async function askTutor(
         locale,
         ...(conversationId ? { conversationId } : {}),
         ...(clipId ? { clipId } : {}),
+        ...(voice ? { voice: true } : {}),
       }),
       signal,
     })

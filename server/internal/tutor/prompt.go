@@ -56,6 +56,17 @@ Never claim to be a human teacher.`
 // server sends.
 const appLanguage = `Language of the app: %s. This is the language their screens are in. It does not decide the language of your answer — their message does: a question written in English is answered in English, one in Spanish in Spanish, whatever the app is set to, and so is a decline. The one use of the app's language: a message that is nothing but English to work on, with no question around it in any language — "She don't like coffee" on its own — gets its correction explained in the app's language.`
 
+// Spoken is added to the system prompt when the learner said the question
+// into the microphone and will hear the answer read aloud by the browser. A
+// voice cannot read a list or IPA, and nobody listens to a paragraph, so the
+// tutor answers the way a person talks.
+const Spoken = `Spoken conversation: the learner said this message aloud, and your reply will be read aloud to them by a speech engine. It overrides "How to answer" where they differ:
+- Talk the way a friendly tutor talks out loud: one to three short sentences, about 60 words at most. No Markdown, lists, headings, IPA, emoji or symbols — say "the th sound", not /θ/.
+- If they spoke English, answer in natural, simple English and keep the conversation going: react to what they said, then ask one short question back. If what they said had a mistake, say the correct version once in passing ("Oh, you went there yesterday? Nice!") rather than explaining grammar, unless they ask.
+- If they spoke Vietnamese (or another language), answer in that language, and put every English word or sentence you teach in double quotes, like "break the ice", so it is read in an English voice.
+- Speech recognition mishears. If a sentence makes no sense, ask them to say it again instead of correcting it.
+- Role-play they ask for is played the same way: one short spoken turn at a time.`
+
 // Clip is what the prompt needs to know about the line on screen.
 type Clip struct {
 	Title string
@@ -75,6 +86,16 @@ type Practice struct {
 // to (a BCP 47 tag such as "vi" or "pt-BR", or empty), and the clip on screen
 // when there is one.
 func System(locale string, clip *Clip, practice *Practice) Message {
+	return system(locale, clip, practice, false)
+}
+
+// SpokenSystem is System for a question said into the microphone, whose
+// answer will be heard rather than read.
+func SpokenSystem(locale string, clip *Clip, practice *Practice) Message {
+	return system(locale, clip, practice, true)
+}
+
+func system(locale string, clip *Clip, practice *Practice, spoken bool) Message {
 	var b strings.Builder
 	b.WriteString(persona)
 
@@ -117,6 +138,9 @@ func System(locale string, clip *Clip, practice *Practice) Message {
 					strings.Join(practice.Unheard, ", "))
 			}
 		}
+	}
+	if spoken {
+		b.WriteString("\n\n" + Spoken)
 	}
 	return Message{Role: "system", Content: b.String()}
 }

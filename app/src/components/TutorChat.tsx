@@ -15,7 +15,8 @@ import {
 import { useClip } from '../lib/useClip'
 import { Icon } from './Icon'
 import { Mascot } from './Mascot'
-import { canSpeak, sayable, speak } from '../lib/speak'
+import { ReplySpeaker, canSpeak, sayable, speak, stopSpeaking, unlockSpeech } from '../lib/speak'
+import { canListen, useListener } from '../lib/listen'
 import { explain } from '../lib/errors'
 
 /** A clip's own screens: /library/<id>, and its practice and dub screens. Series
@@ -25,6 +26,19 @@ const CLIP_PATH = /^\/library\/([0-9a-f-]{36})(?:\/|$)/i
 /** What an empty chat offers, depending on whether there is a line on screen. */
 const ON_A_CLIP: MessageKey[] = ['tutor.askExplain', 'tutor.askSounds', 'tutor.askFix']
 const IN_GENERAL: MessageKey[] = ['tutor.askLinking', 'tutor.askTh', 'tutor.askRoutine']
+
+/** The two languages a question can be said in: English to practise
+ *  speaking, Vietnamese to ask about English. */
+type VoiceLang = 'en-US' | 'vi-VN'
+const VOICE_LANG_KEY = 'shadowline.tutorVoiceLang'
+
+function savedVoiceLang(): VoiceLang {
+  try {
+    return localStorage.getItem(VOICE_LANG_KEY) === 'vi-VN' ? 'vi-VN' : 'en-US'
+  } catch {
+    return 'en-US'
+  }
+}
 
 /**
  * The tutor, in a panel that opens from a button in the corner.
@@ -55,6 +69,21 @@ export function TutorChat() {
   const [past, setPast] = useState<TutorConversation[] | null>(null)
   const [pastFailed, setPastFailed] = useState(false)
   const abort = useRef<AbortController | null>(null)
+  // Talking: a question said into the microphone, and the answer said back.
+  const listener = useListener()
+  const listens = canListen() && listener.failed !== 'not-allowed'
+  const [voiceLang, setVoiceLang] = useState<VoiceLang>(savedVoiceLang)
+  // Hands-free: once the tutor has said its answer, it listens again, like a
+  // call. Silence ends it.
+  const [talking, setTalking] = useState(false)
+  const talkingRef = useRef(false)
+  // Which turn is being said aloud, if any.
+  const [speakingTurn, setSpeakingTurn] = useState<number | null>(null)
+  const speaker = useRef<ReplySpeaker | null>(null)
+  // A hands-free conversation calls back into the chat seconds later, after
+  // the voice has finished: through these, it reaches this render's turns and
+  // conversation, not the ones there were when the answer began.
+  const latest = useRef<{ send: (text: string, spoken?: boolean) => Promise<void>; hear: () => Promise<void> } | null>(null)
   const input = useRef<HTMLTextAreaElement>(null)
   const log = useRef<HTMLDivElement>(null)
 
@@ -81,16 +110,101 @@ export function TutorChat() {
     if (open) input.current?.focus()
   }, [open])
 
-  // Leaving with an answer still streaming stops paying for it.
-  useEffect(() => () => abort.current?.abort(), [])
+  // Leaving with an answer still streaming stops paying for it, and stops the
+  // voice.
+  useEffect(
+    () => () => {
+      abort.current?.abort()
+      speaker.current?.stop()
+    },
+    [],
+  )
+
+  // What is heard shows in the box as it is said.
+  useEffect(() => {
+    if (listener.listening) setDraft(listener.said)
+  }, [listener.listening, listener.said])
+
+  // A closed panel neither listens nor talks.
+  useEffect(() => {
+    if (open) return
+    talkingRef.current = false
+    setTalking(false)
+    listener.stop()
+    speaker.current?.stop()
+    setSpeakingTurn(null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
 
   if (!enabled) return null
 
-  const send = async (text: string) => {
+  const quiet = () => {
+    speaker.current?.stop()
+    speaker.current = null
+    stopSpeaking()
+    setSpeakingTurn(null)
+  }
+
+  /** Says a reply aloud — as it streams in when `fed` later, or all at once. */
+  const sayAloud = (turn: number, then?: () => void) => {
+    quiet()
+    const voice = new ReplySpeaker(() => {
+      if (speaker.current !== voice) return
+      speaker.current = null
+      setSpeakingTurn(null)
+      then?.()
+    })
+    speaker.current = voice
+    setSpeakingTurn(turn)
+    return voice
+  }
+
+  const hear = async () => {
+    if (busy || listener.listening) return
+    unlockSpeech()
+    quiet()
+    const heard = await listener.listen(voiceLang)
+    if (heard.trim()) {
+      void latest.current?.send(heard, true)
+    } else {
+      // Nothing said: a hands-free conversation ends there.
+      setDraft('')
+      talkingRef.current = false
+      setTalking(false)
+    }
+  }
+
+  const toggleTalking = () => {
+    const next = !talking
+    talkingRef.current = next
+    setTalking(next)
+    if (next) void hear()
+    else {
+      listener.stop()
+      quiet()
+    }
+  }
+
+  const chooseVoiceLang = (lang: VoiceLang) => {
+    setVoiceLang(lang)
+    try {
+      localStorage.setItem(VOICE_LANG_KEY, lang)
+    } catch {
+      // A private window keeps it for this visit only.
+    }
+  }
+
+  const send = async (text: string, spoken = false) => {
     const question = text.trim()
     if (!question || busy) return
     const asked: TutorTurn[] = [...turns, { role: 'user', content: question }]
     setTurns([...asked, { role: 'assistant', content: '' }])
+    // A spoken question is answered aloud, sentence by sentence as it arrives.
+    let answer = ''
+    const voice = spoken && canSpeak() ? sayAloud(asked.length, () => {
+      if (talkingRef.current) void latest.current?.hear()
+    }) : null
+    let answered = false
     setDraft('')
     setFailure(null)
     setBusy(true)
@@ -100,19 +214,35 @@ export function TutorChat() {
     try {
       await askTutor(
         question,
-        { conversationId, onConversation: setConversationId, clipId, locale },
-        (delta) =>
+        { conversationId, onConversation: setConversationId, clipId, locale, voice: spoken },
+        (delta) => {
+          answer += delta
+          voice?.feed(answer)
           setTurns((current) => {
             const next = current.slice()
             const last = next[next.length - 1]
             next[next.length - 1] = { ...last, content: last.content + delta }
             return next
-          }),
+          })
+        },
         controller.signal,
       )
+      answered = !controller.signal.aborted
     } catch (err) {
       setFailure(explain(err, t, t('tutor.failed')))
     } finally {
+      if (voice) {
+        if (answered && answer) voice.feed(answer, true)
+        else {
+          voice.stop()
+          if (speaker.current === voice) {
+            speaker.current = null
+            setSpeakingTurn(null)
+          }
+          talkingRef.current = false
+          setTalking(false)
+        }
+      }
       // An answer that never started is not a turn: drop the empty bubble, so
       // the next question is not sent after a blank reply the model never gave.
       setTurns((current) =>
@@ -125,7 +255,12 @@ export function TutorChat() {
     }
   }
 
-  const stop = () => abort.current?.abort()
+  const stop = () => {
+    abort.current?.abort()
+    quiet()
+  }
+
+  latest.current = { send, hear }
 
   const restart = () => {
     stop()
@@ -310,7 +445,23 @@ export function TutorChat() {
                 )}
                 {turn.role === 'assistant' ? (
                   turn.content ? (
-                    <Rendered text={turn.content} listen={t('tutor.listen')} />
+                    <>
+                      <Rendered text={turn.content} listen={t('tutor.listen')} />
+                      {canSpeak() && !(busy && i === turns.length - 1) && (
+                        <button
+                          type="button"
+                          className="tutor-replay"
+                          aria-pressed={speakingTurn === i}
+                          onClick={() => {
+                            if (speakingTurn === i) quiet()
+                            else sayAloud(i).feed(turn.content, true)
+                          }}
+                        >
+                          <Icon name="volume" size={14} />
+                          {speakingTurn === i ? t('tutor.stopReading') : t('tutor.readAloud')}
+                        </button>
+                      )}
+                    </>
                   ) : (
                     <span className="tutor-thinking">{t('tutor.thinking')}</span>
                   )
@@ -322,6 +473,42 @@ export function TutorChat() {
             {failure !== null && <div className="tutor-failure">{failure}</div>}
           </div>
 
+          {listens && (
+            <div className="tutor-voicebar">
+              <div className="tutor-voicelang" role="group" aria-label={t('tutor.voiceLang')}>
+                {(['en-US', 'vi-VN'] as const).map((lang) => (
+                  <button
+                    type="button"
+                    key={lang}
+                    aria-pressed={voiceLang === lang}
+                    disabled={listener.listening}
+                    onClick={() => chooseVoiceLang(lang)}
+                  >
+                    {lang === 'en-US' ? t('tutor.voiceEnglish') : t('tutor.voiceVietnamese')}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="tutor-talk"
+                aria-pressed={talking}
+                onClick={toggleTalking}
+              >
+                <Icon name="mic" size={14} />
+                {talking ? t('tutor.talkEnd') : t('tutor.talkStart')}
+              </button>
+              <span className="tutor-voice-state" aria-live="polite">
+                {listener.listening
+                  ? t('tutor.listening')
+                  : speakingTurn !== null
+                    ? t('tutor.speaking')
+                    : busy
+                      ? t('tutor.thinking')
+                      : ''}
+              </span>
+            </div>
+          )}
+          {listener.failed === 'not-allowed' && <div className="tutor-failure">{t('tutor.micDenied')}</div>}
           <form
             className="tutor-compose"
             onSubmit={(e) => {
@@ -347,6 +534,18 @@ export function TutorChat() {
                 }
               }}
             />
+            {listens && !busy && (
+              <button
+                type="button"
+                className={`btn ${listener.listening ? 'btn-primary tutor-mic-on' : 'btn-secondary'} tutor-mic`}
+                aria-label={listener.listening ? t('tutor.micStop') : t('tutor.micStart')}
+                title={listener.listening ? t('tutor.micStop') : t('tutor.micStart')}
+                aria-pressed={listener.listening}
+                onClick={() => (listener.listening ? listener.stop() : void hear())}
+              >
+                <Icon name="mic" size={18} />
+              </button>
+            )}
             {busy ? (
               <button type="button" className="btn btn-secondary" onClick={stop}>
                 {t('tutor.stop')}

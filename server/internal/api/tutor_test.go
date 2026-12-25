@@ -247,6 +247,25 @@ func TestTheTutorIsToldWhichLanguageTheAppIsIn(t *testing.T) {
 	}
 }
 
+// A question said into the microphone gets the spoken rules; a typed one does
+// not, so a typed answer keeps its lists and IPA.
+func TestASpokenQuestionIsAnsweredTheWayAPersonTalks(t *testing.T) {
+	h := newHarness(t)
+	fake := withTutor(t, h, 10)
+	learner := h.login("learner@example.com")
+
+	ask(t, learner, map[string]any{"message": "I go to the beach yesterday", "voice": true})
+	if system := fake.last(t)[0].Content; !strings.Contains(system, "Spoken conversation:") ||
+		!strings.Contains(system, "read aloud") {
+		t.Fatal("a spoken question was not given the spoken rules")
+	}
+
+	ask(t, learner, question("hi"))
+	if strings.Contains(fake.last(t)[0].Content, "Spoken conversation:") {
+		t.Fatal("a typed question was given the spoken rules")
+	}
+}
+
 // A long conversation goes on as its recent end: the last twenty turns, and
 // no more than maxHistory characters of them.
 func TestOnlyTheRecentConversationIsSentOn(t *testing.T) {
