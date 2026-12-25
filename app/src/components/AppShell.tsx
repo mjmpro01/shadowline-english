@@ -31,6 +31,7 @@ const DESKTOP_TABS: Tab[] = [
   { to: '/dictation', label: 'nav.dictation', icon: 'square-pen' },
   { to: '/dialogues', label: 'nav.dialogues', icon: 'messages-square' },
   WORDS,
+  { to: '/tests', label: 'nav.tests', icon: 'notebook-pen' },
   { to: '/progress', label: 'nav.progress', icon: 'chart-line' },
   ARENA,
   { to: '/guide', label: 'nav.guide', icon: 'circle-help' },
@@ -38,7 +39,7 @@ const DESKTOP_TABS: Tab[] = [
   PROFILE,
 ]
 
-// Practice opens both Dictation and Dialogues. The other desk-only links
+// Practice opens Dictation, Dialogues and the tests. The other desk-only links
 // live under Profile on a phone.
 const PHONE_TABS = [PATH, LIBRARY, TRAIN, WORDS, ARENA, PROFILE]
 
@@ -71,7 +72,7 @@ export function AppShell() {
     && STUDY_ROUTES.some((pattern) => matchPath(pattern, pathname))
   const section = '/' + pathname.split('/')[1].toLowerCase()
   const active = section === '/path' ? PATH.to : section === '/achievements' ? PROFILE.to : section
-  const training = active === '/dictation' || active === '/dialogues'
+  const training = active === '/dictation' || active === '/dialogues' || active === '/tests'
   const phoneActive = training ? TRAIN.to : PHONE_TABS.find((tab) => tab.to === active)?.to ?? PROFILE.to
 
   const signOut = () => {

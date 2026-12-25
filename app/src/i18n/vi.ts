@@ -29,6 +29,7 @@ export const vi: Messages = {
   'nav.tab.vocabulary': 'Từ vựng',
   'nav.tab.dictation': 'Chép',
   'nav.dialogues': 'Hội thoại',
+  'nav.tests': 'Luyện đề',
   'nav.train': 'Luyện tập',
   'nav.tab.train': 'Luyện',
   'nav.tagline': 'HÀNH TRÌNH RỪNG',

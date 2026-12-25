@@ -27,6 +27,7 @@ export const en = {
   'nav.tab.vocabulary': 'Words',
   'nav.tab.dictation': 'Dictate',
   'nav.dialogues': 'Dialogues',
+  'nav.tests': 'Tests',
   'nav.train': 'Practice',
   'nav.tab.train': 'Practice',
   'nav.tagline': 'FOREST QUEST',
