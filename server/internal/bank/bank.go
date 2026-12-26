@@ -258,14 +258,20 @@ func AskedIn(t Test, items map[string]Item) []Asked {
 		return out
 	}
 	for _, id := range t.ItemIDs() {
-		it := items[id]
-		if len(it.Questions) == 0 {
-			out = append(out, Asked{ID: id, Answer: it.Answer, Part: it.Part})
-			continue
-		}
-		for _, q := range it.Questions {
-			out = append(out, Asked{ID: q.ID, Answer: q.Answer, Part: it.Part})
-		}
+		out = append(out, AskedOf(items[id])...)
+	}
+	return out
+}
+
+// AskedOf is the questions one TOEIC item asks: the item itself for parts 1,
+// 2 and 5, otherwise its questions.
+func AskedOf(it Item) []Asked {
+	if len(it.Questions) == 0 {
+		return []Asked{{ID: it.ID, Answer: it.Answer, Part: it.Part}}
+	}
+	out := make([]Asked, len(it.Questions))
+	for i, q := range it.Questions {
+		out[i] = Asked{ID: q.ID, Answer: q.Answer, Part: it.Part}
 	}
 	return out
 }

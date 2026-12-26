@@ -235,6 +235,10 @@ func (s *Server) Routes() http.Handler {
 			r.Get("/bank/tests/{id}", s.handleBankTest)
 			r.Post("/bank/tests/{id}/finish", s.handleFinishBankTest)
 			r.Get("/bank/attempts/{id}", s.handleBankAttempt)
+			r.Get("/toeic-practice", s.handleToeicPracticeParts)
+			r.Post("/toeic-practice", s.handleStartToeicPractice)
+			r.Get("/toeic-practice/{id}", s.handleToeicPractice)
+			r.Post("/toeic-practice/{id}/check", s.handleCheckToeicPractice)
 			r.Get("/path", s.handlePath)
 			r.Put("/path/start", s.handlePathStart)
 			r.Get("/path/placement", s.handlePlacement)
@@ -313,6 +317,7 @@ func (s *Server) Routes() http.Handler {
 				r.Post("/test/dictations/due", s.handleTestDictationsDue)
 				r.Post("/test/activity", s.handleTestActivity)
 				r.Get("/test/bank/{id}/key", s.handleTestBankKey)
+				r.Get("/test/toeic-practice/{id}/key", s.handleTestToeicPracticeKey)
 			}
 
 			r.Group(func(r chi.Router) {

@@ -187,31 +187,42 @@ func (s *Store) toeicToTake(ctx context.Context, t bank.Test, items map[string]b
 	for _, spec := range bank.PartsOf(t) {
 		part := BankPart{Part: spec.Part, Listening: spec.Listening}
 		for _, id := range t.Parts[strconv.Itoa(spec.Part)] {
-			it := items[id]
-			a := BankToeicItem{ID: it.ID, Type: it.Type, Part: it.Part, Title: it.Title, Kind: it.Kind,
-				Questions: asked(it.Questions)}
-			switch it.Type {
-			case bank.TypeP1:
-				a.Image, a.Scene, a.Options = it.Image, it.Scene, letters[:len(it.Options)]
-			case bank.TypeP2:
-				a.Options = letters[:len(it.Options)]
-			case bank.TypeGV:
-				a.Stem, a.Options = it.Stem, it.Options
-			case bank.TypeReading, bank.TypeP6:
-				a.Text, a.Texts = it.Text, it.Texts
+			clip, ok := clips[id]
+			var c *uuid.UUID
+			if ok {
+				c = &clip
 			}
-			if spec.Listening {
-				if clip, ok := clips[id]; ok {
-					a.ClipID = &clip
-				} else {
-					a.Lines = it.Lines
-				}
-			}
-			part.Items = append(part.Items, a)
+			part.Items = append(part.Items, askToeicItem(items[id], spec.Listening, c))
 		}
 		out = append(out, part)
 	}
 	return out, nil
+}
+
+// askToeicItem is one TOEIC item as it is asked: no answers, and nothing that
+// is heard shown. A heard item without its audio yet carries its lines, for
+// the browser to read aloud instead.
+func askToeicItem(it bank.Item, listening bool, clip *uuid.UUID) BankToeicItem {
+	a := BankToeicItem{ID: it.ID, Type: it.Type, Part: it.Part, Title: it.Title, Kind: it.Kind,
+		Questions: asked(it.Questions)}
+	switch it.Type {
+	case bank.TypeP1:
+		a.Image, a.Scene, a.Options = it.Image, it.Scene, letters[:len(it.Options)]
+	case bank.TypeP2:
+		a.Options = letters[:len(it.Options)]
+	case bank.TypeGV:
+		a.Stem, a.Options = it.Stem, it.Options
+	case bank.TypeReading, bank.TypeP6:
+		a.Text, a.Texts = it.Text, it.Texts
+	}
+	if listening {
+		if clip != nil {
+			a.ClipID = clip
+		} else {
+			a.Lines = it.Lines
+		}
+	}
+	return a
 }
 
 // bankQuerier is the pool or a transaction: what loadBankTest reads with.

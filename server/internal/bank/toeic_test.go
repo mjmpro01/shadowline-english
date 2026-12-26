@@ -208,3 +208,14 @@ func TestMarkingAFullTOEICTestWholeOrByHalf(t *testing.T) {
 		t.Fatalf("reading left blank: %d %+v %d wrong", m.Total, m.Score, len(m.Wrong))
 	}
 }
+
+func TestAskedOfIsTheItemOrItsQuestions(t *testing.T) {
+	one := bank.AskedOf(bank.Item{ID: "p5", Part: 5, Answer: 2})
+	if len(one) != 1 || one[0] != (bank.Asked{ID: "p5", Answer: 2, Part: 5}) {
+		t.Fatalf("a part 5 item: %+v", one)
+	}
+	set := bank.AskedOf(bank.Item{ID: "p3", Part: 3, Questions: []bank.Question{{ID: "q1", Answer: 1}, {ID: "q2", Answer: 3}}})
+	if len(set) != 2 || set[0] != (bank.Asked{ID: "q1", Answer: 1, Part: 3}) || set[1] != (bank.Asked{ID: "q2", Answer: 3, Part: 3}) {
+		t.Fatalf("a part 3 set: %+v", set)
+	}
+}
