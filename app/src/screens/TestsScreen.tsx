@@ -2,6 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useT } from '../i18n'
 import { Icon } from '../components/Icon'
 import { Loading } from '../components/LoadState'
+import { ToeicPartGrid } from '../components/ToeicPartGrid'
 import { verdictOf } from '../lib/bankTest'
 import { useRemote } from '../lib/remote'
 import '../styles/path.css'
@@ -57,6 +58,7 @@ export function TestsScreen() {
                 </span>
                 <Icon name="chevron-right" size={18} />
               </Link>
+              <ToeicPartGrid />
               {(['full', 'mini'] as const).map((form) => {
                 const cards = remote.value.tests.filter(
                   (c) => c.level === 'TOEIC' && (c.form === 'full') === (form === 'full'),

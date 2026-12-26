@@ -181,3 +181,32 @@ Three **full tests of 200 questions** (`toeic-full-1`…`3`, `"form": "full"`,
   `bestReading`).
 - Ids carry on from the minis (`toeic-p1-37`…, `toeic-p5-145`…); the worker
   reads their recordings like the minis', by item type.
+
+## Luyện theo Part
+
+Luyện riêng từng Part của TOEIC, lấy từ các mục TOEIC của ngân hàng (cũng là các mục của đề). Mở ở **Luyện đề → TOEIC → Luyện theo Part**.
+
+- **Một lượt:**
+
+  | Part | Số mục mỗi lượt |
+  | --- | --- |
+  | 1 | 6 tranh |
+  | 2 | 10 câu |
+  | 3 | 3 đoạn hội thoại |
+  | 4 | 3 bài nói |
+  | 5 | 15 câu |
+  | 6 | 2 đoạn văn |
+  | 7 | đủ ít nhất 8 câu hỏi |
+
+  Lượt mới lấy các mục chưa làm trước (ngẫu nhiên), rồi các mục làm lâu nhất.
+- **Chấm:** từng mục được chấm ngay khi bấm "Kiểm tra", hiện đáp án, giải thích và lời thoại (Part 1–4). Bản ghi âm nghe lại bao nhiêu lần cũng được.
+- **Câu sai:**
+  - mục nào lần gần nhất làm sai sẽ chờ ở "Làm lại câu sai" của Part đó, cho đến khi làm đúng;
+  - câu Part 5 sai cũng vào Ôn lỗi sai, nguồn "Luyện Part" (`toeic_part`).
+- **Điểm:** lượt đầu tiên làm xong mỗi ngày được +5 điểm.
+- **Lưu trữ:** migration `00070`, gồm `toeic_practice` (mỗi lượt), `toeic_practice_checks` (mỗi mục đã chấm, nên tải lại trang vẫn làm tiếp được) và `toeic_practice_items` (kết quả của người học với từng mục).
+- **API:**
+  - `GET /api/toeic-practice`;
+  - `POST /api/toeic-practice` với `{part, mode: "new"|"wrong"}`;
+  - `GET /api/toeic-practice/{id}`;
+  - `POST /api/toeic-practice/{id}/check` với `{item, answers}`.

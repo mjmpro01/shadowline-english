@@ -298,7 +298,7 @@ function GappedText({ text }: { text: string }) {
   )
 }
 
-function ToeicItem({
+export function ToeicItem({
   item,
   n,
   answers,
@@ -508,7 +508,7 @@ function Script({ item, t }: { item: BankItem; t: Translate }) {
   )
 }
 
-function ToeicAnswer({ item, n, answers, t }: { item: BankItem; n: number; answers: Record<string, number>; t: Translate }) {
+export function ToeicAnswer({ item, n, answers, t }: { item: BankItem; n: number; answers: Record<string, number>; t: Translate }) {
   const questions = (item.questions ?? []).map((q, k) => (
     <Answer
       key={q.id}

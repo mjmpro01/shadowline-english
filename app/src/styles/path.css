@@ -802,3 +802,19 @@ section[data-focus] .test-card {
   font-size: 0.95rem;
   line-height: 1.5;
 }
+
+/* ---- Luyện theo Part ------------------------------------------------------ */
+.toeic-parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-3);
+}
+.toeic-part {
+  gap: 6px;
+}
+.toeic-part .progress-fill {
+  display: block;
+}

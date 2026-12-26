@@ -105,6 +105,14 @@ export interface Repository {
   finishBankTest(id: string, sheet: BankSheet): Promise<BankResult>
   /** One of the learner's attempts, to look back over. */
   bankAttempt(id: number): Promise<BankResult>
+  /** Luyện theo Part: the seven parts with the learner's record of each. */
+  toeicPracticeParts(): Promise<{ parts: ToeicPartCard[] }>
+  /** A set drawn from one part: new items, or those last answered wrong. */
+  startToeicPractice(part: number, mode: ToeicPracticeMode): Promise<ToeicPractice>
+  /** A set as it stands, to pick up again. */
+  toeicPractice(id: number): Promise<ToeicPractice>
+  /** One item of a set answered: checked at once. */
+  checkToeicPractice(id: number, item: string, answers: Record<string, number>): Promise<ToeicChecked>
   /** The learner's mistakes, those to learn first. */
   mistakes(page: number): Promise<{ items: Mistake[]; more: boolean }>
   /** Sets a mistake aside as learned. */
@@ -532,6 +540,50 @@ export interface BankSection {
 }
 
 /** An item in full, as a finished test shows it: answers and why. */
+/** Luyện theo Part: one TOEIC part with the learner's record of it. */
+export interface ToeicPartCard {
+  part: number
+  /** Items in the bank. */
+  total: number
+  /** Items practised at least once. */
+  seen: number
+  /** Questions answered in all, and how many right. */
+  asked: number
+  right: number
+  /** Items last answered wrong, waiting to be done again. */
+  redo: number
+  /** Items a set draws; for part 7, the fewest questions it asks. */
+  setSize: number
+}
+
+export type ToeicPracticeMode = 'new' | 'wrong'
+
+/** One item of a set checked: in full, with the answers given. */
+export interface ToeicCheck {
+  item: BankItem
+  answers: Record<string, number>
+  right: number
+  asked: number
+}
+
+export interface ToeicPractice {
+  id: number
+  part: number
+  mode: ToeicPracticeMode
+  items: BankToeicItem[]
+  checked: Record<string, ToeicCheck>
+  done: boolean
+}
+
+export interface ToeicChecked extends ToeicCheck {
+  done: boolean
+  /** The day's first set finished: the one that earns the points. */
+  first: boolean
+  setRight: number
+  setAsked: number
+  practiceId: number
+}
+
 export interface BankItem {
   id: string
   type: 'gv' | 'reading' | 'listening' | 'speaking' | 'p1' | 'p2' | 'p6'
@@ -1521,6 +1573,22 @@ class ApiRepository implements Repository {
 
   bankAttempt(id: number) {
     return api.get<BankResult>(`/api/bank/attempts/${id}`)
+  }
+
+  toeicPracticeParts() {
+    return api.get<{ parts: ToeicPartCard[] }>('/api/toeic-practice')
+  }
+
+  startToeicPractice(part: number, mode: ToeicPracticeMode) {
+    return api.send<ToeicPractice>('POST', '/api/toeic-practice', { part, mode })
+  }
+
+  toeicPractice(id: number) {
+    return api.get<ToeicPractice>(`/api/toeic-practice/${id}`)
+  }
+
+  checkToeicPractice(id: number, item: string, answers: Record<string, number>) {
+    return api.send<ToeicChecked>('POST', `/api/toeic-practice/${id}/check`, { item, answers })
   }
 
   mistakes(page: number) {

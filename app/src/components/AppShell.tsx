@@ -48,6 +48,7 @@ const STUDY_ROUTES = [
   '/path/placement',
   '/review',
   '/tests/:id',
+  '/tests/toeic/practice/:id',
   '/path/lesson/:id',
   '/path/exam/:stage',
   '/library/:videoId/practice',

@@ -39,6 +39,7 @@ import { ShelfScreen } from './screens/ShelfScreen'
 import { TrainScreen } from './screens/TrainScreen'
 import { VocabularyScreen } from './screens/VocabularyScreen'
 import { TestsScreen } from './screens/TestsScreen'
+import { ToeicPracticeScreen } from './screens/ToeicPracticeScreen'
 import { ToeicTopicScreen } from './screens/ToeicTopicScreen'
 import { ToeicWordsScreen } from './screens/ToeicWordsScreen'
 import { TestAttemptScreen, TestScreen } from './screens/TestScreen'
@@ -66,6 +67,7 @@ export const router = createBrowserRouter([
       { path: 'review', element: <ReviewScreen /> },
       { path: 'tests', element: <TestsScreen /> },
       { path: 'tests/attempts/:id', element: <TestAttemptScreen /> },
+      { path: 'tests/toeic/practice/:id', element: <ToeicPracticeScreen /> },
       { path: 'tests/:id', element: <TestScreen /> },
       { path: 'path/lesson/:id', element: <LessonScreen /> },
       { path: 'path/exam/:stage', element: <ExamScreen /> },
