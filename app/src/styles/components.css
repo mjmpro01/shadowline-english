@@ -323,7 +323,8 @@ button.linkish:hover {
   background: var(--color-accent-100);
   color: var(--color-accent-800);
 }
-.tag-accent-2 {
+.tag-accent-2,
+.tag-good {
   background: var(--color-accent-2-100);
   color: var(--color-accent-2-800);
 }

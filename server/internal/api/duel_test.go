@@ -562,7 +562,9 @@ func TestTheSecondChapterOpensAboveTheFirst(t *testing.T) {
 		t.Fatalf("floor 16: %+v", d)
 	}
 	var level string
-	if err := h.pool.QueryRow(ctx, `select w.level from duels d join wordbank w on w.word = d.q_word
+	// The question is about a word, or one of the bank's grammar questions.
+	if err := h.pool.QueryRow(ctx, `select coalesce(w.level, b.level) from duels d
+		left join wordbank w on w.word = d.q_word left join bank_items b on b.id = d.q_word
 		where d.user_id = $1 and d.state = 'active'`, id).Scan(&level); err != nil {
 		t.Fatal(err)
 	}

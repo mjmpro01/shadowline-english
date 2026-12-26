@@ -39,6 +39,8 @@ import { ShelfScreen } from './screens/ShelfScreen'
 import { TrainScreen } from './screens/TrainScreen'
 import { VocabularyScreen } from './screens/VocabularyScreen'
 import { TestsScreen } from './screens/TestsScreen'
+import { ToeicTopicScreen } from './screens/ToeicTopicScreen'
+import { ToeicWordsScreen } from './screens/ToeicWordsScreen'
 import { TestAttemptScreen, TestScreen } from './screens/TestScreen'
 
 export const router = createBrowserRouter([
@@ -95,6 +97,8 @@ export const router = createBrowserRouter([
       { path: 'vocabulary/practice', element: <FlashcardsScreen /> },
       { path: 'vocabulary/today', element: <DailyWordsScreen /> },
       { path: 'vocabulary/today/dictation', element: <DailyDictationScreen /> },
+      { path: 'vocabulary/toeic', element: <ToeicWordsScreen /> },
+      { path: 'vocabulary/toeic/:topic', element: <ToeicTopicScreen /> },
       { path: 'progress', element: <ProgressScreen /> },
       { path: 'guide', element: <GuideScreen /> },
       { path: 'blog', element: <BlogScreen /> },

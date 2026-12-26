@@ -262,32 +262,10 @@ func (s *Store) FinishDailyWords(ctx context.Context, user uuid.UUID, results []
 			if !ok {
 				return ErrNotToday
 			}
-			status, next := "new", Forgotten(now)
-			switch {
-			case r.Known:
-				status, next = "known", Retired(now)
-			case r.Right:
-				next = Recalled(0, now)
-			}
-			if _, err := tx.Exec(ctx, `
-				insert into vocab_words (user_id, word, ipa, meaning, status, interval_days, due_at, source)
-				values ($1, $2, $3, $4, $5, $6, $7, 'wordbank')
-				on conflict (user_id, word) do update set
-				  meaning = excluded.meaning, status = excluded.status, source = 'wordbank',
-				  interval_days = excluded.interval_days, due_at = excluded.due_at`,
-				user, strings.ToLower(r.Word), e.ipa, e.meaning, status, next.IntervalDays, next.DueAt); err != nil {
+			if err := addStudiedWord(ctx, tx, user, r, e.meaning, e.ipa, FromDaily, now); err != nil {
 				return err
 			}
 			out.Added++
-			if !r.Known && !r.Right {
-				m, err := wordMistake(ctx, tx, r.Word, FromDaily, MistakeDetail{MeaningVi: e.meaning, IPA: e.ipa})
-				if err != nil {
-					return err
-				}
-				if err := recordMistakes(ctx, tx, user, []NewMistake{m}, now); err != nil {
-					return err
-				}
-			}
 		}
 		tag, err := tx.Exec(ctx, `insert into daily_word_days (user_id, day, finished_at) values ($1, $2, $3)
 			on conflict do nothing`, user, day, now)
@@ -354,4 +332,37 @@ func (s *Store) RecordDailyBankMistakes(ctx context.Context, user uuid.UUID, wro
 		return err
 	}
 	return s.RecordMistakes(ctx, user, missed, now)
+}
+
+// addStudiedWord puts a word of the word bank the learner has just studied
+// into their notebook, with its Vietnamese meaning: known words retire, words
+// answered right come back tomorrow, and words answered wrong are due now and
+// go to Ôn lỗi sai, as made in source.
+func addStudiedWord(ctx context.Context, tx pgx.Tx, user uuid.UUID, r DailyResult, meaning, ipa, source string,
+	now time.Time) error {
+	status, next := "new", Forgotten(now)
+	switch {
+	case r.Known:
+		status, next = "known", Retired(now)
+	case r.Right:
+		next = Recalled(0, now)
+	}
+	word := strings.ToLower(r.Word)
+	if _, err := tx.Exec(ctx, `
+		insert into vocab_words (user_id, word, ipa, meaning, status, interval_days, due_at, source)
+		values ($1, $2, $3, $4, $5, $6, $7, 'wordbank')
+		on conflict (user_id, word) do update set
+		  meaning = excluded.meaning, status = excluded.status, source = 'wordbank',
+		  interval_days = excluded.interval_days, due_at = excluded.due_at`,
+		user, word, ipa, meaning, status, next.IntervalDays, next.DueAt); err != nil {
+		return err
+	}
+	if r.Known || r.Right {
+		return nil
+	}
+	m, err := wordMistake(ctx, tx, word, source, MistakeDetail{MeaningVi: meaning, IPA: ipa})
+	if err != nil {
+		return err
+	}
+	return recordMistakes(ctx, tx, user, []NewMistake{m}, now)
 }

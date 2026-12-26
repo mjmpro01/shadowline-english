@@ -23,7 +23,8 @@ a sentence to have sound and a contour to score against, and cannot carry a
 
 The worker calls `synthesize_batch` when it has nothing else to do, a few
 sentences at a time, so a learner's take is never queued behind it. Words that
-a learner has been given come first: their sentences are wanted today.
+a learner has been given come first: their sentences are wanted today. The
+TOEIC list's words come next, then the rest by level and rank.
 
 It also reads the question bank's listening scripts (`synthesize_bank`), one
 recording each, the lines a short pause apart. A script has two people, so the
@@ -230,6 +231,7 @@ def synthesize_batch(conn: psycopg.Connection, blobs: Storage, narrator: Narrato
               and w.word <> all(%s)
               and (not %s or exists (select 1 from daily_words d where d.word = w.word))
             order by exists (select 1 from daily_words d where d.word = w.word) desc,
+                     exists (select 1 from toeic_words t where t.word = w.word) desc,
                      w.level, w.rank, w.word
             limit %s
             for update of w skip locked

@@ -91,6 +91,16 @@ export function VocabularyScreen() {
         </span>
         <Icon name="chevron-right" size={18} />
       </Link>
+      <Link className="card elev-sm daily-entry" to="/vocabulary/toeic" data-testid="toeic-words-entry">
+        <span className="daily-entry-mark" aria-hidden="true">
+          💼
+        </span>
+        <span className="stack gap-1">
+          <strong>{t('toeicWords.title')}</strong>
+          <span className="card-meta">{t('toeicWords.entry')}</span>
+        </span>
+        <Icon name="chevron-right" size={18} />
+      </Link>
 
       {/* Saying nothing is due is the schedule working, not the app being
           empty — so it says when the next word comes round, and leaves the
