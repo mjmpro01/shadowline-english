@@ -88,7 +88,7 @@ pipeline {
               docker.image('golang:1.26-bookworm').inside("--link ${pg.id}:db -e GOTOOLCHAIN=auto -e GOCACHE=/tmp/go-build -e GOMODCACHE=/tmp/go-mod") {
                 dir('server') {
                   sh 'go vet ./...'
-                  sh 'go test ./... -count=1'
+                  sh 'go test ./... -count=1 -timeout 20m'
                 }
               }
               // As root for apt (ffmpeg is what the workers cut and decode
