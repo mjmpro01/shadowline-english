@@ -76,7 +76,7 @@ func (s *Server) askTutorOnce(w http.ResponseWriter, r *http.Request, user uuid.
 	}
 	if asked != nil {
 		if r.Context().Err() == nil {
-			s.Log.Warn("tutor failed in a role-play", "error", asked)
+			s.Log.Warn("tutor failed to answer", "error", asked)
 			failCode(w, http.StatusBadGateway, "tutor.unreachable", "the tutor could not answer just now — try again in a moment")
 		}
 		return "", false

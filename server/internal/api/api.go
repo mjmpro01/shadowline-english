@@ -165,6 +165,8 @@ func (s *Server) Routes() http.Handler {
 			r.Post("/roleplays", s.handleStartRoleplay)
 			r.Post("/roleplays/{id}/turns", s.handleRoleplayTurn)
 			r.Post("/roleplays/{id}/end", s.handleEndRoleplay)
+			// A writing waits for the tutor's whole marks.
+			r.Post("/writing", s.handleMarkWriting)
 		})
 
 		r.Group(func(r chi.Router) {
@@ -207,6 +209,9 @@ func (s *Server) Routes() http.Handler {
 			r.Get("/roleplays", s.handleRoleplays)
 			r.Get("/roleplays/{id}", s.handleRoleplay)
 			r.Delete("/roleplays/{id}", s.handleDeleteRoleplay)
+			r.Get("/writing", s.handleWriting)
+			r.Get("/writing/{id}", s.handleGetWriting)
+			r.Delete("/writing/{id}", s.handleDeleteWriting)
 
 			r.Get("/takes", s.handleListTakes)
 			r.Post("/takes", s.handleCreateTake)

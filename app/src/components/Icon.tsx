@@ -31,6 +31,12 @@ const PATHS: Record<string, React.ReactNode> = {
     </>
   ),
   'chevron-right': <polyline points="9 18 15 12 9 6" />,
+  'pencil-line': (
+    <>
+      <path d="M12 20h9" />
+      <path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6a2 2 0 0 1-.9.5l-2.9.9.9-2.9a2 2 0 0 1 .5-.9z" />
+    </>
+  ),
   library: (
     <>
       <path d="m16 6 4 14" />

@@ -238,6 +238,13 @@ export interface Repository {
   /** Ends a role-play with feedback on the whole of it. */
   endRoleplay(id: string): Promise<RoleplayFeedback>
   deleteRoleplay(id: string): Promise<void>
+
+  /** The tasks to write to, and the learner's writings, the latest first. */
+  writing(): Promise<{ tasks: WritingTask[]; writings: WritingSummary[] }>
+  /** Has the tutor mark a writing, and keeps it. */
+  markWriting(submission: WritingSubmission): Promise<Writing>
+  writingById(id: string): Promise<Writing>
+  deleteWriting(id: string): Promise<void>
 }
 
 export type RoleplayScenario = 'interview' | 'presentation' | 'dialogue' | 'lesson'
@@ -291,6 +298,64 @@ export interface RoleplayFeedback {
 export interface RoleplaySession extends Roleplay {
   turns: RoleplayTurn[]
   feedback: RoleplayFeedback | null
+}
+
+/** Luyện viết: an email to answer, an opinion to give, or a topic of one's own. */
+export type WritingKind = 'email' | 'opinion' | 'free'
+
+/** One thing to write, as the server sets it. */
+export interface WritingTask {
+  id: string
+  kind: WritingKind
+  level: string
+  title: string
+  /** The message to answer, for an email task. */
+  email?: string
+  /** What the writing has to do. */
+  prompt: string
+  minWords: number
+  maxWords: number
+}
+
+/** The tutor's marks on a writing: four criteria, each 0 to 5. */
+export interface WritingFeedback {
+  scores: { task: number; grammar: number; vocabulary: number; organisation: number }
+  /** The CEFR level the writing shows; '' when the tutor gave none. */
+  level: string
+  summary: string
+  strengths: string[]
+  corrections: { original: string; corrected: string; why: string; vi: string }[]
+  /** The whole text written again, as a model. */
+  improved: string
+  tips: string[]
+}
+
+/** One writing, as the history lists it. */
+export interface WritingSummary {
+  id: string
+  task: string
+  kind: WritingKind
+  title: string
+  words: number
+  /** Out of 100. */
+  score: number
+  createdAt: string
+}
+
+export interface Writing extends WritingSummary {
+  /** The task as it was set, with the email it answered. */
+  prompt: string
+  body: string
+  feedback: WritingFeedback
+}
+
+export interface WritingSubmission {
+  task: string
+  /** The learner's own topic, for the task "free". */
+  topic?: string
+  text: string
+  /** The language the explanations are written in. */
+  locale: string
 }
 
 export interface DialogueLine {
@@ -397,7 +462,7 @@ export interface Mistake {
   id: number
   kind: MistakeKind
   item: string
-  source: 'path' | 'exam' | 'daily' | 'duel' | 'dictation' | 'take' | 'test'
+  source: 'path' | 'exam' | 'daily' | 'duel' | 'dictation' | 'take' | 'test' | 'toeic' | 'writing'
   detail: {
     meaningVi?: string
     ipa?: string
@@ -1840,6 +1905,22 @@ class ApiRepository implements Repository {
 
   deleteRoleplay(id: string) {
     return api.del(`/api/roleplays/${id}`)
+  }
+
+  writing() {
+    return api.get<{ tasks: WritingTask[]; writings: WritingSummary[] }>('/api/writing')
+  }
+
+  markWriting(submission: WritingSubmission) {
+    return api.send<Writing>('POST', '/api/writing', submission)
+  }
+
+  writingById(id: string) {
+    return api.get<Writing>(`/api/writing/${id}`)
+  }
+
+  deleteWriting(id: string) {
+    return api.del(`/api/writing/${id}`)
   }
 }
 
