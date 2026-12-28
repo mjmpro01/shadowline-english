@@ -14,6 +14,7 @@ migration `00062`). Mỗi ngày có một bài ôn ngắn chỉ gồm những l�
 | Đấu trường (`duel`) | `meaning` | Từ hỏi trong trận mà trả lời sai hoặc hết giờ |
 | Chép chính tả (`dictation`) | `spell` | Từ viết sai hoặc bỏ sót, của tập phim hoặc câu ví dụ từ mới; chỉ từ thật, từ 3 chữ cái trở lên, tối đa 30 |
 | Shadowing (`take`) | `say` | Worker ghi các từ không nghe thấy, chỉ khi bản ghi nói được ít nhất nửa câu; tối đa 3 từ, bỏ các từ ngắn thông dụng |
+| Luyện viết (`writing`) | `line` (câu) | Câu gia sư sửa trong bài viết, dài 3–20 từ, kèm bản dịch; tối đa 6 câu mỗi bài |
 
 Một lỗi đã có mà sai lại thì tăng số lần sai, quay về đầu lịch và đến hạn ngay.
 

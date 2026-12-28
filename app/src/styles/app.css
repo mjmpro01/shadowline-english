@@ -5312,3 +5312,103 @@ h1.shelf-title.shelf-title {
     gap: var(--space-2);
   }
 }
+
+/* — Luyện viết — */
+.writing-task {
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.writing-task:hover {
+  transform: translateY(-2px);
+}
+.writing-task-prompt {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.writing-email {
+  white-space: pre-wrap;
+  line-height: 1.55;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+}
+.writing-box {
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  resize: vertical;
+  line-height: 1.6;
+  min-height: 14em;
+}
+.writing-marks {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+.writing-score {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 112px;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+.writing-score-number {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+}
+.writing-score[data-tone='good'] .writing-score-number { color: var(--score-good); }
+.writing-score[data-tone='fair'] .writing-score-number { color: var(--score-medium); }
+.writing-score[data-tone='low'] .writing-score-number { color: var(--score-attention); }
+.writing-criterion {
+  display: grid;
+  grid-template-columns: 7.5em 1fr 2.5em;
+  gap: var(--space-2);
+  align-items: center;
+}
+.writing-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-divider);
+  overflow: hidden;
+}
+.writing-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transition: width 0.6s ease;
+}
+.writing-score-chip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-weight: 700;
+  background: var(--color-surface);
+  border: 2px solid var(--score-medium);
+}
+.writing-score-chip[data-tone='good'] { border-color: var(--score-good); }
+.writing-score-chip[data-tone='low'] { border-color: var(--score-attention); }
+.writing-yours summary {
+  cursor: pointer;
+}
+@media (max-width: 560px) {
+  .writing-marks {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .writing-task,
+  .writing-bar > span {
+    transition: none;
+  }
+}

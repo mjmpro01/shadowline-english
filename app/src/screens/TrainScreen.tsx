@@ -24,6 +24,7 @@ const CHOICES: Choice[] = [
 ]
 
 const TUTOR: Choice = { to: '/dialogues/roleplay', art: 'tutor', title: 'roleplay.title', body: 'roleplay.trainBody' }
+const WRITING: Choice = { to: '/writing', art: 'writing', img: '/ui/blog-work.webp', title: 'writing.title', body: 'train.writingBody' }
 
 /**
  * Practice: every way to train, each with its picture. On a phone it is its
@@ -32,7 +33,7 @@ const TUTOR: Choice = { to: '/dialogues/roleplay', art: 'tutor', title: 'rolepla
 export function TrainScreen() {
   const t = useT()
   const tutor = useTutorEnabled()
-  const choices = tutor ? [...CHOICES, TUTOR] : CHOICES
+  const choices = tutor ? [...CHOICES, TUTOR, WRITING] : CHOICES
   return (
     <div className="stack gap-6">
       <div className="stack" style={{ gap: 4 }}>

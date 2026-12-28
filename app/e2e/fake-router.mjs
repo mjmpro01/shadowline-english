@@ -105,7 +105,19 @@ createServer((req, res) => {
             fixes: [{ said: 'I work in marketing since two years', better: 'I have worked in marketing for two years.', why: 'Hiện tại hoàn thành với "for".' }],
             phrases: [{ phrase: "I'm keen to learn more about…", note: 'Thể hiện mong muốn một cách tích cực.' }],
           })
-        : null
+        : system.startsWith('You are an experienced English writing teacher')
+          ? JSON.stringify({
+              scores: { task: 4, grammar: 3, vocabulary: 3, organisation: 4 },
+              level: 'B1',
+              summary: 'Email rõ ràng và đủ ý.',
+              strengths: ['Chào hỏi lịch sự'],
+              corrections: /I can comes/.test(question)
+                ? [{ original: 'I can comes on Friday.', corrected: 'I can come to the lunch on Friday.', why: 'Sau "can" dùng động từ nguyên mẫu.', vi: 'Tôi có thể đến bữa trưa vào thứ Sáu.' }]
+                : [],
+              improved: 'Hi Minh,\n\nThank you for organising the lunch. I would love to come on Friday.\n\nBest,\nLan',
+              tips: ['Dùng "Would it be possible to…" để hỏi lịch sự.'],
+            })
+          : null
     // The blog's writer agent: an article that passes every rule, in each
     // language, and a review that passes it.
     const writing = system.startsWith('You write articles for the Shadowline English blog')
