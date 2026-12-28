@@ -32,6 +32,7 @@ const DESKTOP_TABS: Tab[] = [
   { to: '/dictation', label: 'nav.dictation', icon: 'square-pen' },
   { to: '/dialogues', label: 'nav.dialogues', icon: 'messages-square' },
   { to: '/writing', label: 'nav.writing', icon: 'pencil-line' },
+  { to: '/speaking', label: 'nav.speaking', icon: 'mic' },
   WORDS,
   TESTS,
   { to: '/progress', label: 'nav.progress', icon: 'chart-line' },
@@ -41,7 +42,7 @@ const DESKTOP_TABS: Tab[] = [
   PROFILE,
 ]
 
-// Practice opens Dictation, Dialogues and Writing; the tests have their own tab. The
+// Practice opens Dictation, Dialogues, Writing and Speaking; the tests have their own tab. The
 // Arena and the other desk-only links live under Profile on a phone.
 const PHONE_TABS = [PATH, LIBRARY, TRAIN, WORDS, TESTS, PROFILE]
 
@@ -57,6 +58,7 @@ const STUDY_ROUTES = [
   '/dialogues/roleplay/:id',
   '/dialogues/:ref',
   '/writing/new/:task',
+  '/speaking/new/:task',
   '/vocabulary/practice',
   '/vocabulary/today/dictation',
   '/arena/duel',
@@ -75,7 +77,7 @@ export function AppShell() {
     && STUDY_ROUTES.some((pattern) => matchPath(pattern, pathname))
   const section = '/' + pathname.split('/')[1].toLowerCase()
   const active = section === '/path' ? PATH.to : section === '/achievements' ? PROFILE.to : section
-  const training = active === '/dictation' || active === '/dialogues' || active === '/writing'
+  const training = ['/dictation', '/dialogues', '/writing', '/speaking'].includes(active)
   const phoneActive = training ? TRAIN.to : PHONE_TABS.find((tab) => tab.to === active)?.to ?? PROFILE.to
 
   const signOut = () => {

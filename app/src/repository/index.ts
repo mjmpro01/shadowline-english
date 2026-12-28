@@ -245,6 +245,15 @@ export interface Repository {
   markWriting(submission: WritingSubmission): Promise<Writing>
   writingById(id: string): Promise<Writing>
   deleteWriting(id: string): Promise<void>
+  /** The tasks to answer out loud, and the learner's answers, the latest first. */
+  speaking(): Promise<{ tasks: SpeakingTask[]; speakings: SpeakingSummary[] }>
+  /** Sends a recording to be listened to; ask speakingById until it is heard. */
+  createSpeaking(task: string, audio: Blob): Promise<Speaking>
+  speakingById(id: string): Promise<Speaking>
+  /** Marks an answer that has been heard. */
+  markSpeaking(id: string, locale: string): Promise<Speaking>
+  speakingAudio(id: string): Promise<string | null>
+  deleteSpeaking(id: string): Promise<void>
 }
 
 export type RoleplayScenario = 'interview' | 'presentation' | 'dialogue' | 'lesson'
@@ -347,6 +356,62 @@ export interface Writing extends WritingSummary {
   prompt: string
   body: string
   feedback: WritingFeedback
+}
+
+/** Luyện nói: a text to read aloud, a photo to describe, a question to answer. */
+export type SpeakingKind = 'read' | 'photo' | 'answer'
+
+/** One thing to say, as the server sets it. */
+export interface SpeakingTask {
+  id: string
+  kind: SpeakingKind
+  level: string
+  title: string
+  /** What to read aloud. */
+  text?: string
+  /** The photo to describe, and what it shows in Vietnamese. */
+  image?: string
+  scene?: string
+  /** A question: who asks and about what, and which of the set's three it is. */
+  set?: string
+  number?: number
+  situation?: string
+  question?: string
+  /** Seconds to get ready, and to talk. */
+  prep: number
+  speak: number
+}
+
+/** pending: not listened to yet; heard: not marked yet. */
+export type SpeakingStatus = 'pending' | 'heard' | 'marked' | 'failed'
+
+/** One spoken answer, as the history lists it. */
+export interface SpeakingSummary {
+  id: string
+  task: string
+  kind: SpeakingKind
+  title: string
+  status: SpeakingStatus
+  /** Out of 100, once marked. */
+  score: number | null
+  createdAt: string
+}
+
+/** Which words of a text read aloud were heard. */
+export interface SpeakingWords {
+  accuracy: number
+  line: { text: string; heard: boolean }[]
+}
+
+export interface Speaking extends SpeakingSummary {
+  prompt: string
+  /** Why it failed: 'silent', 'unreadable', 'noTranscriber' or 'error'. */
+  error: string
+  seconds: number
+  transcript: string
+  words: SpeakingWords | null
+  /** The tutor's marks; null for a text read aloud. */
+  feedback: WritingFeedback | null
 }
 
 export interface WritingSubmission {
@@ -462,7 +527,7 @@ export interface Mistake {
   id: number
   kind: MistakeKind
   item: string
-  source: 'path' | 'exam' | 'daily' | 'duel' | 'dictation' | 'take' | 'test' | 'toeic' | 'writing'
+  source: 'path' | 'exam' | 'daily' | 'duel' | 'dictation' | 'take' | 'test' | 'toeic' | 'writing' | 'speaking'
   detail: {
     meaningVi?: string
     ipa?: string
@@ -1921,6 +1986,31 @@ class ApiRepository implements Repository {
 
   deleteWriting(id: string) {
     return api.del(`/api/writing/${id}`)
+  }
+
+  speaking() {
+    return api.get<{ tasks: SpeakingTask[]; speakings: SpeakingSummary[] }>('/api/speaking')
+  }
+
+  createSpeaking(task: string, audio: Blob) {
+    return api.upload<Speaking>('POST', `/api/speaking?task=${encodeURIComponent(task)}`, audio)
+  }
+
+  speakingById(id: string) {
+    return api.get<Speaking>(`/api/speaking/${id}`)
+  }
+
+  markSpeaking(id: string, locale: string) {
+    return api.send<Speaking>('POST', `/api/speaking/${id}/mark`, { locale })
+  }
+
+  async speakingAudio(id: string) {
+    const { url } = await api.get<SignedURL>(`/api/speaking/${id}/audio`)
+    return url
+  }
+
+  deleteSpeaking(id: string) {
+    return api.del(`/api/speaking/${id}`)
   }
 }
 

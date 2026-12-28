@@ -100,6 +100,9 @@ export function serverEnv(): NodeJS.ProcessEnv {
     // browser test. The check is covered where its input can be controlled:
     // ../../scoring/tests/test_words.py and test_worker.py.
     WORD_CHECK: '0',
+    // For the same reason, every answer to a speaking task is heard as this,
+    // whatever the fake microphone played.
+    SPEAKING_HEARD: 'In this picture I see a man sell many fruit. He is standing behind the table.',
     // The word bank's example sentences are read by a made-up voice, a hum
     // shaped like speech: the real one is a 60 MB download. And only the
     // sentences of words a learner has been given, since every test empties

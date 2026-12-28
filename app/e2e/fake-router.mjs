@@ -117,7 +117,17 @@ createServer((req, res) => {
               improved: 'Hi Minh,\n\nThank you for organising the lunch. I would love to come on Friday.\n\nBest,\nLan',
               tips: ['Dùng "Would it be possible to…" để hỏi lịch sự.'],
             })
-          : null
+          : system.startsWith('You are an experienced English speaking teacher')
+            ? JSON.stringify({
+                scores: { task: 4, grammar: 2, vocabulary: 3, organisation: 3 },
+                level: 'A2',
+                summary: 'Bạn tả đúng ảnh nhưng còn ngắn.',
+                strengths: ['Nói đúng nội dung chính'],
+                corrections: [{ original: 'I see a man sell many fruit.', corrected: 'I see a man selling a lot of fruit.', why: 'Sau "see + người" dùng V-ing.', vi: 'Tôi thấy một người đàn ông đang bán nhiều trái cây.' }],
+                improved: 'This photo shows an outdoor fruit stall. A man is arranging the fruit.',
+                tips: ['Nói thêm về hậu cảnh.'],
+              })
+            : null
     // The blog's writer agent: an article that passes every rule, in each
     // language, and a review that passes it.
     const writing = system.startsWith('You write articles for the Shadowline English blog')

@@ -37,6 +37,9 @@ import { RoleplaysScreen } from './screens/RoleplaysScreen'
 import { WritingScreen } from './screens/WritingScreen'
 import { WritingTaskScreen } from './screens/WritingTaskScreen'
 import { WritingResultScreen } from './screens/WritingResultScreen'
+import { SpeakingScreen } from './screens/SpeakingScreen'
+import { SpeakingTaskScreen } from './screens/SpeakingTaskScreen'
+import { SpeakingResultScreen } from './screens/SpeakingResultScreen'
 import { SeriesScreen } from './screens/SeriesScreen'
 import { ShelfScreen } from './screens/ShelfScreen'
 import { TrainScreen } from './screens/TrainScreen'
@@ -97,6 +100,9 @@ export const router = createBrowserRouter([
       { path: 'writing', element: <WritingScreen /> },
       { path: 'writing/new/:task', element: <WritingTaskScreen /> },
       { path: 'writing/:id', element: <WritingResultScreen /> },
+      { path: 'speaking', element: <SpeakingScreen /> },
+      { path: 'speaking/new/:task', element: <SpeakingTaskScreen /> },
+      { path: 'speaking/:id', element: <SpeakingResultScreen /> },
       { path: 'arena', element: <ArenaScreen /> },
       { path: 'arena/duel', element: <DuelScreen /> },
       { path: 'vocabulary', element: <VocabularyScreen /> },

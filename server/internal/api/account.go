@@ -61,6 +61,16 @@ func (s *Server) handleExportAccount(w http.ResponseWriter, r *http.Request) {
 		s.failErr(w, err, "export tutor questions")
 		return
 	}
+	writings, err := s.Store.ExportWritings(ctx, u.ID)
+	if err != nil {
+		s.failErr(w, err, "export writings")
+		return
+	}
+	speakings, err := s.Store.ExportSpeakings(ctx, u.ID)
+	if err != nil {
+		s.failErr(w, err, "export spoken answers")
+		return
+	}
 	type exportConversation struct {
 		store.TutorConversation
 		Messages []store.TutorTurn `json:"messages"`
@@ -100,6 +110,15 @@ func (s *Server) handleExportAccount(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	type exportSpeaking struct {
+		store.Speaking
+		Recording string `json:"recording"`
+	}
+	spoken := make([]exportSpeaking, len(speakings))
+	for i, one := range speakings {
+		spoken[i] = exportSpeaking{Speaking: one, Recording: sign(&one.AudioKey)}
+	}
+
 	now := time.Now().UTC()
 	w.Header().Set("Content-Disposition",
 		`attachment; filename="shadowline-`+now.Format("2006-01-02")+`.json"`)
@@ -114,6 +133,8 @@ func (s *Server) handleExportAccount(w http.ResponseWriter, r *http.Request) {
 		"vocabulary":         orNone(words),
 		"tutorQuestions":     orNone(questions),
 		"tutorConversations": conversations,
+		"writings":           orNone(writings),
+		"spokenAnswers":      spoken,
 	})
 }
 

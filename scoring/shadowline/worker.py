@@ -27,6 +27,7 @@ from .compare import compare_contours
 from .ease import mark
 from .pitch import ANALYSIS_RATE, track_pitch
 from .speech import missing_speech
+from .speaking import listen_once, transcriber_from_env
 from .queue import Job, Queue
 from .rescore import rescore_batch
 from .storage import ObjectMissing, Storage, from_env as storage_from_env
@@ -210,6 +211,8 @@ def main() -> int:
                 "no usable transcription model — takes will be scored on prosody "
                 "alone, and a hummed line will score like a spoken one"
             )
+    # The spoken answers are heard by the same model, already loaded.
+    listener = transcriber_from_env(transcriber)
     # The voice that reads the word bank's example sentences, when there is
     # one. Loaded now for the same reason as the transcriber.
     speaker = speaker_from_env()
@@ -242,6 +245,10 @@ def main() -> int:
                     while running:
                         heartbeat.busy = True
                         worked = run_once(queue, blobs, checker)
+                        # Then an answer to a speaking task: a learner is waiting
+                        # on it too, but for ten seconds rather than one.
+                        if not worked:
+                            worked = listen_once(conn, blobs, listener, Path(tmp))
                         # Nothing new to score: mark a few older takes again,
                         # so a change to the marking reaches the whole history
                         # without holding up a single learner's new take.

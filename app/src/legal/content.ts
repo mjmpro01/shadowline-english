@@ -14,7 +14,7 @@ import type { Locale } from '../i18n'
 export const CONTACT_EMAIL = 'support@shadowline-english.com'
 
 /** The last time either document changed in substance (ISO date). */
-export const UPDATED = '2026-10-10'
+export const UPDATED = '2026-12-28'
 
 export type LegalKind = 'privacy' | 'terms'
 
@@ -42,9 +42,9 @@ const privacyEn: LegalDoc = {
         [
           'Account details: your email address and name. If you sign in with Google, Google shares your name, email address and public profile picture with us, and we keep only your name and email address; we do not receive your Google password, contacts, files or anything else in your Google account. If you register with an email and password, the password is held by our sign-in service (Keycloak) and is never stored in plain text.',
           'Your native language and the language you choose for the app.',
-          'Your recordings: the audio of each attempt ("take") you record while practising, and the scores and pronunciation analysis we compute from it (pitch, loudness, timing and the words heard).',
+          'Your recordings: the audio of each attempt ("take") and each spoken answer you record while practising, and the scores and pronunciation analysis we compute from it (pitch, loudness, timing and the words heard).',
           'Your learning activity: the clips you open, your saved vocabulary and review schedule, practice days and streaks.',
-          'Questions you ask the AI tutor and its answers.',
+          'Questions you ask the AI tutor and its answers, and the texts you write or say for the tutor to mark, with its marks.',
           'A profile picture, if you upload one.',
           'Technical data needed to run the service securely: a session cookie, sign-in times, and server logs and metrics (for example request timings and errors).',
         ],
@@ -77,7 +77,7 @@ const privacyEn: LegalDoc = {
       body: [
         [
           'Other learners: the leaderboard shows your display name (or the part of your email address before the @ if you have not set a name) together with your scores and practice days. Your recordings, vocabulary and tutor conversations are never shown to other learners.',
-          'The AI tutor: when you ask the tutor a question, your question, the recent conversation and the text of the clip you are practising are sent to the AI model provider that powers the tutor, through an OpenAI-compatible routing service, to generate the answer. Your email address and recordings are not sent.',
+          'The AI tutor: when you ask the tutor a question, your question, the recent conversation and the text of the clip you are practising are sent to the AI model provider that powers the tutor, through an OpenAI-compatible routing service, to generate the answer. When the tutor marks your writing or a spoken answer, the text you wrote, or the words our server heard in your recording, are sent the same way. Your email address and recordings are not sent.',
           'Our administrators can see account details and usage in order to run and support the service.',
           'Service providers that host our servers, storage and email delivery, who process data only on our instructions.',
           'Authorities, if we are required to by law.',
@@ -152,9 +152,9 @@ const privacyVi: LegalDoc = {
         [
           'Thông tin tài khoản: địa chỉ email và tên. Nếu bạn đăng nhập bằng Google, Google chia sẻ với chúng tôi tên, email và ảnh đại diện công khai, và chúng tôi chỉ lưu tên và email; chúng tôi không nhận mật khẩu Google, danh bạ, tệp hay bất cứ thứ gì khác trong tài khoản Google của bạn. Nếu bạn đăng ký bằng email và mật khẩu, mật khẩu do dịch vụ đăng nhập của chúng tôi (Keycloak) giữ và không bao giờ được lưu dưới dạng văn bản thuần.',
           'Ngôn ngữ mẹ đẻ của bạn và ngôn ngữ bạn chọn cho ứng dụng.',
-          'Bản ghi âm: âm thanh của mỗi lượt luyện ("take") bạn ghi, cùng điểm số và phân tích phát âm được tính từ đó (cao độ, độ lớn, nhịp và các từ nghe được).',
+          'Bản ghi âm: âm thanh của mỗi lượt luyện ("take") và mỗi bài nói bạn ghi, cùng điểm số và phân tích phát âm được tính từ đó (cao độ, độ lớn, nhịp và các từ nghe được).',
           'Hoạt động học: các clip bạn mở, từ vựng đã lưu và lịch ôn tập, ngày luyện tập và chuỗi ngày.',
-          'Câu hỏi bạn gửi cho gia sư AI và câu trả lời.',
+          'Câu hỏi bạn gửi cho gia sư AI và câu trả lời, cùng những bài bạn viết hoặc nói để gia sư chấm và phần chấm điểm.',
           'Ảnh đại diện, nếu bạn tải lên.',
           'Dữ liệu kỹ thuật cần để vận hành an toàn: cookie phiên, thời điểm đăng nhập, nhật ký và số liệu máy chủ (ví dụ thời gian xử lý và lỗi).',
         ],
@@ -187,7 +187,7 @@ const privacyVi: LegalDoc = {
       body: [
         [
           'Người học khác: bảng xếp hạng hiển thị tên của bạn (hoặc phần trước dấu @ trong email nếu bạn chưa đặt tên) cùng điểm số và số ngày luyện tập. Bản ghi âm, từ vựng và cuộc trò chuyện với gia sư không bao giờ hiển thị cho người học khác.',
-          'Gia sư AI: khi bạn hỏi gia sư, câu hỏi, đoạn hội thoại gần đây và lời thoại của clip đang luyện được gửi tới nhà cung cấp mô hình AI vận hành gia sư, thông qua một dịch vụ định tuyến tương thích OpenAI, để tạo câu trả lời. Email và bản ghi âm của bạn không được gửi đi.',
+          'Gia sư AI: khi bạn hỏi gia sư, câu hỏi, đoạn hội thoại gần đây và lời thoại của clip đang luyện được gửi tới nhà cung cấp mô hình AI vận hành gia sư, thông qua một dịch vụ định tuyến tương thích OpenAI, để tạo câu trả lời. Khi gia sư chấm bài viết hoặc bài nói, phần chữ bạn viết, hoặc những từ máy chủ của chúng tôi nghe được trong bản ghi âm, cũng được gửi theo cách đó. Email và bản ghi âm của bạn không được gửi đi.',
           'Quản trị viên của chúng tôi có thể xem thông tin tài khoản và mức sử dụng để vận hành và hỗ trợ dịch vụ.',
           'Các nhà cung cấp dịch vụ lưu trữ máy chủ, kho dữ liệu và gửi email, những bên chỉ xử lý dữ liệu theo chỉ dẫn của chúng tôi.',
           'Cơ quan nhà nước, nếu pháp luật yêu cầu.',

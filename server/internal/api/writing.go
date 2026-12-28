@@ -96,19 +96,9 @@ func (s *Server) handleMarkWriting(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var corrected []store.NewMistake
-	for _, c := range grade.Corrections {
-		if n := len(strings.Fields(c.Corrected)); n < minLineWords || n > maxLineWords {
-			continue
-		}
-		corrected = append(corrected, store.NewMistake{
-			Kind: store.MistakeLine, Item: c.Corrected, Source: store.FromWriting,
-			Detail: store.MistakeDetail{Vi: c.Vi, Explain: c.Why},
-		})
-	}
 	saved, first, err := s.Store.SaveWriting(r.Context(), u.ID, store.NewWriting{
 		Task: task.ID, Kind: task.Kind, Title: task.Title, Prompt: taskText(task), Body: text,
-		Words: words, Score: grade.Scores.Score(), Feedback: grade, Corrected: corrected,
+		Words: words, Score: grade.Scores.Score(), Feedback: grade, Corrected: correctedLines(grade, store.FromWriting),
 	}, time.Now())
 	if err != nil {
 		s.failErr(w, err, "keep a writing")
@@ -118,6 +108,22 @@ func (s *Server) handleMarkWriting(w http.ResponseWriter, r *http.Request) {
 		s.logActivity(r.Context(), u.ID, store.ActWriting)
 	}
 	writeJSON(w, http.StatusCreated, saved)
+}
+
+// correctedLines is the tutor's corrections worth putting back in order in the
+// review.
+func correctedLines(grade tutor.Grade, source string) []store.NewMistake {
+	var out []store.NewMistake
+	for _, c := range grade.Corrections {
+		if n := len(strings.Fields(c.Corrected)); n < minLineWords || n > maxLineWords {
+			continue
+		}
+		out = append(out, store.NewMistake{
+			Kind: store.MistakeLine, Item: c.Corrected, Source: source,
+			Detail: store.MistakeDetail{Vi: c.Vi, Explain: c.Why},
+		})
+	}
+	return out
 }
 
 // taskText is the task as it was set, the email to answer included.
