@@ -175,19 +175,25 @@ func (h *harness) attachVideo(t *testing.T, clipID string) {
 	}
 }
 
-// newHarness builds a server on its own freshly created database, so tests
-// neither see each other's rows nor depend on the order they run in.
+// newHarness builds a server on its own database, copied from the migrated
+// template, so tests neither see each other's rows nor depend on the order
+// they run in.
 func newHarness(t *testing.T) *harness {
 	t.Helper()
 	ctx := context.Background()
 	adminURL := testDatabaseURL(t)
+
+	tmpl, err := migratedTemplate(adminURL)
+	if err != nil {
+		t.Fatalf("%v", err)
+	}
 
 	name := fmt.Sprintf("shadowline_test_%d", time.Now().UnixNano())
 	admin, err := db.Open(ctx, adminURL)
 	if err != nil {
 		t.Fatalf("connect to %s: %v", adminURL, err)
 	}
-	if _, err := admin.Exec(ctx, "create database "+name); err != nil {
+	if _, err := admin.Exec(ctx, "create database "+name+" template "+tmpl); err != nil {
 		admin.Close()
 		t.Fatalf("create test database: %v", err)
 	}
@@ -197,9 +203,6 @@ func newHarness(t *testing.T) *harness {
 	pool, err := db.Open(ctx, dsn)
 	if err != nil {
 		t.Fatalf("connect to test database: %v", err)
-	}
-	if err := db.Migrate(ctx, pool); err != nil {
-		t.Fatalf("migrate: %v", err)
 	}
 
 	st := store.New(pool)
