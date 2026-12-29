@@ -467,7 +467,7 @@ export function ToeicResult({ result, t }: { result: BankResult; t: Translate })
               {t('tests.toReview', result.marked.wrong.length)}
             </Link>
           )}
-          <Link className="btn btn-secondary" to="/tests">
+          <Link className="btn btn-secondary" to="/toeic">
             {t('tests.back')}
           </Link>
         </div>

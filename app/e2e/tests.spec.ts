@@ -23,8 +23,8 @@ test('a practice test is taken, marked by part, and its mistakes come back in th
   test.setTimeout(150_000)
   await startFresh(page)
 
-  await page.goto('/train')
-  await page.getByRole('link', { name: /Practice tests/ }).click()
+  await page.goto('/toeic')
+  await page.getByRole('link', { name: /Tests by level/ }).click()
   await page.waitForURL('**/tests')
   await expect(page.getByTestId('test-a1-t1')).toContainText('Not taken yet')
 

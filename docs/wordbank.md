@@ -166,8 +166,8 @@ app hỏi lại mỗi 5 giây trong một phút.
 ## Từ vựng TOEIC
 
 600 từ hay gặp trong đề TOEIC, chia thành **12 chủ đề công việc, mỗi chủ đề 50
-từ**. Mở ở **Từ vựng → Từ vựng TOEIC** (`/vocabulary/toeic`) hoặc từ mục TOEIC
-trong Luyện đề.
+từ**. Mở ở **Từ vựng → Từ vựng TOEIC** (`/vocabulary/toeic`) hoặc từ tab
+Luyện TOEIC (`/toeic`).
 
 - **Danh sách:** [`server/internal/db/data/toeic_words.tsv`](../server/internal/db/data/toeic_words.tsv),
   hai cột `word` và `topic`. Mỗi từ phải có trong `wordbank.tsv`, nên nghĩa, câu ví

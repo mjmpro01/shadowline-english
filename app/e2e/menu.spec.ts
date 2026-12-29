@@ -18,9 +18,9 @@ test('a plank per place, and the one you are on is lit', async ({ page }) => {
   await page.goto('/library')
 
   const planks = page.locator('.menu-plank')
-  // Dashboard, Shadowing, Dictation, Dialogues, Writing, Speaking, Vocabulary,
-  // Tests, Progress, Arena, Guide, Blog, Profile.
-  await expect(planks).toHaveCount(13)
+  // Dashboard, Shadowing, Dictation, Dialogues, Vocabulary, TOEIC,
+  // Progress, Arena, Guide, Blog, Profile.
+  await expect(planks).toHaveCount(11)
   await expect(planks.filter({ hasText: 'Shadowing' })).toHaveAttribute('aria-current', 'page')
   await expect(planks.filter({ hasText: 'Shadowing' }).getByText('HERE')).toBeVisible()
 
@@ -74,10 +74,10 @@ test('the phone gets the same menu lying down', async ({ page }) => {
   // "Shadowing" is cut short on a narrow phone; the tab says "Shadow".
   await expect(tabs.filter({ hasText: 'Shadow' })).toHaveAttribute('aria-current', 'page')
 
-  // The tests have their own tab; the Arena is under Profile.
-  await tabs.filter({ hasText: 'Tests' }).click()
-  await expect(page).toHaveURL(/\/tests$/)
-  await expect(tabs.filter({ hasText: 'Tests' })).toHaveAttribute('aria-current', 'page')
+  // TOEIC has its own tab; the Arena is under Profile.
+  await tabs.filter({ hasText: 'TOEIC' }).click()
+  await expect(page).toHaveURL(/\/toeic$/)
+  await expect(tabs.filter({ hasText: 'TOEIC' })).toHaveAttribute('aria-current', 'page')
   await tabs.filter({ hasText: 'Profile' }).click()
   await page.getByRole('link', { name: 'Arena' }).click()
   await expect(page).toHaveURL(/\/arena$/)

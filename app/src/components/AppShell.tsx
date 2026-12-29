@@ -22,7 +22,7 @@ const LIBRARY: Tab = { to: '/library', label: 'nav.library', icon: 'book-open', 
 const WORDS: Tab = { to: '/vocabulary', label: 'nav.vocabulary', icon: 'message-square', short: 'nav.tab.vocabulary' }
 const TRAIN: Tab = { to: '/train', label: 'nav.train', icon: 'dumbbell', short: 'nav.tab.train' }
 const ARENA: Tab = { to: '/arena', label: 'nav.arena', icon: 'sword' }
-const TESTS: Tab = { to: '/tests', label: 'nav.tests', icon: 'notebook-pen', short: 'nav.tab.tests' }
+const TOEIC: Tab = { to: '/toeic', label: 'nav.toeic', icon: 'notebook-pen', short: 'nav.tab.toeic' }
 const PROFILE: Tab = { to: '/profile', label: 'nav.profile', icon: 'user-round' }
 
 // Keep the study destinations together, before games and account links.
@@ -31,10 +31,8 @@ const DESKTOP_TABS: Tab[] = [
   LIBRARY,
   { to: '/dictation', label: 'nav.dictation', icon: 'square-pen' },
   { to: '/dialogues', label: 'nav.dialogues', icon: 'messages-square' },
-  { to: '/writing', label: 'nav.writing', icon: 'pencil-line' },
-  { to: '/speaking', label: 'nav.speaking', icon: 'mic' },
   WORDS,
-  TESTS,
+  TOEIC,
   { to: '/progress', label: 'nav.progress', icon: 'chart-line' },
   ARENA,
   { to: '/guide', label: 'nav.guide', icon: 'circle-help' },
@@ -42,9 +40,9 @@ const DESKTOP_TABS: Tab[] = [
   PROFILE,
 ]
 
-// Practice opens Dictation, Dialogues, Writing and Speaking; the tests have their own tab. The
-// Arena and the other desk-only links live under Profile on a phone.
-const PHONE_TABS = [PATH, LIBRARY, TRAIN, WORDS, TESTS, PROFILE]
+// Practice opens Dictation and Dialogues. TOEIC opens its words, speaking,
+// writing and every test. The Arena and the other desk-only links live under Profile on a phone.
+const PHONE_TABS = [PATH, LIBRARY, TRAIN, WORDS, TOEIC, PROFILE]
 
 const STUDY_ROUTES = [
   '/path/placement',
@@ -76,8 +74,9 @@ export function AppShell() {
     && !matchPath('/dialogues/phrasebook', pathname)
     && STUDY_ROUTES.some((pattern) => matchPath(pattern, pathname))
   const section = '/' + pathname.split('/')[1].toLowerCase()
-  const active = section === '/path' ? PATH.to : section === '/achievements' ? PROFILE.to : section
-  const training = ['/dictation', '/dialogues', '/writing', '/speaking'].includes(active)
+  const toeic = ['/tests', '/speaking', '/writing'].includes(section) || !!matchPath('/vocabulary/toeic/*', pathname)
+  const active = toeic ? TOEIC.to : section === '/path' ? PATH.to : section === '/achievements' ? PROFILE.to : section
+  const training = active === '/dictation' || active === '/dialogues'
   const phoneActive = training ? TRAIN.to : PHONE_TABS.find((tab) => tab.to === active)?.to ?? PROFILE.to
 
   const signOut = () => {

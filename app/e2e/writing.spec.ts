@@ -17,7 +17,7 @@ const reply =
   'What time does the lunch start? Should we bring a small gift for the new colleagues? Best, Lan'
 
 test('an email is written, marked, kept to read again, and its mistake reviewed', async ({ page }) => {
-  await page.goto('/train')
+  await page.goto('/toeic')
   await page.getByRole('link', { name: /Writing practice/ }).click()
   await page.waitForURL('**/writing')
 

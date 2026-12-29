@@ -19,13 +19,11 @@ const CHOICES: Choice[] = [
   { to: '/vocabulary/today', art: 'daily', title: 'daily.title', body: 'train.dailyBody' },
   { to: '/vocabulary/practice', art: 'flashcards', title: 'train.cardsTitle', body: 'train.cardsBody' },
   { to: '/review', art: 'review', img: '/ui/train-flashcards.webp', title: 'review.title', body: 'train.reviewBody' },
-  { to: '/tests', art: 'tests', img: '/ui/blog-exams.webp', title: 'tests.title', body: 'train.testsBody' },
+  { to: '/toeic', art: 'tests', img: '/ui/blog-exams.webp', title: 'nav.toeic', body: 'toeic.hubIntro' },
   { to: '/dialogues', art: 'dialogue', title: 'nav.dialogues', body: 'train.dialoguesBody' },
-  { to: '/speaking', art: 'speaking', img: '/ui/blog-speaking.webp', title: 'speaking.title', body: 'train.speakingBody' },
 ]
 
 const TUTOR: Choice = { to: '/dialogues/roleplay', art: 'tutor', title: 'roleplay.title', body: 'roleplay.trainBody' }
-const WRITING: Choice = { to: '/writing', art: 'writing', img: '/ui/blog-work.webp', title: 'writing.title', body: 'train.writingBody' }
 
 /**
  * Practice: every way to train, each with its picture. On a phone it is its
@@ -34,7 +32,7 @@ const WRITING: Choice = { to: '/writing', art: 'writing', img: '/ui/blog-work.we
 export function TrainScreen() {
   const t = useT()
   const tutor = useTutorEnabled()
-  const choices = tutor ? [...CHOICES, TUTOR, WRITING] : CHOICES
+  const choices = tutor ? [...CHOICES, TUTOR] : CHOICES
   return (
     <div className="stack gap-6">
       <div className="stack" style={{ gap: 4 }}>

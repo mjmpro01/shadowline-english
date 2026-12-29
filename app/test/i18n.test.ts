@@ -50,6 +50,8 @@ describe('locales', () => {
           'login.emailPlaceholder',
           'nav.library',
           'nav.tab.library',
+          // The exam's name.
+          'nav.tab.toeic',
           'library.title',
           'series.back',
           // "Blog" is the word in Vietnamese too, and each language's name

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n'
 import { Icon } from '../components/Icon'
 import { Loading } from '../components/LoadState'
+import { ToeicBack } from '../components/ToeicBack'
 import { explain } from '../lib/errors'
 import { useRemote } from '../lib/remote'
 import { useTutorEnabled } from '../lib/roleplay'
@@ -37,6 +38,7 @@ export function SpeakingScreen() {
   return (
     <div className="stack gap-6">
       <div className="stack" style={{ gap: 4 }}>
+        <ToeicBack />
         <h1 style={{ margin: 0 }}>{t('speaking.title')}</h1>
         <div className="card-meta">{t('speaking.intro')}</div>
       </div>

@@ -39,8 +39,8 @@ export function ToeicWordsScreen() {
   return (
     <div className="stack gap-4 toeic-words">
       <div>
-        <Link className="blog-back" to="/vocabulary">
-          ← {t('vocab.title')}
+        <Link className="blog-back" to="/toeic">
+          ← {t('nav.toeic')}
         </Link>
         <h1 style={{ margin: '4px 0 2px' }}>{t('toeicWords.title')}</h1>
         <div className="card-meta">{t('toeicWords.intro', total || 600, setSize)}</div>
