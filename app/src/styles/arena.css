@@ -540,6 +540,65 @@
 .duel-hear {
   align-self: center;
 }
+.duel-word[data-long] {
+  font-size: 24px;
+}
+.duel-say {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.duel-mic {
+  min-height: 52px;
+  font-size: 18px;
+}
+.duel-mic[data-on] {
+  animation: mic-on 1s ease-in-out infinite alternate;
+}
+@keyframes mic-on {
+  to { box-shadow: 0 0 0 8px var(--color-accent-200); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duel-mic[data-on] {
+    animation: none;
+    outline: 3px solid var(--color-text);
+  }
+}
+.duel-question .duel-said {
+  align-self: center;
+  min-height: 1.5em;
+  margin: 0;
+  text-align: center;
+}
+.duel-question .duel-quiet {
+  align-self: center;
+  text-align: center;
+}
+.duel-words {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 0.35em;
+}
+.duel-words [data-heard='true'] {
+  color: var(--score-good);
+}
+.duel-words [data-heard='false'] {
+  color: var(--score-attention);
+  text-decoration: underline wavy;
+}
+.arena-voice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+.arena-voice input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--color-accent);
+}
 .duel-options {
   display: grid;
   grid-template-columns: 1fr 1fr;

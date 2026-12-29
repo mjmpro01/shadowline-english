@@ -29,7 +29,9 @@ type Question struct {
 	// Say is the word to speak aloud, for listen. The browser has to know it
 	// to say it.
 	Say string `json:"say,omitempty"`
-	// Hint is what a cloze sentence means, in Vietnamese.
+	// IPA is how a word to say aloud is pronounced.
+	IPA string `json:"ipa,omitempty"`
+	// Hint is what a cloze sentence, or a line to say, means, in Vietnamese.
 	Hint string `json:"hint,omitempty"`
 	// Options to choose from; for scramble, the word's letters, shuffled.
 	Options []string `json:"options"`
@@ -77,6 +79,16 @@ func NewQuestion(kind string, target Entry, pool []Entry, r *rand.Rand) (q Quest
 			q.Options = append(q.Options, string(l))
 		}
 		q.Answer = strings.ToLower(target.Word)
+		return q, true
+	case AskSay:
+		// The word on its own, or in its sentence.
+		long := len([]rune(target.Word)) >= SayLetters
+		if sayable(target.Sentence) && (!long || r.Intn(2) == 0) {
+			q.Prompt, q.Hint = target.Sentence, target.SentenceVi
+		} else {
+			q.Prompt, q.Hint, q.IPA = target.Word, target.Meaning, target.IPA
+		}
+		q.Answer, q.Options = q.Prompt, []string{}
 		return q, true
 	case AskMeaning:
 		q.Prompt = target.Word
@@ -185,6 +197,8 @@ const (
 	// AskCloze: a sentence with the word left out, what it means in Vietnamese
 	// as a hint, and four words to choose from. Only for words with a sentence.
 	AskCloze = "cloze"
+	// AskSay: a word or a sentence to say aloud, in a voice duel.
+	AskSay = "say"
 	// AskGrammar: a sentence with a gap from the question bank, and its four
 	// options. Not about one word: the store draws it from the bank.
 	AskGrammar = "grammar"

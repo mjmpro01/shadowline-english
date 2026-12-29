@@ -11,7 +11,7 @@ migration `00062`). Mỗi ngày có một bài ôn ngắn chỉ gồm những l�
 | Bài học lộ trình (`path`) | `meaning` (nghĩa từ), `line` (câu) | App gửi kèm điểm danh sách câu sai (`wrong`); máy chủ chỉ giữ từ và câu có trong bài, dù đậu hay rớt |
 | Bài thi chặng (`exam`) | `meaning`, `line` | Như bài học, chỉ giữ từ và câu của chặng |
 | Từ mới hôm nay (`daily`) | `meaning` | Câu trả lời sai (không tính từ "đã biết") |
-| Đấu trường (`duel`) | `meaning` | Từ hỏi trong trận mà trả lời sai hoặc hết giờ |
+| Đấu trường (`duel`) | `meaning`, `say` | Từ hỏi trong trận mà trả lời sai hoặc hết giờ; `say` khi đó là câu phải đọc to |
 | Chép chính tả (`dictation`) | `spell` | Từ viết sai hoặc bỏ sót, của tập phim hoặc câu ví dụ từ mới; chỉ từ thật, từ 3 chữ cái trở lên, tối đa 30 |
 | Shadowing (`take`) | `say` | Worker ghi các từ không nghe thấy, chỉ khi bản ghi nói được ít nhất nửa câu; tối đa 3 từ, bỏ các từ ngắn thông dụng |
 | Luyện nói (`speaking`) | `line` (câu), `say` (từ) | Câu gia sư sửa trong bài nói, như Luyện viết; và tối đa 3 từ máy không nghe ra trong bài đọc to |

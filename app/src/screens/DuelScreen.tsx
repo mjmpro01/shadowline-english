@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { FighterSprite } from '../components/FighterSprite'
 import { SkillFx, type Spot } from '../components/SkillFx'
 import { CUT_IN_MS, UltimateCutIn } from '../components/UltimateCutIn'
+import { SayQuestion } from '../components/SayQuestion'
 import { QuestionBody } from '../components/QuestionBody'
 import { useI18n } from '../i18n'
 import { artURL, chapterOf, loadArt, stageFor, type ArtManifest } from '../lib/arenaArt'
@@ -100,6 +101,11 @@ export function DuelScreen() {
   const [art, setArt] = useState<ArtManifest | null>(null)
   const timedOut = useRef<number | null>(null)
   const lastTick = useRef<number | null>(null)
+  // A voice duel: the best try at this turn's line, sent if the time runs out.
+  const heard = useRef('')
+  const keepHeard = useCallback((said: string) => {
+    heard.current = said
+  }, [])
 
   useEffect(() => {
     let alive = true
@@ -157,6 +163,7 @@ export function DuelScreen() {
       unlockSound()
       setBusy(true)
       setNote(null)
+      heard.current = ''
       try {
         // The skill and the ultimate fire by themselves on a right answer.
         const result = await repository.answerDuel(duel, given)
@@ -249,11 +256,25 @@ export function DuelScreen() {
       }
       if (now > deadline + 300 && timedOut.current !== duel.turn) {
         timedOut.current = duel.turn
-        void answer('')
+        void answer(heard.current)
       }
     }, 100)
     return () => window.clearInterval(tick)
   }, [duel, answer])
+
+  const quiet = async () => {
+    if (busy) return
+    setBusy(true)
+    setNote(null)
+    try {
+      heard.current = ''
+      setDuel(await repository.quietDuel())
+    } catch (err) {
+      setNote(explain(err, t, t('error.server')))
+    } finally {
+      setBusy(false)
+    }
+  }
 
   if (note && !duel) return <div className="card-meta">{note}</div>
   if (!duel || !arena?.fighter) return <div className="card-meta" aria-busy="true" />
@@ -274,6 +295,11 @@ export function DuelScreen() {
     setDuel(next)
   }
   const stageArt = art?.stages?.[stage]
+  const clock = (
+    <div className="duel-clock" data-low={share < 0.3}>
+      <span style={{ width: `${Math.round(share * 100)}%` }} />
+    </div>
+  )
   // A skill being played shows as the learner's, and the opponent's big attack as theirs.
   const mySkill = turn && (choreo === 'special' || choreo === 'ultimate') ? turn.skill : undefined
   const theirSkillShown = stand.opp.anim === 'special' ? theirs.skill.kind : undefined
@@ -435,9 +461,22 @@ export function DuelScreen() {
                     ? `${mine.skill.name[lang]}!`
                     : t(`arena.duel.move.${turn.move}`)}
               </strong>
-              {!turn.right && <span>{t('arena.duel.wasAnswer', turn.answer)}</span>}
+              {turn.said ? (
+                <span className="duel-words" lang="en" data-testid="said-words">
+                  {turn.said.map((w, i) => (
+                    <span key={i} data-heard={w.heard}>
+                      {w.word}
+                    </span>
+                  ))}
+                </span>
+              ) : (
+                !turn.right && <span>{t('arena.duel.wasAnswer', turn.answer)}</span>
+              )}
+              {turn.said && (
+                <span>{t('arena.say.share', turn.said.filter((w) => w.heard).length, turn.said.length)}</span>
+              )}
               {!turn.right && turn.explain && <span className="duel-explain">{turn.explain}</span>}
-              {turn.right && (turn.move === 'light' || turn.move === 'heavy') && (
+              {turn.right && !turn.said && (turn.move === 'light' || turn.move === 'heavy') && (
                 <span className="duel-speed" data-fast={turn.speed >= 50}>
                   {turn.speed >= 50
                     ? t('arena.duel.fast', swing(turn.speed).toFixed(1))
@@ -452,11 +491,22 @@ export function DuelScreen() {
             </div>
           )}
           {duel.block && <div className="duel-telegraph">{t('arena.duel.telegraph')}</div>}
-          <QuestionBody key={duel.turn} q={duel.question} busy={busy} onAnswer={(a) => void answer(a)}>
-            <div className="duel-clock" data-low={share < 0.3}>
-              <span style={{ width: `${Math.round(share * 100)}%` }} />
-            </div>
-          </QuestionBody>
+          {duel.question.kind === 'say' ? (
+            <SayQuestion
+              key={duel.turn}
+              q={duel.question}
+              busy={busy}
+              onAnswer={(said) => void answer(said)}
+              onHeard={keepHeard}
+              onQuiet={() => void quiet()}
+            >
+              {clock}
+            </SayQuestion>
+          ) : (
+            <QuestionBody key={`${duel.turn}/${duel.voice}`} q={duel.question} busy={busy} onAnswer={(a) => void answer(a)}>
+              {clock}
+            </QuestionBody>
+          )}
           <div className="duel-bottom">
             <div className="duel-rage" aria-label={t('arena.duel.rage')}>
               <span className="card-kicker">{t('arena.duel.rage')}</span>
@@ -579,7 +629,7 @@ function Outcome({ duel, onDuel }: { duel: Duel; onDuel: (d: Duel) => void }) {
   const fight = async (floor: number) => {
     setNote(null)
     try {
-      onDuel(await repository.startDuel(floor))
+      onDuel(await repository.startDuel(floor, duel.voice))
     } catch (err) {
       setNote(explain(err, t, t('error.server')))
     }

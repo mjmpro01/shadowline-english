@@ -146,7 +146,7 @@ func (s *Store) StartPvP(ctx context.Context, user uuid.UUID, rival string, now 
 		if err != nil {
 			return err
 		}
-		view, err = s.openDuel(ctx, tx, user, f, "pvp", 0, o, oppUser, now)
+		view, err = s.openDuel(ctx, tx, user, f, "pvp", 0, o, oppUser, false, now)
 		return err
 	})
 	return view, err

@@ -56,13 +56,14 @@ func (s *Server) handleDuel(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleDuelStart(w http.ResponseWriter, r *http.Request) {
 	u, _ := auth.UserFrom(r.Context())
 	var body struct {
-		Floor int `json:"floor"`
+		Floor int  `json:"floor"`
+		Voice bool `json:"voice"`
 	}
 	if err := decodeJSON(r, &body); err != nil {
 		fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	duel, err := s.Store.StartDuel(r.Context(), u.ID, body.Floor, time.Now())
+	duel, err := s.Store.StartDuel(r.Context(), u.ID, body.Floor, body.Voice, time.Now())
 	if err != nil {
 		s.duelRefusal(w, err, "start duel")
 		return
@@ -89,6 +90,17 @@ func (s *Server) handleDuelAnswer(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"turn": turn, "duel": duel})
+}
+
+// handleDuelQuiet goes on with a voice duel by choosing answers.
+func (s *Server) handleDuelQuiet(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	duel, err := s.Store.QuietDuel(r.Context(), u.ID, time.Now())
+	if err != nil {
+		s.duelRefusal(w, err, "quiet duel")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"duel": duel})
 }
 
 func (s *Server) handleDuelFlee(w http.ResponseWriter, r *http.Request) {

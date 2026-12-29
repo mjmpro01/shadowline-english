@@ -190,7 +190,9 @@ export interface Repository {
   tower(): Promise<Tower>
   /** The duel under way, or null. */
   duel(): Promise<Duel | null>
-  startDuel(floor: number): Promise<Duel>
+  startDuel(floor: number, voice: boolean): Promise<Duel>
+  /** Goes on with a voice duel by choosing answers. */
+  quietDuel(): Promise<Duel>
   /** One answer; a right one fires the skill or the ultimate by itself when ready. */
   answerDuel(duel: Duel, answer: string): Promise<{ turn: DuelTurn; duel: Duel }>
   fleeDuel(): Promise<void>
@@ -1473,17 +1475,21 @@ export interface Tower {
   pvpLosses: number
 }
 
-export type QuestionKind = 'meaning' | 'listen' | 'scramble' | 'ipa' | 'cloze' | 'grammar'
+export type QuestionKind = 'meaning' | 'listen' | 'scramble' | 'ipa' | 'cloze' | 'grammar' | 'say'
 
 export interface DuelQuestion {
   kind: QuestionKind
   prompt: string
   say?: string
+  /** How a word to say aloud is pronounced. */
+  ipa?: string
   hint?: string
   options: string[]
 }
 
 export interface Duel {
+  /** Its questions are said aloud. */
+  voice: boolean
   id: number
   floor: number
   opponent: Opponent
@@ -1583,6 +1589,8 @@ export interface ArenaDaily {
 }
 
 export interface DuelTurn {
+  /** The words of a line said aloud, each heard or not. */
+  said?: { word: string; heard: boolean }[]
   move: DuelMove
   dealt: number
   taken: number
@@ -2052,8 +2060,13 @@ class ApiRepository implements Repository {
     return duel
   }
 
-  async startDuel(floor: number) {
-    const { duel } = await api.send<{ duel: Duel }>('POST', '/api/arena/duel/start', { floor })
+  async quietDuel() {
+    const { duel } = await api.send<{ duel: Duel }>('POST', '/api/arena/duel/quiet', {})
+    return duel
+  }
+
+  async startDuel(floor: number, voice: boolean) {
+    const { duel } = await api.send<{ duel: Duel }>('POST', '/api/arena/duel/start', { floor, voice })
     return duel
   }
 
