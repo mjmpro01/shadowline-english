@@ -16,6 +16,7 @@ migration `00062`). Mỗi ngày có một bài ôn ngắn chỉ gồm những l�
 | Shadowing (`take`) | `say` | Worker ghi các từ không nghe thấy, chỉ khi bản ghi nói được ít nhất nửa câu; tối đa 3 từ, bỏ các từ ngắn thông dụng |
 | Luyện nói (`speaking`) | `line` (câu), `say` (từ) | Câu gia sư sửa trong bài nói, như Luyện viết; và tối đa 3 từ máy không nghe ra trong bài đọc to |
 | Luyện viết (`writing`) | `line` (câu) | Câu gia sư sửa trong bài viết, dài 3–20 từ, kèm bản dịch; tối đa 6 câu mỗi bài |
+| Trò chơi (`game`) | `meaning`, `line` | Từ bắt hoặc nối sai; câu xếp sai hai lần |
 
 Một lỗi đã có mà sai lại thì tăng số lần sai, quay về đầu lịch và đến hạn ngay.
 

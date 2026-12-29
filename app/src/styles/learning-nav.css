@@ -125,7 +125,7 @@
 
 .learn-shell .menu-plank {
   gap: 9px;
-  min-height: clamp(44px, 6.3vh, 54px);
+  min-height: clamp(44px, 5.6vh, 54px);
   padding: 4px 10px;
   color: var(--color-text);
 }

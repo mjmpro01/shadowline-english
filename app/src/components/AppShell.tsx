@@ -21,6 +21,7 @@ const PATH: Tab = { to: '/dashboard', label: 'nav.dashboard', icon: 'map', short
 const LIBRARY: Tab = { to: '/library', label: 'nav.library', icon: 'book-open', short: 'nav.tab.library' }
 const WORDS: Tab = { to: '/vocabulary', label: 'nav.vocabulary', icon: 'message-square', short: 'nav.tab.vocabulary' }
 const TRAIN: Tab = { to: '/train', label: 'nav.train', icon: 'dumbbell', short: 'nav.tab.train' }
+const GAMES: Tab = { to: '/games', label: 'nav.games', icon: 'gamepad' }
 const ARENA: Tab = { to: '/arena', label: 'nav.arena', icon: 'sword' }
 const TOEIC: Tab = { to: '/toeic', label: 'nav.toeic', icon: 'notebook-pen', short: 'nav.tab.toeic' }
 const PROFILE: Tab = { to: '/profile', label: 'nav.profile', icon: 'user-round' }
@@ -34,13 +35,14 @@ const DESKTOP_TABS: Tab[] = [
   WORDS,
   TOEIC,
   { to: '/progress', label: 'nav.progress', icon: 'chart-line' },
+  GAMES,
   ARENA,
   { to: '/guide', label: 'nav.guide', icon: 'circle-help' },
   { to: '/blog', label: 'nav.blog', icon: 'newspaper' },
   PROFILE,
 ]
 
-// Practice opens Dictation and Dialogues. TOEIC opens its words, speaking,
+// Practice opens Dictation, Dialogues and the games. TOEIC opens its words, speaking,
 // writing and every test. The Arena and the other desk-only links live under Profile on a phone.
 const PHONE_TABS = [PATH, LIBRARY, TRAIN, WORDS, TOEIC, PROFILE]
 
@@ -62,6 +64,7 @@ const STUDY_ROUTES = [
   '/mocks/:id',
   '/vocabulary/practice',
   '/vocabulary/today/dictation',
+  '/games/:game',
   '/arena/duel',
 ]
 
@@ -79,7 +82,7 @@ export function AppShell() {
   const section = '/' + pathname.split('/')[1].toLowerCase()
   const toeic = ['/tests', '/mocks', '/speaking', '/writing'].includes(section) || !!matchPath('/vocabulary/toeic/*', pathname)
   const active = toeic ? TOEIC.to : section === '/path' ? PATH.to : section === '/achievements' ? PROFILE.to : section
-  const training = active === '/dictation' || active === '/dialogues'
+  const training = active === '/dictation' || active === '/dialogues' || active === GAMES.to
   const phoneActive = training ? TRAIN.to : PHONE_TABS.find((tab) => tab.to === active)?.to ?? PROFILE.to
 
   const signOut = () => {
@@ -118,7 +121,7 @@ export function AppShell() {
 
           <ul className="learn-links">
             {DESKTOP_TABS.map((tab) => (
-              <li key={tab.to} className={tab === ARENA ? 'learn-more' : undefined}>
+              <li key={tab.to} className={tab === GAMES ? 'learn-more' : undefined}>
                 <Link
                   to={tab.to}
                   className="menu-plank"
