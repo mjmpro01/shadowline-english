@@ -22,7 +22,7 @@ const LIBRARY: Tab = { to: '/library', label: 'nav.library', icon: 'book-open', 
 const WORDS: Tab = { to: '/vocabulary', label: 'nav.vocabulary', icon: 'message-square', short: 'nav.tab.vocabulary' }
 const TRAIN: Tab = { to: '/train', label: 'nav.train', icon: 'dumbbell', short: 'nav.tab.train' }
 const GAMES: Tab = { to: '/games', label: 'nav.games', icon: 'gamepad' }
-const ARENA: Tab = { to: '/arena', label: 'nav.arena', icon: 'sword' }
+const ARENA: Tab = { to: '/arena', label: 'nav.arena', icon: 'sword', short: 'nav.tab.arena' }
 const TOEIC: Tab = { to: '/toeic', label: 'nav.toeic', icon: 'notebook-pen', short: 'nav.tab.toeic' }
 const PROFILE: Tab = { to: '/profile', label: 'nav.profile', icon: 'user-round' }
 
@@ -43,8 +43,8 @@ const DESKTOP_TABS: Tab[] = [
 ]
 
 // Practice opens Dictation, Dialogues and the games. TOEIC opens its words, speaking,
-// writing and every test. The Arena and the other desk-only links live under Profile on a phone.
-const PHONE_TABS = [PATH, LIBRARY, TRAIN, WORDS, TOEIC, PROFILE]
+// writing and every test. The other desk-only links live under Profile on a phone.
+const PHONE_TABS = [PATH, LIBRARY, TRAIN, WORDS, TOEIC, ARENA, PROFILE]
 
 const STUDY_ROUTES = [
   '/path/placement',

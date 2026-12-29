@@ -31,6 +31,7 @@ export const en = {
   'nav.train': 'Practice',
   'nav.tab.train': 'Practice',
   'nav.tab.toeic': 'TOEIC',
+  'nav.tab.arena': 'Arena',
   'nav.tagline': 'FOREST QUEST',
   'nav.quest': 'QUEST',
   'nav.here': 'HERE',

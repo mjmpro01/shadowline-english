@@ -70,17 +70,17 @@ test('the phone gets the same menu lying down', async ({ page }) => {
 
   await expect(page.locator('.sidebar')).toBeHidden()
   const tabs = page.locator('.tabbar-link')
-  await expect(tabs).toHaveCount(6)
+  await expect(tabs).toHaveCount(7)
   // "Shadowing" is cut short on a narrow phone; the tab says "Shadow".
   await expect(tabs.filter({ hasText: 'Shadow' })).toHaveAttribute('aria-current', 'page')
 
-  // TOEIC has its own tab; the Arena is under Profile.
+  // TOEIC and the Arena have their own tabs.
   await tabs.filter({ hasText: 'TOEIC' }).click()
   await expect(page).toHaveURL(/\/toeic$/)
   await expect(tabs.filter({ hasText: 'TOEIC' })).toHaveAttribute('aria-current', 'page')
-  await tabs.filter({ hasText: 'Profile' }).click()
-  await page.getByRole('link', { name: 'Arena' }).click()
+  await tabs.filter({ hasText: 'Arena' }).click()
   await expect(page).toHaveURL(/\/arena$/)
+  await expect(tabs.filter({ hasText: 'Arena' })).toHaveAttribute('aria-current', 'page')
 })
 
 // Each name whole, on the narrow phones too: at 12px "Vocabulary" was wider
@@ -95,7 +95,7 @@ for (const width of [320, 360, 390]) {
         .evaluateAll((labels) => labels.filter((l) => l.scrollWidth > l.clientWidth).map((l) => l.textContent))
 
     await page.goto('/dashboard')
-    await expect(page.locator('.tabbar-label')).toHaveCount(6)
+    await expect(page.locator('.tabbar-label')).toHaveCount(7)
     expect(await cut()).toEqual([])
 
     await page.goto('/profile')

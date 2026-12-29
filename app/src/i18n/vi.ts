@@ -33,6 +33,7 @@ export const vi: Messages = {
   'nav.train': 'Luyện tập',
   'nav.tab.train': 'Luyện',
   'nav.tab.toeic': 'TOEIC',
+  'nav.tab.arena': 'Đấu',
   'nav.tagline': 'HÀNH TRÌNH RỪNG',
   'nav.quest': 'HÀNH TRÌNH',
   'nav.here': 'Ở ĐÂY',
