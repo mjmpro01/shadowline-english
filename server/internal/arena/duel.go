@@ -72,6 +72,8 @@ func AnswerSeconds(fighterTime int, o Opponent, kind string, block, focused bool
 		s += ClozeExtra
 	case AskGrammar:
 		s += GrammarExtra
+	case AskSay:
+		s += SayExtra
 	}
 	if block {
 		s = max(MinSeconds-1, s*7/10)

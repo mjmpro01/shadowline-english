@@ -10,6 +10,8 @@ import { useI18n } from '../i18n'
 import { chapterOf, type Animation } from '../lib/arenaArt'
 import { daysToEarn } from '../lib/duel'
 import { explain } from '../lib/errors'
+import { canListen } from '../lib/listen'
+import { setVoiceOn, voiceOn } from '../lib/voiceDuel'
 import { useRemote } from '../lib/remote'
 import { PHONE, useViewport } from '../lib/viewport'
 import { repository, type ArenaState, type Character, type Fighter, type FighterStats, type Tier } from '../repository'
@@ -626,6 +628,7 @@ function TowerSection({ playing }: { playing: Character }) {
   const [picked, setPicked] = useState<number | null>(null)
   // Only the floors around the one being climbed, until asked for all.
   const [all, setAll] = useState(false)
+  const [voice, setVoice] = useState(voiceOn)
   const { width } = useViewport()
   if (remote.state !== 'ready') return null
   const tower = remote.value
@@ -642,7 +645,7 @@ function TowerSection({ playing }: { playing: Character }) {
     setBusy(true)
     setNote(null)
     try {
-      await repository.startDuel(floor)
+      await repository.startDuel(floor, voice)
       navigate('/arena/duel')
     } catch (err) {
       setNote(explain(err, t, t('error.server')))
@@ -679,6 +682,22 @@ function TowerSection({ playing }: { playing: Character }) {
         <div className="card-meta" role="alert">
           {note}
         </div>
+      )}
+      {canListen() && (
+        <label className="arena-voice">
+          <input
+            type="checkbox"
+            checked={voice}
+            onChange={(e) => {
+              setVoice(e.target.checked)
+              setVoiceOn(e.target.checked)
+            }}
+          />
+          <span className="stack" style={{ gap: 0 }}>
+            <strong>{t('arena.voice.title')}</strong>
+            <span className="card-meta">{t('arena.voice.body')}</span>
+          </span>
+        </label>
       )}
       {chapters.length > 1 && (
         <div className="arena-chapters" role="tablist" aria-label={t('arena.tower.chapters')}>

@@ -71,6 +71,8 @@ type DuelView struct {
 	Skill  string `json:"skill"`
 	Shield int    `json:"shield"`
 	Focus  int    `json:"focus"`
+	// Voice is a duel whose questions are said aloud.
+	Voice bool `json:"voice"`
 	// The ultimate: ready to arm now, or spent this duel.
 	UltimateReady bool `json:"ultimateReady"`
 	UltimateUsed  bool `json:"ultimateUsed"`
@@ -90,6 +92,8 @@ type DuelTurn struct {
 	Entry  arena.Entry `json:"entry"`
 	// Explain is why a grammar question's answer is right, in Vietnamese.
 	Explain string `json:"explain,omitempty"`
+	// Said is the words of a line said aloud, each heard or not.
+	Said []arena.SaidWord `json:"said,omitempty"`
 }
 
 type duelRow struct {
@@ -114,6 +118,7 @@ type duelRow struct {
 	skill                   string
 	tier, shield, focus     int
 	ultimateUsed            bool
+	voice                   bool
 }
 
 // opponentSnap is an opponent as kept with a duel: every number the rules
@@ -143,7 +148,7 @@ func (s opponentSnap) opponent() arena.Opponent {
 const duelColumns = `id, floor, state, hp, hp_max, atk, def, answer_time, rage_stat, opp_hp, opp_max,
 	rage, combo, turn, question, q_word, q_answer, q_block, issued_at, deadline, asked, reviewed,
 	right_count, wrong_count, coins, xp, level_up, first_clear,
-	kind, opponent, opponent_user, rating_delta, skill, tier, shield, focus, bonus, ultimate_used`
+	kind, opponent, opponent_user, rating_delta, skill, tier, shield, focus, bonus, ultimate_used, voice`
 
 func scanDuel(row pgx.Row) (duelRow, error) {
 	var d duelRow
@@ -152,7 +157,7 @@ func scanDuel(row pgx.Row) (duelRow, error) {
 		&d.oppHP, &d.oppMax, &d.rage, &d.combo, &d.turn, &raw, &d.question.Word, &d.question.Answer, &d.block,
 		&d.issuedAt, &d.deadline, &d.asked, &d.reviewed, &d.right, &d.wrong, &d.coins, &d.xp,
 		&d.levelUp, &d.firstClear, &d.kind, &opp, &d.opponentUser, &d.ratingDelta,
-		&d.skill, &d.tier, &d.shield, &d.focus, &d.bonus, &d.ultimateUsed)
+		&d.skill, &d.tier, &d.shield, &d.focus, &d.bonus, &d.ultimateUsed, &d.voice)
 	if err != nil {
 		return d, err
 	}
@@ -191,7 +196,7 @@ func (d duelRow) view() DuelView {
 		Seconds: int(d.deadline.Sub(d.issuedAt).Round(time.Second) / time.Second), Deadline: d.deadline,
 		Right: d.right, Wrong: d.wrong, Coins: d.coins, XP: d.xp, Bonus: d.bonus,
 		LevelUp: d.levelUp, FirstClear: d.firstClear, Words: d.reviewed,
-		Skill: d.skill, Shield: d.shield, Focus: d.focus,
+		Skill: d.skill, Shield: d.shield, Focus: d.focus, Voice: d.voice,
 		UltimateUsed:  d.ultimateUsed,
 		UltimateReady: d.state == "active" && arena.UltimateReady(d.hp, d.hpMax, d.combo, d.ultimateUsed),
 	}
@@ -318,9 +323,13 @@ func duelWrongAnswers(ctx context.Context, tx pgx.Tx, o arena.Opponent, target s
 }
 
 // duelAsk makes the next question: one of the floor's kinds, or a quick
-// listen for the opponent's big attack.
-func duelAsk(ctx context.Context, tx pgx.Tx, user uuid.UUID, o arena.Opponent, asked []string, turn int, block bool, r *rand.Rand) (arena.Question, error) {
+// listen for the opponent's big attack. In a voice duel all the rest
+// are said aloud.
+func duelAsk(ctx context.Context, tx pgx.Tx, user uuid.UUID, o arena.Opponent, asked []string, turn int, block, voice bool, r *rand.Rand) (arena.Question, error) {
 	kinds := o.Kinds
+	if voice {
+		kinds = []string{arena.AskSay}
+	}
 	if block {
 		kinds = []string{arena.AskListen}
 	}
@@ -448,18 +457,18 @@ func saveDuel(ctx context.Context, tx pgx.Tx, d *duelRow) error {
 		       question = $8, q_word = $9, q_answer = $10, q_block = $11, issued_at = $12, deadline = $13,
 		       asked = $14, reviewed = $15, right_count = $16, wrong_count = $17, coins = $18, xp = $19,
 		       shield = $20, level_up = $21, first_clear = $22, rating_delta = $23, focus = $24, bonus = $25,
-		       ultimate_used = $26,
+		       ultimate_used = $26, voice = $27,
 		       ended_at = case when $2 = 'active' then null else now() end
 		where id = $1`,
 		d.id, d.state, d.hp, d.oppHP, d.rage, d.combo, d.turn, raw, d.question.Word, d.question.Answer,
 		d.block, d.issuedAt, d.deadline, d.asked, d.reviewed, d.right, d.wrong, d.coins, d.xp, d.shield,
-		d.levelUp, d.firstClear, d.ratingDelta, d.focus, d.bonus, d.ultimateUsed)
+		d.levelUp, d.firstClear, d.ratingDelta, d.focus, d.bonus, d.ultimateUsed, d.voice)
 	return err
 }
 
 // StartDuel starts a duel on a floor, for a unit of energy, or answers the
-// duel already under way.
-func (s *Store) StartDuel(ctx context.Context, user uuid.UUID, floor int, now time.Time) (DuelView, error) {
+// duel already under way. A voice duel is one to say aloud.
+func (s *Store) StartDuel(ctx context.Context, user uuid.UUID, floor int, voice bool, now time.Time) (DuelView, error) {
 	o, ok := arena.Floor(floor)
 	if !ok {
 		return DuelView{}, ErrNotFound
@@ -479,7 +488,7 @@ func (s *Store) StartDuel(ctx context.Context, user uuid.UUID, floor int, now ti
 		if floor > f.floor {
 			return ErrFloorLocked
 		}
-		view, err = s.openDuel(ctx, tx, user, f, "tower", floor, o, nil, now)
+		view, err = s.openDuel(ctx, tx, user, f, "tower", floor, o, nil, voice, now)
 		return err
 	})
 	return view, err
@@ -487,7 +496,7 @@ func (s *Store) StartDuel(ctx context.Context, user uuid.UUID, floor int, now ti
 
 // openDuel spends a unit of energy and starts a duel against an opponent,
 // kept with the duel as they are now.
-func (s *Store) openDuel(ctx context.Context, tx pgx.Tx, user uuid.UUID, f fighterRow, kind string, floor int, o arena.Opponent, oppUser *uuid.UUID, now time.Time) (DuelView, error) {
+func (s *Store) openDuel(ctx context.Context, tx pgx.Tx, user uuid.UUID, f fighterRow, kind string, floor int, o arena.Opponent, oppUser *uuid.UUID, voice bool, now time.Time) (DuelView, error) {
 	energy, _ := arena.Energy(f.energy, f.energyAt, now)
 	if energy < 1 {
 		return DuelView{}, ErrNoEnergy
@@ -504,10 +513,10 @@ func (s *Store) openDuel(ctx context.Context, tx pgx.Tx, user uuid.UUID, f fight
 	d := duelRow{
 		floor: floor, state: "active", hp: stats.HP, hpMax: stats.HP, atk: stats.Atk, def: stats.Def,
 		answerTime: stats.Time, rageStat: stats.Rage, oppHP: o.HP, oppMax: o.HP, turn: 1,
-		kind: kind, opponent: o, opponentUser: oppUser,
+		kind: kind, opponent: o, opponentUser: oppUser, voice: voice,
 		skill: c.Skill.Kind, tier: arena.TierRank(c.Tier),
 	}
-	q, err := duelAsk(ctx, tx, user, o, nil, 1, false, newDuelRand())
+	q, err := duelAsk(ctx, tx, user, o, nil, 1, false, voice, newDuelRand())
 	if err != nil {
 		return DuelView{}, err
 	}
@@ -523,10 +532,10 @@ func (s *Store) openDuel(ctx context.Context, tx pgx.Tx, user uuid.UUID, f fight
 	if err := tx.QueryRow(ctx, `
 		insert into duels (user_id, floor, hp, hp_max, atk, def, answer_time, rage_stat, opp_hp, opp_max,
 		                   question, q_word, q_answer, issued_at, deadline, asked, kind, opponent, opponent_user,
-		                   skill, tier)
-		values ($1, $2, $3, $3, $4, $5, $6, $7, $8, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19) returning id`,
+		                   skill, tier, voice)
+		values ($1, $2, $3, $3, $4, $5, $6, $7, $8, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20) returning id`,
 		user, floor, d.hp, d.atk, d.def, d.answerTime, d.rageStat, d.oppHP, raw, q.Word, q.Answer,
-		d.issuedAt, d.deadline, d.asked, kind, opp, oppUser, d.skill, d.tier).Scan(&d.id); err != nil {
+		d.issuedAt, d.deadline, d.asked, kind, opp, oppUser, d.skill, d.tier, voice).Scan(&d.id); err != nil {
 		return DuelView{}, err
 	}
 	return d.view(), nil
@@ -574,6 +583,17 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 		q := d.question
 		out.Late = now.After(d.deadline.Add(arena.Grace))
 		out.Right = !out.Late && q.Right(answer)
+		elapsed, allowed := now.Sub(d.issuedAt), d.deadline.Sub(d.issuedAt)
+		if q.Kind == arena.AskSay {
+			same, err := soundAlike(ctx, tx, q.Prompt, answer)
+			if err != nil {
+				return err
+			}
+			var share float64
+			out.Said, share = arena.Heard(q.Prompt, answer, same)
+			out.Right = !out.Late && share >= arena.SayPass
+			elapsed = arena.SayElapsed(share, allowed)
+		}
 		out.Answer = q.Answer
 		out.Entry = arena.Entry{Word: q.Word}
 		var grammar []NewMistake
@@ -611,7 +631,7 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 		out.Result = arena.Resolve(arena.Fight{
 			Atk: d.atk, Def: d.def, RageStat: d.rageStat, OppAtk: o.Atk, OppDef: o.Def,
 			Rage: d.rage, Combo: d.combo, Block: d.block, Special: useSpecial, Ultimate: useUltimate,
-			Elapsed: now.Sub(d.issuedAt), Allowed: d.deadline.Sub(d.issuedAt),
+			Elapsed: elapsed, Allowed: allowed,
 			Right: out.Right, HP: d.hp, OppHP: d.oppHP,
 			Skill: d.skill, Tier: d.tier, MaxHP: d.hpMax, Shield: d.shield,
 		})
@@ -621,7 +641,7 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 		if out.Move == arena.MoveSpecial || out.Move == arena.MoveUltimate {
 			special = 1
 		}
-		if out.Right && out.Speed >= arena.FastSpeed {
+		if out.Right && out.Speed >= arena.FastSpeed && q.Kind != arena.AskSay {
 			fast = 1
 		}
 		if special+fast > 0 {
@@ -648,6 +668,9 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 				if err != nil {
 					return err
 				}
+				if q.Kind == arena.AskSay {
+					m.Kind = MistakeSay
+				}
 				if m.Detail.MeaningVi != "" {
 					if err := recordMistakes(ctx, tx, user, []NewMistake{m}, now); err != nil {
 						return err
@@ -656,8 +679,11 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 			}
 		}
 		if q.Kind != arena.AskGrammar && !slices.Contains(d.reviewed, q.Word) {
-			if err := duelReview(ctx, tx, user, q.Word, out.Right, now); err != nil {
-				return err
+			// Reading a word out does not show its meaning is known.
+			if q.Kind != arena.AskSay {
+				if err := duelReview(ctx, tx, user, q.Word, out.Right, now); err != nil {
+					return err
+				}
 			}
 			d.reviewed = append(d.reviewed, q.Word)
 		}
@@ -685,7 +711,7 @@ func (s *Store) AnswerDuel(ctx context.Context, user uuid.UUID, id int64, turn i
 		default:
 			d.turn++
 			block := arena.IsTelegraph(d.turn, o)
-			next, err := duelAsk(ctx, tx, user, o, d.asked, d.turn, block, newDuelRand())
+			next, err := duelAsk(ctx, tx, user, o, d.asked, d.turn, block, d.voice, newDuelRand())
 			if err != nil {
 				return err
 			}
@@ -732,6 +758,60 @@ func (s *Store) win(ctx context.Context, tx pgx.Tx, user uuid.UUID, d *duelRow, 
 		return err
 	}
 	return nil
+}
+
+// soundAlike is which words said sound the same as one of the line's though
+// spelled another way: "sea" heard for "see".
+func soundAlike(ctx context.Context, tx pgx.Tx, line, said string) (func(a, b string) bool, error) {
+	rows, err := tx.Query(ctx, `
+		select a.word, b.word from glosses a join glosses b on b.ipa = a.ipa and b.word <> a.word
+		where a.ipa <> '' and a.word = any($1) and b.word = any($2)`,
+		append([]string{}, arena.SaidWords(line)...), append([]string{}, arena.SaidWords(said)...))
+	if err != nil {
+		return nil, err
+	}
+	pairs := map[[2]string]bool{}
+	var a, b string
+	_, err = pgx.ForEachRow(rows, []any{&a, &b}, func() error {
+		pairs[[2]string{a, b}] = true
+		return nil
+	})
+	return func(a, b string) bool { return pairs[[2]string{a, b}] }, err
+}
+
+// QuietDuel turns a voice duel into one answered by choosing, for a learner who
+// cannot speak now or whose browser does not hear them: this turn is asked
+// again another way, with its time. There is no turning back in the same duel.
+func (s *Store) QuietDuel(ctx context.Context, user uuid.UUID, now time.Time) (DuelView, error) {
+	var view DuelView
+	err := s.inTx(ctx, func(tx pgx.Tx) error {
+		if _, err := lockFighter(ctx, tx, user); err != nil {
+			return err
+		}
+		d, err := activeDuel(ctx, tx, user)
+		if err != nil {
+			return err
+		}
+		if d == nil {
+			return ErrDuelOver
+		}
+		if d.voice {
+			d.voice = false
+			if d.question.Kind == arena.AskSay {
+				q, err := duelAsk(ctx, tx, user, d.opponent, d.asked, d.turn, d.block, false, newDuelRand())
+				if err != nil {
+					return err
+				}
+				d.setQuestion(q, d.opponent, d.block, now)
+			}
+			if err := saveDuel(ctx, tx, d); err != nil {
+				return err
+			}
+		}
+		view = d.view()
+		return nil
+	})
+	return view, err
 }
 
 // FleeDuel gives up the duel under way.

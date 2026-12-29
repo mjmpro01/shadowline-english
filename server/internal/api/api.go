@@ -317,6 +317,7 @@ func (s *Server) Routes() http.Handler {
 			r.Get("/arena/duel", s.handleDuel)
 			r.Post("/arena/duel/start", s.handleDuelStart)
 			r.Post("/arena/duel/answer", s.handleDuelAnswer)
+			r.Post("/arena/duel/quiet", s.handleDuelQuiet)
 			r.Post("/arena/duel/flee", s.handleDuelFlee)
 			r.Get("/arena/rivals", s.handleRivals)
 			r.Get("/arena/daily", s.handleArenaDaily)

@@ -468,3 +468,60 @@ test('a grammar question in a duel shows why when it is wrong', async ({ page })
   }
   expect(review.items.some((m) => m.kind === 'bank' && m.source === 'duel')).toBe(true)
 })
+
+// A voice duel: the line is said to strike, whole or in part; and a learner who
+// cannot speak goes on by choosing.
+test('a voice duel is fought by saying the line, and can go quiet', async ({ page }) => {
+  await page.addInitScript(() => {
+    class Heard {
+      onresult: ((e: unknown) => void) | null = null
+      onend: (() => void) | null = null
+      onerror: ((e: unknown) => void) | null = null
+      start() {
+        setTimeout(() => {
+          this.onresult?.({ results: [[{ transcript: (window as unknown as { said: string }).said }]] })
+          this.onend?.()
+        }, 50)
+      }
+      stop() {}
+      abort() {}
+    }
+    const w = window as unknown as Record<string, unknown>
+    delete w.SpeechRecognition
+    w.webkitSpeechRecognition = Heard
+  })
+  await beggar(page)
+  await page.getByRole('checkbox', { name: /Fight by speaking/ }).check()
+  await page.reload()
+  await expect(page.getByRole('checkbox', { name: /Fight by speaking/ })).toBeChecked()
+  await page.getByRole('listitem', { name: 'Floor 1: Porter' }).getByRole('button', { name: 'Fight' }).click()
+  await page.waitForURL('**/arena/duel')
+
+  const hears = (said: string) => page.evaluate((s) => ((window as unknown as { said: string }).said = s), said)
+  const line = page.getByTestId('say-line')
+  const whole = (await line.textContent()) ?? ''
+  // Something else first: it can be said again, and then strikes by itself.
+  await hears('xyzzy')
+  await page.getByRole('button', { name: 'Speak', exact: true }).click()
+  await expect(page.getByText('Heard: "xyzzy"')).toBeVisible()
+  await hears(whole.toUpperCase())
+  await page.getByRole('button', { name: 'Say it again' }).click()
+  await expect(page.getByTestId('duel-round')).toHaveText('Round 2')
+  await expect(page.locator('.duel-verdict')).toHaveAttribute('data-right', 'true')
+  await expect(page.getByTestId('said-words').locator('[data-heard="false"]')).toHaveCount(0)
+
+  // Struck with the wrong thing: a miss, and the words not heard are marked.
+  await hears('xyzzy')
+  await page.getByRole('button', { name: 'Speak', exact: true }).click()
+  await page.getByRole('button', { name: 'Strike with this' }).click()
+  await expect(page.getByTestId('duel-round')).toHaveText('Round 3')
+  await expect(page.locator('.duel-verdict')).toHaveAttribute('data-right', 'false')
+  await expect(page.getByTestId('said-words').locator('[data-heard="false"]')).not.toHaveCount(0)
+
+  const quiet = page.getByRole('button', { name: /Choose answers instead/ })
+  if (await quiet.isVisible()) await quiet.click()
+  await expect(line).toHaveCount(0)
+  await expect(page.locator('.duel-option, .duel-tile').first()).toBeVisible()
+  await answer(page, true)
+  await expect(page.getByTestId('duel-round')).toHaveText('Round 4')
+})

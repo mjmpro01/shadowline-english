@@ -232,7 +232,7 @@ func (s *Store) StartBossDuel(ctx context.Context, user uuid.UUID, now time.Time
 		if defeated {
 			return ErrBossDefeated
 		}
-		view, err = s.openDuel(ctx, tx, user, f, "boss", 0, arena.BossOpponent(characterOf(character), week), nil, now)
+		view, err = s.openDuel(ctx, tx, user, f, "boss", 0, arena.BossOpponent(characterOf(character), week), nil, false, now)
 		if err != nil {
 			return err
 		}
