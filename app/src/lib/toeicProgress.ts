@@ -45,10 +45,9 @@ export const partsOf = (progress: ToeicProgress, skill: ToeicSkill) =>
 
 /** Where a kind of question is practised. */
 export function practiceFor(part: ToeicPart): string {
-  if (part.skill === 'listening') return '/dictation'
   if (part.skill === 'speaking') return '/speaking'
   if (part.skill === 'writing') return part.part === 'sentence' ? '/mocks' : '/writing'
-  return part.part === 'p7' ? '/tests' : '/vocabulary/toeic'
+  return `/toeic/practice/${part.part.slice(1)}`
 }
 
 export interface Dot extends ToeicScore {

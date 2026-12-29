@@ -163,51 +163,60 @@ type BankToeicItem struct {
 
 var letters = []string{"A", "B", "C", "D"}
 
-// toeicToTake is a TOEIC mini test's parts as they are asked.
-func (s *Store) toeicToTake(ctx context.Context, t bank.Test, items map[string]bank.Item) ([]BankPart, error) {
+// bankClips is the recordings made of items so far.
+func (s *Store) bankClips(ctx context.Context, items []string) (map[string]uuid.UUID, error) {
 	clips := map[string]uuid.UUID{}
-	rows, err := s.pool.Query(ctx, `select item_id, clip_id from bank_audio where item_id = any($1)`, t.ItemIDs())
+	rows, err := s.pool.Query(ctx, `select item_id, clip_id from bank_audio where item_id = any($1)`, items)
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 	for rows.Next() {
 		var id string
 		var clip uuid.UUID
 		if err := rows.Scan(&id, &clip); err != nil {
-			rows.Close()
 			return nil, err
 		}
 		clips[id] = clip
 	}
-	rows.Close()
-	if err := rows.Err(); err != nil {
+	return clips, rows.Err()
+}
+
+// toeicAsked is an item as it is asked.
+func toeicAsked(it bank.Item, listening bool, clips map[string]uuid.UUID) BankToeicItem {
+	a := BankToeicItem{ID: it.ID, Type: it.Type, Part: it.Part, Title: it.Title, Kind: it.Kind,
+		Questions: asked(it.Questions)}
+	switch it.Type {
+	case bank.TypeP1:
+		a.Image, a.Scene, a.Options = it.Image, it.Scene, letters[:len(it.Options)]
+	case bank.TypeP2:
+		a.Options = letters[:len(it.Options)]
+	case bank.TypeGV:
+		a.Stem, a.Options = it.Stem, it.Options
+	case bank.TypeReading, bank.TypeP6:
+		a.Text, a.Texts = it.Text, it.Texts
+	}
+	if listening {
+		if clip, ok := clips[it.ID]; ok {
+			a.ClipID = &clip
+		} else {
+			a.Lines = it.Lines
+		}
+	}
+	return a
+}
+
+// toeicToTake is a TOEIC mini test's parts as they are asked.
+func (s *Store) toeicToTake(ctx context.Context, t bank.Test, items map[string]bank.Item) ([]BankPart, error) {
+	clips, err := s.bankClips(ctx, t.ItemIDs())
+	if err != nil {
 		return nil, err
 	}
 	var out []BankPart
 	for _, spec := range bank.PartsOf(t) {
 		part := BankPart{Part: spec.Part, Listening: spec.Listening}
 		for _, id := range t.Parts[strconv.Itoa(spec.Part)] {
-			it := items[id]
-			a := BankToeicItem{ID: it.ID, Type: it.Type, Part: it.Part, Title: it.Title, Kind: it.Kind,
-				Questions: asked(it.Questions)}
-			switch it.Type {
-			case bank.TypeP1:
-				a.Image, a.Scene, a.Options = it.Image, it.Scene, letters[:len(it.Options)]
-			case bank.TypeP2:
-				a.Options = letters[:len(it.Options)]
-			case bank.TypeGV:
-				a.Stem, a.Options = it.Stem, it.Options
-			case bank.TypeReading, bank.TypeP6:
-				a.Text, a.Texts = it.Text, it.Texts
-			}
-			if spec.Listening {
-				if clip, ok := clips[id]; ok {
-					a.ClipID = &clip
-				} else {
-					a.Lines = it.Lines
-				}
-			}
-			part.Items = append(part.Items, a)
+			part.Items = append(part.Items, toeicAsked(items[id], spec.Listening, clips))
 		}
 		out = append(out, part)
 	}
@@ -344,6 +353,13 @@ func resultItems(t bank.Test, items map[string]bank.Item, half string) []bank.It
 	return out
 }
 
+// bankMistake is a sentence answered wrong, for Ôn lỗi sai.
+func bankMistake(it bank.Item) NewMistake {
+	return NewMistake{Kind: MistakeBank, Item: it.ID, Source: FromTest, Detail: MistakeDetail{
+		Prompt: it.Stem, Options: it.Options, Answer: it.Options[it.Answer], Explain: it.Explain,
+	}}
+}
+
 // FinishBankTest marks a learner's sheet, keeps the attempt, and remembers the
 // grammar and vocabulary items answered wrong for Ôn lỗi sai. The key the
 // browser made when the test started makes finishing twice one attempt: the
@@ -419,10 +435,7 @@ func (s *Store) FinishBankTest(ctx context.Context, user uuid.UUID, testID strin
 		}
 		var wrong []NewMistake
 		for _, id := range out.Marked.Wrong {
-			it := items[id]
-			wrong = append(wrong, NewMistake{Kind: MistakeBank, Item: id, Source: FromTest, Detail: MistakeDetail{
-				Prompt: it.Stem, Options: it.Options, Answer: it.Options[it.Answer], Explain: it.Explain,
-			}})
+			wrong = append(wrong, bankMistake(items[id]))
 		}
 		return recordMistakes(ctx, tx, user, wrong, now)
 	})

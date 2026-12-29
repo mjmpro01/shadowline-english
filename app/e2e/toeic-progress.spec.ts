@@ -44,7 +44,7 @@ test('a target is set, and tests show the way to it and the weakest part', async
   const reading = page.getByTestId('skill-reading')
   await expect(reading).toContainText('≈ 495')
   await expect(reading.getByRole('img')).toHaveAccessibleName(/^Scores, oldest to latest: \d+, 495$/)
-  await expect(reading.getByTestId('low-reading')).toHaveAttribute('href', '/tests')
+  await expect(reading.getByTestId('low-reading')).toHaveAttribute('href', '/toeic/practice/7')
   await expect(page.getByTestId('low-listening')).toContainText('Question')
   await expect(page.getByTestId('goal-listeningReading')).toContainText(/≈ \d+ \/ 750/)
   await expect(page.getByTestId('goal-speaking')).toContainText('Take a mock test')

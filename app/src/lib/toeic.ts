@@ -1,4 +1,4 @@
-import type { BankPart, BankTest, ToeicHalf } from '../repository'
+import type { BankPart, BankTest, BankToeicItem, ToeicHalf } from '../repository'
 
 /**
  * The TOEIC tests, as the app takes them, in the real test's seven parts:
@@ -29,10 +29,15 @@ export function toeicPhoto(image: string): string {
   return `/toeic/p1/${encodeURIComponent(image)}.webp`
 }
 
-/** The ids a part's answers are kept under: an item's own for parts 1, 2
- *  and 5, otherwise each question's. */
+/** The ids an item's answers are kept under: its own for parts 1, 2 and 5,
+ *  otherwise each question's. */
+export function itemIds(item: BankToeicItem): string[] {
+  return item.questions && item.questions.length > 0 ? item.questions.map((q) => q.id) : [item.id]
+}
+
+/** Every id a part's answers are kept under. */
 export function answerIds(part: BankPart): string[] {
-  return part.items.flatMap((it) => (it.questions && it.questions.length > 0 ? it.questions.map((q) => q.id) : [it.id]))
+  return part.items.flatMap(itemIds)
 }
 
 /** How many of a test's (or half's) questions have an answer, and how many there are. */

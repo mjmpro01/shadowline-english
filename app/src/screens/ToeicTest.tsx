@@ -298,7 +298,8 @@ function GappedText({ text }: { text: string }) {
   )
 }
 
-function ToeicItem({
+/** One item as it is asked, in a test or in practice. */
+export function ToeicItem({
   item,
   n,
   answers,
@@ -494,9 +495,9 @@ export function ToeicResult({ result, t }: { result: BankResult; t: Translate })
   )
 }
 
-function Script({ item, t }: { item: BankItem; t: Translate }) {
+function Script({ item, open, t }: { item: BankItem; open?: boolean; t: Translate }) {
   return (
-    <details className="card elev-sm">
+    <details className="card elev-sm" open={open}>
       <summary>{t('tests.script')}</summary>
       {(item.lines ?? []).map((l, k) => (
         <p key={k} style={{ margin: '4px 0' }}>
@@ -508,7 +509,21 @@ function Script({ item, t }: { item: BankItem; t: Translate }) {
   )
 }
 
-function ToeicAnswer({ item, n, answers, t }: { item: BankItem; n: number; answers: Record<string, number>; t: Translate }) {
+/** One item looked back over: the right answers and why. `open` shows its
+ *  script or passage straight away, as when it was only just answered. */
+export function ToeicAnswer({
+  item,
+  n,
+  answers,
+  open,
+  t,
+}: {
+  item: BankItem
+  n: number
+  answers: Record<string, number>
+  open?: boolean
+  t: Translate
+}) {
   const questions = (item.questions ?? []).map((q, k) => (
     <Answer
       key={q.id}
@@ -543,7 +558,7 @@ function ToeicAnswer({ item, n, answers, t }: { item: BankItem; n: number; answe
       return (
         <div className="stack gap-2">
           <strong>{item.title}</strong>
-          <Script item={item} t={t} />
+          <Script item={item} open={open} t={t} />
           {questions}
         </div>
       )
@@ -563,7 +578,7 @@ function ToeicAnswer({ item, n, answers, t }: { item: BankItem; n: number; answe
     default:
       return (
         <div className="stack gap-2">
-          <details className="card elev-sm">
+          <details className="card elev-sm" open={open}>
             <summary>{item.title}</summary>
             {item.texts && item.texts.length > 0 ? (
               item.texts.map((text, k) => (

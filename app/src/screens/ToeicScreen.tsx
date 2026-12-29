@@ -20,6 +20,7 @@ const WORDS: Skill = { to: '/vocabulary/toeic', img: '/ui/blog-vocabulary.webp',
 const SPEAKING: Skill = { to: '/speaking', img: '/ui/blog-speaking.webp', title: 'speaking.title', body: 'train.speakingBody' }
 const WRITING: Skill = { to: '/writing', img: '/ui/blog-work.webp', title: 'writing.title', body: 'train.writingBody' }
 
+const PARTS: Skill = { to: '/toeic/practice', img: '/ui/blog-study.webp', title: 'toeicPart.title', body: 'toeicPart.entry' }
 const MOCKS: Skill = { to: '/mocks', img: '/ui/blog-exams.webp', title: 'mock.title', body: 'mock.entry' }
 
 /**
@@ -30,7 +31,7 @@ export function ToeicScreen() {
   const t = useT()
   // Writing and the mock tests are marked by the tutor, so they are offered
   // only with one.
-  const skills = useTutorEnabled() ? [WORDS, SPEAKING, WRITING, MOCKS] : [WORDS, SPEAKING]
+  const skills = useTutorEnabled() ? [WORDS, PARTS, SPEAKING, WRITING, MOCKS] : [WORDS, PARTS, SPEAKING]
   const remote = useRemote('tests', () => repository.bankTests())
 
   return (

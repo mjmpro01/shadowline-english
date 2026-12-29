@@ -58,6 +58,7 @@ const STUDY_ROUTES = [
   '/writing/new/:task',
   '/speaking/new/:task',
   '/mocks/new/:paper',
+  '/toeic/practice/:part',
   '/mocks/:id',
   '/vocabulary/practice',
   '/vocabulary/today/dictation',

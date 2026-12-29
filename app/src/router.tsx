@@ -34,6 +34,8 @@ import { ProfileScreen } from './screens/ProfileScreen'
 import { ProgressScreen } from './screens/ProgressScreen'
 import { RoleplayScreen } from './screens/RoleplayScreen'
 import { RoleplaysScreen } from './screens/RoleplaysScreen'
+import { ToeicPartScreen } from './screens/ToeicPartScreen'
+import { ToeicPartsScreen } from './screens/ToeicPartsScreen'
 import { ToeicProgressScreen } from './screens/ToeicProgressScreen'
 import { ToeicScreen } from './screens/ToeicScreen'
 import { MocksScreen } from './screens/MocksScreen'
@@ -103,6 +105,8 @@ export const router = createBrowserRouter([
       { path: 'dialogues/roleplay/:id', element: <RoleplayScreen /> },
       { path: 'dialogues/:ref', element: <DialogueScreen /> },
       { path: 'toeic', element: <ToeicScreen /> },
+      { path: 'toeic/practice', element: <ToeicPartsScreen /> },
+      { path: 'toeic/practice/:part', element: <ToeicPartScreen /> },
       { path: 'toeic/progress', element: <ToeicProgressScreen /> },
       { path: 'mocks', element: <MocksScreen /> },
       { path: 'mocks/new/:paper', element: <MockPaperScreen /> },
