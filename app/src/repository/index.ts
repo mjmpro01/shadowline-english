@@ -254,6 +254,16 @@ export interface Repository {
   markSpeaking(id: string, locale: string): Promise<Speaking>
   speakingAudio(id: string): Promise<string | null>
   deleteSpeaking(id: string): Promise<void>
+  /** The mock tests to sit, and the learner's own, the latest first. */
+  mocks(): Promise<{ papers: MockPaper[]; mocks: MockSummary[] }>
+  /** Starts a speaking test, or hands in a writing one with its texts by
+   *  question number. */
+  createMock(paper: string, texts?: Record<number, string>): Promise<Mock>
+  mockById(id: string): Promise<Mock>
+  answerMock(id: string, number: number, audio: Blob): Promise<void>
+  /** Marks a test once all its recordings have been listened to. */
+  markMock(id: string, locale: string): Promise<Mock>
+  deleteMock(id: string): Promise<void>
 }
 
 export type RoleplayScenario = 'interview' | 'presentation' | 'dialogue' | 'lesson'
@@ -310,7 +320,7 @@ export interface RoleplaySession extends Roleplay {
 }
 
 /** Luyện viết: an email to answer, an opinion to give, or a topic of one's own. */
-export type WritingKind = 'email' | 'opinion' | 'free'
+export type WritingKind = 'email' | 'opinion' | 'free' | 'sentence'
 
 /** One thing to write, as the server sets it. */
 export interface WritingTask {
@@ -320,6 +330,11 @@ export interface WritingTask {
   title: string
   /** The message to answer, for an email task. */
   email?: string
+  /** For one sentence about a photo (mock tests): the photo, what it shows in
+   *  Vietnamese, and the two words to use. */
+  image?: string
+  scene?: string
+  use?: string[]
   /** What the writing has to do. */
   prompt: string
   minWords: number
@@ -358,8 +373,9 @@ export interface Writing extends WritingSummary {
   feedback: WritingFeedback
 }
 
-/** Luyện nói: a text to read aloud, a photo to describe, a question to answer. */
-export type SpeakingKind = 'read' | 'photo' | 'answer'
+/** Luyện nói: a text to read aloud, a photo to describe, a question to answer,
+ *  one to answer from a page of information, an opinion to give. */
+export type SpeakingKind = 'read' | 'photo' | 'answer' | 'info' | 'opinion'
 
 /** One thing to say, as the server sets it. */
 export interface SpeakingTask {
@@ -377,6 +393,10 @@ export interface SpeakingTask {
   number?: number
   situation?: string
   question?: string
+  /** The page to answer from, and the seconds to read it before the first of
+   *  its questions is shown. */
+  info?: string
+  look?: number
   /** Seconds to get ready, and to talk. */
   prep: number
   speak: number
@@ -412,6 +432,70 @@ export interface Speaking extends SpeakingSummary {
   words: SpeakingWords | null
   /** The tutor's marks; null for a text read aloud. */
   feedback: WritingFeedback | null
+}
+
+/** Thi thử Nói và Viết: one question of a paper, with one task or the other. */
+export interface MockItem {
+  number: number
+  max: number
+  speaking?: SpeakingTask
+  writing?: WritingTask
+}
+
+/** Questions given together. `seconds` is for all of them; 0 in a speaking
+ *  paper, where each question has its own clock. */
+export interface MockSection {
+  kind: SpeakingKind | WritingKind
+  first: number
+  last: number
+  seconds: number
+}
+
+export interface MockPaper {
+  id: string
+  skill: 'speaking' | 'writing'
+  number: number
+  minutes: number
+  sections: MockSection[]
+  items: MockItem[]
+}
+
+export interface MockSummary {
+  id: string
+  paper: string
+  skill: 'speaking' | 'writing'
+  status: 'open' | 'marked'
+  /** Our estimate, out of 200. */
+  score: number | null
+  createdAt: string
+}
+
+export interface MockMark {
+  number: number
+  score: number
+  max: number
+  kind: SpeakingKind | WritingKind
+  /** blank and silent score nothing; failed is left out of the score. */
+  missing?: 'blank' | 'silent' | 'failed'
+  comment: string
+  corrections: WritingFeedback['corrections']
+  better: string
+}
+
+export interface Mock extends MockSummary {
+  texts: Record<number, string>
+  answers: {
+    number: number
+    id: string
+    status: SpeakingStatus
+    error: string
+    seconds: number
+    transcript: string
+    words: SpeakingWords | null
+  }[]
+  report: { level: string; summary: string; strengths: string[]; tips: string[]; items: MockMark[] } | null
+  /** The paper it was sat on; null when it is no longer offered. */
+  test: MockPaper | null
 }
 
 export interface WritingSubmission {
@@ -2011,6 +2095,30 @@ class ApiRepository implements Repository {
 
   deleteSpeaking(id: string) {
     return api.del(`/api/speaking/${id}`)
+  }
+
+  mocks() {
+    return api.get<{ papers: MockPaper[]; mocks: MockSummary[] }>('/api/mocks')
+  }
+
+  createMock(paper: string, texts?: Record<number, string>) {
+    return api.send<Mock>('POST', '/api/mocks', { paper, texts })
+  }
+
+  mockById(id: string) {
+    return api.get<Mock>(`/api/mocks/${id}`)
+  }
+
+  async answerMock(id: string, number: number, audio: Blob) {
+    await api.upload<void>('POST', `/api/mocks/${id}/answers?number=${number}`, audio)
+  }
+
+  markMock(id: string, locale: string) {
+    return api.send<Mock>('POST', `/api/mocks/${id}/mark`, { locale })
+  }
+
+  deleteMock(id: string) {
+    return api.del(`/api/mocks/${id}`)
   }
 }
 

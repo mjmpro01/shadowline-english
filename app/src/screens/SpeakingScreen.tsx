@@ -54,6 +54,8 @@ export function SpeakingScreen() {
             <>
               <Kind kind="photo" tasks={remote.value.tasks} />
               <Kind kind="answer" tasks={remote.value.tasks} />
+              <Kind kind="info" tasks={remote.value.tasks} />
+              <Kind kind="opinion" tasks={remote.value.tasks} />
             </>
           ) : (
             <div className="card-meta">{t('speaking.noTutor')}</div>
@@ -122,7 +124,7 @@ function Kind({ kind, tasks }: { kind: SpeakingKind; tasks: SpeakingTask[] }) {
             {task.image && <img className="speaking-thumb" src={toeicPhoto(task.image)} alt="" width={640} height={480} loading="lazy" decoding="async" />}
             <span className="row gap-2" style={{ flexWrap: 'wrap' }}>
               <span className="tag tag-neutral">{task.level}</span>
-              <span className="card-meta">{kind === 'answer' ? t('speaking.questions', 3) : t('speaking.seconds', task.speak)}</span>
+              <span className="card-meta">{task.set ? t('speaking.questions', 3) : t('speaking.seconds', task.speak)}</span>
             </span>
             <span className="card-title">{task.title}</span>
             {!task.image && <span className="card-meta writing-task-prompt">{task.text ?? task.question}</span>}

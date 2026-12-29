@@ -98,6 +98,21 @@ createServer((req, res) => {
               ? { better: 'I have worked in marketing for two years.', why: 'Dùng hiện tại hoàn thành với "for", không dùng "since two years".', reply: 'Great. Why do you want this job?' }
               : { better: '', why: '', reply: `You said: ${question} Tell me more?` },
         )
+      : system.startsWith('You are an experienced TOEIC')
+        ? JSON.stringify({
+            // Two points for every question it was sent.
+            answers: [...question.matchAll(/^Question (\d+) \(out of/gm)].map((m) => ({
+              number: Number(m[1]),
+              score: 2,
+              comment: `Câu ${m[1]}: đúng ý nhưng còn ngắn.`,
+              corrections: [],
+              better: 'A longer answer.',
+            })),
+            level: 'B1',
+            summary: 'Bạn làm trọn đề và đúng trọng tâm.',
+            strengths: ['Trả lời đủ các câu'],
+            tips: ['Thêm ví dụ cụ thể.'],
+          })
       : system.startsWith('You are an English speaking coach')
         ? JSON.stringify({
             summary: 'Bạn trả lời tự tin và rõ ràng.',

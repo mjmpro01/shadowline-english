@@ -17,6 +17,11 @@ const (
 	SpeakingPhoto = "photo"
 	// SpeakingAnswer is a question to answer at once, like questions 5 to 7.
 	SpeakingAnswer = "answer"
+	// SpeakingInfo is a question to answer from a page of information, like
+	// questions 8 to 10.
+	SpeakingInfo = "info"
+	// SpeakingOpinion is an opinion to give and support, like question 11.
+	SpeakingOpinion = "opinion"
 )
 
 // SpeakingTask is one thing to say.
@@ -40,6 +45,10 @@ type SpeakingTask struct {
 	Number    int    `json:"number,omitempty"`
 	Situation string `json:"situation,omitempty"`
 	Question  string `json:"question,omitempty"`
+	// Info is the page to answer from, and Look the seconds to read it before
+	// the set's first question is shown.
+	Info string `json:"info,omitempty"`
+	Look int    `json:"look,omitempty"`
 	// Prep and Speak are the seconds to get ready and to talk.
 	Prep  int `json:"prep"`
 	Speak int `json:"speak"`
@@ -69,6 +78,20 @@ func answerSet(set, level, title, situation string, questions [3]string) []Speak
 		}
 	}
 	return out
+}
+
+// infoSet is three questions on one page of information, read before the first.
+func infoSet(set, level, title, situation, info string, questions [3]string) []SpeakingTask {
+	out := answerSet(set, level, title, situation, questions)
+	for i := range out {
+		out[i].Kind, out[i].Info = SpeakingInfo, info
+	}
+	out[0].Look = 45
+	return out
+}
+
+func opinionTask(id, level, title, question string) SpeakingTask {
+	return SpeakingTask{ID: id, Kind: SpeakingOpinion, Level: level, Title: title, Question: question, Prep: 45, Speak: 60}
 }
 
 // SpeakingTasks are the tasks offered. Original writing, in the shape of the
@@ -152,6 +175,56 @@ var SpeakingTasks = concat(
 			"Do you prefer to exercise in the morning or in the evening? Why?",
 			"What could companies do to help their employees stay healthy? Give reasons and examples.",
 		}),
+	infoSet("workshop", "B1", "A sales workshop",
+		"You work at the training office of a company. A new employee is calling with questions about a workshop. Answer using the information on the page.",
+		"SALES SKILLS WORKSHOP\nFriday, June 12 · Room 204, Kendall Building\nFee: $40 (free for new employees)\n\n"+
+			"9:00 – 9:30   Registration and coffee\n"+
+			"9:30 – 10:30  Understanding your customer – Maria Gomez\n"+
+			"10:30 – 12:00 Writing better emails – Daniel Reed\n"+
+			"12:00 – 1:00  Lunch (not provided)\n"+
+			"1:00 – 2:30   Group practice: talking on the phone – Maria Gomez\n"+
+			"2:30 – 3:00   Questions and answers",
+		[3]string{
+			"Hello, I am coming to the workshop on Friday. Where is it, and what time does the first talk start?",
+			"I heard that lunch is included in the fee. Is that right?",
+			"I am very interested in Maria Gomez's work. Can you tell me about all the parts of the day that she is leading?",
+		}),
+	infoSet("citytour", "B1", "A day tour",
+		"You work for a travel company. A customer is calling with questions about a tour. Answer using the information on the page.",
+		"LAKESIDE DAY TOUR\nSaturday, August 8 · Price: $65 for adults, $30 for children under 12\nMeeting point: Central Station, Exit 3\n\n"+
+			"8:00 am   Bus leaves Central Station\n"+
+			"9:30 am   Walk around the old town (with a guide)\n"+
+			"11:30 am  Boat ride on the lake\n"+
+			"12:30 pm  Lunch at the Garden Restaurant (included)\n"+
+			"2:00 pm   Free time: craft market or glass museum\n"+
+			"4:00 pm   Bus returns, arriving at 5:30 pm\n\n"+
+			"If it rains, the boat ride will be replaced by a visit to the castle.",
+		[3]string{
+			"Hi, I have booked the tour on Saturday. Where do we meet, and what time does the bus leave?",
+			"I think I have to bring my own lunch. Is that correct?",
+			"Could you tell me everything we will do in the morning, before lunch?",
+		}),
+	infoSet("interviews", "B2", "Interview schedule",
+		"You work in the human resources department. A manager who is out of the office is calling about today's interviews. Answer using the information on the page.",
+		"INTERVIEWS – MARKETING ASSISTANT\nTuesday, March 3 · Meeting Room B\n\n"+
+			"10:00 – Lisa Brown – 3 years, advertising firm – can start April 1\n"+
+			"10:45 – Tom Walker – 1 year, online store – can start March 15\n"+
+			"11:30 – Nina Patel – 5 years, advertising firm – can start May 1\n"+
+			"1:30 – James Cole – CANCELED\n"+
+			"2:15 – Emma Stone-Lee – 2 years, hotel group – can start March 15",
+		[3]string{
+			"Hi, I am on my way to the office. What time is the first interview, and which room are we using?",
+			"I believe we are meeting James Cole right after lunch. Is that still the plan?",
+			"I would like to know more about the people who have worked for an advertising firm. What can you tell me about them?",
+		}),
+	[]SpeakingTask{
+		opinionTask("say-experience", "B1", "Experience or education",
+			"When a company hires a new employee, which is more important: work experience or a university degree? Give reasons and examples to support your opinion."),
+		opinionTask("say-travel", "B1", "Travelling alone or in a group",
+			"Some people like to travel alone, while others prefer to travel in a group. Which do you prefer, and why? Give reasons and examples to support your opinion."),
+		opinionTask("say-meetings", "B2", "Fewer meetings",
+			"Do you agree or disagree with this statement? Companies would be more successful if they had fewer meetings. Give reasons and examples to support your opinion."),
+	},
 )
 
 func concat(lists ...[]SpeakingTask) []SpeakingTask {
@@ -179,6 +252,10 @@ func (t SpeakingTask) Prompt() string {
 		return t.Text
 	case SpeakingPhoto:
 		return "Describe the photo in as much detail as you can."
+	case SpeakingInfo:
+		return t.Situation + "\n\n" + t.Info + "\n\n" + t.Question
+	case SpeakingOpinion:
+		return t.Question
 	default:
 		return t.Situation + "\n\n" + t.Question
 	}

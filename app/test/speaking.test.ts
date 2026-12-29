@@ -6,6 +6,7 @@ describe('speaking', () => {
     expect(nextQuestion('answer', 'coffee-1')).toBe('coffee-2')
     expect(nextQuestion('answer', 'coffee-2')).toBe('coffee-3')
     expect(nextQuestion('answer', 'coffee-3')).toBeNull()
+    expect(nextQuestion('info', 'workshop-1')).toBe('workshop-2')
     expect(nextQuestion('photo', 'photo-1')).toBeNull()
   })
 

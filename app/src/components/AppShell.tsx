@@ -57,6 +57,8 @@ const STUDY_ROUTES = [
   '/dialogues/:ref',
   '/writing/new/:task',
   '/speaking/new/:task',
+  '/mocks/new/:paper',
+  '/mocks/:id',
   '/vocabulary/practice',
   '/vocabulary/today/dictation',
   '/arena/duel',
@@ -74,7 +76,7 @@ export function AppShell() {
     && !matchPath('/dialogues/phrasebook', pathname)
     && STUDY_ROUTES.some((pattern) => matchPath(pattern, pathname))
   const section = '/' + pathname.split('/')[1].toLowerCase()
-  const toeic = ['/tests', '/speaking', '/writing'].includes(section) || !!matchPath('/vocabulary/toeic/*', pathname)
+  const toeic = ['/tests', '/mocks', '/speaking', '/writing'].includes(section) || !!matchPath('/vocabulary/toeic/*', pathname)
   const active = toeic ? TOEIC.to : section === '/path' ? PATH.to : section === '/achievements' ? PROFILE.to : section
   const training = active === '/dictation' || active === '/dialogues'
   const phoneActive = training ? TRAIN.to : PHONE_TABS.find((tab) => tab.to === active)?.to ?? PROFILE.to

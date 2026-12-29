@@ -47,11 +47,19 @@ func TestEverySpeakingTaskIsWhole(t *testing.T) {
 			if task.Set == "" || task.Situation == "" || task.Question == "" {
 				t.Errorf("%s is missing its question or situation", task.ID)
 			}
+		case SpeakingInfo:
+			if task.Set == "" || task.Info == "" || task.Question == "" || (task.Look > 0) != (task.Number == 1) {
+				t.Errorf("%s is missing its page or question, or is read at the wrong time", task.ID)
+			}
+		case SpeakingOpinion:
+			if task.Question == "" {
+				t.Errorf("%s asks nothing", task.ID)
+			}
 		default:
 			t.Errorf("%s is of no kind the database knows: %q", task.ID, task.Kind)
 		}
 	}
-	if kinds[SpeakingRead] == 0 || kinds[SpeakingPhoto] == 0 || kinds[SpeakingAnswer]%3 != 0 {
+	if kinds[SpeakingRead] == 0 || kinds[SpeakingPhoto] == 0 || kinds[SpeakingAnswer]%3 != 0 || kinds[SpeakingInfo]%3 != 0 {
 		t.Errorf("kinds: %v", kinds)
 	}
 }
