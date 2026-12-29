@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useT } from '../i18n'
+import { Medal } from '../components/Art'
 import { Loading } from '../components/LoadState'
 import { GAMES } from '../lib/games'
 import { useRemote } from '../lib/remote'
 import { repository, type GamesState, type WordLevel } from '../repository'
+import '../styles/arena.css'
 
 const LEVELS: WordLevel[] = ['A1', 'A2', 'B1', 'B2']
 
@@ -60,9 +62,59 @@ function Hub({ state }: { state: GamesState }) {
           )
         })}
       </div>
+      <WeekBoard />
       <Link to="/arena" className="btn btn-secondary" style={{ alignSelf: 'flex-start' }}>
         {t('games.arena')}
       </Link>
     </>
+  )
+}
+
+/** The week's board: each learner's best play in each game, added up. */
+function WeekBoard() {
+  const t = useT()
+  const remote = useRemote('', () => repository.gameBoard())
+  if (remote.state !== 'ready') return null
+  const board = remote.value
+  return (
+    <section className="stack gap-2" aria-labelledby="games-board">
+      <div className="row between wrap gap-2">
+        <h2 id="games-board" style={{ margin: 0 }}>
+          {t('games.board.title')}
+        </h2>
+        <span className="tag tag-neutral">{t('arena.board.endsIn', Math.max(1, board.daysLeft))}</span>
+      </div>
+      <div className="card-meta">{t('games.board.intro')}</div>
+      <div className="card-meta">{LEVELS.map((l) => `${l} ×${board.weights[l] / 100}`).join(' · ')}</div>
+      {board.lastWeek.length > 0 && (
+        <div className="card-meta">
+          {t('arena.board.lastWeek')}{' '}
+          {board.lastWeek.map((p, i) => (
+            <span key={p.userId}>
+              {i > 0 && ' · '}
+              <Medal place={p.rank} size={18} /> {p.name}
+            </span>
+          ))}
+        </div>
+      )}
+      {board.rows.length === 0 ? (
+        <div className="card-meta">{t('games.board.empty')}</div>
+      ) : (
+        <ol className="arena-board games-board" data-testid="games-board">
+          {board.rows.map((row) => (
+            <li key={row.userId} data-you={row.isYou || undefined}>
+              <span className="mono arena-board-rank">{row.rank <= 3 ? <Medal place={row.rank} size={22} label={`#${row.rank}`} /> : row.rank}</span>
+              <strong>
+                {row.name}
+                {row.isYou && ` (${t('dash.you')})`}
+              </strong>
+              <span className="card-meta">{t('games.board.games', row.games, GAMES.length)}</span>
+              <span className="mono">{t('arena.board.points', row.points)}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+      {board.you && <div className="card-meta">{t('arena.board.you', board.you.rank, board.you.points)}</div>}
+    </section>
   )
 }

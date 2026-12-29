@@ -1860,5 +1860,10 @@ export const vi: Messages = {
   'games.missed': 'Xem lại những từ này',
   'games.missedBody': 'Chúng đã vào Ôn lỗi sai và sẽ xuất hiện trong các ván sau.',
   'games.hear': (w: string) => `Nghe "${w}"`,
+  'games.board.title': 'Bảng xếp hạng tuần',
+  'games.board.intro': 'Cộng ván tốt nhất trong tuần của từng trò. Trình độ cao được nhân điểm nhiều hơn; thứ Hai mọi người bắt đầu lại.',
+  'games.board.empty': 'Tuần này chưa ai có điểm. Hãy là người đầu tiên!',
+  'games.board.games': (n: number, all: number) => `${n}/${all} trò`,
+  'games.board.worth': (n: number) => `Được ${n} điểm xếp hạng tuần`,
   'review.from.game': 'Trò chơi',
 }

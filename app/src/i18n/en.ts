@@ -1865,6 +1865,11 @@ export const en = {
   'games.missed': 'Look at these again',
   'games.missedBody': 'They are in Review mistakes and will come up in your next games.',
   'games.hear': (w: string) => `Hear "${w}"`,
+  'games.board.title': "This week's top players",
+  'games.board.intro': 'Your best play of the week in each game, added up. A higher level is worth more; everyone starts again on Monday.',
+  'games.board.empty': 'Nobody has scored this week yet. Be the first!',
+  'games.board.games': (n: number, all: number) => `${n}/${all} games`,
+  'games.board.worth': (n: number) => `${n} points on the weekly board`,
   'review.from.game': 'Games',
 } as const
 

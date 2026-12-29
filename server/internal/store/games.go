@@ -31,6 +31,18 @@ const (
 // minute has time for.
 var Games = map[string]int{GameCatch: 40, GameBuild: 14, GameMatch: 40}
 
+// gamePace is the least time an answer takes in each game, most of it the
+// answer being shown before the next one.
+var gamePace = map[string]time.Duration{
+	GameCatch: time.Second,
+	GameBuild: 2 * time.Second,
+	GameMatch: 400 * time.Millisecond,
+}
+
+// GameWeight is what a score is worth on the week's board at each level, in
+// hundredths, so that an easy level is not the way to the top.
+var GameWeight = map[string]int{"A1": 100, "A2": 120, "B1": 150, "B2": 200}
+
 // gameRight is how many right answers make a play that counts.
 const gameRight = 5
 
@@ -41,7 +53,7 @@ var (
 	// ErrNoGame is a game or a level there is not.
 	ErrNoGame = errors.New("no such game, or no such level")
 	// ErrGameSheet is a result no round could give.
-	ErrGameSheet = errors.New("a result answers each word of a round once")
+	ErrGameSheet = errors.New("a result answers the words of a round once each, in the time a person takes")
 )
 
 // GameBest is a learner's best at one level of a game.
@@ -97,12 +109,19 @@ func validGame(game, level string) bool {
 	return Games[game] > 0 && slices.Contains(WordbankLevels, level)
 }
 
-// GameRound is the words of one round: a few the learner has been getting
+// GameRound is one round given out: its result is sent back under its id.
+type GameRound struct {
+	ID    uuid.UUID       `json:"id"`
+	Words []WordbankEntry `json:"words"`
+}
+
+// GameRound draws the words of one round: a few the learner has been getting
 // wrong, the rest drawn from the level. A sentence to build is short enough
 // to be put in order in seconds.
-func (s *Store) GameRound(ctx context.Context, user uuid.UUID, game, level string) ([]WordbankEntry, error) {
+func (s *Store) GameRound(ctx context.Context, user uuid.UUID, game, level string, now time.Time) (GameRound, error) {
+	out := GameRound{}
 	if !validGame(game, level) {
-		return nil, ErrNoGame
+		return out, ErrNoGame
 	}
 	rows, err := s.pool.Query(ctx, `
 		with fits as (
@@ -123,13 +142,24 @@ func (s *Store) GameRound(ctx context.Context, user uuid.UUID, game, level strin
 		left join wordbank_audio a on a.word = w.word and a.example_hash = md5(w.example)
 		order by random()`, user, game, level, gameMistakes, Games[game])
 	if err != nil {
-		return nil, err
+		return out, err
 	}
-	return pgx.CollectRows(rows, func(r pgx.CollectableRow) (WordbankEntry, error) {
+	out.Words, err = pgx.CollectRows(rows, func(r pgx.CollectableRow) (WordbankEntry, error) {
 		var e WordbankEntry
 		err := r.Scan(&e.Word, &e.POS, &e.Level, &e.Topic, &e.Rank, &e.MeaningVi, &e.Example, &e.ExampleVi, &e.IPA, &e.ClipID)
 		return e, err
 	})
+	if err != nil {
+		return out, err
+	}
+	// Rounds nobody finished are of no use by the next day.
+	if _, err := s.pool.Exec(ctx, `delete from game_rounds where user_id = $1 and at < $2`, user, now.Add(-24*time.Hour)); err != nil {
+		return out, err
+	}
+	err = s.pool.QueryRow(ctx, `
+		insert into game_rounds (user_id, game, level, words, at) values ($1, $2, $3, $4, $5) returning id`,
+		user, game, level, wordsOf(out.Words), now).Scan(&out.ID)
+	return out, err
 }
 
 // GameAnswer is how one word of a round went.
@@ -140,8 +170,7 @@ type GameAnswer struct {
 
 // GamePlay is a finished game, its answers in the order they were given.
 type GamePlay struct {
-	Key     uuid.UUID    `json:"key"`
-	Level   string       `json:"level"`
+	Round   uuid.UUID    `json:"round"`
 	Answers []GameAnswer `json:"answers"`
 }
 
@@ -153,6 +182,8 @@ type GameResult struct {
 	Record bool `json:"record"`
 	// Coins is what the play earned: the game's first good one today.
 	Coins int `json:"coins"`
+	// Points is what the play is worth on the week's board.
+	Points int `json:"points"`
 }
 
 // ScoreGame is a play's points and its longest run of right answers: ten a
@@ -175,10 +206,10 @@ func ScoreGame(answers []GameAnswer) (score, streak int) {
 // FinishGame scores a play, keeps it, and remembers what it got wrong.
 func (s *Store) FinishGame(ctx context.Context, user uuid.UUID, game string, play GamePlay, now time.Time) (GameResult, error) {
 	var out GameResult
-	if !validGame(game, play.Level) {
+	if Games[game] == 0 {
 		return out, ErrNoGame
 	}
-	if play.Key == uuid.Nil || len(play.Answers) > Games[game] {
+	if len(play.Answers) > Games[game] {
 		return out, ErrGameSheet
 	}
 	words := make([]string, 0, len(play.Answers))
@@ -197,6 +228,34 @@ func (s *Store) FinishGame(ctx context.Context, user uuid.UUID, game string, pla
 		// One of a learner's plays at a time, so a day pays once.
 		if _, err := tx.Exec(ctx, `select pg_advisory_xact_lock(hashtext('game' || $1::text))`, user); err != nil {
 			return err
+		}
+		// Sent again: kept already, and answered as it was but for the coins.
+		var level string
+		err := tx.QueryRow(ctx, `
+			select p.score, p.points, (select max(b.score) from game_plays b where b.user_id = p.user_id and b.game = p.game and b.level = p.level)
+			from game_plays p where p.user_id = $1 and p.play_key = $2 and p.game = $3`, user, play.Round, game).
+			Scan(&out.Score, &out.Points, &out.Best)
+		if !errors.Is(err, pgx.ErrNoRows) {
+			return err
+		}
+		// The round is used up by its result.
+		var drawn []string
+		var began time.Time
+		err = tx.QueryRow(ctx, `delete from game_rounds where id = $1 and user_id = $2 and game = $3 returning level, words, at`,
+			play.Round, user, game).Scan(&level, &drawn, &began)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return ErrGameSheet
+		}
+		if err != nil {
+			return err
+		}
+		for _, w := range words {
+			if !slices.Contains(drawn, w) {
+				return ErrGameSheet
+			}
+		}
+		if now.Sub(began) < time.Duration(len(words))*gamePace[game] {
+			return ErrGameSheet
 		}
 		rows, err := tx.Query(ctx, `
 			select w.word, w.meaning_vi, w.example, w.example_vi, coalesce(g.ipa, '')
@@ -224,20 +283,16 @@ func (s *Store) FinishGame(ctx context.Context, user uuid.UUID, game string, pla
 			select count(*)::int, coalesce(max(score), 0)::int,
 			       (select exists (select 1 from game_plays where user_id = $1 and game = $2 and right_n >= $4 and at >= $5 and at < $6))
 			from game_plays where user_id = $1 and game = $2 and level = $3`,
-			user, game, play.Level, gameRight, start, end).Scan(&plays, &out.Best, &paid); err != nil {
-			return err
-		}
-		tag, err := tx.Exec(ctx, `
-			insert into game_plays (user_id, play_key, game, level, score, right_n, wrong_n, streak, at)
-			values ($1, $2, $3, $4, $5, $6, $7, $8, $9) on conflict (user_id, play_key) do nothing`,
-			user, play.Key, game, play.Level, score, right, len(words)-right, streak, now)
-		if err != nil {
+			user, game, level, gameRight, start, end).Scan(&plays, &out.Best, &paid); err != nil {
 			return err
 		}
 		out.Score = score
-		if tag.RowsAffected() == 0 {
-			// Sent again: kept already.
-			return nil
+		out.Points = score * GameWeight[level] / 100
+		if _, err := tx.Exec(ctx, `
+			insert into game_plays (user_id, play_key, game, level, score, points, right_n, wrong_n, streak, at)
+			values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+			user, play.Round, game, level, score, out.Points, right, len(words)-right, streak, now); err != nil {
+			return err
 		}
 		out.Record = plays > 0 && score > out.Best
 		out.Best = max(out.Best, score)

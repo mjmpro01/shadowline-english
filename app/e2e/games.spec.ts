@@ -45,6 +45,7 @@ test('words are caught by key and by tap, scored, paid once, and a miss is revie
   const done = page.getByTestId('game-done')
   await expect(done).toContainText('80 points')
   await expect(done).toContainText('+5 coins')
+  await expect(done).toContainText('96 points on the weekly board')
   await expect(done).toContainText('best run 5')
   await expect(done.locator('.game-missed')).toContainText(missed)
 
@@ -52,6 +53,12 @@ test('words are caught by key and by tap, scored, paid once, and a miss is revie
   await page.getByRole('button', { name: 'A2' }).click()
   await expect(page.getByTestId('game-catch')).toContainText('Best: 80')
   await expect(page.getByTestId('game-catch')).toContainText('Coins earned today')
+  // 80 at A2 is 96 on the week's board.
+  const row = page.getByTestId('games-board').getByRole('listitem')
+  await expect(row).toHaveCount(1)
+  await expect(row).toContainText('(You)')
+  await expect(row).toContainText('1/3 games')
+  await expect(row).toContainText('96')
 })
 
 test('a sentence is built in order, and lost on the second slip', async ({ page }) => {

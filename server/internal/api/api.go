@@ -220,6 +220,7 @@ func (s *Server) Routes() http.Handler {
 			r.Get("/speaking/{id}/audio", s.handleSpeakingAudio)
 			r.Delete("/speaking/{id}", s.handleDeleteSpeaking)
 			r.Get("/games", s.handleGames)
+			r.Get("/games/board", s.handleGameBoard)
 			r.Get("/games/{game}/round", s.handleGameRound)
 			r.Post("/games/{game}", s.handleFinishGame)
 			r.Get("/toeic/practice", s.handleToeicParts)
