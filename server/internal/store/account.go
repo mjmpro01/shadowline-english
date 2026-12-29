@@ -59,7 +59,8 @@ func (s *Store) ClipTitlesFor(ctx context.Context, userID uuid.UUID) (map[uuid.U
 // DeleteAccount removes a user and everything that is theirs — takes, words,
 // sessions, questions — and answers with the stored objects that were theirs
 // too, for the caller to delete once the rows are gone: the avatar (clips
-// bucket) and each take's recording and dub (takes bucket).
+// bucket), and each take's recording and dub and each spoken answer's recording
+// (takes bucket).
 //
 // Rows first, objects after. A crash in between leaves objects nothing points
 // at, which cost storage; the other order would leave rows pointing at objects
@@ -72,7 +73,9 @@ func (s *Store) DeleteAccount(ctx context.Context, userID uuid.UUID) (avatar *st
 		}
 		rows, err := tx.Query(ctx, `
 			select key from takes, unnest(array[audio_key, dub_key]) as key
-			where user_id = $1 and key is not null`, userID)
+			where user_id = $1 and key is not null
+			union all
+			select audio_key from speakings where user_id = $1`, userID)
 		if err != nil {
 			return err
 		}

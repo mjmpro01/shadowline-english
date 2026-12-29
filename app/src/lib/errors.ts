@@ -34,6 +34,8 @@ const BY_CODE: Record<string, MessageKey> = {
   'writing.tooLong': 'error.writingTooLong',
   'writing.topic': 'error.writingTopic',
   'writing.task': 'error.writingTask',
+  'speaking.task': 'error.speakingTask',
+  'limit.speaking': 'error.limitSpeaking',
   'arena.notEnoughCoins': 'error.arenaNotEnoughCoins',
   'arena.owned': 'error.arenaOwned',
   'arena.invalid': 'error.arenaInvalid',

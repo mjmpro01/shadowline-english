@@ -21,6 +21,7 @@ const CHOICES: Choice[] = [
   { to: '/review', art: 'review', img: '/ui/train-flashcards.webp', title: 'review.title', body: 'train.reviewBody' },
   { to: '/tests', art: 'tests', img: '/ui/blog-exams.webp', title: 'tests.title', body: 'train.testsBody' },
   { to: '/dialogues', art: 'dialogue', title: 'nav.dialogues', body: 'train.dialoguesBody' },
+  { to: '/speaking', art: 'speaking', img: '/ui/blog-speaking.webp', title: 'speaking.title', body: 'train.speakingBody' },
 ]
 
 const TUTOR: Choice = { to: '/dialogues/roleplay', art: 'tutor', title: 'roleplay.title', body: 'roleplay.trainBody' }

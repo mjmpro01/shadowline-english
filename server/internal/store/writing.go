@@ -113,6 +113,20 @@ func (s *Store) Writing(ctx context.Context, user, id uuid.UUID) (Writing, error
 	return out, err
 }
 
+// ExportWritings is every writing of a learner, whole, oldest first.
+func (s *Store) ExportWritings(ctx context.Context, user uuid.UUID) ([]Writing, error) {
+	rows, err := s.pool.Query(ctx, `select `+writingSummaryColumns+`, prompt, body, feedback
+		from writings where user_id = $1 order by created_at`, user)
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(rows, func(row pgx.CollectableRow) (Writing, error) {
+		var w Writing
+		err := scanWritingSummary(row, &w.WritingSummary, &w.Prompt, &w.Body, &w.Feedback)
+		return w, err
+	})
+}
+
 // DeleteWriting removes one of the learner's writings. The sentences it put in
 // the review stay there: they are the learner's mistakes, wherever made.
 func (s *Store) DeleteWriting(ctx context.Context, user, id uuid.UUID) error {

@@ -94,6 +94,8 @@ type limits struct {
 	// Lookups of words nobody has looked up before, per learner: each is a
 	// dictionary request and often a model call, paid for.
 	newWords *window
+	// Spoken answers per learner: each is seconds of the scoring worker.
+	speakings *window
 }
 
 func newLimits() *limits {
@@ -103,6 +105,7 @@ func newLimits() *limits {
 		registrations: newWindow(5, time.Hour),
 		mails:         newWindow(3, time.Hour),
 		newWords:      newWindow(60, time.Hour),
+		speakings:     newWindow(60, time.Hour),
 	}
 }
 
