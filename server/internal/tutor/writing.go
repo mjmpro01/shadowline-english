@@ -21,6 +21,10 @@ const (
 	WritingOpinion = "opinion"
 	// WritingFree is a topic of the learner's own.
 	WritingFree = "free"
+	// WritingSentence is one sentence about a photo with two words to use,
+	// like questions 1 to 5. Only the mock tests have them: a sentence is too
+	// little for the marks a practice writing gets.
+	WritingSentence = "sentence"
 )
 
 // FreeTask is the id of the task with the learner's own topic.
@@ -34,6 +38,13 @@ type WritingTask struct {
 	Title string `json:"title"`
 	// Email is the message to answer, for an email task.
 	Email string `json:"email,omitempty"`
+	// Image is the photo to write about (app/public/toeic/p1/<image>.webp),
+	// Scene what it shows in Vietnamese for whoever cannot see it, Shows the
+	// same for the grader alone, and Use the two words to use.
+	Image string   `json:"image,omitempty"`
+	Scene string   `json:"scene,omitempty"`
+	Shows string   `json:"-"`
+	Use   []string `json:"use,omitempty"`
 	// Prompt is what the writing has to do.
 	Prompt string `json:"prompt"`
 	// MinWords and MaxWords are the length asked for.
@@ -280,20 +291,25 @@ func ParseGrade(answer string) (Grade, error) {
 	g.Improved = strings.TrimSpace(g.Improved)
 	g.Strengths = nonEmpty(g.Strengths)
 	g.Tips = nonEmpty(g.Tips)
+	g.Corrections = realCorrections(g.Corrections, maxCorrections)
+	return g, nil
+}
+
+// realCorrections is the first most corrections that change something.
+func realCorrections(list []Correction, most int) []Correction {
 	kept := []Correction{}
-	for _, c := range g.Corrections {
+	for _, c := range list {
 		c.Original, c.Corrected = strings.TrimSpace(c.Original), strings.TrimSpace(c.Corrected)
 		c.Why, c.Vi = strings.TrimSpace(c.Why), strings.TrimSpace(c.Vi)
 		if c.Original == "" || c.Corrected == "" || c.Original == c.Corrected {
 			continue
 		}
 		kept = append(kept, c)
-		if len(kept) == maxCorrections {
+		if len(kept) == most {
 			break
 		}
 	}
-	g.Corrections = kept
-	return g, nil
+	return kept
 }
 
 func nonEmpty(list []string) []string {

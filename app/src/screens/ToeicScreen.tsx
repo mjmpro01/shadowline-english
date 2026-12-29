@@ -20,14 +20,17 @@ const WORDS: Skill = { to: '/vocabulary/toeic', img: '/ui/blog-vocabulary.webp',
 const SPEAKING: Skill = { to: '/speaking', img: '/ui/blog-speaking.webp', title: 'speaking.title', body: 'train.speakingBody' }
 const WRITING: Skill = { to: '/writing', img: '/ui/blog-work.webp', title: 'writing.title', body: 'train.writingBody' }
 
+const MOCKS: Skill = { to: '/mocks', img: '/ui/blog-exams.webp', title: 'mock.title', body: 'mock.entry' }
+
 /**
  * Luyện TOEIC: everything for the TOEIC in one place — its words, speaking
  * and writing, then the Listening and Reading tests, the full ones first.
  */
 export function ToeicScreen() {
   const t = useT()
-  // Writing is marked by the tutor alone, so it is offered only with one.
-  const skills = useTutorEnabled() ? [WORDS, SPEAKING, WRITING] : [WORDS, SPEAKING]
+  // Writing and the mock tests are marked by the tutor, so they are offered
+  // only with one.
+  const skills = useTutorEnabled() ? [WORDS, SPEAKING, WRITING, MOCKS] : [WORDS, SPEAKING]
   const remote = useRemote('tests', () => repository.bankTests())
 
   return (

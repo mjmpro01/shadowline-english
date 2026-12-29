@@ -8,7 +8,7 @@ import { explain } from '../lib/errors'
 import { useRemote } from '../lib/remote'
 import { useTutorEnabled } from '../lib/roleplay'
 import { scoreTone } from '../lib/writing'
-import { repository, type WritingKind, type WritingSummary, type WritingTask } from '../repository'
+import { repository, type WritingSummary, type WritingTask } from '../repository'
 
 /**
  * Luyện viết: the tasks to write to — emails to answer, opinions to give, a
@@ -114,7 +114,7 @@ export function WritingScreen() {
 }
 
 /** The tasks of one kind, each a card to start writing from. */
-function Kind({ kind, tasks, t }: { kind: Exclude<WritingKind, 'free'>; tasks: WritingTask[]; t: Translate }) {
+function Kind({ kind, tasks, t }: { kind: 'email' | 'opinion'; tasks: WritingTask[]; t: Translate }) {
   const mine = tasks.filter((task) => task.kind === kind)
   if (mine.length === 0) return null
   return (

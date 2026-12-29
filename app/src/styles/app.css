@@ -5466,3 +5466,68 @@ h1.shelf-title.shelf-title {
   background: var(--color-accent);
   transform-origin: left;
 }
+.speaking-info {
+  margin: 0;
+  overflow-x: auto;
+  white-space: pre;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 640px) {
+  .speaking-info {
+    white-space: pre-wrap;
+  }
+}
+
+/* — Thi thử Nói & Viết — */
+/* No tutor to ask, or to sit on the buttons, while a test is on. */
+.learn-shell:has(.mock-running) .tutor-launcher {
+  display: none;
+}
+.mock-question {
+  margin: 0;
+  font-size: 24px;
+}
+.mock-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-block: var(--space-2);
+  background: var(--color-bg);
+}
+.mock-clock {
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.mock-pick {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mock-pick[data-done='true'] {
+  border-color: var(--score-good);
+}
+.mock-pick[aria-current] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+.mock-words {
+  font-size: 20px;
+  text-align: center;
+}
+.mock-item summary {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 28px;
+  cursor: pointer;
+}

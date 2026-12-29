@@ -129,12 +129,7 @@ func (s *Server) handleMarkSpeaking(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		score = int(math.Round(min(1, max(0, words.Accuracy)) * 100))
-		for _, word := range words.Missed {
-			review = append(review, store.NewMistake{
-				Kind: store.MistakeSay, Item: word, Source: store.FromSpeaking,
-				Detail: store.MistakeDetail{Example: sentenceWith(answer.Line, word)},
-			})
-		}
+		review = missedLines(answer.Line, words)
 	} else {
 		grade, ok := s.gradeSpeaking(w, r, answer, body.Locale)
 		if !ok {
@@ -181,6 +176,18 @@ func (s *Server) gradeSpeaking(w http.ResponseWriter, r *http.Request, answer st
 		return tutor.Grade{}, false
 	}
 	return grade, true
+}
+
+// missedLines is the words not heard, to come back in the review.
+func missedLines(text string, words heardWords) []store.NewMistake {
+	var out []store.NewMistake
+	for _, word := range words.Missed {
+		out = append(out, store.NewMistake{
+			Kind: store.MistakeSay, Item: word, Source: store.FromSpeaking,
+			Detail: store.MistakeDetail{Example: sentenceWith(text, word)},
+		})
+	}
+	return out
 }
 
 // sentenceWith is the sentence of a text that has a word in it, for the review

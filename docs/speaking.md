@@ -8,10 +8,13 @@ Speaking:
 | `read` (đọc to) | 1–2 | 45 / 45 giây | Máy, theo số từ nghe ra được |
 | `photo` (tả ảnh) | 3–4 | 45 / 30 giây | Gia sư AI |
 | `answer` (trả lời câu hỏi) | 5–7 | 3 / 15, 15, 30 giây | Gia sư AI |
+| `info` (trả lời theo bảng thông tin) | 8–10 | đọc bảng 45 giây, rồi 3 / 15, 15, 30 giây | Gia sư AI |
+| `opinion` (nêu quan điểm) | 11 | 45 / 60 giây | Gia sư AI |
 
 Đề nằm trong code server (`tutor.SpeakingTasks` trong
 `server/internal/tutor/speaking.go`), do dự án tự viết, không chép từ đề thi.
-Hiện có 6 đoạn đọc, 8 ảnh và 4 bộ câu hỏi (mỗi bộ 3 câu).
+Hiện có 6 đoạn đọc, 8 ảnh, 4 bộ câu hỏi và 3 bảng thông tin (mỗi bộ 3 câu), 3 câu
+nêu quan điểm. Đề thi thử lấy đề từ đây, xem [mock.md](mock.md).
 
 Muốn thêm đề: thêm vào `SpeakingTasks`, với `id` không trùng.
 

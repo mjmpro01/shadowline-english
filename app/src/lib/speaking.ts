@@ -1,9 +1,9 @@
 import type { SpeakingWords } from '../repository'
 
 /** The task after this one in its set of questions ("coffee-1" → "coffee-2"),
- *  null after the last. A set has three (tutor.answerSet on the server). */
+ *  null after the last. A set has three (tutor.answerSet and infoSet on the server). */
 export function nextQuestion(kind: string, task: string): string | null {
-  const found = kind === 'answer' ? /^(.+)-([12])$/.exec(task) : null
+  const found = kind === 'answer' || kind === 'info' ? /^(.+)-([12])$/.exec(task) : null
   return found ? `${found[1]}-${Number(found[2]) + 1}` : null
 }
 

@@ -66,6 +66,11 @@ func (s *Server) handleExportAccount(w http.ResponseWriter, r *http.Request) {
 		s.failErr(w, err, "export writings")
 		return
 	}
+	mocks, err := s.Store.ExportMocks(ctx, u.ID)
+	if err != nil {
+		s.failErr(w, err, "export mock tests")
+		return
+	}
 	speakings, err := s.Store.ExportSpeakings(ctx, u.ID)
 	if err != nil {
 		s.failErr(w, err, "export spoken answers")
@@ -135,6 +140,7 @@ func (s *Server) handleExportAccount(w http.ResponseWriter, r *http.Request) {
 		"tutorConversations": conversations,
 		"writings":           orNone(writings),
 		"spokenAnswers":      spoken,
+		"mockTests":          orNone(mocks),
 	})
 }
 

@@ -91,10 +91,11 @@ func (s *Store) CreateSpeaking(ctx context.Context, user uuid.UUID, in NewSpeaki
 		user, in.Task, in.Kind, in.Title, in.Prompt, in.Line, in.AudioKey))
 }
 
-// Speakings is a learner's spoken answers, the latest first.
+// Speakings is a learner's spoken answers, the latest first. A mock test's are
+// with the test (Mock).
 func (s *Store) Speakings(ctx context.Context, user uuid.UUID, limit int) ([]SpeakingSummary, error) {
 	rows, err := s.pool.Query(ctx, `select `+speakingSummaryColumns+` from speakings
-		where user_id = $1 order by created_at desc limit $2`, user, limit)
+		where user_id = $1 and mock_id is null order by created_at desc limit $2`, user, limit)
 	if err != nil {
 		return nil, err
 	}
@@ -121,7 +122,7 @@ func (s *Store) Speaking(ctx context.Context, user, id uuid.UUID) (Speaking, err
 func (s *Store) StartMarking(ctx context.Context, user, id uuid.UUID, now time.Time) (Speaking, error) {
 	out, err := scanSpeaking(s.pool.QueryRow(ctx, `
 		update speakings set marking_at = $3
-		where id = $1 and user_id = $2 and status = 'heard'
+		where id = $1 and user_id = $2 and status = 'heard' and mock_id is null
 		  and (marking_at is null or marking_at < $4)
 		returning `+speakingColumns, id, user, now, now.Add(-markingFor)))
 	if errors.Is(err, ErrNotFound) {
@@ -189,7 +190,7 @@ func (s *Store) ExportSpeakings(ctx context.Context, user uuid.UUID) ([]Speaking
 // stays there.
 func (s *Store) DeleteSpeaking(ctx context.Context, user, id uuid.UUID) (string, error) {
 	var key string
-	err := s.pool.QueryRow(ctx, `delete from speakings where id = $1 and user_id = $2 returning audio_key`,
+	err := s.pool.QueryRow(ctx, `delete from speakings where id = $1 and user_id = $2 and mock_id is null returning audio_key`,
 		id, user).Scan(&key)
 	return key, mapErr(err)
 }
