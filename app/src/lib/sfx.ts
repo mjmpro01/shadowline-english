@@ -32,6 +32,9 @@ export type Sfx =
   | 'clash'
   | 'launch'
   | 'land'
+  // The quick games' answers: short, so the word said after is heard.
+  | 'right'
+  | 'wrong'
 
 /** Whether the duel makes sound: on unless the learner turned it off. */
 export function soundOn(): boolean {
@@ -160,6 +163,13 @@ export function play(sfx: Sfx): void {
   try {
     if (playRecorded(a, sfx)) return
     switch (sfx) {
+      case 'right':
+        tone(a, t, 660, 660, 0.07, 'triangle', 0.12)
+        tone(a, t + 0.07, 990, 990, 0.1, 'triangle', 0.12)
+        break
+      case 'wrong':
+        tone(a, t, 220, 150, 0.18, 'triangle', 0.18)
+        break
       case 'dash':
         noise(a, t, 0.18, 0.3, 5000)
         tone(a, t, 600, 1500, 0.15, 'sine', 0.05)

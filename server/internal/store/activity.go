@@ -50,6 +50,7 @@ var activityPoints = map[string]int{
 	ActSpeaking:        10,
 	ActMock:            20,
 	ActToeicPart:       5,
+	ActGame:            5,
 }
 
 // Goals a learner can choose, in points a day.

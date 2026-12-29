@@ -15,6 +15,7 @@ interface Choice {
 
 const CHOICES: Choice[] = [
   { to: '/library', art: 'shadow', title: 'nav.library', body: 'train.shadowBody' },
+  { to: '/games', art: 'games', img: '/ui/blog-study.webp', title: 'nav.games', body: 'games.intro' },
   { to: '/dictation', art: 'dictation', title: 'nav.dictation', body: 'train.dictationBody' },
   { to: '/vocabulary/today', art: 'daily', title: 'daily.title', body: 'train.dailyBody' },
   { to: '/vocabulary/practice', art: 'flashcards', title: 'train.cardsTitle', body: 'train.cardsBody' },

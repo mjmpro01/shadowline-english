@@ -1,0 +1,103 @@
+import { expect, test, type Page } from '@playwright/test'
+import { asLearner, startFresh } from './session'
+
+/** Trò chơi: the one-minute games. The browser under test has a voice that may
+ *  say nothing, so what to catch is read from the page. */
+test.beforeEach(async ({ page }) => {
+  await startFresh(page)
+  await asLearner(page)
+})
+
+/** Runs the clock out on a fake clock. */
+const timeUp = async (page: Page) => {
+  for (let i = 0; i < 6 && !(await page.getByTestId('game-done').isVisible()); i++) await page.clock.runFor(45_000)
+}
+
+test('words are caught by key and by tap, scored, paid once, and a miss is reviewed', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/games')
+  await page.getByRole('button', { name: 'A2' }).click()
+  await expect(page.getByTestId('game-catch')).toContainText('No score yet')
+  await expect(page.getByTestId('game-catch')).toContainText('+5 coins today')
+  await page.getByTestId('game-catch').click()
+  await page.getByRole('button', { name: 'Start' }).click()
+
+  const field = page.getByTestId('game-field')
+  const lanes = field.locator('.game-lane')
+  let missed = ''
+  for (let i = 0; i < 7; i++) {
+    const target = (await field.getAttribute('data-target')) ?? ''
+    const words = await lanes.locator('.game-falling').allTextContents()
+    expect(new Set(words).size).toBe(4)
+    const at = words.indexOf(target)
+    if (i === 5) {
+      missed = target
+      await lanes.nth((at + 1) % 4).click()
+      await expect(page.locator('.game-ask')).toContainText(target)
+    } else if (i % 2) await page.keyboard.press(String(at + 1))
+    else await lanes.nth(at).click()
+    await expect(page.getByTestId('game-score')).toHaveText(['10', '20', '30', '50', '70', '70', '80'][i])
+    await page.clock.runFor(2100)
+    await expect(field).not.toHaveAttribute('data-target', target)
+  }
+  // Nothing more is caught: the words land, and the minute ends.
+  await timeUp(page)
+  const done = page.getByTestId('game-done')
+  await expect(done).toContainText('80 points')
+  await expect(done).toContainText('+5 coins')
+  await expect(done).toContainText('best run 5')
+  await expect(done.locator('.game-missed')).toContainText(missed)
+
+  await done.getByRole('link', { name: 'Another game' }).click()
+  await page.getByRole('button', { name: 'A2' }).click()
+  await expect(page.getByTestId('game-catch')).toContainText('Best: 80')
+  await expect(page.getByTestId('game-catch')).toContainText('Coins earned today')
+})
+
+test('a sentence is built in order, and lost on the second slip', async ({ page }) => {
+  await page.goto('/games/build?level=A1')
+  await page.getByRole('button', { name: 'Start' }).click()
+  const game = page.getByTestId('game-build')
+  const open = (w: string) => game.locator('.game-tile:not([disabled])').getByText(w, { exact: true }).first()
+
+  const first = (await game.getAttribute('data-sentence')) ?? ''
+  for (const w of first.split(/\s+/)) await open(w).click()
+  await expect(page.locator('.game-line')).toHaveAttribute('data-state', 'right')
+  await expect(page.getByTestId('game-score')).toHaveText('10')
+
+  await expect(game).not.toHaveAttribute('data-sentence', first)
+  const second = (await game.getAttribute('data-sentence')) ?? ''
+  const wrong = second.split(/\s+/).find((w) => w !== second.split(/\s+/)[0]) ?? ''
+  await open(wrong).click()
+  await expect(game.getByRole('status')).toContainText('One more slip')
+  await open(wrong).click()
+  await expect(page.locator('.game-line')).toHaveText(second)
+  await expect(page.locator('.game-line')).toHaveAttribute('data-state', 'wrong')
+  await expect(page.getByTestId('game-score')).toHaveText('10')
+})
+
+test('words are matched with their meanings, board after board', async ({ page }) => {
+  await page.goto('/games/match?level=B1')
+  await page.getByRole('button', { name: 'Start' }).click()
+  const en = page.getByTestId('match-en').getByRole('button')
+  const vi = page.getByTestId('match-vi')
+  const ids = await en.evaluateAll((all) => all.map((b) => b.getAttribute('data-pair') ?? ''))
+  expect(ids).toHaveLength(5)
+  const tap = async (word: string, meaning: string) => {
+    await page.getByTestId('match-en').locator(`[data-pair="${word}"]`).click()
+    await vi.locator(`[data-pair="${meaning}"]`).click()
+  }
+  // Paired wrong, a word can still be paired, for nothing.
+  await tap(ids[0], ids[1])
+  await tap(ids[0], ids[0])
+  await expect(page.getByTestId('game-score')).toHaveText('0')
+  for (const id of ids.slice(1)) await tap(id, id)
+  await expect(page.getByTestId('game-score')).toHaveText('50')
+  await expect(en.first()).not.toHaveAttribute('data-pair', ids[0])
+  await expect(vi.locator('button:not([disabled])')).toHaveCount(5)
+})
+
+test('there is no fourth game', async ({ page }) => {
+  await page.goto('/games/chess')
+  await expect(page.getByRole('alert')).toHaveText('There is no such game.')
+})

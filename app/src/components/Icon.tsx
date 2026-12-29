@@ -5,6 +5,15 @@ const PATHS: Record<string, React.ReactNode> = {
   flame: (
     <path d="M12 2c1 4 4 5 4 9a4 4 0 0 1-8 0c0-1.5.6-2.4 1.2-3.3C8.4 9.6 7 11.4 7 14a5 5 0 0 0 10 0c0-5-3-8-5-12z" />
   ),
+  gamepad: (
+    <>
+      <line x1="6" x2="10" y1="12" y2="12" />
+      <line x1="8" x2="8" y1="10" y2="14" />
+      <line x1="15" x2="15.01" y1="13" y2="13" />
+      <line x1="18" x2="18.01" y1="11" y2="11" />
+      <rect width="20" height="12" x="2" y="6" rx="2" />
+    </>
+  ),
   sword: (
     <>
       <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" />

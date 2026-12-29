@@ -1822,6 +1822,50 @@ export const en = {
   'toeic.total': (total: number) => `≈ ${total}/990`,
   'toeic.estimate': 'An estimated score, not an official TOEIC result: the right answers in each half, scaled to 5–495.',
   'toeic.right': (right: number, out: number) => `${right}/${out} right`,
+
+  // Games
+  'nav.games': 'Games',
+  'games.intro': 'One-minute games with the words you need: listen, build sentences and match meanings.',
+  'games.level': 'Level',
+  'games.catch': 'Catch the word',
+  'games.catch.body': 'Hear a word and catch it before it lands. Trains your ear.',
+  'games.catch.how': 'You hear a word while four fall. Tap the one you heard, or press 1–4.',
+  'games.build': 'Build the sentence',
+  'games.build.body': 'Put the words in order from the meaning. Trains word order.',
+  'games.build.how': 'Read the Vietnamese and tap the English words in order. You can slip once per sentence.',
+  'games.match': 'Match the meaning',
+  'games.match.body': 'Pair each word with its meaning. Trains vocabulary.',
+  'games.match.how': 'Tap a word, then its meaning. A word matched wrong no longer scores.',
+  'games.howTime': (s: number) => `You have ${s} seconds. The clock stops while an answer is shown.`,
+  'games.howCombo': 'Every 3 right in a row raises the multiplier, up to ×5.',
+  'games.best': (n: number) => `Best: ${n}`,
+  'games.noBest': 'No score yet',
+  'games.coins': (n: number) => `+${n} coins today`,
+  'games.paid': 'Coins earned today',
+  'games.arena': 'Go to the Arena',
+  'games.all': 'All games',
+  'games.unknown': 'There is no such game.',
+  'games.start': 'Start',
+  'games.left': (n: number) => `${n} seconds left`,
+  'games.combo': (n: number) => `×${n}`,
+  'games.quit': 'Quit the game',
+  'games.useMeaning': "Can't listen now? Show the meaning",
+  'games.useSound': 'Play by listening',
+  'games.slip': 'Not that word. One more slip and the sentence is lost.',
+  'games.words': 'Words',
+  'games.meanings': 'Meanings',
+  'games.points': (n: number) => `${n} points`,
+  'games.none': 'No answers this time. Have another go!',
+  'games.record': 'New record!',
+  'games.summary': (right: number, all: number, streak: number) => `${right} of ${all} right · best run ${streak}`,
+  'games.earned': (n: number) => `+${n} coins`,
+  'games.notSaved': 'The score could not be saved.',
+  'games.again': 'Play again',
+  'games.other': 'Another game',
+  'games.missed': 'Look at these again',
+  'games.missedBody': 'They are in Review mistakes and will come up in your next games.',
+  'games.hear': (w: string) => `Hear "${w}"`,
+  'review.from.game': 'Games',
 } as const
 
 /** Every key the app can ask for. Other locales are checked against this. */
@@ -1839,4 +1883,5 @@ export type Messages = {
   [K in MessageKey]: (typeof en)[K] extends (...args: infer A) => string
     ? (...args: A) => string
     : string
+
 }

@@ -255,6 +255,10 @@ export interface Repository {
   speakingAudio(id: string): Promise<string | null>
   deleteSpeaking(id: string): Promise<void>
   /** The seven parts, and how much of each has been practised. */
+  games(): Promise<GamesState>
+  /** The words of a new round of a game. */
+  gameRound(game: string, level: string): Promise<BankWord[]>
+  finishGame(game: GameName, play: { key: string; level: string; answers: { word: string; right: boolean }[] }): Promise<GameResult>
   toeicParts(): Promise<{ parts: ToeicPartCard[] }>
   /** The next set of a part to practise, without its answers. */
   toeicPart(part: string): Promise<BankPart>
@@ -620,7 +624,7 @@ export interface Mistake {
   id: number
   kind: MistakeKind
   item: string
-  source: 'path' | 'exam' | 'daily' | 'duel' | 'dictation' | 'take' | 'test' | 'toeic' | 'writing' | 'speaking'
+  source: 'path' | 'exam' | 'daily' | 'duel' | 'dictation' | 'take' | 'test' | 'toeic' | 'writing' | 'speaking' | 'game'
   detail: {
     meaningVi?: string
     ipa?: string
@@ -1133,6 +1137,25 @@ export interface BankWord {
   ipa: string
   /** The clip that reads the example aloud, once the server has made it. */
   clipId?: string | null
+}
+
+export type GameName = 'catch' | 'build' | 'match'
+
+/** What the games' page shows. */
+export interface GamesState {
+  level: WordLevel
+  best: { game: GameName; level: WordLevel; score: number; plays: number }[]
+  /** The games that have given their coins today. */
+  paid: GameName[]
+  coins: number
+}
+
+export interface GameResult {
+  score: number
+  best: number
+  /** A best beaten: not a first play's. */
+  record: boolean
+  coins: number
 }
 
 export interface DailyPrefs {
@@ -2157,6 +2180,19 @@ class ApiRepository implements Repository {
 
   deleteSpeaking(id: string) {
     return api.del(`/api/speaking/${id}`)
+  }
+
+  games() {
+    return api.get<GamesState>('/api/games')
+  }
+
+  async gameRound(game: string, level: string) {
+    const { words } = await api.get<{ words: BankWord[] }>(`/api/games/${encodeURIComponent(game)}/round?level=${encodeURIComponent(level)}`)
+    return words
+  }
+
+  finishGame(game: GameName, play: { key: string; level: string; answers: { word: string; right: boolean }[] }) {
+    return api.send<GameResult>('POST', `/api/games/${game}`, play)
   }
 
   toeicParts() {
