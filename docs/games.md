@@ -20,8 +20,7 @@ chọn. Mặc định là trình độ đã chọn cho Từ mới hôm nay. Trê
 
 Mỗi câu đúng 10 điểm, nhân hệ số: từ câu thứ 4 liên tiếp ×2, thứ 7 ×3, tối đa ×5; sai là
 về ×1. App hiện điểm ngay, máy chủ tính lại từ danh sách câu trả lời (`store.ScoreGame`)
-và giữ kỷ lục theo từng trò, từng trình độ. Máy chủ tin đúng/sai do app báo, nên điểm này
-không dùng để xếp hạng với người khác.
+và giữ kỷ lục theo từng trò, từng trình độ.
 
 Mỗi trò, ván đầu tiên trong ngày có từ 5 câu đúng được **5 điểm** (`game`), kèm 5 xu tiêu
 trong Đấu trường. Chơi thêm không được thêm.
@@ -29,11 +28,26 @@ trong Đấu trường. Chơi thêm không được thêm.
 Từ hay câu làm sai vào Ôn lỗi sai (`game`). Mỗi ván mới lấy lại tối đa 6 mục đang sai của
 người học, từ bất kỳ phần nào của app và bất kỳ trình độ nào.
 
+## Bảng xếp hạng tuần
+
+Tuần tính từ thứ Hai đến Chủ nhật, giờ Việt Nam. Điểm của một người là tổng **ván tốt
+nhất trong tuần của từng trò**, nên chơi thêm chỉ có ích khi chơi hay hơn hoặc thử trò
+khác. Mỗi ván được nhân theo trình độ (`store.GameWeight`): A1 ×1, A2 ×1,2, B1 ×1,5,
+B2 ×2. Bằng điểm thì ai đạt trước đứng trên. Bảng hiện 10 người đầu, hạng của bạn nếu
+thấp hơn, và ba người đầu tuần trước. Bảng không trả thưởng.
+
+Chống gian lận: máy chủ giữ các từ của mỗi ván đã phát (`game_rounds`). Kết quả chỉ được
+nhận khi đúng ván đó, đúng người, đúng các từ đó, mỗi ván một lần, và không nhanh hơn mức
+người chơi thật làm được (`gamePace`). Ván lưu trước khi có bước này không tính vào bảng.
+**Giới hạn:** đúng hay sai vẫn do app báo. Người biết lập trình có thể tự gửi một kết quả
+giả trông hợp lý, nên đừng gắn phần thưởng lớn vào bảng này.
+
 ## API
 
 - `GET /api/games`: trình độ, kỷ lục, trò đã nhận xu hôm nay.
-- `GET /api/games/{game}/round?level=`: các từ của một ván.
-- `POST /api/games/{game}` với `{key, level, answers}`: lưu ván, trả điểm, kỷ lục, xu. Gửi
-  lại cùng `key` không tính hai lần.
+- `GET /api/games/board`: bảng xếp hạng tuần.
+- `GET /api/games/{game}/round?level=`: `{id, words}`, một ván mới.
+- `POST /api/games/{game}` với `{round, answers}`: lưu ván, trả điểm, kỷ lục, xu, điểm xếp
+  hạng. Gửi lại cùng `round` không tính hai lần.
 
-Bảng `game_plays` (migration `00075`).
+Bảng `game_plays` (migration `00075`) và `game_rounds` (migration `00076`).

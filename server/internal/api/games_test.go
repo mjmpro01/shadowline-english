@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"context"
 	"net/http"
 	"strings"
 	"testing"
@@ -13,11 +14,9 @@ import (
 func TestAGameIsDrawnScoredAndPaidOnceADay(t *testing.T) {
 	h := newHarness(t)
 	learner := h.login("learner@example.com")
-	round := func(game, level string) []store.WordbankEntry {
+	round := func(game, level string) store.GameRound {
 		t.Helper()
-		return expect[struct {
-			Words []store.WordbankEntry `json:"words"`
-		}](t, learner.do("GET", "/api/games/"+game+"/round?level="+level, "", nil), http.StatusOK).Words
+		return h.gameRound(t, learner, game, level)
 	}
 	state := func() store.GamesState {
 		t.Helper()
@@ -29,13 +28,14 @@ func TestAGameIsDrawnScoredAndPaidOnceADay(t *testing.T) {
 	for _, path := range []string{"chess/round?level=A1", "catch/round?level=C1", "catch/round"} {
 		expectStatus(t, learner.do("GET", "/api/games/"+path, "", nil), http.StatusNotFound)
 	}
-	for _, e := range round("build", "B1") {
+	for _, e := range round("build", "B1").Words {
 		if n := len(strings.Fields(e.Example)); n < 4 || n > 9 || e.Level != "B1" || e.ExampleVi == "" {
 			t.Fatalf("a sentence to build: %+v", e)
 		}
 	}
 
-	words := round("catch", "A2")
+	first := round("catch", "A2")
+	words := first.Words
 	if len(words) != 40 || words[0].Level != "A2" || words[0].MeaningVi == "" {
 		t.Fatalf("%d words, first %+v", len(words), words[0])
 	}
@@ -44,20 +44,21 @@ func TestAGameIsDrawnScoredAndPaidOnceADay(t *testing.T) {
 	for i, w := range words[:7] {
 		answers = append(answers, store.GameAnswer{Word: w.Word, Right: i != 5})
 	}
-	play := store.GamePlay{Key: uuid.New(), Level: "A2", Answers: answers}
+	play := store.GamePlay{Round: first.ID, Answers: answers}
 	finish := func(game string, p store.GamePlay) *http.Response { return learner.json("POST", "/api/games/"+game, p) }
-	if got := expect[store.GameResult](t, finish("catch", play), http.StatusOK); got != (store.GameResult{Score: 80, Best: 80, Coins: 5}) {
+	if got := expect[store.GameResult](t, finish("catch", play), http.StatusOK); got != (store.GameResult{Score: 80, Best: 80, Coins: 5, Points: 96}) {
 		t.Fatalf("the first play: %+v", got)
 	}
 	// Sent again, it is the same play.
-	if got := expect[store.GameResult](t, finish("catch", play), http.StatusOK); got != (store.GameResult{Score: 80, Best: 80}) {
+	if got := expect[store.GameResult](t, finish("catch", play), http.StatusOK); got != (store.GameResult{Score: 80, Best: 80, Points: 96}) {
 		t.Fatalf("sent again: %+v", got)
 	}
-	better := store.GamePlay{Key: uuid.New(), Level: "A2"}
-	for _, w := range words[10:20] {
+	second := round("catch", "A2")
+	better := store.GamePlay{Round: second.ID}
+	for _, w := range second.Words[10:20] {
 		better.Answers = append(better.Answers, store.GameAnswer{Word: w.Word, Right: true})
 	}
-	if got := expect[store.GameResult](t, finish("catch", better), http.StatusOK); got != (store.GameResult{Score: 220, Best: 220, Record: true}) {
+	if got := expect[store.GameResult](t, finish("catch", better), http.StatusOK); got != (store.GameResult{Score: 220, Best: 220, Record: true, Points: 264}) {
 		t.Fatalf("a record: %+v", got)
 	}
 	if s := state(); len(s.Best) != 1 || s.Best[0] != (store.GameBest{Game: "catch", Level: "A2", Score: 220, Plays: 2}) || len(s.Paid) != 1 {
@@ -72,27 +73,94 @@ func TestAGameIsDrawnScoredAndPaidOnceADay(t *testing.T) {
 		t.Fatalf("%d words in the review, want 1", n)
 	}
 	found := false
-	for _, w := range round("match", "B2") {
+	for _, w := range round("match", "B2").Words {
 		found = found || w.Word == words[5].Word
 	}
 	if !found {
 		t.Fatalf("%q was missed, and is not asked again", words[5].Word)
 	}
-	line := round("build", "A1")[0]
-	expectStatus(t, finish("build", store.GamePlay{Key: uuid.New(), Level: "A1", Answers: []store.GameAnswer{{Word: line.Word}}}), http.StatusOK)
+	lines := round("build", "A1")
+	expectStatus(t, finish("build", store.GamePlay{Round: lines.ID, Answers: []store.GameAnswer{{Word: lines.Words[0].Word}}}), http.StatusOK)
 	if n := h.count(t, `select count(*) from mistakes where source = 'game' and kind = 'line'`); n != 1 {
 		t.Fatalf("%d sentences in the review, want 1", n)
 	}
 
-	// Results no round could give.
-	twice := []store.GameAnswer{{Word: words[0].Word, Right: true}, {Word: words[0].Word, Right: true}}
-	for _, bad := range []store.GamePlay{
-		{Key: uuid.New(), Level: "A1", Answers: twice},
-		{Key: uuid.New(), Level: "A1", Answers: []store.GameAnswer{{Word: "xyzzy", Right: true}}},
-		{Level: "A1"},
+	// Results no round could give: a word twice, one that was not drawn, a round
+	// made up, another learner's, another game's, or answers quicker than a person.
+	last := round("catch", "A1")
+	good := []store.GameAnswer{{Word: last.Words[0].Word, Right: true}, {Word: last.Words[1].Word, Right: true}}
+	for name, bad := range map[string]store.GamePlay{
+		"twice":     {Round: last.ID, Answers: []store.GameAnswer{good[0], good[0]}},
+		"not drawn": {Round: last.ID, Answers: []store.GameAnswer{{Word: "xyzzy", Right: true}}},
+		"made up":   {Round: uuid.New(), Answers: good},
+		"no round":  {Answers: good},
 	} {
-		expectStatus(t, finish("catch", bad), http.StatusBadRequest)
+		if res := finish("catch", bad); res.StatusCode != http.StatusBadRequest {
+			t.Errorf("%s: %d", name, res.StatusCode)
+		}
 	}
+	expectStatus(t, h.login("other@example.com").json("POST", "/api/games/catch", store.GamePlay{Round: last.ID, Answers: good}), http.StatusBadRequest)
+	expectStatus(t, finish("match", store.GamePlay{Round: last.ID, Answers: good}), http.StatusBadRequest)
+	if _, err := h.pool.Exec(context.Background(), `update game_rounds set at = now() where id = $1`, last.ID); err != nil {
+		t.Fatal(err)
+	}
+	expectStatus(t, finish("catch", store.GamePlay{Round: last.ID, Answers: good}), http.StatusBadRequest)
 	expectStatus(t, finish("chess", play), http.StatusNotFound)
 	expectStatus(t, h.anonymous().do("GET", "/api/games", "", nil), http.StatusUnauthorized)
+}
+
+// gameRound draws a round and has it begun two minutes ago.
+func (h *harness) gameRound(t *testing.T, c *client, game, level string) store.GameRound {
+	t.Helper()
+	r := expect[store.GameRound](t, c.do("GET", "/api/games/"+game+"/round?level="+level, "", nil), http.StatusOK)
+	if _, err := h.pool.Exec(context.Background(), `update game_rounds set at = at - interval '2 minutes' where id = $1`, r.ID); err != nil {
+		t.Fatal(err)
+	}
+	return r
+}
+
+func TestTheGamesBoardAddsUpEachGamesBestOfTheWeek(t *testing.T) {
+	h := newHarness(t)
+	a, b := h.login("a@example.com"), h.login("b@example.com")
+	play := func(c *client, game, level string, right int) {
+		t.Helper()
+		r := h.gameRound(t, c, game, level)
+		p := store.GamePlay{Round: r.ID}
+		for _, w := range r.Words[:right] {
+			p.Answers = append(p.Answers, store.GameAnswer{Word: w.Word, Right: true})
+		}
+		expectStatus(t, c.json("POST", "/api/games/"+game, p), http.StatusOK)
+	}
+	board := func(c *client) store.GameBoard {
+		t.Helper()
+		return expect[store.GameBoard](t, c.do("GET", "/api/games/board", "", nil), http.StatusOK)
+	}
+	if got := board(a); len(got.Rows) != 0 || got.You != nil || got.DaysLeft < 1 {
+		t.Fatalf("nobody has played: %+v", got)
+	}
+	play(a, "catch", "A1", 3) // 30
+	play(a, "catch", "A1", 2) // 20: not her best
+	play(a, "match", "A1", 1) // 10
+	play(b, "catch", "B2", 3) // 60
+	got := board(a)
+	if len(got.Rows) != 2 || got.Rows[0].Points != 60 || got.Rows[0].Games != 1 || got.Rows[0].IsYou ||
+		got.Rows[1].Points != 40 || got.Rows[1].Games != 2 || !got.Rows[1].IsYou || got.Rows[1].Rank != 2 {
+		t.Fatalf("the week: %+v", got.Rows)
+	}
+
+	// A play from before rounds were checked is worth nothing; last week's are
+	// last week's.
+	if _, err := h.pool.Exec(context.Background(), `update game_plays set points = 0 where game = 'match'`); err != nil {
+		t.Fatal(err)
+	}
+	if got := board(a); got.Rows[1].Points != 30 {
+		t.Fatalf("an unchecked play counts: %+v", got.Rows)
+	}
+	if _, err := h.pool.Exec(context.Background(), `update game_plays set at = at - interval '7 days' where level = 'B2'`); err != nil {
+		t.Fatal(err)
+	}
+	got = board(b)
+	if len(got.Rows) != 1 || got.Rows[0].IsYou || got.You != nil || len(got.LastWeek) != 1 || !got.LastWeek[0].IsYou || got.LastWeek[0].Points != 60 {
+		t.Fatalf("a new week: %+v", got)
+	}
 }

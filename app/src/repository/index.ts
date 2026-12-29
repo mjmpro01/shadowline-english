@@ -257,8 +257,9 @@ export interface Repository {
   /** The seven parts, and how much of each has been practised. */
   games(): Promise<GamesState>
   /** The words of a new round of a game. */
-  gameRound(game: string, level: string): Promise<BankWord[]>
-  finishGame(game: GameName, play: { key: string; level: string; answers: { word: string; right: boolean }[] }): Promise<GameResult>
+  gameRound(game: string, level: string): Promise<GameRound>
+  gameBoard(): Promise<GameBoard>
+  finishGame(game: GameName, play: { round: string; answers: { word: string; right: boolean }[] }): Promise<GameResult>
   toeicParts(): Promise<{ parts: ToeicPartCard[] }>
   /** The next set of a part to practise, without its answers. */
   toeicPart(part: string): Promise<BankPart>
@@ -1150,7 +1151,36 @@ export interface GamesState {
   coins: number
 }
 
+export interface GameRound {
+  id: string
+  words: BankWord[]
+}
+
+export interface GameBoardRow {
+  rank: number
+  userId: string
+  name: string
+  points: number
+  /** How many of the games the points are from. */
+  games: number
+  isYou: boolean
+}
+
+/** The games' weekly board: the best play of the week in each game, added up. */
+export interface GameBoard {
+  week: string
+  daysLeft: number
+  rows: GameBoardRow[]
+  /** The viewer, when below the rows shown. */
+  you: GameBoardRow | null
+  lastWeek: GameBoardRow[]
+  /** What a score is worth at each level, in hundredths. */
+  weights: Record<WordLevel, number>
+}
+
 export interface GameResult {
+  /** What the play is worth on the week's board. */
+  points: number
   score: number
   best: number
   /** A best beaten: not a first play's. */
@@ -2186,12 +2216,15 @@ class ApiRepository implements Repository {
     return api.get<GamesState>('/api/games')
   }
 
-  async gameRound(game: string, level: string) {
-    const { words } = await api.get<{ words: BankWord[] }>(`/api/games/${encodeURIComponent(game)}/round?level=${encodeURIComponent(level)}`)
-    return words
+  gameRound(game: string, level: string) {
+    return api.get<GameRound>(`/api/games/${encodeURIComponent(game)}/round?level=${encodeURIComponent(level)}`)
   }
 
-  finishGame(game: GameName, play: { key: string; level: string; answers: { word: string; right: boolean }[] }) {
+  gameBoard() {
+    return api.get<GameBoard>('/api/games/board')
+  }
+
+  finishGame(game: GameName, play: { round: string; answers: { word: string; right: boolean }[] }) {
     return api.send<GameResult>('POST', `/api/games/${game}`, play)
   }
 

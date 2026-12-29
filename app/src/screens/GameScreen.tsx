@@ -4,7 +4,6 @@ import { useT } from '../i18n'
 import { KnightNote } from '../components/Art'
 import { Icon } from '../components/Icon'
 import { Loading } from '../components/LoadState'
-import { newAttemptKey } from '../lib/bankTest'
 import { explain } from '../lib/errors'
 import { useFrame } from '../lib/frame'
 import { GAMES, multiplier, scoreGame, type GameAnswer } from '../lib/games'
@@ -12,7 +11,7 @@ import { useRemote } from '../lib/remote'
 import { playSentence, stopSentence } from '../lib/sentenceAudio'
 import { play, setSoundOn, soundOn, unlockSound } from '../lib/sfx'
 import { canSpeak, speak, stopSpeaking, unlockSpeech } from '../lib/speak'
-import { repository, type BankWord, type GameName, type GameResult } from '../repository'
+import { repository, type BankWord, type GameName, type GameResult, type GameRound } from '../repository'
 import { BuildGame, CatchGame, MatchGame } from './GamePlay'
 
 const PLAY = { catch: CatchGame, build: BuildGame, match: MatchGame }
@@ -65,8 +64,8 @@ function Round({ game, level, started, onAgain }: RoundProps) {
       </div>
     )
   }
-  if (answers) return <Outcome game={rules.name} level={level} answers={answers} words={remote.value} onAgain={onAgain} />
-  if (playing) return <Playing game={rules.name} seconds={rules.seconds} words={remote.value} onDone={setAnswers} />
+  if (answers) return <Outcome game={rules.name} level={level} answers={answers} round={remote.value} onAgain={onAgain} />
+  if (playing) return <Playing game={rules.name} seconds={rules.seconds} words={remote.value.words} onDone={setAnswers} />
   return (
     <div className="stack gap-4 game">
       <GamesBack />
@@ -189,25 +188,24 @@ interface OutcomeProps {
   game: GameName
   level: string
   answers: GameAnswer[]
-  words: BankWord[]
+  round: GameRound
   onAgain: () => void
 }
 
 /** The score, kept as the screen opens, and the words to look at again. */
-function Outcome({ game, level, answers, words, onAgain }: OutcomeProps) {
+function Outcome({ game, level, answers, round, onAgain }: OutcomeProps) {
   const t = useT()
-  const [key] = useState(newAttemptKey)
   const [tries, setTries] = useState(0)
   const [result, setResult] = useState<GameResult | null>(null)
   const [error, setError] = useState('')
   const { score, streak } = scoreGame(answers)
   const right = answers.filter((a) => a.right).length
-  const missed = answers.filter((a) => !a.right).flatMap((a) => words.find((w) => w.word === a.word) ?? [])
+  const missed = answers.filter((a) => !a.right).flatMap((a) => round.words.find((w) => w.word === a.word) ?? [])
 
   useEffect(() => {
     if (!answers.length) return
     repository
-      .finishGame(game, { key, level, answers })
+      .finishGame(game, { round: round.id, answers })
       .then((r) => {
         setError('')
         setResult(r)
@@ -230,6 +228,7 @@ function Outcome({ game, level, answers, words, onAgain }: OutcomeProps) {
           {!answers.length ? t('games.none') : result?.record ? t('games.record') : result ? t('games.best', result.best) : ''}
         </div>
         <div className="card-meta">{t('games.summary', right, answers.length, streak)}</div>
+        {!!result?.points && <div>{t('games.board.worth', result.points)}</div>}
         {!!result?.coins && <div className="games-coins">{t('games.earned', result.coins)}</div>}
       </KnightNote>
       {error && (

@@ -22,10 +22,21 @@ func (s *Server) handleGames(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, state)
 }
 
+// handleGameBoard is the week's board of the games.
+func (s *Server) handleGameBoard(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	board, err := s.Store.GameBoard(r.Context(), u.ID, leaderboardSize, time.Now())
+	if err != nil {
+		s.failErr(w, err, "game board")
+		return
+	}
+	writeJSON(w, http.StatusOK, board)
+}
+
 // handleGameRound is the words of a new round: ?level=, A1 to B2.
 func (s *Server) handleGameRound(w http.ResponseWriter, r *http.Request) {
 	u, _ := auth.UserFrom(r.Context())
-	words, err := s.Store.GameRound(r.Context(), u.ID, chi.URLParam(r, "game"), r.URL.Query().Get("level"))
+	round, err := s.Store.GameRound(r.Context(), u.ID, chi.URLParam(r, "game"), r.URL.Query().Get("level"), time.Now())
 	if errors.Is(err, store.ErrNoGame) {
 		fail(w, http.StatusNotFound, err.Error())
 		return
@@ -34,7 +45,7 @@ func (s *Server) handleGameRound(w http.ResponseWriter, r *http.Request) {
 		s.failErr(w, err, "game round")
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"words": words})
+	writeJSON(w, http.StatusOK, round)
 }
 
 // handleFinishGame scores a play and keeps it.
