@@ -254,6 +254,9 @@ export interface Repository {
   markSpeaking(id: string, locale: string): Promise<Speaking>
   speakingAudio(id: string): Promise<string | null>
   deleteSpeaking(id: string): Promise<void>
+  /** The TOEIC target, the scores so far and how each kind of question goes. */
+  toeicProgress(): Promise<ToeicProgress>
+  setToeicGoal(goal: ToeicGoal): Promise<ToeicProgress>
   /** The mock tests to sit, and the learner's own, the latest first. */
   mocks(): Promise<{ papers: MockPaper[]; mocks: MockSummary[] }>
   /** Starts a speaking test, or hands in a writing one with its texts by
@@ -638,6 +641,42 @@ export type BankLevel = 'A1' | 'A2' | 'B1' | 'B2'
 export type BankTestLevel = BankLevel | 'TOEIC'
 
 /** A test in the list, with how the learner has done on it. */
+export type ToeicSkill = 'listening' | 'reading' | 'speaking' | 'writing'
+
+/** What a learner is aiming at in the TOEIC; null where they have not said. */
+export interface ToeicGoal {
+  listeningReading: number | null
+  speaking: number | null
+  writing: number | null
+  /** yyyy-mm-dd */
+  examOn: string | null
+}
+
+/** One estimated score; a mini test's is rougher. */
+export interface ToeicScore {
+  skill: ToeicSkill
+  score: number
+  at: string
+  mini: boolean
+}
+
+/** A kind of question over the last tests that asked it: `p1` to `p7` by right
+ *  answers, a mock test's kinds by points. */
+export interface ToeicPart {
+  skill: ToeicSkill
+  part: string
+  got: number
+  of: number
+}
+
+export interface ToeicProgress {
+  goal: ToeicGoal
+  daysLeft: number | null
+  /** Oldest first. */
+  scores: ToeicScore[]
+  parts: ToeicPart[]
+}
+
 export interface BankTestCard {
   id: string
   level: BankTestLevel
@@ -2095,6 +2134,14 @@ class ApiRepository implements Repository {
 
   deleteSpeaking(id: string) {
     return api.del(`/api/speaking/${id}`)
+  }
+
+  toeicProgress() {
+    return api.get<ToeicProgress>('/api/toeic/progress')
+  }
+
+  setToeicGoal(goal: ToeicGoal) {
+    return api.send<ToeicProgress>('PUT', '/api/toeic/goal', goal)
   }
 
   mocks() {

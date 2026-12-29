@@ -40,6 +40,14 @@ export function ToeicScreen() {
         <div className="card-meta">{t('toeic.hubIntro')}</div>
       </div>
 
+      <Link to="/toeic/progress" className="card elev-sm row between gap-3 toeic-progress-link" data-testid="toeic-progress-link">
+        <span className="stack" style={{ gap: 2 }}>
+          <strong>{t('toeicProgress.title')}</strong>
+          <span className="card-meta">{t('toeicProgress.entry')}</span>
+        </span>
+        <Icon name="chevron-right" size={18} />
+      </Link>
+
       <section className="stack gap-2" aria-labelledby="toeic-skills">
         <h2 id="toeic-skills" style={{ margin: 0 }}>
           {t('toeic.skills')}
