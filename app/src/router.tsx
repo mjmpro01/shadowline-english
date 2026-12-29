@@ -34,6 +34,7 @@ import { ProfileScreen } from './screens/ProfileScreen'
 import { ProgressScreen } from './screens/ProgressScreen'
 import { RoleplayScreen } from './screens/RoleplayScreen'
 import { RoleplaysScreen } from './screens/RoleplaysScreen'
+import { ToeicProgressScreen } from './screens/ToeicProgressScreen'
 import { ToeicScreen } from './screens/ToeicScreen'
 import { MocksScreen } from './screens/MocksScreen'
 import { MockPaperScreen } from './screens/MockPaperScreen'
@@ -102,6 +103,7 @@ export const router = createBrowserRouter([
       { path: 'dialogues/roleplay/:id', element: <RoleplayScreen /> },
       { path: 'dialogues/:ref', element: <DialogueScreen /> },
       { path: 'toeic', element: <ToeicScreen /> },
+      { path: 'toeic/progress', element: <ToeicProgressScreen /> },
       { path: 'mocks', element: <MocksScreen /> },
       { path: 'mocks/new/:paper', element: <MockPaperScreen /> },
       { path: 'mocks/:id', element: <MockScreen /> },

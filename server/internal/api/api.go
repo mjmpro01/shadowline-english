@@ -219,6 +219,8 @@ func (s *Server) Routes() http.Handler {
 			r.Get("/speaking/{id}", s.handleGetSpeaking)
 			r.Get("/speaking/{id}/audio", s.handleSpeakingAudio)
 			r.Delete("/speaking/{id}", s.handleDeleteSpeaking)
+			r.Get("/toeic/progress", s.handleToeicProgress)
+			r.Put("/toeic/goal", s.handleSetToeicGoal)
 			r.Get("/mocks", s.handleMocks)
 			r.Post("/mocks", s.handleCreateMock)
 			r.Get("/mocks/{id}", s.handleGetMock)

@@ -35,6 +35,7 @@ const BY_CODE: Record<string, MessageKey> = {
   'writing.topic': 'error.writingTopic',
   'writing.task': 'error.writingTask',
   'speaking.task': 'error.speakingTask',
+  'toeic.goal': 'error.toeicGoal',
   'mock.paper': 'error.speakingTask',
   'mock.empty': 'error.mockEmpty',
   'mock.busy': 'error.mockBusy',
