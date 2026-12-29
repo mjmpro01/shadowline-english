@@ -254,6 +254,12 @@ export interface Repository {
   markSpeaking(id: string, locale: string): Promise<Speaking>
   speakingAudio(id: string): Promise<string | null>
   deleteSpeaking(id: string): Promise<void>
+  /** The seven parts, and how much of each has been practised. */
+  toeicParts(): Promise<{ parts: ToeicPartCard[] }>
+  /** The next set of a part to practise, without its answers. */
+  toeicPart(part: string): Promise<BankPart>
+  /** One item of a set answered: marked, and explained. */
+  practiseToeic(item: string, answers: Record<string, number>): Promise<ToeicPracticed>
   /** The TOEIC target, the scores so far and how each kind of question goes. */
   toeicProgress(): Promise<ToeicProgress>
   setToeicGoal(goal: ToeicGoal): Promise<ToeicProgress>
@@ -641,6 +647,23 @@ export type BankLevel = 'A1' | 'A2' | 'B1' | 'B2'
 export type BankTestLevel = BankLevel | 'TOEIC'
 
 /** A test in the list, with how the learner has done on it. */
+/** A part of the test and how far the learner has practised it: `got` of
+ *  `asked` questions right, as each was last answered. */
+export interface ToeicPartCard {
+  part: number
+  listening: boolean
+  items: number
+  seen: number
+  got: number
+  asked: number
+}
+
+export interface ToeicPracticed {
+  item: BankItem
+  got: number
+  asked: number
+}
+
 export type ToeicSkill = 'listening' | 'reading' | 'speaking' | 'writing'
 
 /** What a learner is aiming at in the TOEIC; null where they have not said. */
@@ -2134,6 +2157,18 @@ class ApiRepository implements Repository {
 
   deleteSpeaking(id: string) {
     return api.del(`/api/speaking/${id}`)
+  }
+
+  toeicParts() {
+    return api.get<{ parts: ToeicPartCard[] }>('/api/toeic/practice')
+  }
+
+  toeicPart(part: string) {
+    return api.get<BankPart>(`/api/toeic/practice/${encodeURIComponent(part)}`)
+  }
+
+  practiseToeic(item: string, answers: Record<string, number>) {
+    return api.send<ToeicPracticed>('POST', '/api/toeic/practice', { item, answers })
   }
 
   toeicProgress() {

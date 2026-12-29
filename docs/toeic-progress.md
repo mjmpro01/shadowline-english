@@ -24,9 +24,7 @@ không tính. Nút gợi ý dẫn tới (`practiceFor` trong `app/src/lib/toeicP
 
 | Dạng | Chỗ luyện |
 | --- | --- |
-| Part 1–4 | Chép chính tả |
-| Part 5, 6 | Từ vựng TOEIC |
-| Part 7 | Đề thi theo trình độ, có bài đọc |
+| Part 1–7 | [Luyện từng Part](toeic-practice.md), đúng Part đó |
 | Nói | Luyện nói |
 | Viết câu theo ảnh | Thi thử (chỉ có ở đó) |
 | Email, nêu quan điểm | Luyện viết |

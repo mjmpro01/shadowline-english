@@ -5628,3 +5628,12 @@ h1.shelf-title.shelf-title {
 .toeic-table :is(th, td):last-child {
   text-align: right;
 }
+
+/* — Luyện từng Part — */
+.toeic-verdict {
+  font-size: 22px;
+  color: var(--score-attention);
+}
+.toeic-verdict[data-right] {
+  color: var(--score-good);
+}
