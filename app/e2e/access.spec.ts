@@ -28,8 +28,8 @@ test('the app links nobody to the console, not even an admin', async ({ page }) 
   await asAdmin(page)
   for (const path of ['/library', '/profile']) {
     await page.goto(path)
-    // The learner's thirteen, and no fourteenth for the console.
-    await expect(page.locator('.menu-plank')).toHaveCount(13)
+    // The learner's eleven, and no twelfth for the console.
+    await expect(page.locator('.menu-plank')).toHaveCount(11)
     await expect(page.locator('a[href^="/admin"]')).toHaveCount(0)
   }
 })

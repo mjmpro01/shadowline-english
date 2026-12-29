@@ -34,6 +34,7 @@ import { ProfileScreen } from './screens/ProfileScreen'
 import { ProgressScreen } from './screens/ProgressScreen'
 import { RoleplayScreen } from './screens/RoleplayScreen'
 import { RoleplaysScreen } from './screens/RoleplaysScreen'
+import { ToeicScreen } from './screens/ToeicScreen'
 import { WritingScreen } from './screens/WritingScreen'
 import { WritingTaskScreen } from './screens/WritingTaskScreen'
 import { WritingResultScreen } from './screens/WritingResultScreen'
@@ -97,6 +98,7 @@ export const router = createBrowserRouter([
       { path: 'dialogues/roleplay', element: <RoleplaysScreen /> },
       { path: 'dialogues/roleplay/:id', element: <RoleplayScreen /> },
       { path: 'dialogues/:ref', element: <DialogueScreen /> },
+      { path: 'toeic', element: <ToeicScreen /> },
       { path: 'writing', element: <WritingScreen /> },
       { path: 'writing/new/:task', element: <WritingTaskScreen /> },
       { path: 'writing/:id', element: <WritingResultScreen /> },

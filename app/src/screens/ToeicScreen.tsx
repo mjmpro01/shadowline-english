@@ -1,0 +1,99 @@
+import { Link } from 'react-router-dom'
+import { useT } from '../i18n'
+import type { MessageKey } from '../i18n/en'
+import { Icon } from '../components/Icon'
+import { Loading } from '../components/LoadState'
+import { TestCard } from '../components/TestCard'
+import { useRemote } from '../lib/remote'
+import { useTutorEnabled } from '../lib/roleplay'
+import { repository } from '../repository'
+import '../styles/path.css'
+
+interface Skill {
+  to: string
+  img: string
+  title: MessageKey
+  body: MessageKey
+}
+
+const WORDS: Skill = { to: '/vocabulary/toeic', img: '/ui/blog-vocabulary.webp', title: 'toeicWords.title', body: 'toeicWords.entry' }
+const SPEAKING: Skill = { to: '/speaking', img: '/ui/blog-speaking.webp', title: 'speaking.title', body: 'train.speakingBody' }
+const WRITING: Skill = { to: '/writing', img: '/ui/blog-work.webp', title: 'writing.title', body: 'train.writingBody' }
+
+/**
+ * Luyện TOEIC: everything for the TOEIC in one place — its words, speaking
+ * and writing, then the Listening and Reading tests, the full ones first.
+ */
+export function ToeicScreen() {
+  const t = useT()
+  // Writing is marked by the tutor alone, so it is offered only with one.
+  const skills = useTutorEnabled() ? [WORDS, SPEAKING, WRITING] : [WORDS, SPEAKING]
+  const remote = useRemote('tests', () => repository.bankTests())
+
+  return (
+    <div className="stack gap-6" data-testid="toeic">
+      <div className="stack" style={{ gap: 4 }}>
+        <h1 style={{ margin: 0 }}>{t('nav.toeic')}</h1>
+        <div className="card-meta">{t('toeic.hubIntro')}</div>
+      </div>
+
+      <section className="stack gap-2" aria-labelledby="toeic-skills">
+        <h2 id="toeic-skills" style={{ margin: 0 }}>
+          {t('toeic.skills')}
+        </h2>
+        <div className="train-grid">
+          {skills.map((s) => (
+            <Link key={s.to} to={s.to} className="card elev-sm train-choice">
+              <img src={s.img} alt="" aria-hidden="true" width={720} height={480} decoding="async" />
+              <span className="stack train-choice-text" style={{ gap: 2 }}>
+                <span className="card-title">{t(s.title)}</span>
+                <span className="card-meta">{t(s.body)}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="stack gap-2" aria-labelledby="toeic-tests" data-testid="tests-toeic">
+        <h2 id="toeic-tests" style={{ margin: 0 }}>
+          {t('toeic.title')}
+        </h2>
+        <div className="card-meta">{t('toeic.intro')}</div>
+        {remote.state === 'loading' ? (
+          <Loading />
+        ) : remote.state === 'error' ? (
+          <div className="card-meta" role="alert">
+            {remote.message}
+          </div>
+        ) : (
+          (['full', 'mini'] as const).map((form) => {
+            const cards = remote.value.tests.filter((c) => c.level === 'TOEIC' && (c.form === 'full') === (form === 'full'))
+            if (cards.length === 0) return null
+            return (
+              <div key={form} className="stack gap-2" data-testid={`tests-toeic-${form}`}>
+                <h3 style={{ margin: '8px 0 0' }}>{form === 'full' ? t('toeic.fullTitle') : t('toeic.miniTitle')}</h3>
+                {form === 'full' && <div className="card-meta">{t('toeic.fullIntro')}</div>}
+                <div className="tests-grid">
+                  {cards.map((c) => (
+                    <TestCard key={c.id} card={c} pass={remote.value.pass} />
+                  ))}
+                </div>
+              </div>
+            )
+          })
+        )}
+      </section>
+
+      <Link to="/tests" className="card elev-sm daily-entry">
+        <span className="daily-entry-mark" aria-hidden="true">
+          📝
+        </span>
+        <span className="stack gap-1">
+          <strong>{t('toeic.levels')}</strong>
+          <span className="card-meta">{t('train.testsBody')}</span>
+        </span>
+        <Icon name="chevron-right" size={18} />
+      </Link>
+    </div>
+  )
+}

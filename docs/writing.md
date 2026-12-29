@@ -69,5 +69,5 @@ Bảng `writings` được tạo ở migration `00070`.
   - các câu cần sửa, có nút nghe;
   - bài mẫu, gợi ý luyện tiếp;
   - bài gốc của người học (thu gọn).
-- Lối vào: mục "Luyện viết" ở thanh bên, và ô "Luyện viết" trong trang Luyện
-  (chỉ hiện khi máy chủ có gia sư).
+- Lối vào: ô "Luyện viết" trong tab Luyện TOEIC (`/toeic`), chỉ hiện khi máy
+  chủ có gia sư.

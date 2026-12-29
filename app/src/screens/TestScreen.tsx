@@ -34,7 +34,7 @@ export function TestScreen() {
   const remote = useRemote(id, (key) => repository.bankTest(key))
   return (
     <div className="stack gap-4" data-testid="test">
-      <Link to="/tests" className="link-button row gap-1" style={{ alignSelf: 'flex-start' }}>
+      <Link to={id.startsWith('toeic-') ? '/toeic' : '/tests'} className="link-button row gap-1" style={{ alignSelf: 'flex-start' }}>
         <Icon name="chevron-left" size={16} />
         {t('tests.back')}
       </Link>
@@ -62,7 +62,7 @@ export function TestAttemptScreen() {
   const pass = list.state === 'ready' ? list.value.pass : 70
   return (
     <div className="stack gap-4">
-      <Link to="/tests" className="link-button row gap-1" style={{ alignSelf: 'flex-start' }}>
+      <Link to={remote.state === 'ready' && remote.value.level === 'TOEIC' ? '/toeic' : '/tests'} className="link-button row gap-1" style={{ alignSelf: 'flex-start' }}>
         <Icon name="chevron-left" size={16} />
         {t('tests.back')}
       </Link>

@@ -23,7 +23,7 @@ async function record(page: Page) {
 }
 
 test('a photo is described, heard, marked and kept', async ({ page }) => {
-  await page.goto('/train')
+  await page.goto('/toeic')
   await page.getByRole('link', { name: /Speaking practice/ }).click()
   await page.waitForURL('**/speaking')
   await page.getByTestId('speaking-task').filter({ hasText: 'A fruit stall' }).click()

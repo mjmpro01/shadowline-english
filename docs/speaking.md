@@ -39,6 +39,8 @@ Bài không chấm được có trạng thái `failed` và một lý do: `silent
 thấy tiếng nói), `unreadable` (file hỏng hoặc mất), `noTranscriber` (worker
 không có model, ví dụ `WORD_CHECK=0`), `error` (hỏng 3 lần).
 
+Lối vào: ô "Luyện nói" trong tab Luyện TOEIC (`/toeic`).
+
 ## Chấm điểm
 
 - **Đọc to**: điểm là phần trăm số từ của đoạn văn mà Whisper nghe ra, dùng

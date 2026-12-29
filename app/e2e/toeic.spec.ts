@@ -17,8 +17,8 @@ test('a TOEIC mini test is heard once, marked as an estimated score, and its mis
   test.setTimeout(180_000)
   await startFresh(page)
 
-  await page.goto('/tests')
-  await expect(page.getByTestId('tests-toeic')).toContainText('TOEIC practice')
+  await page.goto('/toeic')
+  await expect(page.getByTestId('tests-toeic')).toContainText('Listening & Reading tests')
   await expect(page.getByTestId('test-toeic-t1')).toContainText('50 questions · 7 parts')
 
   // The first photo's statements are read by the worker after the levels' scripts.
@@ -75,7 +75,7 @@ test('a TOEIC mini test is heard once, marked as an estimated score, and its mis
   await page.getByRole('link', { name: 'Review the 1 you got wrong' }).click()
   await page.waitForURL('**/review')
 
-  await page.goto('/tests')
+  await page.goto('/toeic')
   await expect(page.getByTestId('test-toeic-t1')).toContainText('Best ≈ 960/990')
 })
 
@@ -93,7 +93,7 @@ test("a full TOEIC test's reading half is taken alone, in 75 minutes, with its o
   test.setTimeout(180_000)
   await startFresh(page)
 
-  await page.goto('/tests')
+  await page.goto('/toeic')
   const full = page.getByTestId('tests-toeic-full')
   await expect(full).toContainText('Full tests')
   await expect(full.locator('[data-testid^="test-toeic-full-"]')).toHaveCount(3)
@@ -139,6 +139,6 @@ test("a full TOEIC test's reading half is taken alone, in 75 minutes, with its o
   await expect(page.getByTestId('result-p1')).toHaveCount(0)
   await expect(page.getByTestId('result-p7')).toContainText('54/54')
 
-  await page.goto('/tests')
+  await page.goto('/toeic')
   await expect(page.getByTestId('test-toeic-full-1').getByTestId('test-halves')).toHaveText('Reading ≈ 495/495')
 })

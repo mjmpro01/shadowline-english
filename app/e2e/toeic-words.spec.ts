@@ -95,8 +95,21 @@ test('a TOEIC set: a topic, its cards and quiz, then the notebook and the review
   expect(review.items.map((m) => [m.item, m.source])).toEqual([[missed, 'toeic']])
 })
 
-test('the TOEIC tests link to the TOEIC words', async ({ page }) => {
-  await page.goto('/tests')
-  await page.getByTestId('tests-toeic-words').click()
-  await expect(page).toHaveURL(/\/vocabulary\/toeic$/)
+test('TOEIC practice opens its words, speaking, writing and the tests by level', async ({ page }) => {
+  const here = page.locator('.menu-plank[aria-current="page"]')
+  for (const [name, path] of [
+    [/^TOEIC words/, '/vocabulary/toeic'],
+    [/^Speaking practice/, '/speaking'],
+    [/^Writing practice/, '/writing'],
+    [/Tests by level/, '/tests'],
+  ] as const) {
+    await page.goto('/toeic')
+    await page.getByRole('link', { name }).click()
+    await page.waitForURL(`**${path}`)
+    // Still the TOEIC tab, with a way back to it.
+    await expect(here).toHaveCount(1)
+    await expect(here).toContainText('TOEIC practice')
+    await page.getByRole('main').getByRole('link', { name: /TOEIC practice/ }).click()
+    await page.waitForURL('**/toeic')
+  }
 })

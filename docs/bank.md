@@ -53,7 +53,7 @@ reads it in its own voices. A recording can be played twice in a test.
 
 ## Đề thi (`/tests`)
 
-From Luyện tập, and from each stage of the path ("Thi thử A2").
+The level tests. From the end of Luyện TOEIC, and from each stage of the path ("Thi thử A2").
 
 - **The test** (`/tests/:id`): the four parts in any order, a countdown that
   hands the test in at zero, the answers kept for the visit
@@ -117,6 +117,9 @@ each with its answer and explanation.
   `bank` mistake from `daily`.
 
 ## Luyện đề TOEIC (`toeic.json`)
+
+Listed on **Luyện TOEIC** (`/toeic`), the tab that also opens the TOEIC words,
+speaking and writing.
 
 Twelve **mini tests of 50 questions**, 30 minutes each, and three full tests (below), in the seven parts of the
 TOEIC Listening and Reading test and in its proportions. They were written for
