@@ -111,7 +111,7 @@ export const Bed = () => (
   </g>
 )
 
-const Leaf = ({ door }: { door: boolean }) =>
+export const Leaf = ({ door }: { door: boolean }) =>
   door ? (
     <g>
       <rect width={56} height={108} fill="#b5763e" stroke={INK} strokeWidth={3} />
@@ -320,4 +320,160 @@ export const Ladder = () => (
 )
 export const Crash = ({ x, y }: { x: number; y: number }) => (
   <path d={`M${x} ${y}l-10 -8M${x + 12} ${y - 6}l0 -13M${x + 24} ${y}l10 -8`} stroke="#d4541e" strokeWidth={4} strokeLinecap="round" />
+)
+
+export const Laptop = () => (
+  <g>
+    <path d="M22 0l12 -30" stroke="#5f6b76" strokeWidth={5} strokeLinecap="round" />
+    <path d="M-10 0h32" stroke="#8a949c" strokeWidth={6} strokeLinecap="round" />
+  </g>
+)
+export const Guitar = () => (
+  <g transform="rotate(-24)">
+    <path d="M14 0h52" stroke="#5f3a1c" strokeWidth={7} strokeLinecap="round" />
+    <path d="M-24 0q0 -18 16 -16q8 2 12 5q12 -3 12 11q0 14 -12 11q-4 3 -12 5q-16 2 -16 -16" fill="#d98a36" stroke="#8a4f1c" strokeWidth={3} />
+    <circle cx={2} r={5} fill="#5f3a1c" />
+    <path d="M-14 0h80" stroke="#fff8" strokeWidth={1.5} />
+  </g>
+)
+export const Piano = () => (
+  <g>
+    <path d="M146 72h70v104h-70z" fill="#4b3226" />
+    <path d="M132 116h20v12h-20z" fill="#fff" stroke="#4b3226" strokeWidth={3} />
+    <path d="M136 128v46" stroke="#4b3226" strokeWidth={6} />
+    <path d="M154 84h26v20h-26z" fill="#fffaf0" />
+    <path d="M158 90h18M158 97h18" stroke="#999" strokeWidth={2} />
+  </g>
+)
+export const Drum = () => (
+  <g>
+    <path d="M150 134l-10 42M190 134l10 42M170 140v36" stroke="#5f6b76" strokeWidth={4} strokeLinecap="round" />
+    <path d="M140 110v26q30 14 60 0v-26z" fill="#c8483f" stroke="#7c2c28" strokeWidth={3} />
+    <ellipse cx={170} cy={110} rx={30} ry={8} fill="#fffaf0" stroke="#7c2c28" strokeWidth={3} />
+  </g>
+)
+export const Stick = () => <path d="M-6 4l24 -8" stroke="#a9713f" strokeWidth={4} strokeLinecap="round" />
+export const BusStop = () => (
+  <g>
+    <path d="M196 176v-120" stroke="#5f6b76" strokeWidth={6} strokeLinecap="round" />
+    <rect x={172} y={30} width={48} height={42} rx={6} fill="#2f7fb8" />
+    <rect x={180} y={40} width={32} height={19} rx={4} fill="#fff" />
+    <path d="M184 45h7v6h-7zM193 45h7v6h-7zM202 45h7v6h-7z" fill="#2f7fb8" />
+    <circle cx={188} cy={61} r={4} fill="#fff" />
+    <circle cx={204} cy={61} r={4} fill="#fff" />
+  </g>
+)
+export const Phone = () => (
+  <g>
+    <rect x={-6} y={-12} width={12} height={24} rx={3} fill="#26303a" />
+  </g>
+)
+export const Camera = () => (
+  <g>
+    <path d="M-10 -10h7l3 -5h9l3 5h4v18h-26z" fill="#3b444b" />
+    <circle cx={14} cy={-1} r={6} fill="#7cc4ea" stroke="#222" strokeWidth={2} />
+  </g>
+)
+export const Cat = () => (
+  <g>
+    <path d="M12 -4q18 2 14 -20" fill="none" stroke="#e39a3c" strokeWidth={6} strokeLinecap="round" />
+    <path d="M-22 0q-4 -28 16 -30q18 0 18 30z" fill="#e39a3c" />
+    <circle cx={-14} cy={-36} r={13} fill="#e39a3c" />
+    <path d="M-25 -42l0 -14l10 7zM-4 -44l1 -13l-10 7z" fill="#e39a3c" />
+    <circle cx={-19} cy={-38} r={2} fill="#222" />
+    <circle cx={-10} cy={-38} r={2} fill="#222" />
+    <path d="M-17 -31l2.5 2l2.5 -2M-26 -33l-8 -2M-26 -30l-8 2" stroke="#222" strokeWidth={1.5} fill="none" />
+  </g>
+)
+export const Dog = () => (
+  <g>
+    <path d="M16 -6q14 -4 14 -18" fill="none" stroke="#8a5a30" strokeWidth={6} strokeLinecap="round" />
+    <path d="M-16 0v-24q0 -12 14 -12q20 2 20 36z" fill="#8a5a30" />
+    <path d="M-16 0v-22h9v22z" fill="#6d4320" />
+    <path d="M-30 -38q-2 -8 8 -9q2 -9 12 -9q12 2 11 16q-1 11 -13 11q-16 1 -18 -9" fill="#8a5a30" />
+    <path d="M-6 -55q12 2 9 20q-8 2 -11 -8z" fill="#5f3a1c" />
+    <circle cx={-15} cy={-46} r={2.2} fill="#222" />
+    <circle cx={-30} cy={-41} r={3.4} fill="#222" />
+    <path d="M-22 -31q0 9 5 8q4 -2 2 -8" fill="#e8577e" />
+  </g>
+)
+export const Chicken = () => (
+  <g>
+    <path d="M-2 0v-8M5 0v-8" stroke="#d9822b" strokeWidth={3} strokeLinecap="round" />
+    <path d="M-14 -20q-4 -12 -10 -8q0 24 22 20q18 0 18 -16l-10 -4q-8 10 -20 8" fill="#fff" stroke="#c9bfae" strokeWidth={1.5} transform="scale(-1 1)" />
+    <circle cx={-14} cy={-26} r={7} fill="#fff" stroke="#c9bfae" strokeWidth={1.5} />
+    <path d="M-18 -32q2 -6 4 -1q3 -5 5 1z" fill="#d8392f" />
+    <path d="M-21 -27l-7 3l7 2z" fill="#f49a2b" />
+    <circle cx={-16} cy={-27} r={1.5} fill="#222" />
+  </g>
+)
+/** A birthday cake, its candles burning, being lit, or just blown out. */
+export const Candles = ({ lit }: { lit: number }) => (
+  <g>
+    <path d="M150 118v-24q30 -10 60 0v24z" fill="#f6dcae" stroke="#a9672c" strokeWidth={2} />
+    <path d="M150 94q30 -10 60 0v7q-5 6 -10 0q-5 6 -10 0q-5 6 -10 0q-5 6 -10 0q-5 6 -10 0q-5 6 -10 0z" fill="#ef8fa5" />
+    {[164, 180, 196].map((x, i) => (
+      <g key={x}>
+        <path d={`M${x} 91v-15`} stroke={['#4c9fd0', '#5aa04a', '#8659b8'][i]} strokeWidth={5} strokeLinecap="round" />
+        {i < lit && <Flame x={x} y={70} />}
+      </g>
+    ))}
+  </g>
+)
+export const Flame = ({ x, y }: { x: number; y: number }) => (
+  <path d={`M${x} ${y - 10}q8 9 0 14q-8 -5 0 -14`} fill="#ffb52b" stroke="#ef7d2b" strokeWidth={1.5} />
+)
+export const Bowl = ({ x, y, of }: { x: number; y: number; of: string }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <ellipse cy={-22} rx={24} ry={6} fill={of} />
+    <path d="M-25 -22q2 22 16 22h18q14 0 16 -22q-25 8 -50 0" fill="#4c9fd0" stroke="#2c6d96" strokeWidth={2} />
+  </g>
+)
+export const Cloth = () => <path d="M-10 -6q10 -6 20 0l3 13q-13 5 -26 0z" fill="#f3c64d" stroke="#b67c14" strokeWidth={2} />
+export const Shine = ({ x, y }: { x: number; y: number }) => (
+  <path d={`M${x} ${y - 9}l3 6l6 3l-6 3l-3 6l-3 -6l-6 -3l6 -3z`} fill="#fff" stroke="#f3c64d" strokeWidth={1.5} />
+)
+export const Tree = ({ x }: { x: number }) => (
+  <g transform={`translate(${x} 0)`}>
+    <path d="M-9 178q5 -40 0 -80h18q-5 40 0 80z" fill="#8a5a30" />
+    <g fill="#5aa04a">
+      <circle cx={-26} cy={68} r={24} />
+      <circle cx={24} cy={66} r={26} />
+      <circle cx={0} cy={42} r={30} />
+    </g>
+    <g transform="translate(14 46) scale(0.7)"><Food of="apple" /></g>
+    <g transform="translate(28 78) scale(0.7)"><Food of="apple" /></g>
+    <g transform="translate(-10 28) scale(0.7)"><Food of="apple" /></g>
+  </g>
+)
+export const Sapling = () => (
+  <g>
+    <path d="M0 6v-44M0 -18q12 -2 14 -12M0 -24q-12 -2 -14 -12" fill="none" stroke="#6d4320" strokeWidth={4} strokeLinecap="round" />
+    <g fill="#5aa04a">
+      <ellipse cx={15} cy={-34} rx={6} ry={9} />
+      <ellipse cx={-15} cy={-40} rx={6} ry={9} />
+      <ellipse cy={-46} rx={7} ry={11} />
+    </g>
+  </g>
+)
+export const Soil = ({ x }: { x: number }) => (
+  <g>
+    <ellipse cx={x} cy={179} rx={22} ry={6} fill="#5f3a1c" />
+    <path d={`M${x + 22} 178q14 -24 30 0z`} fill="#8a5a30" />
+  </g>
+)
+export const Sofa = () => (
+  <g fill="#5a8f86" stroke="#335c55" strokeWidth={3}>
+    <path d="M50 176v-50q0 -12 14 -12h116q14 0 14 12v50z" />
+    <path d="M40 176v-32q0 -10 11 -10t11 10v32zM182 176v-32q0 -10 11 -10t11 10v32z" />
+    <path d="M122 116v58" fill="none" />
+  </g>
+)
+export const Balloon = () => (
+  <g>
+    <path d="M0 24q-6 16 0 30" fill="none" stroke="#777" strokeWidth={2} />
+    <ellipse rx={18} ry={22} fill="#e0405f" />
+    <path d="M-4 26l4 -5l4 5z" fill="#e0405f" />
+    <path d="M-8 -8q2 -7 8 -8" fill="none" stroke="#fff9" strokeWidth={4} strokeLinecap="round" />
+  </g>
 )

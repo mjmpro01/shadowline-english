@@ -1,5 +1,60 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { Arrow, At, Bag, Ball, Bed, Bike, Box, Cart, Chair, Clock, Crash, Cup, Drops, Flower, Food, Gift, Glasses, Go, Hat, Ladder, Mirror, Motorbike, Notes, Opening, Passing, Picture, Rising, Road, Sink, Steam, Table, Wind } from '../components/LookProps'
+import {
+  Arrow,
+  At,
+  Bag,
+  Ball,
+  Balloon,
+  Bed,
+  Bike,
+  Bowl,
+  Box,
+  BusStop,
+  Camera,
+  Candles,
+  Cart,
+  Cat,
+  Chair,
+  Chicken,
+  Clock,
+  Cloth,
+  Crash,
+  Cup,
+  Dog,
+  Drops,
+  Drum,
+  Flame,
+  Flower,
+  Food,
+  Gift,
+  Glasses,
+  Go,
+  Guitar,
+  Hat,
+  Ladder,
+  Laptop,
+  Leaf,
+  Mirror,
+  Motorbike,
+  Notes,
+  Opening,
+  Passing,
+  Phone,
+  Piano,
+  Picture,
+  Rising,
+  Road,
+  Sapling,
+  Shine,
+  Sink,
+  Sofa,
+  Soil,
+  Steam,
+  Stick,
+  Table,
+  Tree,
+  Wind,
+} from '../components/LookProps'
 import type { Pose } from '../components/LookScene'
 import { DRINK } from './look'
 
@@ -878,15 +933,7 @@ export const ACTIONS: Record<string, (object: string, who: Who) => Action> = {
           <path d="M14 1l9 2l-9 3z" fill="#f49a2b" />
         </g>
       ) : (
-        <g transform="translate(192 176)">
-          <path d="M-22 0q-4 -28 16 -30q18 0 18 30z" fill="#e39a3c" />
-          <circle cx={-14} cy={-36} r={13} fill="#e39a3c" />
-          <path d="M-25 -42l0 -14l10 7zM-4 -44l1 -13l-10 7z" fill="#e39a3c" />
-          <circle cx={-19} cy={-38} r={2} fill="#222" />
-          <circle cx={-10} cy={-38} r={2} fill="#222" />
-          <path d="M-17 -31l2.5 2l2.5 -2M-26 -33l-8 -2M-26 -30l-8 2" stroke="#222" strokeWidth={1.5} fill="none" />
-          <path d="M12 -4q18 2 14 -20" fill="none" stroke="#e39a3c" strokeWidth={6} strokeLinecap="round" />
-        </g>
+        <At x={192} y={176}><Cat /></At>
       ),
   }),
   give: (object) => ({
@@ -914,5 +961,719 @@ export const ACTIONS: Record<string, (object: string, who: Who) => Action> = {
     pose: { arm: [[46, 58], [32, 18]], arm2: [-4, 12] },
     with: { at: 166, pose: { arm: [[46, 58], [32, 18]], arm2: [-4, 12] } },
     back: <path d="M110 62q10 -7 20 0M110 128q10 7 20 0" fill="none" stroke="#d4541e" strokeWidth={4} strokeLinecap="round" />,
+  }),
+
+  // At school
+  listen: () => ({
+    secs: 0.7,
+    pose: { face: 'asleep', arm: [[10, 22], [20, 34]], arm2: [[6, -8], 16], leg2: [-5, [-3, -14]] },
+    back: <Notes />,
+    front: (
+      <g fill="none" stroke="#26303a" strokeLinecap="round">
+        <path d="M105 52q-6 -26 9 -24" strokeWidth={5} />
+        <ellipse cx={106} cy={54} rx={5} ry={9} fill="#c8483f" strokeWidth={3} />
+      </g>
+    ),
+  }),
+  think: () => ({
+    secs: 1.6,
+    pose: { face: 'flat', head: [-6, 0], arm: [44, [138, 142]], arm2: [52, 84] },
+    back: (
+      <g fill="#fff" stroke="#9fb0b8" strokeWidth={2.5}>
+        <circle cx={138} cy={62} r={4} />
+        <circle cx={150} cy={50} r={6} />
+        <path d="M164 52q-12 -8 -3 -18q2 -14 18 -12q12 -10 22 2q16 2 12 16q6 14 -10 16q-10 10 -20 1q-12 5 -19 -5" />
+        <path d="M181 32q2 -7 9 -5q7 4 0 10q-4 2 -4 6M186 50v1" fill="none" stroke="#d4541e" strokeWidth={4} strokeLinecap="round" />
+      </g>
+    ),
+  }),
+  type: () => ({
+    secs: 0.14,
+    at: 98,
+    pose: { ...SEATED, lean: 8, head: 8, arm: [44, [38, 46]], arm2: [50, [40, 32]] },
+    back: (
+      <>
+        <Chair x={80} />
+        <Table x={122} y={134} w={96} />
+        <At x={156} y={128} s={1.2}><Laptop /></At>
+      </>
+    ),
+  }),
+  raise: () => ({
+    secs: 0.5,
+    at: 88,
+    pose: { ...SEATED, face: 'open', arm: [140, [2, 14]], arm2: [46, 40] },
+    back: (
+      <>
+        <rect x={140} y={24} width={84} height={56} fill="#3f6b58" stroke={WOOD} strokeWidth={5} />
+        <path d="M152 44h30M152 58h46" stroke="#fffc" strokeWidth={3} strokeLinecap="round" />
+        <Chair x={70} />
+        <Table x={118} y={136} w={70} />
+      </>
+    ),
+  }),
+  play: (object) =>
+    object === 'guitar'
+      ? {
+          secs: 0.26,
+          at: 100,
+          pose: { head: 8, face: 'open', arm: [[8, 22], [62, 70]], arm2: [66, 12] },
+          back: (
+            <>
+              <Notes />
+              <At x={124} y={104}><Guitar /></At>
+            </>
+          ),
+        }
+      : object === 'piano'
+        ? {
+            secs: 0.24,
+            at: 92,
+            pose: { ...SEATED, y: 20, head: [0, 8], arm: [[52, 46], 28], arm2: [[46, 54], 30] },
+            back: (
+              <>
+                <Piano />
+                <Chair x={74} y={144} />
+                <At x={24} y={-16}><Notes /></At>
+              </>
+            ),
+          }
+        : {
+            secs: 0.18,
+            at: 100,
+            pose: { face: 'open', arm: [[48, 70], [30, 44]], arm2: [[74, 50], [44, 28]], held: <Stick />, held2: <Stick /> },
+            back: (
+              <>
+                <Drum />
+                <path d="M206 92l10 -8M170 92v-13M190 94l6 -12" stroke="#d4541e" strokeWidth={4} strokeLinecap="round" />
+              </>
+            ),
+          },
+
+  // In town
+  wait: () => ({
+    place: 'road',
+    secs: 0.9,
+    pose: {
+      face: 'flat',
+      head: [4, 16],
+      arm: [46, 92],
+      arm2: [-10, 20],
+      leg: [8, [-4, -10]],
+      held: <g transform="translate(-9 -2)"><circle r={6} fill="#fff" stroke="#26303a" strokeWidth={3} /></g>,
+    },
+    back: <BusStop />,
+  }),
+  phone: () => ({
+    place: 'road',
+    secs: 0.7,
+    pose: {
+      face: 'open',
+      arm: [96, 134],
+      arm2: [[24, 40], [50, 84]],
+      held: <g transform="translate(-2 -2) rotate(14)"><Phone /></g>,
+    },
+    back: <path d="M150 58q7 8 0 16M160 50q13 16 0 32" fill="none" stroke="#d4541e" strokeWidth={4} strokeLinecap="round" />,
+  }),
+  photo: (object) => ({
+    place: 'out',
+    secs: 1,
+    at: 84,
+    pose: { lean: 10, head: 4, arm: [[74, 78], 42], arm2: [70, 46], leg: [16, -16], held: <Camera /> },
+    back: (
+      <>
+        {object === 'cat' ? <At x={192} y={176}><Cat /></At> : <At x={190} y={178}><Flower s={1.7} /></At>}
+        <Rising x={156} y={74}>
+          <path d="M0 -14v-8M12 -9l6 -6M16 2h9M12 13l6 6" stroke="#ffb52b" strokeWidth={5} strokeLinecap="round" />
+        </Rising>
+      </>
+    ),
+  }),
+  pay: () => ({
+    beat: 'once',
+    secs: 2,
+    at: 66,
+    pose: {
+      arm: [[20, 62], [70, 16]],
+      arm2: [4, 14],
+      held: (
+        <g transform="translate(8 -2)">
+          <rect x={-14} y={-8} width={30} height={16} fill="#9fce8f" stroke="#3f7a34" strokeWidth={2} />
+          <circle cx={1} r={4} fill="#3f7a34" />
+        </g>
+      ),
+    },
+    with: { at: 194, pose: { arm: [52, 26], arm2: [40, 40] } },
+    front: (
+      <>
+        <Table x={114} y={134} w={62} />
+        <At x={156} y={120}><Food of="bread" /></At>
+        <Arrow x={104} y={40} long={34} />
+      </>
+    ),
+  }),
+  smell: () => ({
+    place: 'out',
+    secs: 1.2,
+    pose: { face: 'asleep', head: [2, 14], lean: [0, 6], arm: [62, 78], arm2: [4, 14], held: <g transform="translate(2 8)"><Flower s={1.1} /></g> },
+    back: (
+      <Rising x={164} y={62}>
+        <path d="M0 0q8 -8 0 -16M12 4q8 -8 0 -16" fill="none" stroke="#e8577e" strokeWidth={3} strokeLinecap="round" />
+      </Rising>
+    ),
+  }),
+
+  // A birthday
+  mix: () => ({
+    secs: 0.3,
+    at: 104,
+    pose: {
+      lean: 6,
+      head: 12,
+      arm: [[60, 74], [38, 12]],
+      arm2: [42, 40],
+      held: (
+        <g fill="none" stroke="#5f6b76" strokeWidth={3}>
+          <path d="M0 -6v22" strokeWidth={5} stroke={WOOD} />
+          <path d="M0 14q-9 10 0 18q9 -8 0 -18v18" />
+        </g>
+      ),
+    },
+    back: (
+      <>
+        <Table />
+        <rect x={196} y={88} width={22} height={30} fill="#fff" stroke="#c9b88f" strokeWidth={2} />
+        <path d="M200 100h14" stroke="#c8483f" strokeWidth={4} />
+      </>
+    ),
+    front: <Bowl x={166} y={118} of="#f6dc8e" />,
+  }),
+  taste: () => ({
+    secs: 1.1,
+    at: 104,
+    pose: {
+      face: 'oh',
+      arm: [[52, 64], [52, 112]],
+      arm2: [36, 50],
+      held: (
+        <g>
+          <path d="M8 6l-18 -8" stroke="#8a949c" strokeWidth={4} strokeLinecap="round" />
+          <ellipse cx={-13} cy={-5} rx={7} ry={5} fill="#fff" stroke="#8a949c" strokeWidth={2} />
+        </g>
+      ),
+    },
+    back: (
+      <>
+        <Table />
+        <Bowl x={176} y={118} of="#fff" />
+      </>
+    ),
+  }),
+  light: () => ({
+    secs: 0.9,
+    at: 96,
+    pose: {
+      head: 8,
+      arm: [[86, 92], [8, 12]],
+      arm2: [4, 14],
+      held: (
+        <g transform="translate(2 -2)">
+          <path d="M0 0l12 2" stroke={WOOD} strokeWidth={4} strokeLinecap="round" />
+          <Flame x={15} y={1} />
+        </g>
+      ),
+    },
+    back: (
+      <>
+        <Table />
+        <Candles lit={2} />
+      </>
+    ),
+  }),
+  blow: () => ({
+    beat: 'once',
+    secs: 1.7,
+    at: 88,
+    pose: { lean: [-8, 24], head: [-6, 2], face: 'oh', arm: [[10, 30], 30], arm2: [[-6, -20], 14] },
+    back: (
+      <>
+        <Table />
+        <Candles lit={0} />
+        {[164, 180, 196].map((x, i) => (
+          <Rising key={x} x={x} y={62} late={i * 0.5}>
+            <path d="M0 6q-6 -6 0 -12q6 -6 0 -12" fill="none" stroke="#8a949c" strokeWidth={3} strokeLinecap="round" />
+          </Rising>
+        ))}
+      </>
+    ),
+    front: (
+      <g transform="translate(130 70)">
+        <Go from={[-6, 0]} to={[8, 0]}>
+          <path d="M0 0h20M-2 9h26M0 18h18" stroke="#4c9fd0" strokeWidth={4} strokeLinecap="round" />
+        </Go>
+      </g>
+    ),
+  }),
+  wipe: (object) => ({
+    secs: 0.45,
+    at: object === 'window' ? 98 : 104,
+    pose:
+      object === 'window'
+        ? { arm: [[74, 116], [10, 16]], arm2: [4, 14], held: <Cloth /> }
+        : { lean: 18, head: 8, arm: [[40, 66], [40, 8]], arm2: [10, 30], held: <g transform="translate(0 2)"><Cloth /></g> },
+    back:
+      object === 'window' ? (
+        <>
+          <rect x={146} y={34} width={72} height={82} fill="#bfe6f5" stroke={WOOD} strokeWidth={6} />
+          <path d="M182 34v82M146 75h72" stroke={WOOD} strokeWidth={4} />
+          <Shine x={202} y={54} />
+          <Shine x={200} y={96} />
+        </>
+      ) : (
+        <>
+          <Table y={128} />
+          <Shine x={204} y={112} />
+          <Shine x={216} y={98} />
+        </>
+      ),
+  }),
+
+  // On the farm
+  dig: () => ({
+    place: 'out',
+    secs: 0.7,
+    at: 92,
+    pose: {
+      lean: [14, 30],
+      head: 8,
+      arm: [[40, 60], [34, 14]],
+      arm2: [[60, 80], [30, 10]],
+      leg: [18, -16],
+      leg2: [-16, -8],
+      tilt: [-34, -16],
+      held: (
+        <g>
+          <path d="M0 -34v62M-7 -34h14" stroke={WOOD} strokeWidth={5} strokeLinecap="round" />
+          <path d="M-9 26h18v14q-9 12 -18 0z" fill="#8a949c" stroke="#5f6b76" strokeWidth={2} />
+        </g>
+      ),
+    },
+    back: <Soil x={166} />,
+    front: <Drops at={[[184, 150], [196, 158], [204, 148]]} colour="#6d4320" />,
+  }),
+  plant: () => ({
+    place: 'out',
+    beat: 'once',
+    secs: 2.2,
+    at: 86,
+    pose: { y: 28, lean: 20, head: 8, leg: [86, -86], leg2: [-2, -84], arm: [[74, 54], 20], arm2: [[82, 62], 16] },
+    back: <Soil x={154} />,
+    front: (
+      <>
+        <Go from={[154, 146]} to={[154, 174]}><Sapling /></Go>
+        <Arrow x={200} y={96} r={90} long={34} />
+      </>
+    ),
+  }),
+  pick: (object) =>
+    object === 'apple'
+      ? {
+          place: 'out',
+          beat: 'once',
+          secs: 2.2,
+          at: 96,
+          pose: {
+            head: [-12, 6],
+            arm: [[126, 50], [10, 40]],
+            arm2: [10, 20],
+            held: <At x={4} y={-6} s={0.95}><Food of="apple" /></At>,
+          },
+          back: (
+            <>
+              <Tree x={184} />
+              <Arrow x={138} y={84} r={90} long={28} />
+            </>
+          ),
+          front: (
+            <g>
+              <path d="M132 150h40l-6 28h-28z" fill="#d9a868" stroke="#8a5a30" strokeWidth={3} />
+              <path d="M136 148q16 -14 32 0" fill="#d8392f" />
+            </g>
+          ),
+        }
+      : {
+          place: 'out',
+          beat: 'once',
+          secs: 2.2,
+          at: 86,
+          pose: {
+            lean: [58, 12],
+            leg: [22, -30],
+            leg2: [-6, -20],
+            y: 4,
+            arm: [[58, 66], [2, 60]],
+            arm2: [20, 40],
+            held: <g transform="translate(3 14)"><Flower s={0.9} /></g>,
+          },
+          back: (
+            <>
+              {[172, 192, 212].map((x) => (
+                <At key={x} x={x} y={180}><Flower s={0.9} /></At>
+              ))}
+              <Arrow x={160} y={112} r={-90} long={34} />
+            </>
+          ),
+        },
+  feed: (object) => ({
+    place: 'out',
+    secs: 0.7,
+    at: 74,
+    pose:
+      object === 'dog'
+        ? {
+            lean: 14,
+            arm: [[50, 58], 14],
+            arm2: [4, 14],
+            held: (
+              <g transform="translate(8 0)" fill="#fffaf0" stroke="#b9a688" strokeWidth={1.5}>
+                <path d="M-8 -3a4 4 0 1 1 3 -4a4 4 0 1 1 3 4h12a4 4 0 1 1 5 2a4 4 0 1 1 -5 4h-13a4 4 0 1 1 -5 2a4 4 0 1 1 0 -8" />
+              </g>
+            ),
+          }
+        : { head: 10, arm: [[44, 66], [30, 16]], arm2: [40, 80], held2: <g transform="translate(6 2)"><Bowl x={0} y={12} of="#f3c64d" /></g> },
+    back:
+      object === 'dog' ? (
+        <At x={184} y={177} s={1.15}><Dog /></At>
+      ) : (
+        <>
+          {[152, 182, 210].map((x, i) => (
+            <At key={x} x={x} y={178 - (i % 2) * 7} s={1.05}><Chicken /></At>
+          ))}
+        </>
+      ),
+    front: object === 'dog' ? undefined : <Drops at={[[124, 118], [132, 130], [122, 144], [134, 152]]} colour="#e0a32e" />,
+  }),
+  chop: () => ({
+    place: 'out',
+    beat: 'once',
+    secs: 1.3,
+    at: 84,
+    pose: {
+      lean: [-8, 20],
+      arm: [[158, 70], [20, 8]],
+      arm2: [[164, 78], [16, 4]],
+      leg: [16, -10],
+      leg2: [-16, -8],
+      tilt: [-50, 78],
+      held: (
+        <g>
+          <path d="M0 14v-46" stroke={WOOD} strokeWidth={5} strokeLinecap="round" />
+          <path d="M-3 -38h8l12 -5v20l-12 -5h-8z" fill="#9aa5ab" stroke="#5f6b76" strokeWidth={2} />
+        </g>
+      ),
+    },
+    back: (
+      <>
+        <path d="M156 146h40v32h-40z" fill="#8a5a30" />
+        <ellipse cx={176} cy={146} rx={20} ry={5} fill="#d9a868" />
+        <path d="M164 144l4 -26h8l-3 26zM180 144l1 -26h8l2 26z" fill="#c88a50" stroke="#6d4320" strokeWidth={2} />
+        <path d="M206 176h26M210 168h20" stroke="#a9713f" strokeWidth={8} strokeLinecap="round" />
+      </>
+    ),
+  }),
+
+  // Getting fit
+  lift: () => ({
+    beat: 'once',
+    secs: 2,
+    pose: {
+      face: 'flat',
+      y: [10, 0],
+      arm: [[40, 164], [128, 14]],
+      arm2: [[46, 172], [124, 10]],
+      leg: [[34, 12], [-50, -4]],
+      leg2: [[10, -14], [-50, -6]],
+      held: (
+        <g>
+          <path d="M-46 0h92" stroke="#8a949c" strokeWidth={5} strokeLinecap="round" />
+          <path d="M-38 -17v34M38 -17v34" stroke="#26303a" strokeWidth={11} strokeLinecap="round" />
+          <path d="M-28 -10v20M28 -10v20" stroke="#c8483f" strokeWidth={7} strokeLinecap="round" />
+        </g>
+      ),
+    },
+    back: <Arrow x={202} y={112} r={-90} long={42} />,
+  }),
+  stretch: () => ({
+    secs: 1.5,
+    pose: { lean: [-20, 34], head: [-4, 6], face: 'asleep', arm: [174, 4], arm2: [166, 6], leg: [14, -4], leg2: [-16, -4] },
+    back: <path d="M54 182h116" stroke="#8659b8" strokeWidth={8} strokeLinecap="round" />,
+  }),
+  skip: () => ({
+    secs: 0.34,
+    pose: { y: [-15, 0], face: 'open', arm: [34, 50], arm2: [-34, -40], leg: [[20, 6], [-34, -8]], leg2: [[12, -2], [-30, -8]] },
+    front: (
+      <g transform="translate(110 106)">
+        <g className="lk-move" style={{ '--a': 'scaleY(1)', '--b': 'scaleY(-1.08)' } as CSSProperties}>
+          <path d="M-30 -4C-62 100 62 100 32 -4" fill="none" stroke="#d4541e" strokeWidth={4} strokeLinecap="round" />
+        </g>
+      </g>
+    ),
+  }),
+  hit: () => ({
+    place: 'out',
+    beat: 'once',
+    secs: 1.3,
+    at: 98,
+    pose: {
+      lean: [-10, 10],
+      arm: [[-70, 80], [-10, 10]],
+      arm2: [[50, -10], 30],
+      leg: [[24, 32], -14],
+      leg2: [[-8, -26], -8],
+      tilt: [-60, 40],
+      held: (
+        <g>
+          <path d="M0 4v-20" stroke="#26303a" strokeWidth={6} strokeLinecap="round" />
+          <ellipse cy={-32} rx={12} ry={16} fill="#fffc" stroke="#c8483f" strokeWidth={4} />
+          <path d="M-5 -45v26M5 -45v26M-10 -36h20M-10 -28h20" stroke="#9fb0b8" strokeWidth={1.2} />
+        </g>
+      ),
+    },
+    front: (
+      <>
+        <Go from={[162, 66]} to={[222, 44]}><circle r={7} fill="#d8e84a" stroke="#93a11c" strokeWidth={2} /></Go>
+        <Arrow x={160} y={96} r={-16} long={40} />
+      </>
+    ),
+  }),
+  pushups: () => ({
+    secs: 0.8,
+    at: 92,
+    pose: {
+      y: [32, 46],
+      turn: [62, 82],
+      head: [-40, -54],
+      face: 'flat',
+      arm: [[62, 12], [0, 130]],
+      arm2: [[62, 14], [0, 126]],
+      leg: [0, 0],
+      leg2: [2, 0],
+    },
+    back: (
+      <>
+        <path d="M22 183h154" stroke="#8659b8" strokeWidth={8} strokeLinecap="round" />
+        <Arrow x={196} y={150} r={-90} long={34} />
+        <Arrow x={214} y={116} r={90} long={34} />
+      </>
+    ),
+  }),
+
+  // Clothes and floors
+  iron: () => ({
+    secs: 0.8,
+    at: 96,
+    pose: {
+      lean: 8,
+      head: 12,
+      arm: [[34, 58], [44, 22]],
+      arm2: [20, 50],
+      held: (
+        <g transform="translate(4 2)">
+          <path d="M-12 8h32q-4 -14 -18 -14h-14z" fill="#4c9fd0" stroke="#2c6d96" strokeWidth={2} />
+          <path d="M-12 9h33" stroke="#8a949c" strokeWidth={4} />
+        </g>
+      ),
+    },
+    back: (
+      <>
+        <path d="M146 130l44 46M190 130l-44 46" stroke="#8a949c" strokeWidth={5} strokeLinecap="round" />
+        <path d="M122 126h100q8 0 6 -6h-106z" fill="#fffaf0" stroke="#9fb0b8" strokeWidth={2} />
+        <path d="M130 120q30 -8 76 -2v20h-20v-14h-56z" fill="#7cc4ea" stroke="#2c6d96" strokeWidth={2} />
+        <Steam x={186} y={106} />
+      </>
+    ),
+  }),
+  fold: () => ({
+    beat: 'once',
+    secs: 1.8,
+    at: 96,
+    pose: { lean: 6, head: 14, arm: [[70, 44], [6, 34]], arm2: [[62, 48], [16, 30]] },
+    back: (
+      <>
+        <Table x={126} w={98} />
+        <path d="M188 114h30M188 106h30M188 98h30" stroke="#e8577e" strokeWidth={7} strokeLinecap="round" />
+        <path d="M188 106h30" stroke="#f3c64d" strokeWidth={7} strokeLinecap="round" />
+        <rect x={130} y={110} width={26} height={7} fill="#7cc4ea" stroke="#2c6d96" strokeWidth={2} />
+      </>
+    ),
+    front: (
+      <>
+        <g transform="translate(156 113)">
+          <Go from={[0, 0]} to={[0, 0]} turn={[0, -172]}>
+            <rect y={-4} width={26} height={7} fill="#a8dcf0" stroke="#2c6d96" strokeWidth={2} />
+          </Go>
+        </g>
+        <path d="M176 78q-14 -20 -32 -4m0 -9v10h10" fill="none" stroke="#d4541e" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  }),
+  sew: () => ({
+    secs: 0.8,
+    at: 98,
+    pose: {
+      ...SEATED,
+      head: 16,
+      arm: [[40, 72], [74, 78]],
+      arm2: [36, 60],
+      held: (
+        <g>
+          <path d="M2 0l-14 8" stroke="#5f6b76" strokeWidth={3} strokeLinecap="round" />
+          <path d="M4 -1q14 14 -14 24" fill="none" stroke="#d8392f" strokeWidth={2} />
+        </g>
+      ),
+      held2: undefined,
+    },
+    back: <Chair x={80} />,
+    front: (
+      <g transform="translate(132 122)">
+        <path d="M-12 -10q14 -8 28 0l4 40q-18 8 -36 0z" fill="#3f78b5" stroke="#274f7a" strokeWidth={2} />
+        <circle cx={4} cy={4} r={7} fill="#f3c64d" stroke="#b67c14" strokeWidth={2} />
+        <circle cx={2} cy={3} r={1.4} fill="#7a4f08" />
+        <circle cx={6} cy={3} r={1.4} fill="#7a4f08" />
+      </g>
+    ),
+  }),
+  vacuum: () => ({
+    secs: 0.8,
+    at: 84,
+    pose: { lean: 10, head: 8, arm: [[30, 56], [40, 16]], arm2: [4, 14], leg: [16, -10], leg2: [-14, -8] },
+    back: (
+      <g fill="#b9a688">
+        <circle cx={206} cy={172} r={4} />
+        <circle cx={218} cy={166} r={5} />
+        <circle cx={228} cy={173} r={4} />
+      </g>
+    ),
+    front: (
+      <Go from={[118, 106]} to={[134, 104]}>
+        <path d="M0 0l26 62" stroke="#5f6b76" strokeWidth={6} strokeLinecap="round" />
+        <path d="M4 14l12 -5l14 34l-14 6z" fill="#c8483f" stroke="#7c2c28" strokeWidth={2} />
+        <path d="M14 62h40v10h-40z" fill="#c8483f" stroke="#7c2c28" strokeWidth={2} />
+        <path d="M62 52l9 -5M64 62h10" stroke="#d4541e" strokeWidth={3.5} strokeLinecap="round" />
+      </Go>
+    ),
+  }),
+  tie: () => ({
+    secs: 0.5,
+    at: 98,
+    pose: { y: 28, lean: 46, head: 12, leg: [86, -86], leg2: [-2, -84], arm: [[42, 48], [8, 20]], arm2: [[54, 48], [18, 6]] },
+    front: (
+      <g transform="translate(134 164)" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round">
+        <path d="M0 0q-14 -12 -13 0q3 6 13 0q14 -12 13 0q-3 6 -13 0M0 0l-7 9M0 0l8 9" stroke="#d4541e" />
+      </g>
+    ),
+  }),
+
+  // Feelings
+  laugh: () => ({
+    secs: 0.24,
+    pose: { lean: [-4, -12], head: [-6, -14], face: 'laugh', arm: [30, 92], arm2: [36, 88] },
+    back: (
+      <g fill="#d4541e" fontFamily="sans-serif" fontWeight={800} fontSize={19}>
+        <Rising x={146} y={54}><text>Ha!</text></Rising>
+        <Rising x={172} y={82} late={0.8}><text>Ha!</text></Rising>
+        <Rising x={48} y={60} late={1.6}><text>Ha!</text></Rising>
+      </g>
+    ),
+  }),
+  cry: () => ({
+    secs: 0.5,
+    pose: { lean: 6, head: [12, 18], face: 'sad', arm: [30, [118, 124]], arm2: [4, 14], held: <path d="M-7 -8l14 -2l2 16l-15 2z" fill="#fff" stroke="#9fb0b8" strokeWidth={2} /> },
+    front: <Drops at={[[126, 62], [134, 64], [127, 78], [136, 84], [130, 98]]} />,
+  }),
+  yawn: () => ({
+    secs: 1.5,
+    pose: { head: [-4, -16], face: 'yawn', arm: [[64, 72], [96, 104]], arm2: [[150, 172], 12] },
+    back: (
+      <>
+        <rect x={160} y={28} width={54} height={50} fill="#2f3f66" stroke="#fff" strokeWidth={5} />
+        <path d="M194 40a13 13 0 1 0 6 20a11 11 0 0 1 -6 -20" fill="#ffe28a" />
+      </>
+    ),
+  }),
+  whisper: () => ({
+    secs: 1,
+    at: 84,
+    pose: { lean: [12, 16], face: 'oh', arm: [62, 104], arm2: [-4, 14] },
+    with: { at: 157, pose: { lean: 6, head: 8, face: 'oh', arm: [6, 14], arm2: [-6, 14] } },
+    back: (
+      <g fill="none" stroke="#d4541e" strokeWidth={3} strokeLinecap="round" strokeDasharray="1 6">
+        <path d="M116 30q8 -8 16 0M108 20q16 -14 32 0" />
+      </g>
+    ),
+  }),
+  clap: () => ({
+    secs: 0.17,
+    pose: { face: 'open', arm: [[44, 60], [66, 44]], arm2: [[82, 64], [20, 40]] },
+    back: (
+      <path d="M160 72l10 -8M164 86h13M160 100l10 8M146 62l4 -12" stroke="#d4541e" strokeWidth={4} strokeLinecap="round" />
+    ),
+  }),
+
+  // A surprise
+  tiptoe: () => ({
+    secs: 0.9,
+    pose: {
+      y: [-6, -10],
+      lean: 12,
+      face: 'oh',
+      arm: [70, 112],
+      arm2: [[-20, 10], 30],
+      leg: [[58, -6], [-66, -4]],
+      leg2: [[-6, 58], [-4, -66]],
+      held: <path d="M0 0v-9" stroke="#d99f74" strokeWidth={5} strokeLinecap="round" />,
+    },
+    back: (
+      <>
+        <Road secs={2.6} />
+        <g fill="#d4541e" fontFamily="sans-serif" fontWeight={800} fontSize={17}>
+          <Rising x={152} y={62}><text>Shh!</text></Rising>
+        </g>
+      </>
+    ),
+  }),
+  hide: () => ({
+    secs: 1.3,
+    at: 118,
+    pose: { y: [36, 18], face: 'oh', arm: [40, 60], arm2: [36, 60], leg: [90, -172], leg2: [86, -172] },
+    front: <Sofa />,
+  }),
+  reach: () => ({
+    secs: 0.6,
+    at: 104,
+    pose: { y: [0, -9], lean: 6, head: -18, face: 'oh', arm: [[146, 152], 4], arm2: [-14, 14], leg: [6, -6], leg2: [-6, -6] },
+    back: <At x={166} y={16}><Balloon /></At>,
+  }),
+  crawl: () => ({
+    secs: 0.6,
+    at: 94,
+    pose: { y: 30, lean: 68, head: -46, arm: [[52, 84], 4], arm2: [[84, 52], 4], leg: [[-10, 22], -86], leg2: [[22, -10], -86] },
+    front: (
+      <g>
+        <path d="M44 84v92M206 84v92" stroke="#8a5a30" strokeWidth={8} />
+        <rect x={32} y={76} width={186} height={11} rx={3} fill={WOOD} />
+      </g>
+    ),
+  }),
+  knock: () => ({
+    secs: 0.17,
+    at: 104,
+    pose: { arm: [74, [56, 28]], arm2: [4, 14] },
+    back: (
+      <>
+        <g transform="translate(152 54) scale(1.1 1.13)"><Leaf door /></g>
+        <path d="M150 62l-9 -7M146 74h-10M160 46l0 -11" stroke="#d4541e" strokeWidth={4} strokeLinecap="round" transform="translate(-2 -6)" />
+      </>
+    ),
   }),
 }

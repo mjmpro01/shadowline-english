@@ -7,7 +7,7 @@ import { Loading } from '../components/LoadState'
 import { LookScene } from '../components/LookScene'
 import { Stars } from '../components/Stars'
 import { explain } from '../lib/errors'
-import { askedAgain, sentence, stepsOf, type Question, type Step } from '../lib/look'
+import { askedAgain, PRACTICE, sentence, stepsOf, type Question, type Step } from '../lib/look'
 import { useRemote } from '../lib/remote'
 import { play } from '../lib/sfx'
 import { canSpeak, speak, stopSpeaking } from '../lib/speak'
@@ -40,7 +40,7 @@ function Load({ id }: { id: string }) {
         <Back />
         <h1 style={{ margin: 0 }}>{t('look.title')}</h1>
         <div className="card-meta" role="alert">
-          {remote.status === 404 ? t('look.unknown') : remote.message}
+          {remote.status === 404 ? t(id === 'practice' ? 'look.practice.none' : 'look.unknown') : remote.message}
         </div>
       </div>
     )
@@ -51,6 +51,7 @@ function Lesson({ unit, onRedo }: { unit: LookUnit; onRedo: () => void }) {
   const { t, locale } = useI18n()
   const [steps, setSteps] = useState<Step[]>(() => stepsOf(unit))
   const [at, setAt] = useState(-1)
+  const practice = !unit.story.length
   // The actions missed, one for each question got wrong at its first asking.
   const [missed, setMissed] = useState<string[]>([])
   const top = useRef<HTMLDivElement>(null)
@@ -73,18 +74,28 @@ function Lesson({ unit, onRedo }: { unit: LookUnit; onRedo: () => void }) {
     <div className="stack gap-4 look">
       <Back />
       <div className="row gap-2 wrap">
-        <span className="tag tag-neutral">{unit.level}</span>
-        <h1 lang="en">{unit.title.en}</h1>
-        {locale === 'vi' && <span className="card-meta">{unit.title.vi}</span>}
+        {practice ? (
+          <h1>{t('look.practice')}</h1>
+        ) : (
+          <>
+            <span className="tag tag-neutral">{unit.level}</span>
+            <h1 lang="en">{unit.title.en}</h1>
+            {locale === 'vi' && <span className="card-meta">{unit.title.vi}</span>}
+          </>
+        )}
       </div>
       {at < 0 ? (
         <section className="card elev-sm stack gap-3 look-how">
           <LookScene picture={unit.cover} />
-          <ol>
-            <li>{t('look.how.1')}</li>
-            <li>{t('look.how.2')}</li>
-            <li>{t('look.how.3')}</li>
-          </ol>
+          {practice ? (
+            <div>{t('look.practice.how', PRACTICE, unit.verbs.length)}</div>
+          ) : (
+            <ol>
+              <li>{t('look.how.1')}</li>
+              <li>{t('look.how.2')}</li>
+              <li>{t('look.how.3')}</li>
+            </ol>
+          )}
           <button type="button" className="btn btn-primary" onClick={next}>
             {t('look.start')}
           </button>
@@ -226,7 +237,7 @@ function Asked({ step, unit, onNext, onMiss }: { step: Question; unit: LookUnit;
           ))}
         </div>
       ) : (
-        <div className="look-says" data-answer={step.answer}>
+        <div className="look-says" data-answer={step.answer} data-many={step.options.length > 2 ? '' : undefined}>
           {step.options.map((o, i) => (
             <button key={o} type="button" className="look-option" lang="en" data-state={state(i)} disabled={picked !== null} onClick={() => pick(i)}>
               {o}
@@ -264,6 +275,9 @@ function Done({ unit, missed, onRedo }: { unit: LookUnit; missed: string[]; onRe
   const sent = useRef(false)
   // Of the lesson's own actions: a story may ask about an earlier one.
   const words = unit.verbs.filter((v) => missed.includes(v.id)).map((v) => v.id)
+  const practice = !unit.story.length
+  // Practice looks back only at what was missed.
+  const shown = practice ? unit.verbs.filter((v) => words.includes(v.id)) : unit.verbs
 
   const save = () => {
     setError(null)
@@ -290,7 +304,7 @@ function Done({ unit, missed, onRedo }: { unit: LookUnit; missed: string[]; onRe
       <Back />
       <section className="card elev-sm stack gap-3" data-testid="look-finished">
         <h1 ref={heading} tabIndex={-1}>
-          {t('look.finished')}
+          {t(practice ? 'look.practice.done' : 'look.finished')}
         </h1>
         {done ? (
           <>
@@ -316,18 +330,22 @@ function Done({ unit, missed, onRedo }: { unit: LookUnit; missed: string[]; onRe
               {t('look.nextUnit')}
             </Link>
           )}
-          <button type="button" className="btn btn-secondary" onClick={onRedo}>
-            {t('look.redo')}
+          <button type="button" className={practice ? 'btn btn-primary' : 'btn btn-secondary'} onClick={onRedo}>
+            {t(practice ? 'look.practice.more' : 'look.redo')}
           </button>
         </div>
       </section>
-      <section className="stack gap-3" aria-labelledby="look-words">
+      {shown.length > 0 && <section className="stack gap-3" aria-labelledby="look-words">
         <h2 id="look-words" style={{ margin: 0 }}>
-          {t('look.words')}
+          {t(practice ? 'look.practice.missed' : 'look.words')}
         </h2>
         <div className="look-cards">
-          {unit.verbs.map((v) => {
-            const picture = unit.story.find((l) => l.picture.verb === v.id)!.picture
+          {shown.map((v) => {
+            const picture = unit.story.find((l) => l.picture.verb === v.id)?.picture ?? {
+              who: 'girl' as const,
+              verb: v.id,
+              object: Object.keys(v.objects)[0],
+            }
             return (
               <div key={v.id} className="card look-card">
                 <LookScene picture={picture} />
@@ -340,7 +358,7 @@ function Done({ unit, missed, onRedo }: { unit: LookUnit; missed: string[]; onRe
             )
           })}
         </div>
-      </section>
+      </section>}
       {done && <GameQuests />}
     </div>
   )

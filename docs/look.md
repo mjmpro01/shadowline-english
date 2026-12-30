@@ -1,6 +1,6 @@
 # Nhìn là hiểu
 
-`/games/look`: chín bài học (A1 năm bài, A2 ba bài, B1 một bài), mỗi bài năm hành động,
+`/games/look`: mười bảy bài học (A1 bảy bài, A2 bảy bài, B1 ba bài), mỗi bài năm hành động,
 theo phương pháp Comprehensible Input: người học nghe tiếng Anh mà hiểu được ngay nhờ hình,
 gặp lại cùng một từ nhiều lần trong câu khác nhau, và không phải tự đặt câu. Không giới hạn
 thời gian, mở hết từ đầu.
@@ -10,7 +10,7 @@ thời gian, mở hết từ đầu.
 1. **Nhìn và nghe**: mỗi hành động hiện hai lần, với người khác và đồ vật khác, kèm câu nói.
 2. **Chọn hình**: nghe một câu rồi chọn hình. Lúc đầu là hai hình, sau đó bốn hình: có hình
    cùng hành động khác đồ vật hoặc khác người, nên phải hiểu cả câu.
-3. **Trả lời**: nhìn hình, trả lời có/không rồi chọn một trong hai.
+3. **Trả lời**: nhìn hình, trả lời có/không, chọn một trong hai, rồi trả lời câu hỏi What.
 4. **Câu chuyện**: sáu cảnh kể bằng chính năm từ đó, có hai câu hỏi.
 
 - Câu chữ ẩn khi chọn hình; bấm "Hiện chữ" để đọc. Máy không có giọng đọc thì hiện chữ sẵn.
@@ -20,6 +20,16 @@ thời gian, mở hết từ đầu.
 - Sao tính theo số câu sai ở lần đầu: tối đa 1 được 3 sao, tối đa 4 được 2 sao. Giữ lần tốt nhất.
 - Từ trả lời sai vào Ôn lỗi sai. Bài đầu tiên trong ngày cho 5 điểm (`game`) và 5 xu.
   Không tính vào bảng xếp hạng. Có trong nhiệm vụ mỗi ngày.
+
+## Luyện thêm câu hỏi
+
+`/games/look/practice`, mở khi đã học xong một bài: mỗi lượt 15 câu ghép mới từ hành động của
+mọi bài đã xong (một nửa là nghe rồi chọn một trong bốn hình), nên không lượt nào giống lượt nào. Câu sai quay lại
+ở cuối lượt. Lưu ở `look_units` với mã `practice`, không tính vào số bài đã học.
+
+Hai hành động có thể cùng đúng với một hình (đang đọc sách cũng là đang ngồi) nằm trong `BOTH`
+ở `app/src/lib/look.ts` và không bao giờ được đặt cạnh nhau. Thêm hành động mới thì xem lại
+danh sách này.
 
 ## Hình
 

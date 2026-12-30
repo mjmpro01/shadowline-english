@@ -75,7 +75,7 @@ export interface Pose {
   arm2?: [Span, Span]
   leg?: [Span, Span]
   leg2?: [Span, Span]
-  face?: 'smile' | 'open' | 'oh' | 'flat' | 'asleep' | 'tight'
+  face?: 'smile' | 'open' | 'oh' | 'flat' | 'asleep' | 'tight' | 'laugh' | 'sad' | 'yawn'
   /** In the near hand, kept upright, and in the far one. */
   held?: ReactNode
   held2?: ReactNode
@@ -130,20 +130,26 @@ function Head({ who, look, face }: { who: Who; look: Looks; face: Pose['face'] }
       {who === 'man' && <path d="M-15 -16q-6 -22 14 -24q17 -1 18 12q-12 0 -17 -3q-6 3 -8 15z" fill={look.hair} />}
       {who === 'boy' && <path d="M-15 -17q-5 -21 12 -23l3 -4l3 4q15 1 15 13q-6 0 -9 -4q-4 5 -14 3q-3 3 -4 11z" fill={look.hair} />}
       {(who === 'woman' || who === 'girl') && <path d="M-15 -13q-7 -25 14 -27q18 0 19 14q-14 1 -18 -5q-3 12 -15 18z" fill={look.hair} />}
-      {face === 'asleep' || face === 'tight' ? (
-        <path d={face === 'asleep' ? 'M4 -20q2.5 2.5 5 0M12 -20q2 2 4 0' : 'M4 -23l5 2l-5 2M16 -23l-4 2l4 2'} fill="none" stroke={dark} strokeWidth={1.8} />
+      {face === 'laugh' ? (
+        <path d="M4 -20q2.5 -4 5 0M12 -20q2 -4 4 0" fill="none" stroke={dark} strokeWidth={1.8} />
+      ) : face === 'asleep' || face === 'tight' || face === 'yawn' ? (
+        <path d={face !== 'tight' ? 'M4 -20q2.5 2.5 5 0M12 -20q2 2 4 0' : 'M4 -23l5 2l-5 2M16 -23l-4 2l4 2'} fill="none" stroke={dark} strokeWidth={1.8} />
       ) : (
         <g fill={dark}>
           <circle cx={7} cy={-21} r={2.1} />
           <circle cx={14} cy={-21} r={2.1} />
         </g>
       )}
-      {face === 'open' || face === 'tight' ? (
+      {face === 'yawn' ? (
+        <ellipse cx={10} cy={-10} rx={4.6} ry={6.4} fill="#7a2b24" />
+      ) : face === 'laugh' ? (
+        <path d="M4 -14h12q0 8 -6 8q-6 0 -6 -8" fill="#7a2b24" />
+      ) : face === 'open' || face === 'tight' ? (
         <ellipse cx={10} cy={-11} rx={4} ry={4.5} fill="#7a2b24" />
       ) : face === 'oh' ? (
         <ellipse cx={11} cy={-11} rx={2.6} ry={3.2} fill="#7a2b24" />
       ) : (
-        <path d={face === 'flat' ? 'M6 -11q2 -2 4 0q2 2 4 0' : 'M5 -13q5 5 10 0'} fill="none" stroke={dark} strokeWidth={1.8} />
+        <path d={face === 'flat' ? 'M6 -11q2 -2 4 0q2 2 4 0' : face === 'sad' ? 'M5 -9q5 -5 10 0' : 'M5 -13q5 5 10 0'} fill="none" stroke={dark} strokeWidth={1.8} />
       )}
     </g>
   )

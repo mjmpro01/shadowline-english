@@ -35,6 +35,15 @@ export function LooksScreen() {
             </strong>
             <span className="games-coins">{remote.value.paid ? t('games.paid') : t('look.coins', remote.value.coins)}</span>
           </div>
+          {remote.value.units.some((u) => u.stars) && (
+            <Link to="/games/look/practice" className="card elev-sm look-more" data-testid="look-practice">
+              <LookScene picture={{ who: 'woman', verb: 'listen', object: '' }} />
+              <span className="stack gap-1">
+                <span className="card-title">{t('look.practice')}</span>
+                <span>{t('look.practice.body')}</span>
+              </span>
+            </Link>
+          )}
           {[...new Set(remote.value.units.map((u) => u.level))].map((level) => (
             <section key={level} className="stack gap-3" aria-labelledby={`look-${level}`}>
               <h2 id={`look-${level}`} style={{ margin: 0 }}>
