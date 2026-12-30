@@ -57,7 +57,7 @@ test('words are caught by key and by tap, scored, paid once, and a miss is revie
   const row = page.getByTestId('games-board').getByRole('listitem')
   await expect(row).toHaveCount(1)
   await expect(row).toContainText('(You)')
-  await expect(row).toContainText('1/3 games')
+  await expect(row).toContainText('1/4 games')
   await expect(row).toContainText('96')
 })
 
@@ -104,7 +104,40 @@ test('words are matched with their meanings, board after board', async ({ page }
   await expect(vi.locator('button:not([disabled])')).toHaveCount(5)
 })
 
-test('there is no fourth game', async ({ page }) => {
+test('the wrong word is hunted, put right, and explained', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/games')
+  await page.getByRole('button', { name: 'B1' }).click()
+  await page.getByTestId('game-hunt').click()
+  await page.getByRole('button', { name: 'Start' }).click()
+  const field = page.getByTestId('game-hunt')
+  const words = field.locator('.game-word')
+  const at = async () => Number(await field.getAttribute('data-at'))
+
+  // The words never stand still, which a click here would wait for.
+  const first = (await field.getAttribute('data-line')) ?? ''
+  await words.nth(await at()).dispatchEvent('click')
+  await expect(page.getByTestId('game-score')).toHaveText('10')
+  await expect(field.locator('ins')).toHaveCount(1)
+  await expect(page.locator('.game-why')).not.toContainText('Which word is wrong?')
+  await page.clock.runFor(2000)
+  await expect(field).not.toHaveAttribute('data-line', first)
+
+  const total = await words.count()
+  await words.nth(((await at()) + 1) % total).dispatchEvent('click')
+  await expect(page.getByTestId('game-score')).toHaveText('10')
+  const why = (await page.locator('.game-why').textContent()) ?? ''
+  // Nothing more is found: the sentences land, and the time ends.
+  await timeUp(page)
+  const done = page.getByTestId('game-done')
+  await expect(done).toContainText('10 points')
+  await expect(done.locator('.game-missed')).toContainText(why)
+  await page.goto('/review')
+  await page.getByRole('tab', { name: 'All mistakes' }).click()
+  await expect(page.locator('.review-detail').filter({ hasText: why }).first()).toBeVisible()
+})
+
+test('there is no such game as chess', async ({ page }) => {
   await page.goto('/games/chess')
   await expect(page.getByRole('alert')).toHaveText('There is no such game.')
 })

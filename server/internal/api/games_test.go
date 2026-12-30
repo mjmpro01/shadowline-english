@@ -164,3 +164,38 @@ func TestTheGamesBoardAddsUpEachGamesBestOfTheWeek(t *testing.T) {
 		t.Fatalf("a new week: %+v", got)
 	}
 }
+
+func TestAHuntIsForTheWrongWord(t *testing.T) {
+	h := newHarness(t)
+	c := h.login("learner@example.com")
+	round := h.gameRound(t, c, "hunt", "B1")
+	if len(round.Lines) != 20 || len(round.Words) != 0 {
+		t.Fatalf("%d lines, %d words", len(round.Lines), len(round.Words))
+	}
+	answers := []store.GameAnswer{}
+	for i, l := range round.Lines[:6] {
+		if !strings.HasPrefix(l.ID, "b1-") || l.Why == "" || l.Right == "" || l.At >= len(l.Words) {
+			t.Fatalf("a sentence to hunt in: %+v", l)
+		}
+		answers = append(answers, store.GameAnswer{Word: l.ID, Right: i != 2})
+	}
+	missed := answers[2].Word
+	got := expect[store.GameResult](t, c.json("POST", "/api/games/hunt", store.GamePlay{Round: round.ID, Answers: answers}), http.StatusOK)
+	// 10 + 10, a miss, 10 + 10 + 10; one and a half times over at B1.
+	if got != (store.GameResult{Score: 50, Best: 50, Coins: 5, Points: 75}) {
+		t.Fatalf("%+v", got)
+	}
+	if n := h.count(t, `select count(*) from mistakes where kind = 'bank' and source = 'game' and item = 'hunt:`+missed+`' and detail->>'answer' <> ''`); n != 1 {
+		t.Fatalf("%d sentences to go over", n)
+	}
+	// It comes back in the next round, whatever its level.
+	next := h.gameRound(t, c, "hunt", "A1")
+	found, seen := false, map[string]bool{}
+	for _, l := range next.Lines {
+		found = found || l.ID == missed
+		seen[l.ID] = true
+	}
+	if !found || len(seen) != 20 {
+		t.Fatalf("the missed one there: %v, %d different", found, len(seen))
+	}
+}

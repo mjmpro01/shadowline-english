@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { catchLanes, clash, fallMs, matchBoards, scoreGame, sentenceTiles } from '../src/lib/games'
+import { catchLanes, clash, driftMs, fallMs, matchBoards, scoreGame, sentenceTiles } from '../src/lib/games'
 import type { BankWord } from '../src/repository'
 
 const word = (w: string, meaningVi: string, ipa = ''): BankWord => ({
@@ -19,6 +19,12 @@ describe('the games', () => {
   it('falls faster as the run grows, down to a limit', () => {
     expect(fallMs(4)).toBeLessThan(fallMs(0))
     expect(fallMs(100)).toBe(2800)
+  })
+
+  it('leaves longer to read a longer sentence, and never too little', () => {
+    expect(driftMs(10, 0)).toBeGreaterThan(driftMs(5, 0))
+    expect(driftMs(8, 3)).toBeLessThan(driftMs(8, 0))
+    expect(driftMs(6, 100)).toBeGreaterThan(5000)
   })
 
   it('knows two words that could both be right', () => {

@@ -5876,9 +5876,74 @@ h1.shelf-title.shelf-title {
   75% { transform: translateX(5px); }
 }
 /* Nothing falls: the words stand still, and a bar shows the time left. */
+.game-sky {
+  display: block;
+  border: 1px solid var(--color-divider);
+  border-bottom: 4px solid var(--score-attention);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+/* From the top edge to the bottom one, however many lines it takes. */
+.game-drift {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--fall) * 100%);
+  transform: translateY(calc(var(--fall) * -100%));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+}
+.game-word {
+  min-width: 40px;
+  min-height: 46px;
+  padding: 6px 10px;
+  border: 2px solid var(--color-divider);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.game-word:disabled {
+  cursor: default;
+}
+.game-word[data-wrong] {
+  border-color: var(--score-good);
+}
+.game-word ins {
+  color: var(--score-good);
+  text-decoration: none;
+}
+.game-word s,
+.game-missed s {
+  color: var(--score-attention);
+}
+.game-word[data-slip] {
+  border-color: var(--score-attention);
+  animation: game-shake 0.3s;
+}
+.game-why {
+  font-size: 17px;
+}
 @media (prefers-reduced-motion: reduce) {
   .game-falling {
     top: calc(50% - 28px);
+  }
+  .game-drift {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .game-sky .game-fall-bar {
+    bottom: 0;
+  }
+  .game-word[data-slip] {
+    animation: none;
   }
   .game-fall-bar {
     display: block;

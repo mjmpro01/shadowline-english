@@ -1,0 +1,122 @@
+# Săn lỗi sai. level <tab> sentence, its one wrong word as [wrong|right|another wrong form] <tab> why, in Vietnamese.
+# A line's id is its place in its level: add new ones at the end of the level, and never reorder.
+A1	Nam [go|goes|going] to school by bus every day.	Nam là ngôi thứ ba số ít, hiện tại đơn: goes.
+A1	My parents [is|are|am] at home now.	"My parents" là số nhiều: are.
+A1	I have two [brother|brothers|brother's] and one sister.	Sau "two" là danh từ số nhiều: brothers.
+A1	There [is|are|be] five chairs in the kitchen.	"Five chairs" là số nhiều: There are.
+A1	Lan can [swims|swim|swimming] very well.	Sau "can" là động từ nguyên mẫu: swim.
+A1	He [don't|doesn't|isn't] like coffee.	Chủ ngữ "he" ở hiện tại đơn: doesn't + động từ.
+A1	She eats [a|an|two] apple every morning.	"Apple" bắt đầu bằng nguyên âm: an apple.
+A1	We are [watch|watching|watched] TV right now.	Đang diễn ra: are + V-ing.
+A1	My birthday is [in|on|at] Monday.	Trước thứ trong tuần dùng "on".
+A1	The film starts [on|at|in] seven o'clock.	Trước giờ dùng "at".
+A1	[Her|She|Hers] is my English teacher.	Làm chủ ngữ phải là "She".
+A1	I went to the zoo yesterday and [see|saw|seen] a tiger.	Việc đã qua: quá khứ của "see" là "saw".
+A1	These [book|books|book's] are very old.	Sau "these" là danh từ số nhiều: books.
+A1	What time [do|does|is] Mai get up?	Mai là ngôi thứ ba số ít: does.
+A1	An elephant is [big|bigger|biggest] than a dog.	Có "than" nên dùng so sánh hơn: bigger.
+A1	[Do|Did|Does] you see Nam two hours ago?	"Two hours ago" là quá khứ: Did.
+A1	Two days ago Lan and Hoa [was|were|are] at school.	Hai người, quá khứ: were.
+A1	Please give this letter to [he|him|his].	Sau giới từ dùng tân ngữ: him.
+A1	My mother is a [teach|teacher|teaching].	Chỉ người làm nghề dạy học: teacher.
+A1	How [many|much|more] water do you drink every day?	"Water" không đếm được: how much.
+A1	How [much|many|more] students are there in your class?	"Students" đếm được: how many.
+A1	She is wearing a red dress and black [shoe|shoes|shoe's].	Giày đi theo đôi, dùng số nhiều: shoes.
+A1	I'd like [an|a|two] cup of tea, please.	"Cup" bắt đầu bằng phụ âm: a cup.
+A1	Nam and I [am|are|is] good friends.	"Nam and I" là hai người: are.
+A1	My sister [have|has|having] long black hair.	"My sister" là ngôi thứ ba số ít: has.
+A1	We don't go to school [at|on|in] Sundays.	Trước thứ trong tuần dùng "on".
+A1	I get up early [on|in|at] the morning.	Cụm cố định: in the morning.
+A1	He wants [buying|to buy|buys] a new phone.	Sau "want" dùng to + động từ: to buy.
+A1	Look! The baby is [sleep|sleeping|sleeps].	Đang diễn ra: is + V-ing.
+A1	[Who|Whose|Who's] bag is this?	Hỏi của ai: Whose + danh từ.
+A2	I have lived here [since|for|from] ten years.	Trước khoảng thời gian (ten years) dùng "for".
+A2	She has worked at the bank [for|since|from] 2019.	Trước mốc thời gian (2019) dùng "since".
+A2	If you don't hurry, you [missed|will miss|missing] the bus.	Câu điều kiện loại 1: will + động từ.
+A2	This is the [more|most|much] interesting book in the library.	So sánh nhất có "the": the most interesting.
+A2	My house is [farer|farther|farthest] from school than yours.	So sánh hơn của "far" là "farther".
+A2	I enjoy [cook|cooking|to cook] for my family.	Sau "enjoy" dùng V-ing: cooking.
+A2	He was [sleep|sleeping|sleeps] when the phone rang.	Đang xảy ra trong quá khứ: was + V-ing.
+A2	We didn't [went|go|going] out because of the rain.	Sau "didn't" là động từ nguyên mẫu: go.
+A2	They have already [ate|eaten|eat] dinner.	Hiện tại hoàn thành: have + V3, eaten.
+A2	You should [seeing|see|saw] a doctor about that cough.	Sau "should" là động từ nguyên mẫu: see.
+A2	There isn't [some|any|no] milk in the fridge.	Câu phủ định dùng "any".
+A2	I have too [much|many|more] emails to answer today.	"Emails" đếm được: too many.
+A2	She speaks English very [good|well|goodly].	Bổ nghĩa cho động từ dùng trạng từ: well.
+A2	Drive [careful|carefully|care], because the road is wet.	Bổ nghĩa cho "drive" dùng trạng từ: carefully.
+A2	The man [which|who|whose] lives next door is a pilot.	Thay cho người, làm chủ ngữ: who.
+A2	We went to the market [for|to|by] buy some fruit.	Chỉ mục đích: to + động từ.
+A2	My brother is not as [taller|tall|tallest] as me.	Giữa "as … as" là tính từ gốc: tall.
+A2	He is afraid [from|of|with] big dogs.	Cụm cố định: afraid of.
+A2	I am interested [on|in|about] history.	Cụm cố định: interested in.
+A2	These shoes are too small, so I need bigger [one|ones|them].	Thay cho "shoes" số nhiều: ones.
+A2	English is [speak|spoken|spoke] in many countries.	Bị động: is + V3, spoken.
+A2	When I was a child, I [use|used|using] to play here.	Thói quen trong quá khứ: used to.
+A2	Nobody [know|knows|knowing] the answer to this question.	"Nobody" đi với động từ số ít: knows.
+A2	Two years ago we [travel|travelled|travelling] to Hue by train.	"Two years ago" là quá khứ: travelled.
+A2	The film was so [bored|boring|bore] that I fell asleep.	Tính chất của bộ phim: boring. "Bored" là cảm giác của người.
+A2	I'm looking forward to [see|seeing|saw] you again.	Sau "look forward to" dùng V-ing: seeing.
+A2	Would you like [drinking|to drink|drink] some tea?	Would you like + to + động từ.
+A2	She sat between her mother [or|and|with] her father.	Cặp cố định: between … and ….
+A2	I have never [be|been|being] to Japan.	Hiện tại hoàn thành: have + V3, been.
+A2	I'll call you tomorrow when I [arrived|arrive|arriving] at the station.	Sau "when" chỉ tương lai dùng hiện tại đơn: arrive.
+B1	If I [am|were|be] you, I would take the job.	Điều kiện không có thật ở hiện tại: If I were you.
+B1	The teacher asked us why we [are|were|be] late the day before.	Câu tường thuật lùi thì: were.
+B1	The bridge was [build|built|building] in 1902.	Bị động quá khứ: was + V3, built.
+B1	By the time we arrived, the train had already [leave|left|leaving].	Quá khứ hoàn thành: had + V3, left.
+B1	He suggested [go|going|to go] to the beach.	Sau "suggest" dùng V-ing: going.
+B1	I am not used to [get|getting|got] up so early.	"Be used to" (quen với) + V-ing: getting.
+B1	My sister avoids [eat|eating|to eat] fast food.	Sau "avoid" dùng V-ing: eating.
+B1	This is the town [which|where|who] I was born.	Chỉ nơi việc xảy ra: where (= in which).
+B1	The woman [who|whose|whom] car was stolen called the police.	Chỉ sở hữu: whose car.
+B1	We had to cancel the trip because [off|of|from] the storm.	Trước danh từ: because of.
+B1	[Despite|Although|However] it was late, he kept working.	Trước mệnh đề dùng "although"; "despite" đi với danh từ hoặc V-ing.
+B1	You'd better [taking|take|to take] an umbrella.	Had better + động từ nguyên mẫu: take.
+B1	Each of the students [have|has|having] a new laptop.	"Each of" đi với động từ số ít: has.
+B1	I wish I [have|had|has] more free time.	Ước điều trái với hiện tại: dùng quá khứ, had.
+B1	The news [are|is|were] very surprising today.	"News" là danh từ số ít: is.
+B1	She gave me some useful [advices|advice|advises].	"Advice" không đếm được, không thêm s.
+B1	He made me [waiting|wait|waited] for an hour.	Make + người + động từ nguyên mẫu: wait.
+B1	I'd rather [staying|stay|stayed] at home tonight.	Would rather + động từ nguyên mẫu: stay.
+B1	It was [such|so|very] cold that the lake froze.	So + tính từ + that.
+B1	We had [so|such|very] a good time that nobody went home early.	Such + a + tính từ + danh từ + that.
+B1	The manager is responsible [of|for|with] hiring new staff.	Cụm cố định: responsible for.
+B1	My car is being [repair|repaired|repairing] at the moment.	Bị động tiếp diễn: is being + V3, repaired.
+B1	He apologised [of|for|with] being late.	Cụm cố định: apologise for.
+B1	It's worth [visit|visiting|to visit] the old town.	It's worth + V-ing: visiting.
+B1	She has been [work|working|worked] here since last May.	Hoàn thành tiếp diễn: has been + V-ing.
+B1	If she had studied harder, she would have [pass|passed|passing] the exam.	Điều kiện loại 3: would have + V3, passed.
+B1	The more you practise, the [good|better|best] you become.	Càng … càng …: the more …, the + so sánh hơn.
+B1	Do you mind [open|opening|to open] the window?	Sau "mind" dùng V-ing: opening.
+B1	He didn't say [nothing|anything|something] during the whole meeting.	Đã có "didn't" thì dùng "anything", không phủ định hai lần.
+B1	I prefer tea [than|to|from] coffee.	Cụm cố định: prefer A to B.
+B2	Had I [know|known|knew] about the problem, I would have helped.	Đảo ngữ điều kiện loại 3: Had + S + V3, known.
+B2	No sooner had we sat down [when|than|that] the lights went out.	Cặp cố định: No sooner … than ….
+B2	The report must be [finish|finished|finishing] by Friday.	Bị động với "must": must be + V3, finished.
+B2	He is said to [being|be|been] the richest man in town.	Is said to + động từ nguyên mẫu: be.
+B2	The number of visitors [have|has|are] risen sharply this year.	"The number of" đi với động từ số ít: has.
+B2	I strongly object to [be|being|been] treated like a child.	Object to + V-ing: being.
+B2	He denied [break|breaking|to break] the window.	Sau "deny" dùng V-ing: breaking.
+B2	The meeting has been put [of|off|out] until next week.	Put off = hoãn lại.
+B2	Never before [has|have|having] I seen such a beautiful sunset.	Đảo ngữ, chủ ngữ "I": have I seen.
+B2	We are running out [off|of|from] time.	Run out of = cạn, hết.
+B2	Sales have increased [considerable|considerably|consider] since January.	Bổ nghĩa cho "increased" dùng trạng từ: considerably.
+B2	He has a great deal [in|of|for] experience in marketing.	A great deal of + danh từ không đếm được.
+B2	By next June, they will have [finish|finished|finishing] the new road.	Tương lai hoàn thành: will have + V3, finished.
+B2	The house, [that|which|what] was built in 1890, needs repairing.	Mệnh đề giữa hai dấu phẩy dùng "which", không dùng "that".
+B2	I'd rather you [don't|didn't|doesn't] tell anyone about this.	Would rather + người khác + quá khứ đơn: didn't.
+B2	It's high time we [leave|left|leaving] for the airport.	It's high time + S + quá khứ đơn: left.
+B2	I need to have my watch [repair|repaired|repairing].	Nhờ người khác làm: have + vật + V3, repaired.
+B2	Despite [be|being|been] ill, she went to work.	Despite + V-ing: being.
+B2	The results were different [of|from|with] what we had expected.	Cụm cố định: different from.
+B2	He insisted [in|on|for] paying for dinner.	Cụm cố định: insist on.
+B2	Between you and [I|me|my], the plan won't work.	Sau giới từ "between" dùng tân ngữ: me.
+B2	The police [is|are|was] looking for two men in a black car.	"The police" luôn đi với động từ số nhiều: are.
+B2	All the furniture [were|was|are] damaged in the flood.	"Furniture" không đếm được, dùng số ít: was.
+B2	[That|What|Which] surprised me most was his honesty.	"Điều mà" làm chủ ngữ: What.
+B2	The witness claimed to have [see|seen|saw] the driver's face.	To have + V3: seen.
+B2	You needn't have [buy|bought|buying] so much food.	Needn't have + V3: đã làm việc không cần thiết.
+B2	He can't afford [taking|to take|take] another day off.	Afford + to + động từ: to take.
+B2	The more careful you are, the [less|fewer|least] mistakes you make.	"Mistakes" đếm được: fewer.
+B2	Passengers should arrive at least two [hour|hours|hour's] before departure.	Sau "two" là danh từ số nhiều: hours.
+B2	There is no point in [argue|arguing|to argue] with him.	Sau giới từ "in" dùng V-ing: arguing.

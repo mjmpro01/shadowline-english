@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import { Icon } from '../components/Icon'
-import { catchLanes, fallMs, matchBoards, sentenceTiles, shuffled } from '../lib/games'
+import { catchLanes, driftMs, fallMs, matchBoards, sentenceTiles, shuffled } from '../lib/games'
 import { useFrame } from '../lib/frame'
 import { playSentence } from '../lib/sentenceAudio'
 import { canSpeak, speak } from '../lib/speak'
-import type { BankWord } from '../repository'
+import type { BankWord, HuntLine } from '../repository'
 
 interface GameProps {
   words: BankWord[]
+  /** A hunt's sentences. */
+  lines: HuntLine[]
   /** Right answers in a row. */
   run: number
   /** An answer is being shown: the clock stands still, nothing is taken. */
@@ -256,6 +258,70 @@ export function MatchGame({ words, held, onAnswer, hold, onOut }: GameProps) {
       </div>
       <div className="game-column" role="group" aria-label={t('games.meanings')} data-testid="match-vi">
         {meanings.map((w) => tile(w, 'vi'))}
+      </div>
+    </div>
+  )
+}
+
+/** Săn lỗi sai: a sentence comes down with one wrong word in it, to be tapped
+ *  before it lands. Then it is shown put right, and why. */
+export function HuntGame({ lines, run, held, onAnswer, hold, onOut }: GameProps) {
+  const t = useT()
+  const [at, setAt] = useState(0)
+  const [picked, setPicked] = useState<number | null>(null)
+  const field = useRef<HTMLDivElement>(null)
+  const fallen = useRef(0)
+  const line = lines[at]
+
+  const pick = (i: number) => {
+    if (held || picked !== null || i >= line.words.length) return
+    const right = i === line.at
+    setPicked(i)
+    onAnswer(line.id, right)
+    hold(right ? 1800 : 4000, () => {
+      if (at + 1 >= lines.length) return onOut()
+      fallen.current = 0
+      field.current?.style.setProperty('--fall', '0')
+      setPicked(null)
+      setAt(at + 1)
+    })
+  }
+
+  useFrame(!held, (dt) => {
+    fallen.current += dt / driftMs(line.words.length, run)
+    field.current?.style.setProperty('--fall', String(Math.min(1, fallen.current)))
+    if (fallen.current >= 1) pick(-1)
+  })
+  useNumberKeys(pick)
+
+  return (
+    <div className="stack gap-3">
+      <div className="game-field game-sky" ref={field} data-testid="game-hunt" data-line={line.id} data-at={line.at}>
+        <div className="game-drift" key={at} lang="en" data-state={picked === null ? undefined : picked === line.at ? 'right' : 'wrong'}>
+          {line.words.map((w, i) => (
+            <button
+              key={i}
+              type="button"
+              className="game-word"
+              data-wrong={(picked !== null && i === line.at) || undefined}
+              data-slip={(picked === i && i !== line.at) || undefined}
+              disabled={picked !== null}
+              onClick={() => pick(i)}
+            >
+              {picked !== null && i === line.at ? (
+                <>
+                  <s>{w}</s> <ins>{line.right}</ins>
+                </>
+              ) : (
+                w
+              )}
+            </button>
+          ))}
+        </div>
+        <span className="game-fall-bar" aria-hidden="true" />
+      </div>
+      <div className="game-ask game-why">
+        <p role="status">{picked === null ? t('games.hunt.ask') : line.why}</p>
       </div>
     </div>
   )

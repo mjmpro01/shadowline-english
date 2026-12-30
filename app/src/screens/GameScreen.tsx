@@ -11,10 +11,10 @@ import { useRemote } from '../lib/remote'
 import { playSentence, stopSentence } from '../lib/sentenceAudio'
 import { play, setSoundOn, soundOn, unlockSound } from '../lib/sfx'
 import { canSpeak, speak, stopSpeaking, unlockSpeech } from '../lib/speak'
-import { repository, type BankWord, type GameName, type GameResult, type GameRound } from '../repository'
-import { BuildGame, CatchGame, MatchGame } from './GamePlay'
+import { repository, type GameName, type GameResult, type GameRound } from '../repository'
+import { BuildGame, CatchGame, HuntGame, MatchGame } from './GamePlay'
 
-const PLAY = { catch: CatchGame, build: BuildGame, match: MatchGame }
+const PLAY = { catch: CatchGame, build: BuildGame, match: MatchGame, hunt: HuntGame }
 
 /** One game at one level: how it is played, the play, and what it came to. */
 export function GameScreen() {
@@ -65,7 +65,7 @@ function Round({ game, level, started, onAgain }: RoundProps) {
     )
   }
   if (answers) return <Outcome game={rules.name} level={level} answers={answers} round={remote.value} onAgain={onAgain} />
-  if (playing) return <Playing game={rules.name} seconds={rules.seconds} words={remote.value.words} onDone={setAnswers} />
+  if (playing) return <Playing game={rules.name} seconds={rules.seconds} round={remote.value} onDone={setAnswers} />
   return (
     <div className="stack gap-4 game">
       <GamesBack />
@@ -98,13 +98,13 @@ function Round({ game, level, started, onAgain }: RoundProps) {
 interface PlayingProps {
   game: GameName
   seconds: number
-  words: BankWord[]
+  round: GameRound
   onDone: (answers: GameAnswer[]) => void
 }
 
 /** The clock, the score and the run, around the game itself. The clock stands
  *  still while an answer is being shown. */
-function Playing({ game, seconds, words, onDone }: PlayingProps) {
+function Playing({ game, seconds, round, onDone }: PlayingProps) {
   const t = useT()
   const [answers, setAnswers] = useState<GameAnswer[]>([])
   const [left, setLeft] = useState(seconds)
@@ -179,7 +179,7 @@ function Playing({ game, seconds, words, onDone }: PlayingProps) {
       <div className="game-time" aria-hidden="true">
         <span style={{ width: `${(left / seconds) * 100}%` }} />
       </div>
-      <Game words={words} run={run} held={held} onAnswer={answer} hold={hold} onOut={finish} />
+      <Game words={round.words} lines={round.lines ?? []} run={run} held={held} onAnswer={answer} hold={hold} onOut={finish} />
     </div>
   )
 }
@@ -247,13 +247,33 @@ function Outcome({ game, level, answers, round, onAgain }: OutcomeProps) {
           {t('games.other')}
         </Link>
       </div>
-      {missed.length > 0 && (
+      {right < answers.length && (
         <section className="stack gap-2" aria-labelledby="game-missed">
           <h2 id="game-missed" style={{ margin: 0 }}>
-            {t('games.missed')}
+            {t(game === 'hunt' ? 'games.hunt.missed' : 'games.missed')}
           </h2>
           <div className="card-meta">{t('games.missedBody')}</div>
           <ul className="game-missed">
+            {(round.lines ?? [])
+              .filter((l) => answers.some((a) => !a.right && a.word === l.id))
+              .map((l) => {
+                const whole = l.words.map((w, i) => (i === l.at ? l.right : w)).join(' ')
+                return (
+                  <li key={l.id}>
+                    {canSpeak() && (
+                      <button type="button" className="btn btn-ghost" aria-label={t('games.hear', whole)} onClick={() => speak(whole)}>
+                        <Icon name="volume" size={18} />
+                      </button>
+                    )}
+                    <span className="stack" style={{ gap: 0 }}>
+                      <span lang="en">
+                        {l.words.slice(0, l.at).join(' ')} <s>{l.words[l.at]}</s> <strong>{l.right}</strong> {l.words.slice(l.at + 1).join(' ')}
+                      </span>
+                      <span className="card-meta">{l.why}</span>
+                    </span>
+                  </li>
+                )
+              })}
             {missed.map((w) => (
               <li key={w.word}>
                 {(canSpeak() || w.clipId) && (
