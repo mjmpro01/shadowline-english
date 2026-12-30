@@ -51,6 +51,7 @@ func TestGameQuestsPayOnceEachAndAChestForAll(t *testing.T) {
 	plays(`now()`)
 	run(`insert into case_files (user_id, case_id, misses, stars, closed_at) select id, 'vase', 0, 3, now() from users where email = 'learner@example.com'`)
 	run(`insert into escapes (user_id, room_id, stars, out_at) select id, 'kitchen', 3, now() from users where email = 'learner@example.com'`)
+	run(`insert into look_units (user_id, unit_id, stars) select id, 'food', 3 from users where email = 'learner@example.com'`)
 	q = quests()
 	if !q.Chest.Ready {
 		t.Fatalf("all done: %+v", q)

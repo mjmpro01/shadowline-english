@@ -1,0 +1,237 @@
+/* Nhìn là hiểu: the moving pictures, and the lesson around them. */
+.lk-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.lk-still {
+  transform: var(--a);
+}
+.lk-far {
+  filter: brightness(0.85);
+}
+/* Two ends of a movement: there and back, or there and again. */
+.lk-move {
+  animation: lk-go var(--t) ease-in-out infinite alternate;
+}
+[data-beat='once'] .lk-move {
+  animation: lk-once var(--t) ease-in-out infinite;
+}
+@keyframes lk-go {
+  from {
+    transform: var(--a);
+  }
+  to {
+    transform: var(--b);
+  }
+}
+@keyframes lk-once {
+  0%,
+  16% {
+    transform: var(--a);
+  }
+  62%,
+  100% {
+    transform: var(--b);
+  }
+}
+.lk-spin {
+  animation: lk-spin 1.2s linear infinite;
+}
+@keyframes lk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lk-pass {
+  animation: lk-pass var(--pass, 0.9s) linear infinite;
+}
+@keyframes lk-pass {
+  to {
+    transform: translateX(-60px);
+  }
+}
+.lk-rise {
+  animation: lk-rise 2.4s ease-out infinite;
+}
+@keyframes lk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+.lk-fall {
+  animation: lk-fall 0.9s linear infinite;
+}
+@keyframes lk-fall {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 0.2;
+    transform: translateY(12px);
+  }
+}
+/* Held still half way, where every action still reads. */
+@media (prefers-reduced-motion: reduce) {
+  .lk-scene .lk-move {
+    animation-delay: calc(var(--t) * -0.45);
+    animation-play-state: paused;
+  }
+  .lk-scene .lk-spin,
+  .lk-scene .lk-pass,
+  .lk-scene .lk-rise,
+  .lk-scene .lk-fall {
+    animation: none;
+  }
+}
+.lk-halt .lk-spin {
+  animation: none;
+}
+.look {
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+}
+.look h1 {
+  margin: 0;
+  font-size: 24px;
+}
+.look h1:focus,
+.look-step:focus {
+  outline: none;
+}
+.look-cover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  aspect-ratio: 3 / 2;
+  margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0;
+}
+.look-cover .lk-scene {
+  height: 100%;
+  border-radius: 0;
+}
+.look-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+.look-card {
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+a.look-card:hover {
+  border-color: var(--color-accent);
+}
+.look-how ol {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.3em;
+}
+.look-bar {
+  overflow: hidden;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-divider);
+}
+.look-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 0.3s;
+}
+.look-do {
+  color: var(--color-text-muted);
+  font-weight: 700;
+  text-align: center;
+}
+/* No taller than leaves the sentence and the buttons on a phone's screen. */
+.look-step > .lk-scene {
+  width: min(100%, 48vh);
+  margin-inline: auto;
+}
+.look-text {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 21px;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+/* As tall as the words that take its place. */
+.look-show {
+  align-self: center;
+  min-height: 30px;
+  text-decoration: underline;
+}
+.look-chosen {
+  color: var(--color-text-muted);
+}
+@media (min-width: 700px) {
+  .look-cards {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+.look-text b {
+  color: var(--color-accent-ink);
+}
+.look-hear {
+  justify-content: center;
+}
+.look-means {
+  align-self: center;
+  margin: 0;
+  min-height: 24px;
+}
+.look-next {
+  min-height: 48px;
+}
+.look-options,
+.look-says {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+.look-option {
+  padding: 4px;
+  border: 3px solid var(--color-divider);
+  border-radius: 14px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+.look-says .look-option {
+  min-height: 56px;
+  padding: 8px;
+  font-size: 18px;
+}
+.look-option:hover:not(:disabled) {
+  border-color: var(--color-accent);
+}
+.look-option:disabled {
+  cursor: default;
+}
+.look-option[data-state='right'] {
+  border-color: var(--score-good);
+}
+.look-option[data-state='wrong'] {
+  border-color: var(--score-attention);
+}
+.look-option[data-state='gone'] {
+  opacity: 0.45;
+}
+.look-verdict {
+  min-height: 1.5em;
+  text-align: center;
+}

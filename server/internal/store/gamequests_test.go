@@ -26,7 +26,7 @@ func TestADaysGameQuests(t *testing.T) {
 			}
 		}
 	}
-	if len(seen) != 10 {
+	if len(seen) != 11 {
 		t.Errorf("only %v come up", seen)
 	}
 }

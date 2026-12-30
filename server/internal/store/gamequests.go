@@ -22,6 +22,7 @@ const (
 	QuestGames = "games" // different games, five right in each
 	QuestCase  = "case"  // cases closed
 	QuestRoom  = "room"  // rooms left
+	QuestLook  = "look"  // lessons of Nhìn là hiểu
 )
 
 // What a game quest pays, and the chest on top when all three are done.
@@ -41,7 +42,7 @@ type gameQuest struct {
 var gameQuests = [3][]gameQuest{
 	{{GameCatch, 10}, {GameMatch, 10}, {GameCafe, 4}, {GameEar, 12}},
 	{{GameBuild, 4}, {GameHunt, 5}},
-	{{QuestRun, 6}, {QuestGames, 3}, {QuestCase, 1}, {QuestRoom, 1}},
+	{{QuestRun, 6}, {QuestGames, 3}, {QuestCase, 1}, {QuestRoom, 1}, {QuestLook, 1}},
 }
 
 // GameQuest is one of the day's quests as the learner stands in it.
@@ -101,16 +102,17 @@ func gameQuestsOf(ctx context.Context, q reader, user uuid.UUID, now time.Time) 
 	}); err != nil {
 		return out, err
 	}
-	var closed, left, oldCases, oldRooms int
+	var closed, left, seen, oldCases, oldRooms int
 	if err := q.QueryRow(ctx, `
 		select (select count(*)::int from case_files where user_id = $1 and closed_at >= $2 and closed_at < $3),
 		       (select count(*)::int from escapes where user_id = $1 and out_at >= $2 and out_at < $3),
+		       (select count(*)::int from look_units where user_id = $1 and last_at >= $2 and last_at < $3),
 		       (select count(*)::int from case_files where user_id = $1 and closed_at < $2),
 		       (select count(*)::int from escapes where user_id = $1 and out_at < $2)`,
-		user, start, end).Scan(&closed, &left, &oldCases, &oldRooms); err != nil {
+		user, start, end).Scan(&closed, &left, &seen, &oldCases, &oldRooms); err != nil {
 		return out, err
 	}
-	did[QuestCase], did[QuestRoom] = closed, left
+	did[QuestCase], did[QuestRoom], did[QuestLook] = closed, left, seen
 
 	rows, err = q.Query(ctx, `select quest from game_quest_claims where user_id = $1 and day = $2`, user, day)
 	if err != nil {
