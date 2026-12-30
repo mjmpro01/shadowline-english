@@ -1,0 +1,1917 @@
+[
+  {
+    "id": "classroom",
+    "level": "A2",
+    "icon": "🏫",
+    "title": {
+      "en": "The Locked Classroom",
+      "vi": "Lớp học bị khóa"
+    },
+    "scene": [
+      {
+        "en": "You fell asleep at your desk. Now it is evening, and everyone has gone home.",
+        "vi": "Bạn ngủ quên trên bàn. Bây giờ đã là buổi tối và mọi người đã về nhà."
+      },
+      {
+        "en": "The classroom door is locked. Look around and find the way out.",
+        "vi": "Cửa lớp đã khóa. Hãy nhìn quanh và tìm lối ra."
+      }
+    ],
+    "words": [
+      {
+        "word": "timetable",
+        "meaningVi": "thời khóa biểu"
+      },
+      {
+        "word": "drawer",
+        "meaningVi": "ngăn kéo"
+      },
+      {
+        "word": "cupboard",
+        "meaningVi": "tủ"
+      },
+      {
+        "word": "tomorrow",
+        "meaningVi": "ngày mai"
+      },
+      {
+        "word": "later",
+        "meaningVi": "sau đó"
+      }
+    ],
+    "things": [
+      {
+        "id": "timetable",
+        "icon": "📅",
+        "name": {
+          "en": "Timetable",
+          "vi": "Thời khóa biểu"
+        },
+        "text": [
+          {
+            "en": "Monday: Maths and English.",
+            "vi": "Thứ Hai: Toán và Tiếng Anh."
+          },
+          {
+            "en": "Tuesday: Music and Art.",
+            "vi": "Thứ Ba: Âm nhạc và Mỹ thuật."
+          },
+          {
+            "en": "Wednesday: English and Science.",
+            "vi": "Thứ Tư: Tiếng Anh và Khoa học."
+          }
+        ]
+      },
+      {
+        "id": "board",
+        "icon": "📝",
+        "name": {
+          "en": "Whiteboard",
+          "vi": "Bảng trắng"
+        },
+        "text": [
+          {
+            "en": "Today we sang in Music, and we painted in Art.",
+            "vi": "Hôm nay chúng ta hát trong giờ Âm nhạc và vẽ trong giờ Mỹ thuật."
+          },
+          {
+            "en": "Homework for tomorrow: read page 36.",
+            "vi": "Bài tập cho ngày mai: đọc trang 36."
+          }
+        ]
+      },
+      {
+        "id": "windows",
+        "icon": "🪟",
+        "name": {
+          "en": "Windows",
+          "vi": "Cửa sổ"
+        },
+        "text": [
+          {
+            "en": "There are three big windows on the left and one small window at the back.",
+            "vi": "Có ba cửa sổ lớn bên trái và một cửa sổ nhỏ phía sau."
+          },
+          {
+            "en": "All of them are closed.",
+            "vi": "Tất cả đều đóng."
+          }
+        ]
+      },
+      {
+        "id": "poster",
+        "icon": "🖼️",
+        "name": {
+          "en": "School poster",
+          "vi": "Áp phích của trường"
+        },
+        "text": [
+          {
+            "en": "Welcome to Hill School! The school opened in 1987.",
+            "vi": "Chào mừng đến trường Hill! Trường mở cửa năm 1987."
+          },
+          {
+            "en": "The library opened ten years later.",
+            "vi": "Thư viện mở cửa mười năm sau đó."
+          }
+        ]
+      },
+      {
+        "id": "drawer",
+        "icon": "🗄️",
+        "name": {
+          "en": "Teacher's drawer",
+          "vi": "Ngăn kéo của giáo viên"
+        },
+        "text": [
+          {
+            "en": "There is a small lock with the days of the week on it.",
+            "vi": "Có một ổ khóa nhỏ ghi các ngày trong tuần."
+          }
+        ],
+        "lock": {
+          "kind": "pick",
+          "ask": {
+            "en": "Which day is it tomorrow?",
+            "vi": "Ngày mai là thứ mấy?"
+          },
+          "answer": "Wednesday",
+          "hint": {
+            "en": "The whiteboard tells you today's lessons. Find that day in the timetable.",
+            "vi": "Bảng trắng cho biết các môn học hôm nay. Tìm ngày đó trong thời khóa biểu."
+          },
+          "why": {
+            "en": "Music and Art are on Tuesday, so tomorrow is Wednesday.",
+            "vi": "Âm nhạc và Mỹ thuật là thứ Ba, nên ngày mai là thứ Tư (Wednesday)."
+          },
+          "options": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ]
+        }
+      },
+      {
+        "id": "note",
+        "icon": "✉️",
+        "name": {
+          "en": "Note from the teacher",
+          "vi": "Lời nhắn của giáo viên"
+        },
+        "text": [
+          {
+            "en": "The cupboard needs two numbers.",
+            "vi": "Tủ cần hai con số."
+          },
+          {
+            "en": "The first is how many windows there are in this room. The second is two more than the first.",
+            "vi": "Số đầu là số cửa sổ trong phòng này. Số thứ hai nhiều hơn số đầu hai đơn vị."
+          }
+        ],
+        "after": "drawer"
+      },
+      {
+        "id": "cupboard",
+        "icon": "🗃️",
+        "name": {
+          "en": "Cupboard",
+          "vi": "Tủ"
+        },
+        "text": [
+          {
+            "en": "It is tall and grey, with a number lock.",
+            "vi": "Tủ cao, màu xám, có khóa số."
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "Two numbers",
+            "vi": "Hai chữ số"
+          },
+          "answer": "46",
+          "hint": {
+            "en": "Read the teacher's note, then count all the windows.",
+            "vi": "Đọc lời nhắn của giáo viên, rồi đếm tất cả cửa sổ."
+          },
+          "why": {
+            "en": "Three big windows and one small one make 4. Two more is 6: 46.",
+            "vi": "Ba cửa sổ lớn và một cửa sổ nhỏ là 4. Thêm hai là 6: 46."
+          }
+        }
+      },
+      {
+        "id": "book",
+        "icon": "📘",
+        "name": {
+          "en": "English book",
+          "vi": "Sách Tiếng Anh"
+        },
+        "text": [
+          {
+            "en": "Someone wrote on page 36:",
+            "vi": "Ai đó đã viết ở trang 36:"
+          },
+          {
+            "en": "\"The door code is the year the library opened.\"",
+            "vi": "\"Mã cửa là năm thư viện mở cửa.\""
+          }
+        ],
+        "after": "cupboard"
+      },
+      {
+        "id": "door",
+        "icon": "🚪",
+        "name": {
+          "en": "Door",
+          "vi": "Cửa ra"
+        },
+        "text": [
+          {
+            "en": "The door has a lock with four numbers.",
+            "vi": "Cửa có khóa bốn chữ số."
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "Four numbers",
+            "vi": "Bốn chữ số"
+          },
+          "answer": "1997",
+          "hint": {
+            "en": "It is a year. The poster helps, but the first year on it is the school's.",
+            "vi": "Đó là một năm. Áp phích sẽ giúp, nhưng năm đầu tiên trên đó là của trường."
+          },
+          "why": {
+            "en": "The school opened in 1987 and the library ten years later, in 1997.",
+            "vi": "Trường mở năm 1987, thư viện mở mười năm sau, năm 1997."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "kitchen",
+    "level": "A2",
+    "icon": "🎂",
+    "title": {
+      "en": "Grandpa's Kitchen",
+      "vi": "Căn bếp của ông"
+    },
+    "scene": [
+      {
+        "en": "It is your birthday, and Grandpa loves games.",
+        "vi": "Hôm nay là sinh nhật bạn, và ông rất thích trò chơi."
+      },
+      {
+        "en": "He closed the kitchen door behind you and laughed. \"Your present is outside!\"",
+        "vi": "Ông đóng cửa bếp sau lưng bạn rồi cười. \"Quà của cháu ở bên ngoài!\""
+      }
+    ],
+    "words": [
+      {
+        "word": "fridge",
+        "meaningVi": "tủ lạnh"
+      },
+      {
+        "word": "candle",
+        "meaningVi": "nến"
+      },
+      {
+        "word": "basket",
+        "meaningVi": "cái giỏ"
+      },
+      {
+        "word": "shelf",
+        "meaningVi": "cái kệ"
+      },
+      {
+        "word": "teapot",
+        "meaningVi": "ấm trà"
+      },
+      {
+        "word": "broken",
+        "meaningVi": "bị gãy, hỏng"
+      }
+    ],
+    "things": [
+      {
+        "id": "card",
+        "icon": "💌",
+        "name": {
+          "en": "Birthday card",
+          "vi": "Thiệp sinh nhật"
+        },
+        "text": [
+          {
+            "en": "Happy birthday! Start with the fridge.",
+            "vi": "Chúc mừng sinh nhật! Hãy bắt đầu từ tủ lạnh."
+          },
+          {
+            "en": "The word is something we drink. It is white, and it comes from cows.",
+            "vi": "Từ cần tìm là một thứ để uống. Nó màu trắng và đến từ con bò."
+          }
+        ]
+      },
+      {
+        "id": "basket",
+        "icon": "🧺",
+        "name": {
+          "en": "Basket",
+          "vi": "Cái giỏ"
+        },
+        "text": [
+          {
+            "en": "There were ten eggs in the basket this morning.",
+            "vi": "Sáng nay có mười quả trứng trong giỏ."
+          },
+          {
+            "en": "Grandpa used four of them for the cake.",
+            "vi": "Ông đã dùng bốn quả để làm bánh."
+          }
+        ]
+      },
+      {
+        "id": "table",
+        "icon": "🪑",
+        "name": {
+          "en": "Table",
+          "vi": "Bàn ăn"
+        },
+        "text": [
+          {
+            "en": "There are four chairs at the table, and one more next to the window.",
+            "vi": "Có bốn ghế ở bàn ăn, và một ghế nữa cạnh cửa sổ."
+          }
+        ]
+      },
+      {
+        "id": "fridge",
+        "icon": "🧊",
+        "name": {
+          "en": "Fridge",
+          "vi": "Tủ lạnh"
+        },
+        "text": [
+          {
+            "en": "It has a lock with letters on it.",
+            "vi": "Tủ có khóa chữ cái."
+          }
+        ],
+        "lock": {
+          "kind": "word",
+          "ask": {
+            "en": "Four letters",
+            "vi": "Bốn chữ cái"
+          },
+          "answer": "MILK",
+          "hint": {
+            "en": "Read the birthday card. Many people drink it at breakfast.",
+            "vi": "Đọc thiệp sinh nhật. Nhiều người uống thứ này vào bữa sáng."
+          },
+          "why": {
+            "en": "It is white, we drink it, and it comes from cows: MILK.",
+            "vi": "Nó màu trắng, để uống, và đến từ con bò: MILK (sữa)."
+          }
+        }
+      },
+      {
+        "id": "cake",
+        "icon": "🍰",
+        "name": {
+          "en": "Chocolate cake",
+          "vi": "Bánh sô-cô-la"
+        },
+        "text": [
+          {
+            "en": "There are eight candles on the cake, but three of them are broken.",
+            "vi": "Trên bánh có tám cây nến, nhưng ba cây bị gãy."
+          }
+        ],
+        "after": "fridge"
+      },
+      {
+        "id": "bottle",
+        "icon": "🍼",
+        "name": {
+          "en": "Bottle",
+          "vi": "Cái chai"
+        },
+        "text": [
+          {
+            "en": "Grandpa wrote on it: \"Now look inside the oldest thing on the shelf.\"",
+            "vi": "Ông viết trên đó: \"Giờ hãy nhìn vào trong món đồ cũ nhất trên kệ.\""
+          }
+        ],
+        "after": "fridge"
+      },
+      {
+        "id": "shelf",
+        "icon": "🫖",
+        "name": {
+          "en": "Shelf",
+          "vi": "Cái kệ"
+        },
+        "text": [
+          {
+            "en": "The blue cup is older than the red cup.",
+            "vi": "Chiếc cốc xanh cũ hơn chiếc cốc đỏ."
+          },
+          {
+            "en": "The teapot is older than the blue cup.",
+            "vi": "Ấm trà cũ hơn chiếc cốc xanh."
+          }
+        ],
+        "lock": {
+          "kind": "pick",
+          "ask": {
+            "en": "Which one do you look inside?",
+            "vi": "Bạn nhìn vào trong món nào?"
+          },
+          "answer": "the teapot",
+          "hint": {
+            "en": "The bottle in the fridge says which one to look for. Put the three things in order of age.",
+            "vi": "Cái chai trong tủ lạnh cho biết cần tìm món nào. Hãy xếp ba món theo độ cũ."
+          },
+          "why": {
+            "en": "The blue cup is older than the red one, and the teapot is older than the blue one. So it is the teapot.",
+            "vi": "Cốc xanh cũ hơn cốc đỏ, ấm trà lại cũ hơn cốc xanh. Vậy là ấm trà (the teapot)."
+          },
+          "options": [
+            "the red cup",
+            "the blue cup",
+            "the teapot"
+          ]
+        }
+      },
+      {
+        "id": "recipe",
+        "icon": "📜",
+        "name": {
+          "en": "Piece of paper",
+          "vi": "Mảnh giấy"
+        },
+        "text": [
+          {
+            "en": "Three numbers open the door:",
+            "vi": "Ba con số mở được cửa:"
+          },
+          {
+            "en": "the eggs that are still in the basket, the good candles on the cake, and the chairs at the table.",
+            "vi": "số trứng còn trong giỏ, số nến còn tốt trên bánh, và số ghế ở bàn ăn."
+          }
+        ],
+        "after": "shelf"
+      },
+      {
+        "id": "door",
+        "icon": "🚪",
+        "name": {
+          "en": "Kitchen door",
+          "vi": "Cửa bếp"
+        },
+        "text": [
+          {
+            "en": "You can hear Grandpa laughing behind it.",
+            "vi": "Bạn nghe tiếng ông cười phía sau cửa."
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "Three numbers",
+            "vi": "Ba chữ số"
+          },
+          "answer": "654",
+          "hint": {
+            "en": "The piece of paper tells you what to count. Think about what is left, not what there was.",
+            "vi": "Mảnh giấy cho biết phải đếm gì. Hãy nghĩ đến phần còn lại, không phải số ban đầu."
+          },
+          "why": {
+            "en": "10 - 4 = 6 eggs, 8 - 3 = 5 candles, and 4 chairs at the table: 654.",
+            "vi": "10 - 4 = 6 quả trứng, 8 - 3 = 5 cây nến, và 4 ghế ở bàn: 654."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "train",
+    "level": "A2",
+    "icon": "🚆",
+    "title": {
+      "en": "The Night Train",
+      "vi": "Chuyến tàu đêm"
+    },
+    "scene": [
+      {
+        "en": "You wake up on a train. It is still dark outside.",
+        "vi": "Bạn tỉnh dậy trên tàu. Bên ngoài trời vẫn tối."
+      },
+      {
+        "en": "Your friend Linh is not here, and the door of your room will not open.",
+        "vi": "Linh, bạn của bạn, không có ở đây, và cửa phòng không mở được."
+      }
+    ],
+    "words": [
+      {
+        "word": "suitcase",
+        "meaningVi": "va li"
+      },
+      {
+        "word": "coat",
+        "meaningVi": "áo khoác"
+      },
+      {
+        "word": "hood",
+        "meaningVi": "mũ trùm của áo"
+      },
+      {
+        "word": "seat",
+        "meaningVi": "chỗ ngồi"
+      },
+      {
+        "word": "late",
+        "meaningVi": "trễ, muộn"
+      },
+      {
+        "word": "pocket",
+        "meaningVi": "túi áo"
+      }
+    ],
+    "things": [
+      {
+        "id": "ticket",
+        "icon": "🎫",
+        "name": {
+          "en": "Your ticket",
+          "vi": "Vé của bạn"
+        },
+        "text": [
+          {
+            "en": "From Hanoi to Hue. Car 5, seat 12.",
+            "vi": "Từ Hà Nội đến Huế. Toa 5, ghế 12."
+          }
+        ]
+      },
+      {
+        "id": "times",
+        "icon": "🕰️",
+        "name": {
+          "en": "Train times",
+          "vi": "Giờ tàu"
+        },
+        "text": [
+          {
+            "en": "Hanoi 19:30. Vinh 01:15. Dong Hoi 05:40. Hue 08:25.",
+            "vi": "Hà Nội 19:30. Vinh 01:15. Đồng Hới 05:40. Huế 08:25."
+          }
+        ]
+      },
+      {
+        "id": "screen",
+        "icon": "📢",
+        "name": {
+          "en": "Screen",
+          "vi": "Màn hình"
+        },
+        "text": [
+          {
+            "en": "We are sorry. After Vinh, this train will be one hour late at every station.",
+            "vi": "Chúng tôi xin lỗi. Sau Vinh, tàu sẽ trễ một tiếng ở mọi ga."
+          }
+        ]
+      },
+      {
+        "id": "suitcase",
+        "icon": "🧳",
+        "name": {
+          "en": "Suitcase",
+          "vi": "Va li"
+        },
+        "text": [
+          {
+            "en": "It is your suitcase, but you forgot the code.",
+            "vi": "Đây là va li của bạn, nhưng bạn quên mất mã."
+          },
+          {
+            "en": "You wrote on it: \"First my seat, then my car.\"",
+            "vi": "Bạn đã ghi trên đó: \"Đầu tiên là số ghế, sau đó là số toa.\""
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "Three numbers",
+            "vi": "Ba chữ số"
+          },
+          "answer": "125",
+          "hint": {
+            "en": "Your ticket has both numbers. Read the order on the suitcase.",
+            "vi": "Vé của bạn có cả hai số. Đọc thứ tự ghi trên va li."
+          },
+          "why": {
+            "en": "Seat 12, then car 5: 125.",
+            "vi": "Ghế 12, rồi toa 5: 125."
+          }
+        }
+      },
+      {
+        "id": "diary",
+        "icon": "📓",
+        "name": {
+          "en": "Your diary",
+          "vi": "Nhật ký của bạn"
+        },
+        "text": [
+          {
+            "en": "Linh always leaves her phone in her coat.",
+            "vi": "Linh luôn để điện thoại trong áo khoác."
+          },
+          {
+            "en": "Her coat is long, and it is not black.",
+            "vi": "Áo của Linh dài và không phải màu đen."
+          }
+        ],
+        "after": "suitcase"
+      },
+      {
+        "id": "coats",
+        "icon": "🧥",
+        "name": {
+          "en": "Three coats",
+          "vi": "Ba chiếc áo khoác"
+        },
+        "text": [
+          {
+            "en": "The green coat is short and has a hood.",
+            "vi": "Áo xanh lá ngắn và có mũ trùm."
+          },
+          {
+            "en": "The yellow coat is long and has two pockets.",
+            "vi": "Áo vàng dài và có hai túi."
+          },
+          {
+            "en": "The black coat is long and has a hood.",
+            "vi": "Áo đen dài và có mũ trùm."
+          }
+        ],
+        "lock": {
+          "kind": "pick",
+          "ask": {
+            "en": "Which coat is Linh's?",
+            "vi": "Áo nào là của Linh?"
+          },
+          "answer": "the yellow coat",
+          "hint": {
+            "en": "Your diary says two things about her coat. Only one coat fits both.",
+            "vi": "Nhật ký nói hai điều về áo của Linh. Chỉ một chiếc khớp cả hai."
+          },
+          "why": {
+            "en": "Her coat is long, so it is not the green one. It is not black. It is the yellow coat.",
+            "vi": "Áo của Linh dài nên không phải áo xanh lá. Áo cũng không đen. Vậy là áo vàng (the yellow coat)."
+          },
+          "options": [
+            "the green coat",
+            "the yellow coat",
+            "the black coat"
+          ]
+        }
+      },
+      {
+        "id": "phone",
+        "icon": "📱",
+        "name": {
+          "en": "Linh's phone",
+          "vi": "Điện thoại của Linh"
+        },
+        "text": [
+          {
+            "en": "A message to you: \"I am having breakfast in car 8.\"",
+            "vi": "Một tin nhắn cho bạn: \"Mình đang ăn sáng ở toa 8.\""
+          },
+          {
+            "en": "\"The door code is the time we will really arrive in Hue.\"",
+            "vi": "\"Mã cửa là giờ chúng ta thật sự đến Huế.\""
+          }
+        ],
+        "after": "coats"
+      },
+      {
+        "id": "door",
+        "icon": "🚪",
+        "name": {
+          "en": "Door",
+          "vi": "Cửa phòng"
+        },
+        "text": [
+          {
+            "en": "There are four numbers on the lock, like a clock.",
+            "vi": "Ổ khóa có bốn chữ số, giống như đồng hồ."
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "A time, for example 0715",
+            "vi": "Một giờ, ví dụ 0715"
+          },
+          "answer": "0925",
+          "hint": {
+            "en": "Find Hue in the train times. Then read the screen.",
+            "vi": "Tìm Huế trong giờ tàu. Sau đó đọc màn hình."
+          },
+          "why": {
+            "en": "The train should arrive at 08:25, but it is one hour late: 0925.",
+            "vi": "Tàu phải đến lúc 08:25, nhưng trễ một tiếng: 0925."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "museum",
+    "level": "B1",
+    "icon": "🏛️",
+    "title": {
+      "en": "The Museum After Dark",
+      "vi": "Bảo tàng khi trời tối"
+    },
+    "scene": [
+      {
+        "en": "You stopped to tie your shoe, and the museum closed without you.",
+        "vi": "Bạn dừng lại buộc dây giày, và bảo tàng đóng cửa mà không hay bạn còn ở trong."
+      },
+      {
+        "en": "The lights have just gone out. The only thing you can hear is a clock.",
+        "vi": "Đèn vừa tắt. Thứ duy nhất bạn nghe được là tiếng đồng hồ."
+      }
+    ],
+    "words": [
+      {
+        "word": "guard",
+        "meaningVi": "bảo vệ"
+      },
+      {
+        "word": "switch",
+        "meaningVi": "công tắc"
+      },
+      {
+        "word": "recent",
+        "meaningVi": "gần đây"
+      },
+      {
+        "word": "dig",
+        "meaningVi": "đào"
+      },
+      {
+        "word": "leave behind",
+        "meaningVi": "để lại phía sau"
+      },
+      {
+        "word": "glass case",
+        "meaningVi": "tủ kính"
+      }
+    ],
+    "things": [
+      {
+        "id": "notebook",
+        "icon": "📒",
+        "name": {
+          "en": "The guard's notebook",
+          "vi": "Sổ của bảo vệ"
+        },
+        "text": [
+          {
+            "en": "If the lights go out, don't panic. There is a switch behind the most recent painting.",
+            "vi": "Nếu đèn tắt, đừng hoảng. Có một công tắc phía sau bức tranh mới nhất."
+          },
+          {
+            "en": "Mr Lam has asked us not to eat near the statue again.",
+            "vi": "Ông Lâm lại nhắc chúng tôi đừng ăn gần bức tượng."
+          }
+        ]
+      },
+      {
+        "id": "paintings",
+        "icon": "🖼️",
+        "name": {
+          "en": "Three paintings",
+          "vi": "Ba bức tranh"
+        },
+        "text": [
+          {
+            "en": "\"The Harbour\" was painted after \"The Storm\".",
+            "vi": "\"The Harbour\" được vẽ sau \"The Storm\"."
+          },
+          {
+            "en": "\"The Garden\" wasn't finished until the painter had sold \"The Harbour\".",
+            "vi": "\"The Garden\" chỉ hoàn thành sau khi họa sĩ đã bán \"The Harbour\"."
+          }
+        ],
+        "lock": {
+          "kind": "pick",
+          "ask": {
+            "en": "Which painting do you look behind?",
+            "vi": "Bạn nhìn phía sau bức tranh nào?"
+          },
+          "answer": "The Garden",
+          "hint": {
+            "en": "The notebook says which one hides the switch. Put the three in order of time.",
+            "vi": "Cuốn sổ cho biết bức nào giấu công tắc. Hãy xếp ba bức theo thời gian."
+          },
+          "why": {
+            "en": "First The Storm, then The Harbour. The last to be finished was The Garden.",
+            "vi": "Đầu tiên là The Storm, rồi đến The Harbour. Bức hoàn thành sau cùng là The Garden."
+          },
+          "options": [
+            "The Storm",
+            "The Harbour",
+            "The Garden"
+          ]
+        }
+      },
+      {
+        "id": "statue",
+        "icon": "🗿",
+        "name": {
+          "en": "Statue",
+          "vi": "Bức tượng"
+        },
+        "text": [
+          {
+            "en": "This statue was found in 1904 by two brothers who were digging a well.",
+            "vi": "Bức tượng này được hai anh em tìm thấy năm 1904 khi đang đào giếng."
+          },
+          {
+            "en": "It has been in the museum since 1911.",
+            "vi": "Tượng ở trong bảo tàng từ năm 1911."
+          }
+        ],
+        "after": "paintings"
+      },
+      {
+        "id": "case",
+        "icon": "🏺",
+        "name": {
+          "en": "Glass case",
+          "vi": "Tủ kính"
+        },
+        "text": [
+          {
+            "en": "There is a letter inside. A riddle is written on the glass:",
+            "vi": "Bên trong có một lá thư. Trên kính viết một câu đố:"
+          },
+          {
+            "en": "\"The more of them you take, the more you leave behind.\"",
+            "vi": "\"Càng lấy đi nhiều, bạn càng để lại nhiều phía sau.\""
+          }
+        ],
+        "after": "paintings",
+        "lock": {
+          "kind": "word",
+          "ask": {
+            "en": "Nine letters, plural",
+            "vi": "Chín chữ cái, số nhiều"
+          },
+          "answer": "FOOTSTEPS",
+          "hint": {
+            "en": "You take them when you walk, and someone could follow you by them. The first four letters are part of your leg.",
+            "vi": "Bạn tạo ra chúng khi đi bộ, và người khác có thể lần theo. Bốn chữ đầu là một phần của chân."
+          },
+          "why": {
+            "en": "You take steps as you walk, and you leave them behind you: FOOTSTEPS.",
+            "vi": "Khi đi bạn bước những bước chân và để lại chúng phía sau: FOOTSTEPS."
+          }
+        }
+      },
+      {
+        "id": "letter",
+        "icon": "✉️",
+        "name": {
+          "en": "Old letter",
+          "vi": "Lá thư cũ"
+        },
+        "text": [
+          {
+            "en": "\"I keep forgetting the code for the main door, so I've made it easy to work out.\"",
+            "vi": "\"Tôi cứ quên mã cửa chính, nên tôi đã đặt một mã dễ suy ra.\""
+          },
+          {
+            "en": "\"Take the year the statue was found, and add one for each person who found it.\"",
+            "vi": "\"Lấy năm bức tượng được tìm thấy, rồi cộng thêm một cho mỗi người đã tìm ra nó.\""
+          }
+        ],
+        "after": "case"
+      },
+      {
+        "id": "door",
+        "icon": "🚪",
+        "name": {
+          "en": "Main door",
+          "vi": "Cửa chính"
+        },
+        "text": [
+          {
+            "en": "A small screen is asking for a code.",
+            "vi": "Một màn hình nhỏ đang yêu cầu nhập mã."
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "Four numbers",
+            "vi": "Bốn chữ số"
+          },
+          "answer": "1906",
+          "hint": {
+            "en": "Read the old letter and the sign on the statue. One of the two years there doesn't matter.",
+            "vi": "Đọc lá thư cũ và tấm biển ở bức tượng. Một trong hai năm ghi ở đó không quan trọng."
+          },
+          "why": {
+            "en": "It was found in 1904 by two brothers, so 1904 + 2 = 1906.",
+            "vi": "Tượng được hai anh em tìm thấy năm 1904, nên 1904 + 2 = 1906."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "study",
+    "level": "B1",
+    "icon": "📚",
+    "title": {
+      "en": "The Writer's Study",
+      "vi": "Phòng làm việc của nhà văn"
+    },
+    "scene": [
+      {
+        "en": "You have come to interview a famous writer, but her study is empty.",
+        "vi": "Bạn đến phỏng vấn một nhà văn nổi tiếng, nhưng phòng làm việc của bà trống không."
+      },
+      {
+        "en": "As you walk in, the door shuts behind you. She is known for her sense of humour.",
+        "vi": "Khi bạn bước vào, cửa đóng lại sau lưng. Bà vốn nổi tiếng hài hước."
+      }
+    ],
+    "words": [
+      {
+        "word": "dentist",
+        "meaningVi": "nha sĩ"
+      },
+      {
+        "word": "typewriter",
+        "meaningVi": "máy đánh chữ"
+      },
+      {
+        "word": "cover",
+        "meaningVi": "bìa sách"
+      },
+      {
+        "word": "neither … nor",
+        "meaningVi": "không … cũng không"
+      },
+      {
+        "word": "hidden",
+        "meaningVi": "được giấu"
+      },
+      {
+        "word": "thick",
+        "meaningVi": "dày"
+      }
+    ],
+    "things": [
+      {
+        "id": "calendar",
+        "icon": "📆",
+        "name": {
+          "en": "Calendar",
+          "vi": "Lịch"
+        },
+        "text": [
+          {
+            "en": "The 14th: \"Interview, 3 p.m.\"",
+            "vi": "Ngày 14: \"Phỏng vấn, 3 giờ chiều.\""
+          },
+          {
+            "en": "Two days before that: \"Dentist\". The day after the interview: \"Fly to Rome!\"",
+            "vi": "Hai ngày trước đó: \"Nha sĩ\". Ngày sau buổi phỏng vấn: \"Bay đi Rome!\""
+          }
+        ]
+      },
+      {
+        "id": "typewriter",
+        "icon": "⌨️",
+        "name": {
+          "en": "Typewriter",
+          "vi": "Máy đánh chữ"
+        },
+        "text": [
+          {
+            "en": "\"If you are reading this, I'm sorry I missed you.\"",
+            "vi": "\"Nếu bạn đang đọc những dòng này, tôi xin lỗi vì đã lỡ hẹn.\""
+          },
+          {
+            "en": "\"The safe opens with the date of my dentist appointment, followed by the date of my flight.\"",
+            "vi": "\"Két mở bằng ngày tôi hẹn nha sĩ, tiếp theo là ngày tôi bay.\""
+          }
+        ]
+      },
+      {
+        "id": "safe",
+        "icon": "🔐",
+        "name": {
+          "en": "Safe",
+          "vi": "Két sắt"
+        },
+        "text": [
+          {
+            "en": "It is small, heavy and very old.",
+            "vi": "Két nhỏ, nặng và rất cũ."
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "Four numbers",
+            "vi": "Bốn chữ số"
+          },
+          "answer": "1215",
+          "hint": {
+            "en": "Both dates are on the calendar, but you have to work them out from the 14th.",
+            "vi": "Cả hai ngày đều có trên lịch, nhưng bạn phải tính từ ngày 14."
+          },
+          "why": {
+            "en": "Two days before the 14th is the 12th, and the day after is the 15th: 1215.",
+            "vi": "Hai ngày trước ngày 14 là ngày 12, ngày sau đó là ngày 15: 1215."
+          }
+        }
+      },
+      {
+        "id": "paper",
+        "icon": "📄",
+        "name": {
+          "en": "Page from the safe",
+          "vi": "Trang giấy trong két"
+        },
+        "text": [
+          {
+            "en": "\"One of my books on the shelf isn't real. It's a box.\"",
+            "vi": "\"Một trong những cuốn sách trên kệ không phải sách thật. Nó là cái hộp.\""
+          },
+          {
+            "en": "\"It is neither the thickest nor the one with the red cover, and I have never written a love story.\"",
+            "vi": "\"Nó không phải cuốn dày nhất, cũng không phải cuốn bìa đỏ, và tôi chưa bao giờ viết truyện tình.\""
+          }
+        ],
+        "after": "safe"
+      },
+      {
+        "id": "shelf",
+        "icon": "📚",
+        "name": {
+          "en": "Bookshelf",
+          "vi": "Kệ sách"
+        },
+        "text": [
+          {
+            "en": "\"Winter Hearts\", a love story by another writer. Thin, blue cover.",
+            "vi": "\"Winter Hearts\", truyện tình của một nhà văn khác. Mỏng, bìa xanh."
+          },
+          {
+            "en": "\"The Last Lamp\", a mystery. Green cover, and thicker than all the others.",
+            "vi": "\"The Last Lamp\", truyện bí ẩn. Bìa xanh lá, dày hơn tất cả các cuốn khác."
+          },
+          {
+            "en": "\"Nine Doors\", a mystery. Thin, red cover.",
+            "vi": "\"Nine Doors\", truyện bí ẩn. Mỏng, bìa đỏ."
+          },
+          {
+            "en": "\"Salt Road\", an adventure. Thin, grey cover.",
+            "vi": "\"Salt Road\", truyện phiêu lưu. Mỏng, bìa xám."
+          }
+        ],
+        "lock": {
+          "kind": "pick",
+          "ask": {
+            "en": "Which book do you open?",
+            "vi": "Bạn mở cuốn nào?"
+          },
+          "answer": "Salt Road",
+          "hint": {
+            "en": "The page from the safe rules out three books, one by one.",
+            "vi": "Trang giấy trong két loại dần ba cuốn sách."
+          },
+          "why": {
+            "en": "The Last Lamp is the thickest, Nine Doors is red, and Winter Hearts is a love story. That leaves Salt Road.",
+            "vi": "The Last Lamp dày nhất, Nine Doors bìa đỏ, Winter Hearts là truyện tình. Còn lại Salt Road."
+          },
+          "options": [
+            "Winter Hearts",
+            "The Last Lamp",
+            "Nine Doors",
+            "Salt Road"
+          ]
+        }
+      },
+      {
+        "id": "bookmark",
+        "icon": "🔖",
+        "name": {
+          "en": "Bookmark",
+          "vi": "Thẻ đánh dấu trang"
+        },
+        "text": [
+          {
+            "en": "\"One word opens the door. You can read it.\"",
+            "vi": "\"Một từ mở được cửa. Bạn có thể đọc nó.\""
+          },
+          {
+            "en": "\"You should also do it early if you want a hotel room or a table for two.\"",
+            "vi": "\"Bạn cũng nên làm việc đó sớm nếu muốn có phòng khách sạn hay bàn cho hai người.\""
+          }
+        ],
+        "after": "shelf"
+      },
+      {
+        "id": "door",
+        "icon": "🚪",
+        "name": {
+          "en": "Door",
+          "vi": "Cửa ra"
+        },
+        "text": [
+          {
+            "en": "Four small wheels with letters on them.",
+            "vi": "Bốn bánh xoay nhỏ có chữ cái."
+          }
+        ],
+        "lock": {
+          "kind": "word",
+          "ask": {
+            "en": "Four letters",
+            "vi": "Bốn chữ cái"
+          },
+          "answer": "BOOK",
+          "hint": {
+            "en": "It is a noun and a verb. You are surrounded by them in this room.",
+            "vi": "Đó vừa là danh từ vừa là động từ. Trong phòng này chúng ở khắp quanh bạn."
+          },
+          "why": {
+            "en": "You read a book, and you book a room or a table: BOOK.",
+            "vi": "Bạn đọc một cuốn sách (a book), và đặt (to book) phòng hoặc bàn: BOOK."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "office",
+    "level": "B1",
+    "icon": "🏢",
+    "title": {
+      "en": "Friday Evening at the Office",
+      "vi": "Tối thứ Sáu ở văn phòng"
+    },
+    "scene": [
+      {
+        "en": "You were wearing headphones and didn't notice everybody leaving.",
+        "vi": "Bạn đeo tai nghe nên không nhận ra mọi người đã về."
+      },
+      {
+        "en": "The exit locks itself at seven o'clock. It is five past seven.",
+        "vi": "Lối ra tự khóa lúc bảy giờ. Bây giờ là bảy giờ năm phút."
+      }
+    ],
+    "words": [
+      {
+        "word": "opposite",
+        "meaningVi": "từ trái nghĩa"
+      },
+      {
+        "word": "key card",
+        "meaningVi": "thẻ từ mở cửa"
+      },
+      {
+        "word": "sign",
+        "meaningVi": "ký tên"
+      },
+      {
+        "word": "on leave",
+        "meaningVi": "đang nghỉ phép"
+      },
+      {
+        "word": "move a meeting",
+        "meaningVi": "dời cuộc họp"
+      },
+      {
+        "word": "exit",
+        "meaningVi": "lối ra"
+      }
+    ],
+    "things": [
+      {
+        "id": "sticky",
+        "icon": "🗒️",
+        "name": {
+          "en": "Sticky note",
+          "vi": "Giấy nhớ"
+        },
+        "text": [
+          {
+            "en": "New password: the opposite of \"sell\" and the opposite of \"night\", written as one word.",
+            "vi": "Mật khẩu mới: từ trái nghĩa với \"sell\" và từ trái nghĩa với \"night\", viết liền."
+          }
+        ]
+      },
+      {
+        "id": "card",
+        "icon": "🎉",
+        "name": {
+          "en": "Birthday card for Ms Tran",
+          "vi": "Thiệp sinh nhật cô Trần"
+        },
+        "text": [
+          {
+            "en": "\"Have a wonderful day! Anna\"",
+            "vi": "\"Chúc cô một ngày tuyệt vời! Anna\""
+          },
+          {
+            "en": "\"From both of us in Sales, Paul and Kim\"",
+            "vi": "\"Từ hai chúng em ở phòng Kinh doanh, Paul và Kim\""
+          }
+        ]
+      },
+      {
+        "id": "computer",
+        "icon": "💻",
+        "name": {
+          "en": "Computer",
+          "vi": "Máy tính"
+        },
+        "text": [
+          {
+            "en": "It wants a password.",
+            "vi": "Máy đòi mật khẩu."
+          }
+        ],
+        "lock": {
+          "kind": "word",
+          "ask": {
+            "en": "Six letters",
+            "vi": "Sáu chữ cái"
+          },
+          "answer": "BUYDAY",
+          "hint": {
+            "en": "If you don't sell something, you … it. If it isn't night, it is …",
+            "vi": "Nếu không bán (sell) thì bạn … Nếu không phải đêm (night) thì là …"
+          },
+          "why": {
+            "en": "The opposite of sell is buy, and the opposite of night is day: BUYDAY.",
+            "vi": "Trái nghĩa với sell là buy, trái nghĩa với night là day: BUYDAY."
+          }
+        }
+      },
+      {
+        "id": "email1",
+        "icon": "📧",
+        "name": {
+          "en": "Email from Ms Tran",
+          "vi": "Email của cô Trần"
+        },
+        "text": [
+          {
+            "en": "Tuesday's meeting at 2.30 p.m. has been moved to Thursday. It will also start an hour and a half earlier.",
+            "vi": "Cuộc họp thứ Ba lúc 2 giờ 30 chiều được dời sang thứ Năm. Cuộc họp cũng sẽ bắt đầu sớm hơn một tiếng rưỡi."
+          },
+          {
+            "en": "Please let everybody know except Paul, who will be on leave.",
+            "vi": "Vui lòng báo cho mọi người, trừ Paul vì anh ấy sẽ nghỉ phép."
+          }
+        ],
+        "after": "computer"
+      },
+      {
+        "id": "email2",
+        "icon": "📨",
+        "name": {
+          "en": "Email from Security",
+          "vi": "Email của bộ phận An ninh"
+        },
+        "text": [
+          {
+            "en": "Somebody has left a key card in their desk again.",
+            "vi": "Lại có người để quên thẻ từ trong bàn."
+          },
+          {
+            "en": "It belongs to the only person who hasn't signed Ms Tran's birthday card yet.",
+            "vi": "Thẻ thuộc về người duy nhất chưa ký thiệp sinh nhật cô Trần."
+          }
+        ],
+        "after": "computer"
+      },
+      {
+        "id": "desks",
+        "icon": "🗄️",
+        "name": {
+          "en": "Four desks",
+          "vi": "Bốn chiếc bàn"
+        },
+        "text": [
+          {
+            "en": "The names on the desks are Anna, Ben, Kim and Paul.",
+            "vi": "Tên trên các bàn là Anna, Ben, Kim và Paul."
+          }
+        ],
+        "lock": {
+          "kind": "pick",
+          "ask": {
+            "en": "Whose desk do you open?",
+            "vi": "Bạn mở bàn của ai?"
+          },
+          "answer": "Ben",
+          "hint": {
+            "en": "An email mentions the birthday card. Compare the names on it with the names on the desks.",
+            "vi": "Một email nhắc đến thiệp sinh nhật. So tên trên thiệp với tên trên các bàn."
+          },
+          "why": {
+            "en": "Anna, Paul and Kim have all signed the card. The only one left is Ben.",
+            "vi": "Anna, Paul và Kim đều đã ký thiệp. Người duy nhất còn lại là Ben."
+          },
+          "options": [
+            "Anna",
+            "Ben",
+            "Kim",
+            "Paul"
+          ]
+        }
+      },
+      {
+        "id": "keycard",
+        "icon": "💳",
+        "name": {
+          "en": "Key card",
+          "vi": "Thẻ từ"
+        },
+        "text": [
+          {
+            "en": "On the back: \"The code this week is the new time of Ms Tran's meeting.\"",
+            "vi": "Mặt sau ghi: \"Mã tuần này là giờ mới của cuộc họp của cô Trần.\""
+          }
+        ],
+        "after": "desks"
+      },
+      {
+        "id": "door",
+        "icon": "🚪",
+        "name": {
+          "en": "Exit",
+          "vi": "Lối ra"
+        },
+        "text": [
+          {
+            "en": "The screen shows a 24-hour clock.",
+            "vi": "Màn hình hiện đồng hồ 24 giờ."
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "A time on the 24-hour clock, for example 0915",
+            "vi": "Một giờ theo đồng hồ 24 giờ, ví dụ 0915"
+          },
+          "answer": "1300",
+          "hint": {
+            "en": "Start from half past two in the afternoon and go back.",
+            "vi": "Bắt đầu từ hai giờ rưỡi chiều rồi lùi lại."
+          },
+          "why": {
+            "en": "2.30 p.m. is 14:30. An hour and a half earlier is 13:00, so 1300.",
+            "vi": "2 giờ 30 chiều là 14:30. Sớm hơn một tiếng rưỡi là 13:00, vậy 1300."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lighthouse",
+    "level": "B2",
+    "icon": "🗼",
+    "title": {
+      "en": "The Lighthouse",
+      "vi": "Ngọn hải đăng"
+    },
+    "scene": [
+      {
+        "en": "You ran into the old lighthouse to get out of the rain, and the wind slammed the door shut.",
+        "vi": "Bạn chạy vào ngọn hải đăng cũ để tránh mưa, và gió đóng sầm cửa lại."
+      },
+      {
+        "en": "The keeper is nowhere to be seen, though his tea is still warm.",
+        "vi": "Không thấy người gác đèn đâu, dù tách trà của ông vẫn còn ấm."
+      }
+    ],
+    "words": [
+      {
+        "word": "fog",
+        "meaningVi": "sương mù"
+      },
+      {
+        "word": "no sooner … than",
+        "meaningVi": "vừa mới … thì"
+      },
+      {
+        "word": "lever",
+        "meaningVi": "cần gạt"
+      },
+      {
+        "word": "brass",
+        "meaningVi": "đồng thau"
+      },
+      {
+        "word": "warn",
+        "meaningVi": "cảnh báo"
+      },
+      {
+        "word": "knock off",
+        "meaningVi": "bớt đi"
+      },
+      {
+        "word": "chest",
+        "meaningVi": "cái rương"
+      }
+    ],
+    "things": [
+      {
+        "id": "log",
+        "icon": "📖",
+        "name": {
+          "en": "Logbook",
+          "vi": "Sổ ghi chép"
+        },
+        "text": [
+          {
+            "en": "Monday: thick fog all night. The lamp never once went out.",
+            "vi": "Thứ Hai: sương mù dày đặc cả đêm. Đèn không tắt lần nào."
+          },
+          {
+            "en": "Tuesday: a perfectly clear sky. Had it not been for the gulls, I would have slept like a baby.",
+            "vi": "Thứ Ba: trời quang hoàn toàn. Nếu không vì lũ hải âu, tôi đã ngủ ngon như em bé."
+          },
+          {
+            "en": "Wednesday: a violent storm. No sooner had I lit the lamp than the power failed.",
+            "vi": "Thứ Tư: bão dữ dội. Tôi vừa thắp đèn thì mất điện."
+          }
+        ]
+      },
+      {
+        "id": "channels",
+        "icon": "📋",
+        "name": {
+          "en": "List of channels",
+          "vi": "Danh sách kênh"
+        },
+        "text": [
+          {
+            "en": "Clear weather: channel 68. Storms: channel 16. Fog: channel 22.",
+            "vi": "Trời quang: kênh 68. Bão: kênh 16. Sương mù: kênh 22."
+          }
+        ]
+      },
+      {
+        "id": "stairs",
+        "icon": "🪜",
+        "name": {
+          "en": "Stairs",
+          "vi": "Cầu thang"
+        },
+        "text": [
+          {
+            "en": "A metal plate reads: \"200 steps, 12 of which were rebuilt after the great storm.\"",
+            "vi": "Tấm biển kim loại ghi: \"200 bậc, trong đó 12 bậc được xây lại sau trận bão lớn.\""
+          }
+        ]
+      },
+      {
+        "id": "radio",
+        "icon": "📻",
+        "name": {
+          "en": "Radio",
+          "vi": "Máy bộ đàm"
+        },
+        "text": [
+          {
+            "en": "A label says: \"Use the channel from the night there was something to warn ships about and the lamp kept working.\"",
+            "vi": "Nhãn ghi: \"Dùng kênh của đêm có điều cần cảnh báo tàu thuyền mà đèn vẫn sáng.\""
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "Two numbers",
+            "vi": "Hai chữ số"
+          },
+          "answer": "22",
+          "hint": {
+            "en": "Two of the three nights were dangerous for ships. On one of them, the lamp went out.",
+            "vi": "Hai trong ba đêm nguy hiểm cho tàu thuyền. Một trong hai đêm đó đèn đã tắt."
+          },
+          "why": {
+            "en": "On Monday there was fog and the lamp never went out. The channel for fog is 22.",
+            "vi": "Thứ Hai có sương mù và đèn không hề tắt. Kênh cho sương mù là 22."
+          }
+        }
+      },
+      {
+        "id": "voice",
+        "icon": "🎙️",
+        "name": {
+          "en": "Voice on the radio",
+          "vi": "Giọng nói trên bộ đàm"
+        },
+        "text": [
+          {
+            "en": "\"There you are! One of the levers opens the cellar. Whatever you do, leave the brass one alone.\"",
+            "vi": "\"Bạn đây rồi! Một trong các cần gạt mở hầm. Dù làm gì cũng đừng đụng vào cái bằng đồng thau.\""
+          },
+          {
+            "en": "\"And it isn't the one I painted last, either.\"",
+            "vi": "\"Và cũng không phải cái tôi sơn sau cùng.\""
+          }
+        ],
+        "after": "radio"
+      },
+      {
+        "id": "levers",
+        "icon": "🕹️",
+        "name": {
+          "en": "Three levers",
+          "vi": "Ba cần gạt"
+        },
+        "text": [
+          {
+            "en": "The iron lever wasn't painted until the wooden one had dried.",
+            "vi": "Cần gạt sắt chỉ được sơn khi cái bằng gỗ đã khô."
+          },
+          {
+            "en": "The brass lever has never been painted at all.",
+            "vi": "Cần gạt đồng thau chưa bao giờ được sơn."
+          }
+        ],
+        "lock": {
+          "kind": "pick",
+          "ask": {
+            "en": "Which lever do you pull?",
+            "vi": "Bạn kéo cần gạt nào?"
+          },
+          "answer": "the wooden lever",
+          "hint": {
+            "en": "The voice on the radio rules out two of them. Which was painted last?",
+            "vi": "Giọng nói trên bộ đàm loại trừ hai cái. Cái nào được sơn sau cùng?"
+          },
+          "why": {
+            "en": "The brass one must be left alone, and the iron one was painted last. That leaves the wooden lever.",
+            "vi": "Không được đụng vào cái đồng thau, còn cái sắt được sơn sau cùng. Còn lại cần gạt gỗ (the wooden lever)."
+          },
+          "options": [
+            "the iron lever",
+            "the wooden lever",
+            "the brass lever"
+          ]
+        }
+      },
+      {
+        "id": "chest",
+        "icon": "🧰",
+        "name": {
+          "en": "Sea chest",
+          "vi": "Rương đi biển"
+        },
+        "text": [
+          {
+            "en": "It was in the cellar. Words are carved into the lid:",
+            "vi": "Rương nằm trong hầm. Trên nắp có khắc chữ:"
+          },
+          {
+            "en": "\"I have cities but no houses, rivers but no water, and forests but no trees.\"",
+            "vi": "\"Tôi có thành phố mà không có nhà, có sông mà không có nước, có rừng mà không có cây.\""
+          }
+        ],
+        "after": "levers",
+        "lock": {
+          "kind": "word",
+          "ask": {
+            "en": "Three letters",
+            "vi": "Ba chữ cái"
+          },
+          "answer": "MAP",
+          "hint": {
+            "en": "A sailor would be lost without one.",
+            "vi": "Thiếu nó, thủy thủ sẽ lạc đường."
+          },
+          "why": {
+            "en": "Cities, rivers and forests are all drawn on it: a MAP.",
+            "vi": "Thành phố, sông và rừng đều được vẽ trên đó: MAP (bản đồ)."
+          }
+        }
+      },
+      {
+        "id": "map",
+        "icon": "🗺️",
+        "name": {
+          "en": "Map",
+          "vi": "Bản đồ"
+        },
+        "text": [
+          {
+            "en": "In the corner, in pencil: \"Door: take the number of steps in the tower and knock off a quarter.\"",
+            "vi": "Ở góc, viết bằng bút chì: \"Cửa: lấy số bậc thang của tháp rồi bớt đi một phần tư.\""
+          }
+        ],
+        "after": "chest"
+      },
+      {
+        "id": "door",
+        "icon": "🚪",
+        "name": {
+          "en": "Door",
+          "vi": "Cửa ra"
+        },
+        "text": [
+          {
+            "en": "The lock has three wheels.",
+            "vi": "Ổ khóa có ba bánh xoay."
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "Three numbers",
+            "vi": "Ba chữ số"
+          },
+          "answer": "150",
+          "hint": {
+            "en": "The map tells you what to do with the steps. Rebuilt steps are still steps.",
+            "vi": "Bản đồ cho biết phải làm gì với số bậc. Bậc được xây lại vẫn là bậc."
+          },
+          "why": {
+            "en": "A quarter of 200 is 50, and 200 - 50 = 150.",
+            "vi": "Một phần tư của 200 là 50, và 200 - 50 = 150."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "clockmaker",
+    "level": "B2",
+    "icon": "🕰️",
+    "title": {
+      "en": "The Clockmaker's Workshop",
+      "vi": "Xưởng của thợ đồng hồ"
+    },
+    "scene": [
+      {
+        "en": "You have dropped in to pick up your watch, but there is nobody behind the counter.",
+        "vi": "Bạn ghé lấy đồng hồ, nhưng không có ai sau quầy."
+      },
+      {
+        "en": "The big clock stops ticking, and the door clicks shut by itself.",
+        "vi": "Chiếc đồng hồ lớn ngừng kêu, và cửa tự khóa đánh cạch."
+      }
+    ],
+    "words": [
+      {
+        "word": "supposed to",
+        "meaningVi": "đáng lẽ phải"
+      },
+      {
+        "word": "turn up",
+        "meaningVi": "xuất hiện, tới nơi"
+      },
+      {
+        "word": "ahead of schedule",
+        "meaningVi": "trước thời hạn"
+      },
+      {
+        "word": "delayed",
+        "meaningVi": "bị trễ"
+      },
+      {
+        "word": "fair",
+        "meaningVi": "hội chợ"
+      },
+      {
+        "word": "customer",
+        "meaningVi": "khách hàng"
+      }
+    ],
+    "things": [
+      {
+        "id": "letter",
+        "icon": "✉️",
+        "name": {
+          "en": "Letter to customers",
+          "vi": "Thư gửi khách hàng"
+        },
+        "text": [
+          {
+            "en": "Should the door lock itself again, please don't panic. Start with my drawer.",
+            "vi": "Nếu cửa lại tự khóa, xin đừng hoảng. Hãy bắt đầu từ ngăn kéo của tôi."
+          },
+          {
+            "en": "The word is something all my clocks have, although not one of them can clap.",
+            "vi": "Từ cần tìm là thứ mà mọi chiếc đồng hồ của tôi đều có, dù không chiếc nào biết vỗ tay."
+          }
+        ]
+      },
+      {
+        "id": "sign",
+        "icon": "🪧",
+        "name": {
+          "en": "Sign on the wall",
+          "vi": "Biển trên tường"
+        },
+        "text": [
+          {
+            "en": "Open from 9 a.m. to 6 p.m., Monday to Friday.",
+            "vi": "Mở cửa từ 9 giờ sáng đến 6 giờ chiều, thứ Hai đến thứ Sáu."
+          },
+          {
+            "en": "On Saturdays we normally close two hours earlier. Closed on Sundays.",
+            "vi": "Thứ Bảy chúng tôi thường đóng cửa sớm hơn hai tiếng. Chủ nhật nghỉ."
+          }
+        ]
+      },
+      {
+        "id": "calendar",
+        "icon": "📅",
+        "name": {
+          "en": "Calendar",
+          "vi": "Lịch"
+        },
+        "text": [
+          {
+            "en": "Today is Saturday the 8th.",
+            "vi": "Hôm nay là thứ Bảy, ngày 8."
+          },
+          {
+            "en": "Next to it: \"Because of the fair, stay open half an hour longer than on a normal Saturday.\"",
+            "vi": "Bên cạnh ghi: \"Vì có hội chợ, mở cửa thêm nửa tiếng so với thứ Bảy bình thường.\""
+          }
+        ]
+      },
+      {
+        "id": "drawer",
+        "icon": "🗄️",
+        "name": {
+          "en": "Drawer",
+          "vi": "Ngăn kéo"
+        },
+        "text": [
+          {
+            "en": "The lock has five letters.",
+            "vi": "Ổ khóa có năm chữ cái."
+          }
+        ],
+        "lock": {
+          "kind": "word",
+          "ask": {
+            "en": "Five letters, plural",
+            "vi": "Năm chữ cái, số nhiều"
+          },
+          "answer": "HANDS",
+          "hint": {
+            "en": "You need two of them to clap. On a clock, one is shorter than the other.",
+            "vi": "Bạn cần hai cái để vỗ tay. Trên đồng hồ, một cái ngắn hơn cái kia."
+          },
+          "why": {
+            "en": "We clap with our hands, and a clock's hands show the time: HANDS.",
+            "vi": "Ta vỗ bằng bàn tay (hands), và kim đồng hồ cũng gọi là hands: HANDS."
+          }
+        }
+      },
+      {
+        "id": "orders",
+        "icon": "🧾",
+        "name": {
+          "en": "Order book",
+          "vi": "Sổ đơn hàng"
+        },
+        "text": [
+          {
+            "en": "The silver watch was supposed to be ready on Monday, but the part didn't turn up until Thursday.",
+            "vi": "Đồng hồ bạc đáng lẽ xong vào thứ Hai, nhưng mãi đến thứ Năm linh kiện mới tới."
+          },
+          {
+            "en": "The gold watch was finished ahead of schedule.",
+            "vi": "Đồng hồ vàng hoàn thành trước thời hạn."
+          },
+          {
+            "en": "The pocket watch came in this morning and isn't due until next week.",
+            "vi": "Đồng hồ bỏ túi mới nhận sáng nay và tuần sau mới đến hạn."
+          }
+        ],
+        "after": "drawer"
+      },
+      {
+        "id": "memo",
+        "icon": "🔍",
+        "name": {
+          "en": "Memo",
+          "vi": "Ghi chú"
+        },
+        "text": [
+          {
+            "en": "\"I hid the instructions in the case of the watch that was delayed.\"",
+            "vi": "\"Tôi giấu hướng dẫn trong vỏ chiếc đồng hồ bị trễ hẹn.\""
+          }
+        ],
+        "after": "drawer"
+      },
+      {
+        "id": "watches",
+        "icon": "⌚",
+        "name": {
+          "en": "Three watches",
+          "vi": "Ba chiếc đồng hồ"
+        },
+        "text": [
+          {
+            "en": "A silver watch, a gold watch and a pocket watch lie side by side.",
+            "vi": "Một đồng hồ bạc, một đồng hồ vàng và một đồng hồ bỏ túi nằm cạnh nhau."
+          }
+        ],
+        "lock": {
+          "kind": "pick",
+          "ask": {
+            "en": "Which watch do you open?",
+            "vi": "Bạn mở chiếc nào?"
+          },
+          "answer": "the silver watch",
+          "hint": {
+            "en": "The order book says what happened to each of them. \"Not due yet\" isn't the same as \"delayed\".",
+            "vi": "Sổ đơn hàng cho biết chuyện gì xảy ra với từng chiếc. \"Chưa đến hạn\" không giống \"bị trễ\"."
+          },
+          "why": {
+            "en": "Its part turned up three days after it should have been ready, so the silver watch was the delayed one.",
+            "vi": "Linh kiện tới ba ngày sau ngày đáng lẽ phải xong, nên chiếc bị trễ là đồng hồ bạc (the silver watch)."
+          },
+          "options": [
+            "the silver watch",
+            "the gold watch",
+            "the pocket watch"
+          ]
+        }
+      },
+      {
+        "id": "paper",
+        "icon": "📜",
+        "name": {
+          "en": "Folded paper",
+          "vi": "Tờ giấy gấp"
+        },
+        "text": [
+          {
+            "en": "\"The door opens as soon as the big clock shows the time I am closing today.\"",
+            "vi": "\"Cửa mở ngay khi đồng hồ lớn chỉ đúng giờ tôi đóng cửa hôm nay.\""
+          }
+        ],
+        "after": "watches"
+      },
+      {
+        "id": "door",
+        "icon": "🕰️",
+        "name": {
+          "en": "Big clock",
+          "vi": "Đồng hồ lớn"
+        },
+        "text": [
+          {
+            "en": "You can set it to any time you like.",
+            "vi": "Bạn có thể chỉnh nó đến bất kỳ giờ nào."
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "A time on the 24-hour clock, for example 0915",
+            "vi": "Một giờ theo đồng hồ 24 giờ, ví dụ 0915"
+          },
+          "answer": "1630",
+          "hint": {
+            "en": "Check the sign for a normal Saturday, then the calendar for today.",
+            "vi": "Xem biển để biết thứ Bảy bình thường, rồi xem lịch cho hôm nay."
+          },
+          "why": {
+            "en": "On a normal Saturday it closes at 4 p.m., two hours before 6. Half an hour longer is 4.30 p.m.: 1630.",
+            "vi": "Thứ Bảy bình thường đóng cửa lúc 4 giờ chiều, sớm hơn 6 giờ hai tiếng. Thêm nửa tiếng là 4 giờ 30 chiều: 1630."
+          }
+        }
+      }
+    ]
+  }
+]
