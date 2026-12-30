@@ -1,0 +1,1596 @@
+[
+ {
+  "id": "mooncakes",
+  "level": "A2",
+  "stage": "market",
+  "title": {
+   "en": "The Missing Mooncakes",
+   "vi": "Hộp bánh trung thu biến mất"
+  },
+  "scene": [
+   {
+    "en": "Mrs. Lan made twelve mooncakes for the festival.",
+    "vi": "Bà Lan làm mười hai chiếc bánh trung thu cho lễ hội."
+   },
+   {
+    "en": "She put the box on her kitchen table at six o'clock.",
+    "vi": "Bà đặt hộp bánh lên bàn bếp lúc sáu giờ."
+   },
+   {
+    "en": "At seven o'clock, the box was gone.",
+    "vi": "Đến bảy giờ, hộp bánh đã biến mất."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "porter",
+    "name": "Binh",
+    "role": {
+     "en": "works at the station",
+     "vi": "làm ở nhà ga"
+    },
+    "lines": [
+     {
+      "en": "I carried bags at the station until half past seven.",
+      "vi": "Tôi khuân hành lý ở nhà ga đến bảy rưỡi."
+     },
+     {
+      "en": "My boss was with me the whole time.",
+      "vi": "Sếp tôi ở cạnh tôi suốt."
+     },
+     {
+      "en": "I don't like sweet food.",
+      "vi": "Tôi không thích đồ ngọt."
+     }
+    ]
+   },
+   {
+    "character": "herb_girl",
+    "name": "Mai",
+    "role": {
+     "en": "lives next door",
+     "vi": "sống ở nhà bên cạnh"
+    },
+    "lines": [
+     {
+      "en": "Mrs. Lan is a very good cook.",
+      "vi": "Bà Lan nấu ăn rất giỏi."
+     },
+     {
+      "en": "I went to the market at half past six and bought some tea.",
+      "vi": "Tôi đi chợ lúc sáu rưỡi và mua một ít trà."
+     },
+     {
+      "en": "I came home at seven, and my shoes were wet.",
+      "vi": "Tôi về nhà lúc bảy giờ, giày bị ướt."
+     }
+    ]
+   },
+   {
+    "character": "fisherman",
+    "name": "Tuan",
+    "role": {
+     "en": "an old friend",
+     "vi": "một người bạn cũ"
+    },
+    "lines": [
+     {
+      "en": "I stayed at home because of the rain.",
+      "vi": "Tôi ở nhà vì trời mưa."
+     },
+     {
+      "en": "I listened to the radio and repaired my net.",
+      "vi": "Tôi nghe đài và vá lưới."
+     },
+     {
+      "en": "Mrs. Lan's dog knows me very well.",
+      "vi": "Con chó của bà Lan rất quen tôi."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "It rained hard from five o'clock until eight o'clock.",
+    "vi": "Trời mưa to từ năm giờ đến tám giờ."
+   },
+   {
+    "en": "There were wet footprints on the kitchen floor.",
+    "vi": "Có dấu chân ướt trên sàn bếp."
+   },
+   {
+    "en": "The dog barks at strangers, but it was quiet all evening.",
+    "vi": "Con chó hay sủa người lạ, nhưng nó im lặng cả buổi tối."
+   },
+   {
+    "en": "The market closed at four o'clock today.",
+    "vi": "Hôm nay chợ đóng cửa lúc bốn giờ."
+   }
+  ],
+  "answer": {
+   "suspect": 1,
+   "line": 1,
+   "clue": 3
+  },
+  "why": {
+   "en": "The market closed at four, so Mai could not buy tea there at half past six. She was in Mrs. Lan's kitchen. Her wet shoes left the footprints, and the dog was quiet because it knows her.",
+   "vi": "Chợ đóng cửa lúc bốn giờ, nên Mai không thể mua trà ở đó lúc sáu rưỡi. Cô đã ở trong bếp bà Lan. Giày ướt của cô để lại dấu chân, còn con chó im lặng vì nó quen cô."
+  },
+  "words": [
+   {
+    "word": "festival",
+    "meaningVi": "lễ hội"
+   },
+   {
+    "word": "footprint",
+    "meaningVi": "dấu chân"
+   },
+   {
+    "word": "bark",
+    "meaningVi": "sủa"
+   },
+   {
+    "word": "stranger",
+    "meaningVi": "người lạ"
+   },
+   {
+    "word": "net",
+    "meaningVi": "lưới"
+   },
+   {
+    "word": "repair",
+    "meaningVi": "sửa, vá"
+   }
+  ]
+ },
+ {
+  "id": "vase",
+  "level": "A2",
+  "stage": "temple",
+  "title": {
+   "en": "The Broken Vase",
+   "vi": "Chiếc bình vỡ"
+  },
+  "scene": [
+   {
+    "en": "There was an old blue vase in the temple hall.",
+    "vi": "Trong sảnh chùa có một chiếc bình cổ màu xanh."
+   },
+   {
+    "en": "This morning it was on the floor, in pieces.",
+    "vi": "Sáng nay nó nằm trên sàn, vỡ thành nhiều mảnh."
+   },
+   {
+    "en": "Three people came to the temple yesterday.",
+    "vi": "Hôm qua có ba người đến chùa."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "stick_fighter",
+    "name": "Duc",
+    "role": {
+     "en": "a student at the temple",
+     "vi": "học trò ở chùa"
+    },
+    "lines": [
+     {
+      "en": "I was in the hall for a few minutes in the evening.",
+      "vi": "Buổi tối tôi có ở trong sảnh vài phút."
+     },
+     {
+      "en": "The temple cat jumped on the table and broke the vase.",
+      "vi": "Con mèo của chùa nhảy lên bàn và làm vỡ bình."
+     },
+     {
+      "en": "I was afraid to tell anyone.",
+      "vi": "Tôi sợ không dám nói với ai."
+     }
+    ]
+   },
+   {
+    "character": "farmer",
+    "name": "Hoa",
+    "role": {
+     "en": "sells flowers",
+     "vi": "bán hoa"
+    },
+    "lines": [
+     {
+      "en": "I brought some flowers in the afternoon.",
+      "vi": "Buổi chiều tôi mang hoa đến."
+     },
+     {
+      "en": "I put them next to the front door and left.",
+      "vi": "Tôi đặt hoa cạnh cửa trước rồi về."
+     },
+     {
+      "en": "I was in bed before nine o'clock.",
+      "vi": "Tôi đi ngủ trước chín giờ."
+     }
+    ]
+   },
+   {
+    "character": "blacksmith",
+    "name": "Khoa",
+    "role": {
+     "en": "repairs gates",
+     "vi": "sửa cổng"
+    },
+    "lines": [
+     {
+      "en": "I came at five o'clock to repair the gate.",
+      "vi": "Tôi đến lúc năm giờ để sửa cổng."
+     },
+     {
+      "en": "I worked outside and did not go into the hall.",
+      "vi": "Tôi làm bên ngoài và không vào sảnh."
+     },
+     {
+      "en": "I went home for dinner at six.",
+      "vi": "Sáu giờ tôi về nhà ăn tối."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "A small clock fell with the vase. It stopped at ten past nine in the evening.",
+    "vi": "Một chiếc đồng hồ nhỏ rơi cùng bình. Nó dừng lúc chín giờ mười tối."
+   },
+   {
+    "en": "All the windows in the hall were closed.",
+    "vi": "Mọi cửa sổ trong sảnh đều đóng."
+   },
+   {
+    "en": "The temple cat is ill. It has been at the animal doctor's since Monday.",
+    "vi": "Con mèo của chùa bị ốm. Nó ở chỗ bác sĩ thú y từ thứ Hai."
+   },
+   {
+    "en": "The front door is locked at ten o'clock every night.",
+    "vi": "Cửa trước được khóa lúc mười giờ mỗi tối."
+   }
+  ],
+  "answer": {
+   "suspect": 0,
+   "line": 1,
+   "clue": 2
+  },
+  "why": {
+   "en": "The cat was at the animal doctor's, so it could not break the vase. Duc was in the hall in the evening, and he broke it himself.",
+   "vi": "Con mèo đang ở chỗ bác sĩ thú y nên không thể làm vỡ bình. Tối đó Đức ở trong sảnh, và chính cậu đã làm vỡ."
+  },
+  "words": [
+   {
+    "word": "vase",
+    "meaningVi": "bình hoa"
+   },
+   {
+    "word": "in pieces",
+    "meaningVi": "vỡ thành mảnh"
+   },
+   {
+    "word": "hall",
+    "meaningVi": "sảnh"
+   },
+   {
+    "word": "gate",
+    "meaningVi": "cổng"
+   },
+   {
+    "word": "ill",
+    "meaningVi": "ốm"
+   },
+   {
+    "word": "lock",
+    "meaningVi": "khóa"
+   }
+  ]
+ },
+ {
+  "id": "bicycle",
+  "level": "A2",
+  "stage": "market",
+  "title": {
+   "en": "The Bicycle Thief",
+   "vi": "Kẻ trộm xe đạp"
+  },
+  "scene": [
+   {
+    "en": "Nam left his new bicycle outside the library at two o'clock.",
+    "vi": "Nam để chiếc xe đạp mới bên ngoài thư viện lúc hai giờ."
+   },
+   {
+    "en": "When he came out at four o'clock, it was not there.",
+    "vi": "Khi cậu ra lúc bốn giờ, chiếc xe không còn ở đó."
+   },
+   {
+    "en": "Nam told you that it was red, and then he went home.",
+    "vi": "Nam nói với bạn rằng xe màu đỏ, rồi về nhà."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "street_kid",
+    "name": "Linh",
+    "role": {
+     "en": "a schoolgirl",
+     "vi": "một nữ sinh"
+    },
+    "lines": [
+     {
+      "en": "I was in the library all afternoon.",
+      "vi": "Tôi ở trong thư viện cả buổi chiều."
+     },
+     {
+      "en": "I was reading a book about animals.",
+      "vi": "Tôi đọc một cuốn sách về động vật."
+     },
+     {
+      "en": "I don't have a bicycle, so I always walk home.",
+      "vi": "Tôi không có xe đạp nên luôn đi bộ về nhà."
+     }
+    ]
+   },
+   {
+    "character": "rope_dart",
+    "name": "Phong",
+    "role": {
+     "en": "a visitor",
+     "vi": "một người khách"
+    },
+    "lines": [
+     {
+      "en": "I sat outside the café across the street.",
+      "vi": "Tôi ngồi ngoài quán cà phê bên kia đường."
+     },
+     {
+      "en": "I drank coffee and waited for a friend.",
+      "vi": "Tôi uống cà phê và đợi một người bạn."
+     },
+     {
+      "en": "I'm sorry about the bicycle, but I didn't see anything.",
+      "vi": "Tôi rất tiếc về chiếc xe đạp, nhưng tôi không thấy gì cả."
+     }
+    ]
+   },
+   {
+    "character": "chain_whip",
+    "name": "Tam",
+    "role": {
+     "en": "has a small shop",
+     "vi": "có một cửa hàng nhỏ"
+    },
+    "lines": [
+     {
+      "en": "I was in my shop all afternoon.",
+      "vi": "Tôi ở trong cửa hàng cả buổi chiều."
+     },
+     {
+      "en": "It was a quiet day, and nobody came in.",
+      "vi": "Hôm đó vắng khách, không ai ghé vào."
+     },
+     {
+      "en": "Why would I take a red bicycle? I have a car.",
+      "vi": "Tôi lấy một chiếc xe đạp đỏ làm gì? Tôi có ô tô mà."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "You only told the three suspects: \"A bicycle is missing.\"",
+    "vi": "Bạn chỉ nói với ba nghi phạm: \"Có một chiếc xe đạp bị mất.\""
+   },
+   {
+    "en": "The library book says that Linh came at one and left at five.",
+    "vi": "Sổ thư viện ghi Linh đến lúc một giờ và về lúc năm giờ."
+   },
+   {
+    "en": "The café was open and very busy.",
+    "vi": "Quán cà phê mở cửa và rất đông khách."
+   },
+   {
+    "en": "Tam's shop sells old chairs, lamps and bicycles.",
+    "vi": "Cửa hàng của Tâm bán ghế, đèn và xe đạp cũ."
+   }
+  ],
+  "answer": {
+   "suspect": 2,
+   "line": 2,
+   "clue": 0
+  },
+  "why": {
+   "en": "You never told the suspects the colour of the bicycle. Tam knew that it was red because he took it to sell in his shop.",
+   "vi": "Bạn chưa hề nói với các nghi phạm chiếc xe màu gì. Tâm biết nó màu đỏ vì chính ông đã lấy để bán trong cửa hàng."
+  },
+  "words": [
+   {
+    "word": "outside",
+    "meaningVi": "bên ngoài"
+   },
+   {
+    "word": "suspect",
+    "meaningVi": "nghi phạm"
+   },
+   {
+    "word": "missing",
+    "meaningVi": "bị mất"
+   },
+   {
+    "word": "across the street",
+    "meaningVi": "bên kia đường"
+   },
+   {
+    "word": "busy",
+    "meaningVi": "đông khách"
+   },
+   {
+    "word": "lamp",
+    "meaningVi": "đèn"
+   }
+  ]
+ },
+ {
+  "id": "painting",
+  "level": "B1",
+  "stage": "arena",
+  "title": {
+   "en": "A Party in the Dark",
+   "vi": "Bữa tiệc trong bóng tối"
+  },
+  "scene": [
+   {
+    "en": "A small painting disappeared from Madam Ngoc's house during her birthday party.",
+    "vi": "Một bức tranh nhỏ biến mất khỏi nhà bà Ngọc trong tiệc sinh nhật của bà."
+   },
+   {
+    "en": "It was still on the wall at eight o'clock, when dinner was served.",
+    "vi": "Lúc tám giờ, khi dọn bữa tối, nó vẫn còn trên tường."
+   },
+   {
+    "en": "By nine, when the fireworks started, there was only an empty space.",
+    "vi": "Đến chín giờ, khi pháo hoa bắt đầu, chỉ còn một khoảng trống."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "spear_guard",
+    "name": "Vinh",
+    "role": {
+     "en": "the guard at the gate",
+     "vi": "bảo vệ ở cổng"
+    },
+    "lines": [
+     {
+      "en": "I stood at the front gate all evening.",
+      "vi": "Tôi đứng ở cổng trước cả buổi tối."
+     },
+     {
+      "en": "Nobody left before the fireworks started.",
+      "vi": "Không ai ra về trước khi pháo hoa bắt đầu."
+     },
+     {
+      "en": "Someone brought me a bowl of soup, and I ate it standing up.",
+      "vi": "Có người mang cho tôi một bát súp, và tôi đứng ăn."
+     }
+    ]
+   },
+   {
+    "character": "swordswoman",
+    "name": "Thao",
+    "role": {
+     "en": "a cousin",
+     "vi": "một người em họ"
+    },
+    "lines": [
+     {
+      "en": "I offered to help in the kitchen after dinner.",
+      "vi": "Sau bữa tối tôi xin vào bếp giúp một tay."
+     },
+     {
+      "en": "I washed the bowls in the dark, which wasn't easy.",
+      "vi": "Tôi rửa bát trong bóng tối, chẳng dễ chút nào."
+     },
+     {
+      "en": "I heard someone on the stairs, but I couldn't see who it was.",
+      "vi": "Tôi nghe có người trên cầu thang nhưng không thấy là ai."
+     }
+    ]
+   },
+   {
+    "character": "fan_dancer",
+    "name": "Ngan",
+    "role": {
+     "en": "a dancer",
+     "vi": "một vũ công"
+    },
+    "lines": [
+     {
+      "en": "I was in the garden, getting ready to dance.",
+      "vi": "Tôi ở ngoài vườn, chuẩn bị biểu diễn."
+     },
+     {
+      "en": "I practised by candlelight for a while.",
+      "vi": "Tôi tập dưới ánh nến một lúc."
+     },
+     {
+      "en": "I didn't go into the house until the party was over.",
+      "vi": "Tôi không vào nhà cho đến khi tiệc tàn."
+     }
+    ]
+   },
+   {
+    "character": "war_drummer",
+    "name": "Son",
+    "role": {
+     "en": "a business partner",
+     "vi": "một đối tác làm ăn"
+    },
+    "lines": [
+     {
+      "en": "I found the party too noisy, so I went inside after dinner.",
+      "vi": "Tôi thấy bữa tiệc quá ồn nên vào nhà sau bữa tối."
+     },
+     {
+      "en": "At half past eight I was watching the news on television.",
+      "vi": "Lúc tám rưỡi tôi đang xem thời sự trên tivi."
+     },
+     {
+      "en": "I only heard about the painting when Madam Ngoc shouted.",
+      "vi": "Tôi chỉ biết chuyện bức tranh khi bà Ngọc kêu lên."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "Dinner was soup and rice, and it was eaten in the garden.",
+    "vi": "Bữa tối có súp và cơm, ăn ngoài vườn."
+   },
+   {
+    "en": "The electricity went off at 8:15 and didn't come back until 8:45.",
+    "vi": "Điện bị cắt lúc 8 giờ 15 và đến 8 giờ 45 mới có lại."
+   },
+   {
+    "en": "The painting is small enough to hide under a coat.",
+    "vi": "Bức tranh đủ nhỏ để giấu dưới áo khoác."
+   },
+   {
+    "en": "The stairs are next to the kitchen.",
+    "vi": "Cầu thang nằm cạnh nhà bếp."
+   }
+  ],
+  "answer": {
+   "suspect": 3,
+   "line": 1,
+   "clue": 1
+  },
+  "why": {
+   "en": "There was no electricity at half past eight, so nobody could watch television. Son was alone in the house, and he used the dark to take the painting.",
+   "vi": "Lúc tám rưỡi không có điện nên không ai xem tivi được. Sơn ở trong nhà một mình và đã lợi dụng bóng tối để lấy bức tranh."
+  },
+  "words": [
+   {
+    "word": "disappear",
+    "meaningVi": "biến mất"
+   },
+   {
+    "word": "serve",
+    "meaningVi": "dọn (món ăn)"
+   },
+   {
+    "word": "fireworks",
+    "meaningVi": "pháo hoa"
+   },
+   {
+    "word": "candlelight",
+    "meaningVi": "ánh nến"
+   },
+   {
+    "word": "electricity",
+    "meaningVi": "điện"
+   },
+   {
+    "word": "go off",
+    "meaningVi": "(điện) tắt"
+   }
+  ]
+ },
+ {
+  "id": "letter",
+  "level": "B1",
+  "stage": "tower",
+  "title": {
+   "en": "The Unsigned Letter",
+   "vi": "Lá thư không ký tên"
+  },
+  "scene": [
+   {
+    "en": "The mayor received a letter with no name on it.",
+    "vi": "Thị trưởng nhận được một lá thư không đề tên."
+   },
+   {
+    "en": "\"Cancel Sunday's boat race,\" it said, \"or you'll be sorry.\"",
+    "vi": "Thư viết: \"Hủy cuộc đua thuyền Chủ nhật, không thì ông sẽ phải hối tiếc.\""
+   },
+   {
+    "en": "It was posted in the town centre at ten o'clock on Thursday morning.",
+    "vi": "Thư được gửi ở trung tâm thị trấn lúc mười giờ sáng thứ Năm."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "fisherman",
+    "name": "Hai",
+    "role": {
+     "en": "a fisherman",
+     "vi": "một ngư dân"
+    },
+    "lines": [
+     {
+      "en": "The race frightens the fish, and I've told the mayor so many times.",
+      "vi": "Cuộc đua làm cá sợ, tôi đã nói với thị trưởng nhiều lần rồi."
+     },
+     {
+      "en": "But when I'm angry, I say it to his face.",
+      "vi": "Nhưng khi giận thì tôi nói thẳng vào mặt ông ấy."
+     },
+     {
+      "en": "On Thursday I was painting my boat by the river.",
+      "vi": "Thứ Năm tôi sơn thuyền bên bờ sông."
+     }
+    ]
+   },
+   {
+    "character": "twin_sabre",
+    "name": "Yen",
+    "role": {
+     "en": "a restaurant owner",
+     "vi": "chủ một nhà hàng"
+    },
+    "lines": [
+     {
+      "en": "When there's a race, everyone eats by the river and my restaurant is empty.",
+      "vi": "Khi có đua thuyền, ai cũng ăn ở bờ sông và nhà hàng của tôi vắng tanh."
+     },
+     {
+      "en": "I own a typewriter, but so do half the people in this town.",
+      "vi": "Tôi có máy đánh chữ, nhưng nửa thị trấn này cũng có."
+     },
+     {
+      "en": "Anyway, I spent the whole of Thursday with my sister in the next town.",
+      "vi": "Dù sao thì cả ngày thứ Năm tôi ở với chị gái tại thị trấn bên."
+     }
+    ]
+   },
+   {
+    "character": "forest_archer",
+    "name": "Quyen",
+    "role": {
+     "en": "last year's winner",
+     "vi": "người thắng năm ngoái"
+    },
+    "lines": [
+     {
+      "en": "I've won the race twice, so why would I want to stop it?",
+      "vi": "Tôi đã thắng cuộc đua hai lần, việc gì tôi phải muốn dừng nó?"
+     },
+     {
+      "en": "I was training in the park on Thursday morning.",
+      "vi": "Sáng thứ Năm tôi tập luyện trong công viên."
+     },
+     {
+      "en": "I trained alone, so nobody can prove it.",
+      "vi": "Tôi tập một mình nên không ai chứng minh được."
+     }
+    ]
+   },
+   {
+    "character": "tower_master",
+    "name": "Dung",
+    "role": {
+     "en": "sells gold and silver",
+     "vi": "bán vàng bạc"
+    },
+    "lines": [
+     {
+      "en": "I made the winner's cup, and I haven't been paid for it yet.",
+      "vi": "Tôi làm chiếc cúp cho người thắng và vẫn chưa được trả tiền."
+     },
+     {
+      "en": "I was in bed with a bad cold on Thursday.",
+      "vi": "Thứ Năm tôi nằm trên giường vì cảm nặng."
+     },
+     {
+      "en": "The doctor came to see me at about ten.",
+      "vi": "Bác sĩ đến khám cho tôi khoảng mười giờ."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "The letter was typed, and every \"e\" is broken.",
+    "vi": "Thư được đánh máy, và mọi chữ \"e\" đều bị khuyết."
+   },
+   {
+    "en": "The winner gets a silver cup and five hundred coins.",
+    "vi": "Người thắng được một chiếc cúp bạc và năm trăm đồng xu."
+   },
+   {
+    "en": "The only bridge out of town was closed from Wednesday to Friday, and no boats were running.",
+    "vi": "Cây cầu duy nhất ra khỏi thị trấn đóng từ thứ Tư đến thứ Sáu, và không có thuyền nào chạy."
+   },
+   {
+    "en": "The post office opens at nine in the morning.",
+    "vi": "Bưu điện mở cửa lúc chín giờ sáng."
+   }
+  ],
+  "answer": {
+   "suspect": 1,
+   "line": 2,
+   "clue": 2
+  },
+  "why": {
+   "en": "The bridge was closed and there were no boats, so Yen couldn't have left town on Thursday. She wrote the letter because the race takes her customers away.",
+   "vi": "Cầu đóng và không có thuyền, nên thứ Năm Yến không thể ra khỏi thị trấn. Cô viết lá thư vì cuộc đua làm cô mất khách."
+  },
+  "words": [
+   {
+    "word": "mayor",
+    "meaningVi": "thị trưởng"
+   },
+   {
+    "word": "cancel",
+    "meaningVi": "hủy"
+   },
+   {
+    "word": "race",
+    "meaningVi": "cuộc đua"
+   },
+   {
+    "word": "frighten",
+    "meaningVi": "làm sợ"
+   },
+   {
+    "word": "typewriter",
+    "meaningVi": "máy đánh chữ"
+   },
+   {
+    "word": "prove",
+    "meaningVi": "chứng minh"
+   }
+  ]
+ },
+ {
+  "id": "bell",
+  "level": "B1",
+  "stage": "temple",
+  "title": {
+   "en": "The Midnight Bell",
+   "vi": "Tiếng chuông nửa đêm"
+  },
+  "scene": [
+   {
+    "en": "At midnight, the temple bell rang and woke the whole town.",
+    "vi": "Nửa đêm, chuông chùa vang lên đánh thức cả thị trấn."
+   },
+   {
+    "en": "People ran to the temple to find out what was wrong.",
+    "vi": "Mọi người chạy đến chùa xem có chuyện gì."
+   },
+   {
+    "en": "While the streets were empty, someone took the money from the baker's shop.",
+    "vi": "Trong lúc đường phố vắng, có người lấy tiền của tiệm bánh."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "dragon_dancer",
+    "name": "Lam",
+    "role": {
+     "en": "a neighbour",
+     "vi": "một người hàng xóm"
+    },
+    "lines": [
+     {
+      "en": "I ran to the temple as soon as I heard the bell.",
+      "vi": "Tôi chạy đến chùa ngay khi nghe tiếng chuông."
+     },
+     {
+      "en": "I could hardly find my way, and I fell twice.",
+      "vi": "Tôi gần như không tìm được đường và ngã hai lần."
+     },
+     {
+      "en": "The bell had already stopped when I arrived.",
+      "vi": "Khi tôi đến nơi thì chuông đã ngừng."
+     }
+    ]
+   },
+   {
+    "character": "farmer",
+    "name": "Huong",
+    "role": {
+     "en": "used to work for the baker",
+     "vi": "từng làm cho tiệm bánh"
+    },
+    "lines": [
+     {
+      "en": "I gave my key back when I stopped working there last year.",
+      "vi": "Tôi đã trả chìa khóa khi nghỉ làm ở đó năm ngoái."
+     },
+     {
+      "en": "I'm a heavy sleeper, and I didn't hear the bell at all.",
+      "vi": "Tôi ngủ rất say và chẳng nghe tiếng chuông."
+     },
+     {
+      "en": "My neighbour told me the news at breakfast.",
+      "vi": "Hàng xóm kể cho tôi nghe lúc ăn sáng."
+     }
+    ]
+   },
+   {
+    "character": "porter",
+    "name": "Kien",
+    "role": {
+     "en": "works for the baker",
+     "vi": "làm cho tiệm bánh"
+    },
+    "lines": [
+     {
+      "en": "Yes, I have a key, because I open the shop every morning.",
+      "vi": "Vâng, tôi có chìa khóa vì sáng nào tôi cũng mở tiệm."
+     },
+     {
+      "en": "From my window I saw a tall man with a beard on the other side of the square.",
+      "vi": "Từ cửa sổ tôi thấy một người đàn ông cao, có râu ở phía bên kia quảng trường."
+     },
+     {
+      "en": "I wanted to follow him, but he ran too fast.",
+      "vi": "Tôi muốn đuổi theo nhưng hắn chạy nhanh quá."
+     }
+    ]
+   },
+   {
+    "character": "temple_monk",
+    "name": "An",
+    "role": {
+     "en": "looks after the bell",
+     "vi": "trông coi quả chuông"
+    },
+    "lines": [
+     {
+      "en": "I was asleep in my room when the bell began to ring.",
+      "vi": "Tôi đang ngủ trong phòng thì chuông bắt đầu reo."
+     },
+     {
+      "en": "The rope was still moving when I got to the tower.",
+      "vi": "Khi tôi đến tháp, sợi dây vẫn còn đung đưa."
+     },
+     {
+      "en": "I stayed there until one o'clock to calm people down.",
+      "vi": "Tôi ở đó đến một giờ để trấn an mọi người."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "The shop door wasn't broken. It was opened with a key.",
+    "vi": "Cửa tiệm không bị phá. Nó được mở bằng chìa khóa."
+   },
+   {
+    "en": "The bell rang for about two minutes.",
+    "vi": "Chuông reo khoảng hai phút."
+   },
+   {
+    "en": "The money was in a box under the counter.",
+    "vi": "Tiền để trong một chiếc hộp dưới quầy."
+   },
+   {
+    "en": "From eleven o'clock until morning, the fog was so thick that you couldn't see across the street.",
+    "vi": "Từ mười một giờ đến sáng, sương mù dày đến mức không nhìn thấy bên kia đường."
+   }
+  ],
+  "answer": {
+   "suspect": 2,
+   "line": 1,
+   "clue": 3
+  },
+  "why": {
+   "en": "In such thick fog, Kien couldn't have seen a man on the other side of the square. He invented him. Kien rang the bell himself, and then opened the shop with his own key.",
+   "vi": "Sương mù dày như vậy, Kiên không thể thấy ai ở phía bên kia quảng trường. Anh bịa ra người đó. Chính Kiên đã rung chuông rồi mở tiệm bằng chìa khóa của mình."
+  },
+  "words": [
+   {
+    "word": "midnight",
+    "meaningVi": "nửa đêm"
+   },
+   {
+    "word": "rope",
+    "meaningVi": "dây thừng"
+   },
+   {
+    "word": "calm down",
+    "meaningVi": "trấn an"
+   },
+   {
+    "word": "square",
+    "meaningVi": "quảng trường"
+   },
+   {
+    "word": "fog",
+    "meaningVi": "sương mù"
+   },
+   {
+    "word": "counter",
+    "meaningVi": "quầy"
+   }
+  ]
+ },
+ {
+  "id": "recipe",
+  "level": "B1",
+  "stage": "market",
+  "title": {
+   "en": "The Secret Recipe",
+   "vi": "Công thức bí mật"
+  },
+  "scene": [
+   {
+    "en": "The Golden Cup café is famous for its coffee.",
+    "vi": "Quán Chén Vàng nổi tiếng nhờ cà phê."
+   },
+   {
+    "en": "The recipe was written on a card and kept in a locked drawer.",
+    "vi": "Công thức được viết trên một tấm thẻ và cất trong ngăn kéo khóa kín."
+   },
+   {
+    "en": "When the owner arrived on Saturday morning, the drawer was open and the card had gone.",
+    "vi": "Sáng thứ Bảy khi chủ quán đến, ngăn kéo mở toang và tấm thẻ đã biến mất."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "phoenix_archer",
+    "name": "Ha",
+    "role": {
+     "en": "owns the café on the next street",
+     "vi": "chủ quán cà phê ở phố bên"
+    },
+    "lines": [
+     {
+      "en": "We sell coffee too, so people always suspect me first.",
+      "vi": "Chúng tôi cũng bán cà phê nên người ta luôn nghi tôi đầu tiên."
+     },
+     {
+      "en": "I was last there on Wednesday, when I walked in through that lovely green door.",
+      "vi": "Lần cuối tôi đến đó là thứ Tư, khi tôi bước vào qua cánh cửa xanh rất đẹp ấy."
+     },
+     {
+      "en": "I drank one cup of coffee, paid and left.",
+      "vi": "Tôi uống một tách cà phê, trả tiền rồi về."
+     }
+    ]
+   },
+   {
+    "character": "blacksmith",
+    "name": "Long",
+    "role": {
+     "en": "made the lock",
+     "vi": "người làm ổ khóa"
+    },
+    "lines": [
+     {
+      "en": "I made the lock for that drawer, and it's a good one.",
+      "vi": "Tôi làm ổ khóa cho ngăn kéo đó, và nó rất tốt."
+     },
+     {
+      "en": "I was at my sister's wedding from Friday morning until Sunday.",
+      "vi": "Tôi dự đám cưới em gái từ sáng thứ Sáu đến Chủ nhật."
+     },
+     {
+      "en": "I don't even drink coffee.",
+      "vi": "Tôi còn chẳng uống cà phê."
+     }
+    ]
+   },
+   {
+    "character": "shadow_runner",
+    "name": "My",
+    "role": {
+     "en": "a waitress there",
+     "vi": "phục vụ của quán"
+    },
+    "lines": [
+     {
+      "en": "Everyone who works there knows where the key is.",
+      "vi": "Ai làm ở đó cũng biết chìa khóa để đâu."
+     },
+     {
+      "en": "I finished work at six on Friday, just as the painters were arriving.",
+      "vi": "Thứ Sáu tôi tan làm lúc sáu giờ, đúng lúc thợ sơn đến."
+     },
+     {
+      "en": "I've never read the recipe, because the owner won't let us.",
+      "vi": "Tôi chưa từng đọc công thức vì chủ quán không cho."
+     }
+    ]
+   },
+   {
+    "character": "stick_fighter",
+    "name": "Tho",
+    "role": {
+     "en": "a painter",
+     "vi": "một thợ sơn"
+    },
+    "lines": [
+     {
+      "en": "We worked there on Friday evening and finished at about nine.",
+      "vi": "Chúng tôi làm ở đó tối thứ Sáu và xong khoảng chín giờ."
+     },
+     {
+      "en": "I moved the desk away from the wall, but I didn't open it.",
+      "vi": "Tôi có dời cái bàn ra khỏi tường nhưng không mở nó."
+     },
+     {
+      "en": "We left the front door open for a while so that it could dry.",
+      "vi": "Chúng tôi để cửa trước mở một lúc cho khô sơn."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "The front door was brown for years. It was painted green on Friday evening.",
+    "vi": "Cửa trước nhiều năm nay màu nâu. Nó được sơn xanh vào tối thứ Sáu."
+   },
+   {
+    "en": "The key to the drawer hangs behind the counter.",
+    "vi": "Chìa khóa ngăn kéo treo sau quầy."
+   },
+   {
+    "en": "The owner saw the card in the drawer at five o'clock on Friday.",
+    "vi": "Chủ quán thấy tấm thẻ trong ngăn kéo lúc năm giờ chiều thứ Sáu."
+   },
+   {
+    "en": "Nothing else was taken, not even the money.",
+    "vi": "Không mất thứ gì khác, kể cả tiền."
+   }
+  ],
+  "answer": {
+   "suspect": 0,
+   "line": 1,
+   "clue": 0
+  },
+  "why": {
+   "en": "On Wednesday the door was still brown. Ha could only know the green door if she had been there after the painters came on Friday. She went in while the paint was drying.",
+   "vi": "Thứ Tư cánh cửa vẫn màu nâu. Hà chỉ có thể biết cánh cửa xanh nếu cô đến đó sau khi thợ sơn làm việc hôm thứ Sáu. Cô đã vào quán lúc sơn đang khô."
+  },
+  "words": [
+   {
+    "word": "recipe",
+    "meaningVi": "công thức"
+   },
+   {
+    "word": "drawer",
+    "meaningVi": "ngăn kéo"
+   },
+   {
+    "word": "suspect",
+    "meaningVi": "nghi ngờ"
+   },
+   {
+    "word": "wedding",
+    "meaningVi": "đám cưới"
+   },
+   {
+    "word": "waitress",
+    "meaningVi": "nữ phục vụ"
+   },
+   {
+    "word": "dry",
+    "meaningVi": "khô, làm khô"
+   }
+  ]
+ },
+ {
+  "id": "violin",
+  "level": "B2",
+  "stage": "arena",
+  "title": {
+   "en": "The Silent Violin",
+   "vi": "Cây vĩ cầm im tiếng"
+  },
+  "scene": [
+   {
+    "en": "Two hours before her concert, the violinist Clara Vu opened her case and found it empty.",
+    "vi": "Hai tiếng trước buổi hòa nhạc, nghệ sĩ vĩ cầm Clara Vũ mở hộp đàn và thấy nó trống không."
+   },
+   {
+    "en": "Her violin, which is worth more than her house, had been taken from her dressing room.",
+    "vi": "Cây đàn, đáng giá hơn cả ngôi nhà của cô, đã bị lấy khỏi phòng thay đồ."
+   },
+   {
+    "en": "The room had been locked since three o'clock.",
+    "vi": "Căn phòng đã được khóa từ ba giờ."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "wind_sage",
+    "name": "Loan",
+    "role": {
+     "en": "the receptionist",
+     "vi": "nhân viên lễ tân"
+    },
+    "lines": [
+     {
+      "en": "I was called away from the desk at about four to deal with a delivery.",
+      "vi": "Khoảng bốn giờ tôi bị gọi khỏi quầy để nhận một đơn giao hàng."
+     },
+     {
+      "en": "Anyone could have taken the key while I was gone.",
+      "vi": "Ai cũng có thể lấy chìa khóa trong lúc tôi đi."
+     },
+     {
+      "en": "I should have locked the key cupboard, and I feel terrible about it.",
+      "vi": "Đáng lẽ tôi phải khóa tủ chìa khóa, tôi thấy rất áy náy."
+     }
+    ]
+   },
+   {
+    "character": "jade_general",
+    "name": "Quang",
+    "role": {
+     "en": "the theatre manager",
+     "vi": "quản lý nhà hát"
+    },
+    "lines": [
+     {
+      "en": "If tonight's concert is cancelled, nobody will lose more money than I will.",
+      "vi": "Nếu buổi diễn tối nay bị hủy, không ai mất nhiều tiền hơn tôi."
+     },
+     {
+      "en": "I spent the afternoon in meetings on the top floor.",
+      "vi": "Cả chiều tôi họp ở tầng trên cùng."
+     },
+     {
+      "en": "My legs still ache from climbing all those stairs.",
+      "vi": "Chân tôi vẫn còn mỏi vì leo ngần ấy bậc thang."
+     }
+    ]
+   },
+   {
+    "character": "war_drummer",
+    "name": "Bao",
+    "role": {
+     "en": "the drummer",
+     "vi": "tay trống"
+    },
+    "lines": [
+     {
+      "en": "I play the drums, so what would I want with a violin?",
+      "vi": "Tôi chơi trống, tôi cần vĩ cầm làm gì?"
+     },
+     {
+      "en": "At ten past four I was taking the lift down to the car park to fetch my equipment.",
+      "vi": "Lúc bốn giờ mười tôi đang đi thang máy xuống bãi xe để lấy đồ nghề."
+     },
+     {
+      "en": "By the time I got back, everyone was already looking for the violin.",
+      "vi": "Lúc tôi quay lại thì mọi người đã đang đi tìm cây đàn."
+     }
+    ]
+   },
+   {
+    "character": "fan_dancer",
+    "name": "Diep",
+    "role": {
+     "en": "another violinist",
+     "vi": "một nghệ sĩ vĩ cầm khác"
+    },
+    "lines": [
+     {
+      "en": "It's no secret that I had hoped to play tonight instead of Clara.",
+      "vi": "Ai cũng biết tôi từng mong được diễn tối nay thay Clara."
+     },
+     {
+      "en": "I was giving a lesson across town until five, as my students can confirm.",
+      "vi": "Tôi dạy ở đầu kia thành phố đến năm giờ, học trò tôi có thể xác nhận."
+     },
+     {
+      "en": "If I had known about the theft, I would have offered her my own violin.",
+      "vi": "Nếu biết chuyện mất trộm, tôi đã đề nghị cho cô ấy mượn đàn của mình."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "The only key was taken from reception at ten past four and returned ten minutes later.",
+    "vi": "Chiếc chìa duy nhất bị lấy khỏi quầy lễ tân lúc bốn giờ mười và được trả lại mười phút sau."
+   },
+   {
+    "en": "Clara discovered the theft at half past five.",
+    "vi": "Clara phát hiện vụ trộm lúc năm rưỡi."
+   },
+   {
+    "en": "The lift broke down in the morning and wasn't repaired until after six.",
+    "vi": "Thang máy hỏng từ sáng và đến sau sáu giờ mới sửa xong."
+   },
+   {
+    "en": "The violin is insured, but only Clara would receive the money.",
+    "vi": "Cây đàn có bảo hiểm, nhưng chỉ Clara được nhận tiền."
+   }
+  ],
+  "answer": {
+   "suspect": 2,
+   "line": 1,
+   "clue": 2
+  },
+  "why": {
+   "en": "The lift was out of order all afternoon, so Bao can't have used it at ten past four. That was exactly when the key was taken, and his false alibi gives him away.",
+   "vi": "Thang máy hỏng cả buổi chiều nên Bảo không thể đi thang máy lúc bốn giờ mười. Đó đúng là lúc chìa khóa bị lấy, và bằng chứng ngoại phạm giả đã tố cáo anh."
+  },
+  "words": [
+   {
+    "word": "dressing room",
+    "meaningVi": "phòng thay đồ"
+   },
+   {
+    "word": "delivery",
+    "meaningVi": "đơn giao hàng"
+   },
+   {
+    "word": "ache",
+    "meaningVi": "đau mỏi"
+   },
+   {
+    "word": "equipment",
+    "meaningVi": "thiết bị, đồ nghề"
+   },
+   {
+    "word": "confirm",
+    "meaningVi": "xác nhận"
+   },
+   {
+    "word": "theft",
+    "meaningVi": "vụ trộm"
+   }
+  ]
+ },
+ {
+  "id": "orchid",
+  "level": "B2",
+  "stage": "tower",
+  "title": {
+   "en": "The Black Orchid",
+   "vi": "Đóa lan đen"
+  },
+  "scene": [
+   {
+    "en": "Professor Khang had spent ten years growing a rare black orchid.",
+    "vi": "Giáo sư Khang đã bỏ mười năm để trồng một cây lan đen quý hiếm."
+   },
+   {
+    "en": "The night before the flower show, someone poured salt water over its roots.",
+    "vi": "Đêm trước hội hoa, có người đổ nước muối lên rễ cây."
+   },
+   {
+    "en": "By morning it was dead.",
+    "vi": "Đến sáng thì cây đã chết."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "herb_girl",
+    "name": "Thu",
+    "role": {
+     "en": "the professor's assistant",
+     "vi": "trợ lý của giáo sư"
+    },
+    "lines": [
+     {
+      "en": "I've worked for him for six years, and I have my own key.",
+      "vi": "Tôi làm cho ông ấy sáu năm rồi và có chìa khóa riêng."
+     },
+     {
+      "en": "I locked up at seven and went straight home.",
+      "vi": "Tôi khóa cửa lúc bảy giờ rồi về thẳng nhà."
+     },
+     {
+      "en": "I assumed the plant had caught some kind of disease.",
+      "vi": "Tôi cứ tưởng cây bị bệnh gì đó."
+     }
+    ]
+   },
+   {
+    "character": "porter",
+    "name": "Hieu",
+    "role": {
+     "en": "the caretaker",
+     "vi": "người trông coi vườn"
+    },
+    "lines": [
+     {
+      "en": "I keep my key on a hook in the shed, where anybody could borrow it.",
+      "vi": "Tôi treo chìa khóa trong nhà kho, ai cũng có thể mượn."
+     },
+     {
+      "en": "I walked past the greenhouse at midnight and noticed nothing unusual.",
+      "vi": "Nửa đêm tôi đi ngang nhà kính và không thấy gì lạ."
+     },
+     {
+      "en": "Plants die, I'm afraid, even when experts look after them.",
+      "vi": "Cây thì cũng có lúc chết thôi, dù chuyên gia chăm sóc."
+     }
+    ]
+   },
+   {
+    "character": "phoenix_archer",
+    "name": "Van",
+    "role": {
+     "en": "writes about gardens for the newspaper",
+     "vi": "viết về vườn tược cho báo"
+    },
+    "lines": [
+     {
+      "en": "I had been hoping to interview the professor after the show.",
+      "vi": "Tôi đã mong được phỏng vấn giáo sư sau hội hoa."
+     },
+     {
+      "en": "I often visit the garden, and the caretaker always lets me in.",
+      "vi": "Tôi hay ghé khu vườn, và người trông coi luôn cho tôi vào."
+     },
+     {
+      "en": "How could anyone be cruel enough to pour salt over something so beautiful?",
+      "vi": "Sao có người nỡ độc ác đến mức đổ muối lên một thứ đẹp như vậy?"
+     }
+    ]
+   },
+   {
+    "character": "tower_master",
+    "name": "Trung",
+    "role": {
+     "en": "a rival grower",
+     "vi": "một đối thủ trồng hoa"
+    },
+    "lines": [
+     {
+      "en": "I won't pretend to be sorry, since my roses now have a chance of winning.",
+      "vi": "Tôi không giả vờ tiếc đâu, vì hoa hồng của tôi giờ có cơ hội thắng."
+     },
+     {
+      "en": "I was having dinner with the judges until well after midnight.",
+      "vi": "Tôi ăn tối với ban giám khảo đến quá nửa đêm."
+     },
+     {
+      "en": "Still, I'd rather have beaten him fairly.",
+      "vi": "Dù vậy, tôi vẫn muốn thắng ông ấy một cách công bằng hơn."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "The greenhouse door was unlocked during the night, and the lock isn't damaged.",
+    "vi": "Cửa nhà kính đã bị mở khóa trong đêm, và ổ khóa không hư hại gì."
+   },
+   {
+    "en": "The professor was widely expected to win the first prize.",
+    "vi": "Ai cũng cho rằng giáo sư sẽ đoạt giải nhất."
+   },
+   {
+    "en": "Three people have a key: the professor, his assistant and the caretaker.",
+    "vi": "Ba người có chìa khóa: giáo sư, trợ lý và người trông coi."
+   },
+   {
+    "en": "Only you and the professor know how the orchid died. Everyone else was simply told that it was dead.",
+    "vi": "Chỉ bạn và giáo sư biết cây lan chết vì sao. Những người khác chỉ được báo là cây đã chết."
+   }
+  ],
+  "answer": {
+   "suspect": 2,
+   "line": 2,
+   "clue": 3
+  },
+  "why": {
+   "en": "Nobody had been told about the salt, yet Van mentioned it. She borrowed the caretaker's key from the shed, hoping for a sensational story to put in her newspaper.",
+   "vi": "Chưa ai được cho biết về muối, vậy mà Vân lại nhắc đến. Cô đã lấy chìa khóa của người trông coi trong nhà kho, mong có một câu chuyện giật gân cho tờ báo."
+  },
+  "words": [
+   {
+    "word": "orchid",
+    "meaningVi": "hoa lan"
+   },
+   {
+    "word": "root",
+    "meaningVi": "rễ"
+   },
+   {
+    "word": "assume",
+    "meaningVi": "cho rằng"
+   },
+   {
+    "word": "greenhouse",
+    "meaningVi": "nhà kính"
+   },
+   {
+    "word": "cruel",
+    "meaningVi": "độc ác"
+   },
+   {
+    "word": "rival",
+    "meaningVi": "đối thủ"
+   }
+  ]
+ },
+ {
+  "id": "will",
+  "level": "B2",
+  "stage": "tower",
+  "title": {
+   "en": "The Captain's Will",
+   "vi": "Di chúc của thuyền trưởng"
+  },
+  "scene": [
+   {
+    "en": "After Captain Ly died in September, a new will was found in his desk.",
+    "vi": "Sau khi thuyền trưởng Lý mất vào tháng Chín, người ta tìm thấy một bản di chúc mới trong bàn ông."
+   },
+   {
+    "en": "It was handwritten, dated 14 June, and left his house to a charity that nobody had heard of.",
+    "vi": "Nó được viết tay, đề ngày 14 tháng Sáu, và để lại ngôi nhà cho một quỹ từ thiện chưa ai nghe tên."
+   },
+   {
+    "en": "His family is convinced that it is a fake.",
+    "vi": "Gia đình ông tin chắc đó là giấy giả."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "swordswoman",
+    "name": "Vy",
+    "role": {
+     "en": "his granddaughter",
+     "vi": "cháu gái ông"
+    },
+    "lines": [
+     {
+      "en": "I'd always been told the house would come to me, so naturally I was shocked.",
+      "vi": "Tôi luôn được bảo ngôi nhà sẽ thuộc về tôi, nên dĩ nhiên tôi bị sốc."
+     },
+     {
+      "en": "I was working abroad from May until the funeral.",
+      "vi": "Tôi làm việc ở nước ngoài từ tháng Năm cho đến đám tang."
+     },
+     {
+      "en": "We spoke on the phone every Sunday, and he never mentioned a new will.",
+      "vi": "Chủ nhật nào chúng tôi cũng gọi điện, và ông chưa từng nhắc đến di chúc mới."
+     }
+    ]
+   },
+   {
+    "character": "thunder_monk",
+    "name": "Phuc",
+    "role": {
+     "en": "his lawyer",
+     "vi": "luật sư của ông"
+    },
+    "lines": [
+     {
+      "en": "I had been his lawyer for twenty years, and I considered him a friend.",
+      "vi": "Tôi làm luật sư cho ông ấy hai mươi năm và coi ông là bạn."
+     },
+     {
+      "en": "I wondered about the charity, but it wasn't my place to ask.",
+      "vi": "Tôi có thắc mắc về quỹ từ thiện, nhưng tôi không có quyền hỏi."
+     },
+     {
+      "en": "The will is genuine: I sat beside him on 14 June while he wrote out every word.",
+      "vi": "Di chúc là thật: ngày 14 tháng Sáu tôi ngồi cạnh ông trong lúc ông viết từng chữ."
+     }
+    ]
+   },
+   {
+    "character": "shadow_runner",
+    "name": "Cam",
+    "role": {
+     "en": "his nurse",
+     "vi": "y tá của ông"
+    },
+    "lines": [
+     {
+      "en": "I looked after him every morning throughout the summer.",
+      "vi": "Tôi chăm sóc ông mỗi sáng suốt mùa hè."
+     },
+     {
+      "en": "I had to cut up his food and button his shirts for him.",
+      "vi": "Tôi phải cắt nhỏ thức ăn và cài cúc áo cho ông."
+     },
+     {
+      "en": "He hated being helped, and he made sure I knew it.",
+      "vi": "Ông ghét được giúp, và ông luôn cho tôi biết điều đó."
+     }
+    ]
+   },
+   {
+    "character": "fisherman",
+    "name": "Ty",
+    "role": {
+     "en": "his gardener",
+     "vi": "người làm vườn của ông"
+    },
+    "lines": [
+     {
+      "en": "He used to sit in the garden while I read the newspaper to him.",
+      "vi": "Ông thường ngồi trong vườn nghe tôi đọc báo."
+     },
+     {
+      "en": "The lawyer came to the house two or three times in June.",
+      "vi": "Luật sư đến nhà hai ba lần trong tháng Sáu."
+     },
+     {
+      "en": "I never heard them argue about anything.",
+      "vi": "Tôi chưa từng nghe họ cãi nhau chuyện gì."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "The will is written in blue ink, in neat handwriting.",
+    "vi": "Di chúc viết bằng mực xanh, nét chữ ngay ngắn."
+   },
+   {
+    "en": "The captain broke his writing hand in May and couldn't hold a pen until August.",
+    "vi": "Thuyền trưởng gãy bàn tay cầm bút hồi tháng Năm và đến tháng Tám mới cầm được bút."
+   },
+   {
+    "en": "The charity was set up on 1 June by someone using a false name.",
+    "vi": "Quỹ từ thiện được lập ngày 1 tháng Sáu bởi một người dùng tên giả."
+   },
+   {
+    "en": "An earlier will leaves everything to Vy.",
+    "vi": "Bản di chúc trước đó để lại tất cả cho Vy."
+   }
+  ],
+  "answer": {
+   "suspect": 1,
+   "line": 2,
+   "clue": 1
+  },
+  "why": {
+   "en": "The captain couldn't hold a pen in June, so nobody can have watched him write the will. Phuc forged it, and the charity was his own way of getting the house.",
+   "vi": "Tháng Sáu thuyền trưởng không cầm được bút, nên không ai có thể ngồi xem ông viết di chúc. Phúc đã làm giả nó, và quỹ từ thiện là cách để ông ta chiếm ngôi nhà."
+  },
+  "words": [
+   {
+    "word": "will",
+    "meaningVi": "di chúc"
+   },
+   {
+    "word": "charity",
+    "meaningVi": "quỹ từ thiện"
+   },
+   {
+    "word": "convinced",
+    "meaningVi": "tin chắc"
+   },
+   {
+    "word": "fake",
+    "meaningVi": "đồ giả"
+   },
+   {
+    "word": "funeral",
+    "meaningVi": "đám tang"
+   },
+   {
+    "word": "genuine",
+    "meaningVi": "thật, không giả"
+   }
+  ]
+ }
+]

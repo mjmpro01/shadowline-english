@@ -65,6 +65,7 @@ const STUDY_ROUTES = [
   '/vocabulary/practice',
   '/vocabulary/today/dictation',
   '/games/:game',
+  '/games/detective/:id',
   '/arena/duel',
 ]
 
@@ -75,9 +76,10 @@ export function AppShell() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const arenaWaiting = useArenaWaiting()
-  // Two named pages share the shape of a dialogue but are browse screens.
+  // Three named pages share the shape of a dialogue or a game but are browse screens.
   const studying = !matchPath('/dialogues/roleplay', pathname)
     && !matchPath('/dialogues/phrasebook', pathname)
+    && !matchPath('/games/detective', pathname)
     && STUDY_ROUTES.some((pattern) => matchPath(pattern, pathname))
   const section = '/' + pathname.split('/')[1].toLowerCase()
   const toeic = ['/tests', '/mocks', '/speaking', '/writing'].includes(section) || !!matchPath('/vocabulary/toeic/*', pathname)

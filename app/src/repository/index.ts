@@ -258,6 +258,11 @@ export interface Repository {
   deleteSpeaking(id: string): Promise<void>
   /** The seven parts, and how much of each has been practised. */
   games(): Promise<GamesState>
+  /** Thám tử: the mysteries, and how the learner did at each. */
+  cases(): Promise<CaseList>
+  case(id: string): Promise<Case>
+  /** A suspect's line and the clue against it; `misses` is the tries failed so far. */
+  accuse(id: string, accusation: CaseAccusation & { misses: number }): Promise<CaseVerdict>
   /** The words of a new round of a game. */
   gameRound(game: string, level: string): Promise<GameRound>
   gameBoard(): Promise<GameBoard>
@@ -1145,6 +1150,57 @@ export interface BankWord {
 export type GameName = 'catch' | 'build' | 'match'
 
 /** What the games' page shows. */
+/** A sentence of a mystery; its Vietnamese comes once the case is closed. */
+export interface CaseText {
+  en: string
+  vi?: string
+}
+
+export interface CaseCard {
+  id: string
+  level: WordLevel
+  stage: string
+  title: CaseText
+  /** One to three; 0 closed unsolved; null while open. */
+  stars: number | null
+}
+
+export interface CaseList {
+  cases: CaseCard[]
+  paid: boolean
+  coins: number
+}
+
+/** A suspect, one of their lines and a clue, each by its place. */
+export interface CaseAccusation {
+  suspect: number
+  line: number
+  clue: number
+}
+
+export interface Case extends CaseCard {
+  scene: CaseText[]
+  suspects: { character: string; name: string; role: CaseText; lines: CaseText[]; look: CharacterLook }[]
+  clues: CaseText[]
+  words: { word: string; meaningVi: string }[]
+  misses: number
+  tries: number
+  /** The suspect to look at, told before the last try. */
+  liar: number | null
+  answer: CaseAccusation | null
+  why: CaseText | null
+  /** Another case still open, or "". */
+  next: string
+}
+
+export interface CaseVerdict {
+  right: boolean
+  /** The right suspect, whatever the line and the clue. */
+  liar: boolean
+  coins: number
+  case: Case
+}
+
 export interface GamesState {
   level: WordLevel
   best: { game: GameName; level: WordLevel; score: number; plays: number }[]
@@ -2223,6 +2279,18 @@ class ApiRepository implements Repository {
 
   deleteSpeaking(id: string) {
     return api.del(`/api/speaking/${id}`)
+  }
+
+  cases() {
+    return api.get<CaseList>('/api/cases')
+  }
+
+  case(id: string) {
+    return api.get<Case>(`/api/cases/${encodeURIComponent(id)}`)
+  }
+
+  accuse(id: string, accusation: CaseAccusation & { misses: number }) {
+    return api.send<CaseVerdict>('POST', `/api/cases/${encodeURIComponent(id)}/accuse`, accusation)
   }
 
   games() {
