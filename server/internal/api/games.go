@@ -73,3 +73,32 @@ func (s *Server) handleFinishGame(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, http.StatusOK, result)
 }
+
+// handleGameQuests is the day's quests in the games.
+func (s *Server) handleGameQuests(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	quests, err := s.Store.GameQuestsOf(r.Context(), u.ID, time.Now())
+	if err != nil {
+		s.failErr(w, err, "game quests")
+		return
+	}
+	writeJSON(w, http.StatusOK, quests)
+}
+
+// handleClaimGameQuest takes the coins of one that is done, or of the chest.
+func (s *Server) handleClaimGameQuest(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	var body struct {
+		Quest string `json:"quest"`
+	}
+	if err := decodeJSON(r, &body); err != nil {
+		fail(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	quests, err := s.Store.ClaimGameQuest(r.Context(), u.ID, body.Quest, time.Now())
+	if err != nil {
+		s.arenaRefusal(w, err, "claim game quest")
+		return
+	}
+	writeJSON(w, http.StatusOK, quests)
+}

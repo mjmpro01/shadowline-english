@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useT } from '../i18n'
 import { KnightNote } from '../components/Art'
+import { GameQuests } from '../components/GameQuests'
 import { Icon } from '../components/Icon'
 import { Loading } from '../components/LoadState'
 import { explain } from '../lib/errors'
@@ -247,6 +248,8 @@ function Outcome({ game, level, answers, round, onAgain }: OutcomeProps) {
           {t('games.other')}
         </Link>
       </div>
+      {/* Once the play is kept, so that it counts. */}
+      {(result || !answers.length) && <GameQuests />}
       {right < answers.length && (
         <section className="stack gap-2" aria-labelledby="game-missed">
           <h2 id="game-missed" style={{ margin: 0 }}>

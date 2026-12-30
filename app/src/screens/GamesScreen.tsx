@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useT } from '../i18n'
 import { Medal } from '../components/Art'
+import { GameQuests } from '../components/GameQuests'
 import { Loading } from '../components/LoadState'
 import { GAMES } from '../lib/games'
 import { useRemote } from '../lib/remote'
@@ -38,6 +39,7 @@ function Hub({ state }: { state: GamesState }) {
   const [level, setLevel] = useState(state.level)
   return (
     <>
+      <GameQuests folds />
       <div className="row gap-2 games-levels" role="group" aria-label={t('games.level')}>
         <span className="card-meta">{t('games.level')}</span>
         {LEVELS.map((l) => (

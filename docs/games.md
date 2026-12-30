@@ -37,6 +37,17 @@ chỗ hay mang đi. B2 như B1 nhưng khách đổi ý hoặc nhắc món thư�
 Máy không có giọng đọc thì hiện chữ; người học cũng có thể tự chọn đọc thay vì nghe.
 Món làm sai được xem lại ở cuối ván, không vào Ôn lỗi sai vì câu chỉ có trong ván đó.
 
+## Nhiệm vụ mỗi ngày
+
+Ba nhiệm vụ một ngày (giờ Việt Nam), hiện ở đầu trang Trò chơi và sau mỗi ván: một về từ
+(bắt 10 từ, nối 10 cặp, phục vụ 4 khách), một về câu (xếp 4 câu, tìm 5 lỗi), một rộng hơn
+(đúng 6 lần liên tiếp, chơi 3 trò khác nhau, khép một vụ án, thoát một phòng). Mỗi người
+một bộ, giữ nguyên cả ngày. Ai đã hết vụ án hay hết phòng thì không gặp nhiệm vụ đó.
+
+Mỗi nhiệm vụ 10 xu, xong cả ba thêm rương 20 xu, bấm để nhận. Không nhận thì hết ngày mất.
+Tiến độ đếm từ các ván đã lưu; phần đã nhận ở `game_quest_claims` (migration `00082`).
+API: `GET /api/games/quests`, `POST /api/games/quests/claim` với `{quest}` (`chest` là rương).
+
 ## Điểm và xu
 
 Mỗi câu đúng 10 điểm, nhân hệ số: từ câu thứ 4 liên tiếp ×2, thứ 7 ×3, tối đa ×5; sai là

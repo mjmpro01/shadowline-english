@@ -272,6 +272,9 @@ export interface Repository {
   /** The words of a new round of a game. */
   gameRound(game: string, level: string): Promise<GameRound>
   gameBoard(): Promise<GameBoard>
+  /** Today's three quests in the games. */
+  gameQuests(): Promise<GameQuests>
+  claimGameQuest(quest: string): Promise<GameQuests>
   finishGame(game: GameName, play: { round: string; answers: { word: string; right: boolean }[] }): Promise<GameResult>
   toeicParts(): Promise<{ parts: ToeicPartCard[] }>
   /** The next set of a part to practise, without its answers. */
@@ -1303,6 +1306,14 @@ export interface GameRound {
   /** The café's orders, and the lines of its ticket. */
   orders?: CafeOrder[]
   menu?: MenuField[]
+}
+
+/** A game's name for right answers in it, or something across the games. */
+export type GameQuestKind = GameName | 'run' | 'games' | 'case' | 'room'
+
+export interface GameQuests {
+  quests: { kind: GameQuestKind; target: number; progress: number; done: boolean; claimed: boolean; coins: number }[]
+  chest: { ready: boolean; claimed: boolean; coins: number }
 }
 
 export interface GameBoardRow {
@@ -2402,6 +2413,14 @@ class ApiRepository implements Repository {
 
   games() {
     return api.get<GamesState>('/api/games')
+  }
+
+  gameQuests() {
+    return api.get<GameQuests>('/api/games/quests')
+  }
+
+  claimGameQuest(quest: string) {
+    return api.send<GameQuests>('POST', '/api/games/quests/claim', { quest })
   }
 
   gameRound(game: string, level: string) {

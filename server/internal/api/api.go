@@ -228,6 +228,8 @@ func (s *Server) Routes() http.Handler {
 			r.Post("/escape/{id}/open", s.handleOpenLock)
 			r.Post("/escape/{id}/hint", s.handleHintLock)
 			r.Get("/games/board", s.handleGameBoard)
+			r.Get("/games/quests", s.handleGameQuests)
+			r.Post("/games/quests/claim", s.handleClaimGameQuest)
 			r.Get("/games/{game}/round", s.handleGameRound)
 			r.Post("/games/{game}", s.handleFinishGame)
 			r.Get("/toeic/practice", s.handleToeicParts)
