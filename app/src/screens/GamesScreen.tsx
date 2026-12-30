@@ -61,6 +61,14 @@ function Hub({ state }: { state: GamesState }) {
             </Link>
           )
         })}
+        <Link to="/games/detective" className="card elev-sm train-choice" data-testid="game-detective">
+          <img src="/arena/stages/market.png" alt="" aria-hidden="true" className="case-stage" decoding="async" />
+          <span className="stack train-choice-text" style={{ gap: 4 }}>
+            <span className="card-title">{t('cases.title')}</span>
+            <span className="card-meta">{t('cases.body')}</span>
+            <span className="games-best">{t('cases.range')}</span>
+          </span>
+        </Link>
       </div>
       <WeekBoard />
       <Link to="/arena" className="btn btn-secondary" style={{ alignSelf: 'flex-start' }}>

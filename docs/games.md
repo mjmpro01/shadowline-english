@@ -16,6 +16,8 @@ chọn. Mặc định là trình độ đã chọn cho Từ mới hôm nay. Trê
   chuyển sang hiện nghĩa.
 - Máy bật giảm chuyển động: từ đứng yên, một thanh cho biết thời gian còn lại.
 
+Trò thứ tư, **Thám tử**, là các vụ án để đọc, không tính giờ: xem `docs/detective.md`.
+
 ## Điểm và xu
 
 Mỗi câu đúng 10 điểm, nhân hệ số: từ câu thứ 4 liên tiếp ×2, thứ 7 ×3, tối đa ×5; sai là
