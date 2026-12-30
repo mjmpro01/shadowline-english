@@ -13,7 +13,7 @@ const accuse = (page: Page) => page.getByRole('button', { name: /^Accuse/ })
 test('a case is solved with the lie and the clue against it, then explained', async ({ page }) => {
   await page.goto('/games')
   await page.getByTestId('game-detective').click()
-  await expect(page.getByTestId('cases-solved')).toHaveText('0/10 cases solved')
+  await expect(page.getByTestId('cases-solved')).toHaveText('0/15 cases solved')
   await page.getByTestId('case-mooncakes').click()
   await expect(page.getByRole('heading', { name: 'The Missing Mooncakes' })).toBeVisible()
   await expect(accuse(page)).toBeDisabled()
@@ -38,7 +38,7 @@ test('a case is solved with the lie and the clue against it, then explained', as
   await closed.getByRole('link', { name: 'Next case' }).click()
   await expect(page.getByRole('heading', { name: 'The Broken Vase' })).toBeVisible()
   await page.getByRole('link', { name: 'All cases' }).click()
-  await expect(page.getByTestId('cases-solved')).toHaveText('1/10 cases solved')
+  await expect(page.getByTestId('cases-solved')).toHaveText('1/15 cases solved')
   await expect(page.getByTestId('case-mooncakes').getByRole('img', { name: '2 of 3 stars' })).toBeVisible()
 })
 

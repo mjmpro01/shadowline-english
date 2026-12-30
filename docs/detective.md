@@ -1,6 +1,6 @@
 # Thám tử
 
-`/games/detective`: mười vụ án ngắn bằng tiếng Anh (A2 ba vụ, B1 bốn, B2 ba), viết riêng
+`/games/detective`: mười lăm vụ án ngắn bằng tiếng Anh (A2 bốn vụ, B1 sáu, B2 năm), viết riêng
 cho Shadowline. Luyện đọc hiểu và suy luận, không giới hạn thời gian, mở hết từ đầu.
 
 ## Cách chơi

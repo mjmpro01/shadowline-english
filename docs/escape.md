@@ -1,6 +1,6 @@
 # Thoát khỏi phòng
 
-`/games/escape`: tám căn phòng bị khóa (A2 ba phòng, B1 ba, B2 hai), viết riêng cho
+`/games/escape`: mười hai căn phòng bị khóa (A2 bốn phòng, B1 bốn, B2 bốn), viết riêng cho
 Shadowline. Luyện đọc hiểu, suy luận và từ vựng theo ngữ cảnh. Không giới hạn thời gian,
 mở hết từ đầu, đang chơi dở thì lần sau tiếp tục.
 
