@@ -18,9 +18,11 @@ async function answer(page: Page, right: boolean) {
 }
 
 test('a lesson is watched, answered and finished, and a mistake comes back', async ({ page }) => {
+  await page.goto('/games/look/practice')
+  await expect(page.getByRole('alert')).toContainText('Finish a lesson first')
   await page.goto('/games')
   await page.getByTestId('game-look').click()
-  await expect(page.getByTestId('look-done')).toHaveText('0/9 lessons done')
+  await expect(page.getByTestId('look-done')).toHaveText('0/17 lessons done')
   await page.getByTestId('look-moving').click()
   await page.getByRole('button', { name: 'Start' }).click()
 
@@ -44,7 +46,7 @@ test('a lesson is watched, answered and finished, and a mistake comes back', asy
     await expect(page.locator(`[role=progressbar][aria-valuenow="${at}"]`)).toHaveCount(0)
   }
   // Four on the way, five after, two on the story, and the one missed again.
-  expect(kinds).toEqual({ meet: 9, pick: 12, say: 4, story: 6 })
+  expect(kinds).toEqual({ meet: 9, pick: 12, say: 6, story: 6 })
 
   const end = page.getByTestId('look-finished')
   await expect(end).toContainText('You understood a whole story')
@@ -54,5 +56,20 @@ test('a lesson is watched, answered and finished, and a mistake comes back', asy
   await end.getByRole('link', { name: 'Next lesson' }).click()
   await expect(page.getByRole('heading', { name: 'Breakfast Time' })).toBeVisible()
   await page.getByRole('link', { name: 'All lessons' }).click()
-  await expect(page.getByTestId('look-done')).toHaveText('1/9 lessons done')
+  await expect(page.getByTestId('look-done')).toHaveText('1/17 lessons done')
+
+  // More questions, from what has been learnt.
+  await page.getByTestId('look-practice').click()
+  await page.getByRole('button', { name: 'Start' }).click()
+  let asked = 0
+  for (; (await step(page).count()) > 0; asked++) {
+    const at = await step(page).getByRole('progressbar').getAttribute('aria-valuenow')
+    await answer(page, asked > 0)
+    await expect(page.locator(`[role=progressbar][aria-valuenow="${at}"]`)).toHaveCount(0)
+  }
+  expect(asked).toBe(16)
+  await expect(end).toContainText('Round finished!')
+  await expect(page.getByRole('heading', { name: 'Look at these again' })).toBeVisible()
+  await end.getByRole('button', { name: 'Another round' }).click()
+  await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
 })

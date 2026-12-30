@@ -3,7 +3,6 @@ package store
 import (
 	"context"
 	"errors"
-	"slices"
 	"strings"
 	"time"
 
@@ -91,15 +90,35 @@ func (s *Store) LookUnits(ctx context.Context, user uuid.UUID, now time.Time) (L
 	return out, err
 }
 
-// LookUnit is one lesson.
-func (s *Store) LookUnit(ctx context.Context, user uuid.UUID, id string) (LookUnit, error) {
-	at := look.Index(id)
-	if at < 0 {
-		return LookUnit{}, ErrNotFound
+// practiceOf is the questions on every lesson done, or ErrNotFound before the
+// first.
+func practiceOf(done map[string]int) (look.Unit, error) {
+	out := look.Unit{ID: look.Practice, Story: []look.Line{}}
+	for _, u := range look.All {
+		if _, ok := done[u.ID]; ok {
+			out.Level, out.Cover = u.Level, u.Cover
+			out.Verbs = append(out.Verbs, u.Verbs...)
+		}
 	}
+	if out.Verbs == nil {
+		return out, ErrNotFound
+	}
+	return out, nil
+}
+
+// LookUnit is one lesson, or the practice.
+func (s *Store) LookUnit(ctx context.Context, user uuid.UUID, id string) (LookUnit, error) {
 	done, err := lookStars(ctx, s.pool, user)
 	if err != nil {
 		return LookUnit{}, err
+	}
+	if id == look.Practice {
+		u, err := practiceOf(done)
+		return LookUnit{Unit: u, Known: []look.Verb{}}, err
+	}
+	at := look.Index(id)
+	if at < 0 {
+		return LookUnit{}, ErrNotFound
 	}
 	out := LookUnit{Unit: look.All[at], Known: []look.Verb{}}
 	for _, u := range look.All[:at] {
@@ -114,11 +133,24 @@ func (s *Store) LookUnit(ctx context.Context, user uuid.UUID, id string) (LookUn
 // first, and which of its actions those were about, which go to Ôn lỗi sai.
 func (s *Store) FinishLook(ctx context.Context, user uuid.UUID, id string, slips int, missed []string, now time.Time) (LookDone, error) {
 	var out LookDone
-	at := look.Index(id)
-	if at < 0 {
-		return out, ErrNotFound
+	var unit look.Unit
+	if at := look.Index(id); at >= 0 {
+		unit = look.All[at]
+		if at+1 < len(look.All) {
+			out.Next = look.All[at+1].ID
+		}
+	} else {
+		if id != look.Practice {
+			return out, ErrNotFound
+		}
+		done, err := lookStars(ctx, s.pool, user)
+		if err != nil {
+			return out, err
+		}
+		if unit, err = practiceOf(done); err != nil {
+			return out, err
+		}
 	}
-	unit := look.All[at]
 	if slips < 0 || slips > 100 || len(missed) > len(unit.Verbs) {
 		return out, ErrLookResult
 	}
@@ -129,15 +161,10 @@ func (s *Store) FinishLook(ctx context.Context, user uuid.UUID, id string, slips
 			return out, ErrLookResult
 		}
 		d := MistakeDetail{MeaningVi: v.Vi}
-		if i := slices.IndexFunc(unit.Story, func(l look.Line) bool { return l.Picture.Verb == one }); i >= 0 {
-			d.Example = unit.Story[i].Text
-		}
+		d.Example = look.Told(one)
 		ms = append(ms, NewMistake{Kind: MistakeMeaning, Item: strings.ToLower(v.Base), Source: FromGame, Detail: d})
 	}
 	out.Stars = look.Stars(slips)
-	if at+1 < len(look.All) {
-		out.Next = look.All[at+1].ID
-	}
 	err := s.inTx(ctx, func(tx pgx.Tx) error {
 		// One of a learner's games at a time, so a day pays once.
 		if _, err := tx.Exec(ctx, `select pg_advisory_xact_lock(hashtext('game' || $1::text))`, user); err != nil {

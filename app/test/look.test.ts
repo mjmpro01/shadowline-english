@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { askedAgain, sentence, stepsOf } from '../src/lib/look'
+import { askedAgain, PRACTICE, practiceOf, sentence, stepsOf } from '../src/lib/look'
 import { ACTIONS } from '../src/lib/lookActions'
 import type { LookPicture, LookUnit } from '../src/repository'
 
@@ -55,6 +55,31 @@ describe('Nhìn là hiểu', () => {
     }
   })
 
+  it('makes practice of every lesson, other questions each time, and each with one answer', () => {
+    const verbs = units.flatMap((u) => u.verbs)
+    const texts = new Set<string>()
+    for (let seed = 1; seed < 80; seed++) {
+      // Of one lesson alone, too: the least there is to choose from.
+      for (const from of [verbs, units[seed % units.length].verbs]) {
+        const steps = practiceOf(from, seeded(seed * 131))
+        expect(steps).toHaveLength(PRACTICE)
+        for (const s of steps) {
+          if (s.kind !== 'pick' && s.kind !== 'say') throw new Error(s.kind)
+          texts.add(s.text)
+          expect(s.text).not.toMatch(/undefined|\{|  /)
+          expect(s.options.length, s.text).toBeGreaterThan(1)
+          expect(s.options[s.answer], s.text).toBeTruthy()
+          expect(new Set(s.options.map((o) => JSON.stringify(o))).size, JSON.stringify(s)).toBe(s.options.length)
+          if (s.kind === 'say') expect(s.told).toMatch(/^(He|She) is /)
+          // Somebody reading is sitting as well.
+          if (s.text.includes('sitting') && s.kind === 'pick')
+            expect(s.options.filter((o) => ['read', 'write', 'type', 'sew', 'raise'].includes(o.verb))).toEqual([])
+        }
+      }
+    }
+    expect(texts.size).toBeGreaterThan(400)
+  })
+
   it('asks a missed question once more, before the story', () => {
     const steps = stepsOf(units[1], seeded(5))
     const at = steps.findIndex((s) => s.kind === 'pick')
@@ -63,6 +88,8 @@ describe('Nhìn là hiểu', () => {
     expect(more).toHaveLength(steps.length + 1)
     expect(more[again + 1].kind).toBe('story')
     expect(askedAgain(more, again)).toBe(more)
+    const practice = practiceOf(units[0].verbs, seeded(3))
+    expect(askedAgain(practice, 0).at(-1)).toMatchObject({ again: true, text: (practice[0] as { text: string }).text })
     const inStory = steps.findIndex((s) => s.kind === 'pick' && s.story)
     expect(askedAgain(steps, inStory)[inStory + 1]).toMatchObject({ again: true })
   })

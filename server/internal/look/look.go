@@ -70,6 +70,10 @@ func load() []Unit {
 	return out
 }
 
+// Practice is questions on the lessons done, always other ones: a lesson of its
+// own with nothing new and no story.
+const Practice = "practice"
+
 // Index is where a lesson is in All, or -1.
 func Index(id string) int {
 	return slices.IndexFunc(All, func(u Unit) bool { return u.ID == id })
@@ -83,6 +87,18 @@ func (u Unit) Verb(id string) *Verb {
 		}
 	}
 	return nil
+}
+
+// Told is the first line of the stories that tells of an action.
+func Told(verb string) string {
+	for _, u := range All {
+		for _, l := range u.Story {
+			if l.Picture.Verb == verb {
+				return l.Text
+			}
+		}
+	}
+	return ""
 }
 
 // Stars is what a lesson with so many questions missed is worth.

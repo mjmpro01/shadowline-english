@@ -33,6 +33,9 @@ func TestALessonInPicturesIsFinished(t *testing.T) {
 	expectStatus(t, finish("moving", -1), http.StatusBadRequest)
 	expectStatus(t, finish("moving", 1, "eat"), http.StatusBadRequest)
 
+	expectStatus(t, c.do("GET", "/api/look/practice", "", nil), http.StatusNotFound)
+	expectStatus(t, finish("practice", 0), http.StatusNotFound)
+
 	got := expect[store.LookDone](t, finish("moving", 3, "run", "sit"), http.StatusOK)
 	if got.Stars != 2 || got.Coins != 5 || got.Next != "food" {
 		t.Fatalf("%+v", got)
@@ -53,7 +56,19 @@ func TestALessonInPicturesIsFinished(t *testing.T) {
 	if l := list(); !l.Paid || *l.Units[0].Stars != 3 {
 		t.Fatalf("%+v", l)
 	}
-	if got = expect[store.LookDone](t, finish("accidents", 0), http.StatusOK); got.Next != "" {
+	// Practice is of what is done, and is no lesson of the list.
+	if u := unit("practice"); len(u.Verbs) != 5 || u.Story == nil || len(u.Story) != 0 {
+		t.Fatalf("practice: %+v", u)
+	}
+	expectStatus(t, finish("practice", 1, "eat"), http.StatusBadRequest)
+	if got = expect[store.LookDone](t, finish("practice", 1, "walk"), http.StatusOK); got.Next != "" || got.Coins != 0 {
+		t.Fatalf("practice: %+v", got)
+	}
+	if l := list(); len(l.Units) != len(look.All) {
+		t.Fatalf("%d lessons", len(l.Units))
+	}
+	last := look.All[len(look.All)-1].ID
+	if got = expect[store.LookDone](t, finish(last, 0), http.StatusOK); got.Next != "" {
 		t.Fatalf("after the last: %+v", got)
 	}
 	if n := h.count(t, `select count(*) from learning_events where kind = 'game'`); n != 1 {
