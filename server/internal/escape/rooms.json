@@ -733,6 +733,219 @@
     ]
   },
   {
+    "id": "toyshop",
+    "level": "A2",
+    "icon": "🧸",
+    "title": {
+      "en": "The Toy Shop",
+      "vi": "Cửa hàng đồ chơi"
+    },
+    "scene": [
+      {
+        "en": "You were playing with a toy train, and you did not hear the bell.",
+        "vi": "Bạn mải chơi với tàu đồ chơi nên không nghe thấy chuông."
+      },
+      {
+        "en": "Now the toy shop is closed, and you are still inside.",
+        "vi": "Bây giờ cửa hàng đồ chơi đã đóng cửa, còn bạn vẫn ở trong."
+      }
+    ],
+    "words": [
+      {
+        "word": "price",
+        "meaningVi": "giá tiền"
+      },
+      {
+        "word": "together",
+        "meaningVi": "cộng lại, cùng nhau"
+      },
+      {
+        "word": "music box",
+        "meaningVi": "hộp nhạc"
+      },
+      {
+        "word": "leg",
+        "meaningVi": "chân"
+      },
+      {
+        "word": "month",
+        "meaningVi": "tháng"
+      },
+      {
+        "word": "birthday",
+        "meaningVi": "sinh nhật"
+      }
+    ],
+    "things": [
+      {
+        "id": "prices",
+        "icon": "🏷️",
+        "name": {
+          "en": "Price list",
+          "vi": "Bảng giá"
+        },
+        "text": [
+          {
+            "en": "Robot: 9 dollars. Bear: 6 dollars. Train: 12 dollars.",
+            "vi": "Rô-bốt: 9 đô la. Gấu: 6 đô la. Tàu: 12 đô la."
+          }
+        ]
+      },
+      {
+        "id": "poster",
+        "icon": "🖼️",
+        "name": {
+          "en": "Poster",
+          "vi": "Áp phích"
+        },
+        "text": [
+          {
+            "en": "Big sale in June! Come with your family.",
+            "vi": "Giảm giá lớn trong tháng Sáu! Hãy đến cùng gia đình."
+          }
+        ]
+      },
+      {
+        "id": "animals",
+        "icon": "🦆",
+        "name": {
+          "en": "Toy animals",
+          "vi": "Thú đồ chơi"
+        },
+        "text": [
+          {
+            "en": "The duck is yellow. The parrot is green.",
+            "vi": "Con vịt màu vàng. Con vẹt màu xanh lá."
+          },
+          {
+            "en": "The rabbit is white. The bear is brown.",
+            "vi": "Con thỏ màu trắng. Con gấu màu nâu."
+          }
+        ],
+        "lock": {
+          "kind": "pick",
+          "ask": {
+            "en": "Which animal do you open?",
+            "vi": "Bạn mở con nào?"
+          },
+          "answer": "the duck",
+          "hint": {
+            "en": "The card in the music box says two things about it. Two of these animals are birds.",
+            "vi": "Tấm thẻ trong hộp nhạc nói hai điều về nó. Hai con trong số này là chim."
+          },
+          "why": {
+            "en": "Birds have two legs, so it is the parrot or the duck. The parrot is green, so it is the duck.",
+            "vi": "Chim có hai chân, nên là vẹt hoặc vịt. Con vẹt màu xanh lá, vậy là con vịt (the duck)."
+          },
+          "options": [
+            "the duck",
+            "the parrot",
+            "the rabbit",
+            "the bear"
+          ]
+        }
+      },
+      {
+        "id": "musicbox",
+        "icon": "🎶",
+        "name": {
+          "en": "Music box",
+          "vi": "Hộp nhạc"
+        },
+        "text": [
+          {
+            "en": "There is a small paper on it: \"The bear and the robot together.\"",
+            "vi": "Trên hộp có mảnh giấy nhỏ: \"Con gấu và rô-bốt cộng lại.\""
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "Two numbers",
+            "vi": "Hai chữ số"
+          },
+          "answer": "15",
+          "hint": {
+            "en": "How much do you pay for both toys? Look at the price list.",
+            "vi": "Mua cả hai món thì hết bao nhiêu? Xem bảng giá."
+          },
+          "why": {
+            "en": "The bear is 6 dollars and the robot is 9 dollars: 15.",
+            "vi": "Con gấu 6 đô la và rô-bốt 9 đô la: 15."
+          }
+        }
+      },
+      {
+        "id": "card",
+        "icon": "💌",
+        "name": {
+          "en": "Card",
+          "vi": "Tấm thẻ"
+        },
+        "text": [
+          {
+            "en": "The key is inside a toy animal with two legs.",
+            "vi": "Chìa khóa ở trong một con thú đồ chơi có hai chân."
+          },
+          {
+            "en": "It is not green.",
+            "vi": "Nó không phải màu xanh lá."
+          }
+        ],
+        "after": "musicbox"
+      },
+      {
+        "id": "letter",
+        "icon": "✉️",
+        "name": {
+          "en": "Letter from the owner",
+          "vi": "Thư của chủ cửa hàng"
+        },
+        "text": [
+          {
+            "en": "\"The door opens with the month of my birthday.\"",
+            "vi": "\"Cửa mở bằng tháng sinh nhật của tôi.\""
+          },
+          {
+            "en": "\"It is two months before September.\"",
+            "vi": "\"Đó là hai tháng trước tháng Chín.\""
+          }
+        ],
+        "after": "animals"
+      },
+      {
+        "id": "door",
+        "icon": "🚪",
+        "name": {
+          "en": "Shop door",
+          "vi": "Cửa ra của cửa hàng"
+        },
+        "text": [
+          {
+            "en": "The lock has four letters.",
+            "vi": "Ổ khóa có bốn chữ cái."
+          }
+        ],
+        "lock": {
+          "kind": "word",
+          "ask": {
+            "en": "A month, in four letters",
+            "vi": "Một tháng, bốn chữ cái"
+          },
+          "answer": "JULY",
+          "hint": {
+            "en": "Read the letter and count back from September. The poster will not help you.",
+            "vi": "Đọc lá thư và đếm ngược từ tháng Chín. Tấm áp phích không giúp được gì."
+          },
+          "why": {
+            "en": "One month before September is August. Two months before is JULY.",
+            "vi": "Một tháng trước tháng Chín là tháng Tám. Hai tháng trước là tháng Bảy: JULY."
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "museum",
     "level": "B1",
     "icon": "🏛️",
@@ -1397,6 +1610,223 @@
     ]
   },
   {
+    "id": "cinema",
+    "level": "B1",
+    "icon": "🎬",
+    "title": {
+      "en": "The Old Cinema",
+      "vi": "Rạp chiếu phim cũ"
+    },
+    "scene": [
+      {
+        "en": "The film was so boring that you fell asleep in your seat.",
+        "vi": "Bộ phim chán đến mức bạn ngủ quên trên ghế."
+      },
+      {
+        "en": "When you woke up, the screen was dark and everybody had gone home.",
+        "vi": "Khi bạn tỉnh dậy, màn hình tối om và mọi người đã về hết."
+      }
+    ],
+    "words": [
+      {
+        "word": "last",
+        "meaningVi": "kéo dài"
+      },
+      {
+        "word": "row",
+        "meaningVi": "hàng ghế"
+      },
+      {
+        "word": "at either end",
+        "meaningVi": "ở hai đầu"
+      },
+      {
+        "word": "audience",
+        "meaningVi": "khán giả"
+      },
+      {
+        "word": "spare key",
+        "meaningVi": "chìa khóa dự phòng"
+      },
+      {
+        "word": "tape",
+        "meaningVi": "dán bằng băng dính"
+      }
+    ],
+    "things": [
+      {
+        "id": "ticket",
+        "icon": "🎟️",
+        "name": {
+          "en": "Your ticket",
+          "vi": "Vé của bạn"
+        },
+        "text": [
+          {
+            "en": "\"Two Brothers\", Screen 2, front row.",
+            "vi": "\"Two Brothers\", phòng chiếu 2, hàng đầu."
+          }
+        ]
+      },
+      {
+        "id": "programme",
+        "icon": "🎞️",
+        "name": {
+          "en": "Programme",
+          "vi": "Lịch chiếu"
+        },
+        "text": [
+          {
+            "en": "Screen 1: \"Moon River\". It starts at 19:30 and lasts 95 minutes.",
+            "vi": "Phòng 1: \"Moon River\". Bắt đầu lúc 19:30 và dài 95 phút."
+          },
+          {
+            "en": "Screen 2: \"Two Brothers\". It starts at 20:00 and lasts 110 minutes.",
+            "vi": "Phòng 2: \"Two Brothers\". Bắt đầu lúc 20:00 và dài 110 phút."
+          }
+        ]
+      },
+      {
+        "id": "seats",
+        "icon": "💺",
+        "name": {
+          "en": "Front row",
+          "vi": "Hàng ghế đầu"
+        },
+        "text": [
+          {
+            "en": "There are four seats: A, B, C and D, from left to right.",
+            "vi": "Có bốn ghế: A, B, C và D, từ trái sang phải."
+          },
+          {
+            "en": "Seat B has been broken since last winter.",
+            "vi": "Ghế B bị hỏng từ mùa đông năm ngoái."
+          }
+        ],
+        "lock": {
+          "kind": "pick",
+          "ask": {
+            "en": "Which seat do you look under?",
+            "vi": "Bạn nhìn dưới ghế nào?"
+          },
+          "answer": "Seat C",
+          "hint": {
+            "en": "You need the message from the manager. It rules out three of the four.",
+            "vi": "Bạn cần lời nhắn của quản lý. Nó loại ba trong bốn ghế."
+          },
+          "why": {
+            "en": "A and D are at the ends of the row, and B is broken. That leaves Seat C.",
+            "vi": "A và D ở hai đầu hàng, B thì hỏng. Còn lại Seat C (ghế C)."
+          },
+          "options": [
+            "Seat A",
+            "Seat B",
+            "Seat C",
+            "Seat D"
+          ]
+        }
+      },
+      {
+        "id": "cashbox",
+        "icon": "💰",
+        "name": {
+          "en": "Cash box",
+          "vi": "Hộp tiền"
+        },
+        "text": [
+          {
+            "en": "A label says: \"Code: the time when tonight's film in Screen 2 finishes.\"",
+            "vi": "Nhãn ghi: \"Mã: giờ kết thúc của phim tối nay ở phòng chiếu 2.\""
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "A time on the 24-hour clock, for example 0915",
+            "vi": "Một giờ theo đồng hồ 24 giờ, ví dụ 0915"
+          },
+          "answer": "2150",
+          "hint": {
+            "en": "The programme says when it starts and how long it lasts. 110 minutes is less than two hours.",
+            "vi": "Lịch chiếu cho biết giờ bắt đầu và thời lượng. 110 phút chưa đến hai tiếng."
+          },
+          "why": {
+            "en": "110 minutes is ten minutes less than two hours. 20:00 plus that is 21:50, so 2150.",
+            "vi": "110 phút là hai tiếng thiếu mười phút. 20:00 cộng thêm là 21:50, vậy 2150."
+          }
+        }
+      },
+      {
+        "id": "message",
+        "icon": "📝",
+        "name": {
+          "en": "Message from the manager",
+          "vi": "Lời nhắn của quản lý"
+        },
+        "text": [
+          {
+            "en": "\"I've taped the spare key to the office under a seat in the front row.\"",
+            "vi": "\"Tôi đã dán chìa khóa dự phòng của văn phòng dưới một ghế ở hàng đầu.\""
+          },
+          {
+            "en": "\"It isn't at either end of the row, and it isn't the one that needs repairing.\"",
+            "vi": "\"Nó không ở hai đầu hàng, và cũng không phải ghế cần sửa.\""
+          }
+        ],
+        "after": "cashbox"
+      },
+      {
+        "id": "photo",
+        "icon": "🖼️",
+        "name": {
+          "en": "Photo in the office",
+          "vi": "Tấm ảnh trong văn phòng"
+        },
+        "text": [
+          {
+            "en": "On the back: \"Our opening night in 1962. The audience stood up and did it for ten minutes.\"",
+            "vi": "Mặt sau ghi: \"Đêm khai trương năm 1962. Khán giả đứng dậy và làm việc đó suốt mười phút.\""
+          },
+          {
+            "en": "\"My hands still hurt when I think about it! We chose that word for the door.\"",
+            "vi": "\"Nghĩ lại tay tôi vẫn còn đau! Chúng tôi chọn từ đó cho cánh cửa.\""
+          }
+        ],
+        "after": "seats"
+      },
+      {
+        "id": "door",
+        "icon": "🚪",
+        "name": {
+          "en": "Exit",
+          "vi": "Lối ra"
+        },
+        "text": [
+          {
+            "en": "Four letters, says the lock.",
+            "vi": "Ổ khóa ghi: bốn chữ cái."
+          }
+        ],
+        "lock": {
+          "kind": "word",
+          "ask": {
+            "en": "A verb, in four letters",
+            "vi": "Một động từ, bốn chữ cái"
+          },
+          "answer": "CLAP",
+          "hint": {
+            "en": "What do people do with their hands when they love a show? It rhymes with \"map\".",
+            "vi": "Người ta làm gì bằng tay khi rất thích một buổi diễn? Từ này vần với \"map\"."
+          },
+          "why": {
+            "en": "When a show is good, people clap, and after ten minutes it hurts: CLAP.",
+            "vi": "Khi buổi diễn hay, mọi người vỗ tay, và sau mười phút thì đau tay: CLAP."
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "lighthouse",
     "level": "B2",
     "icon": "🗼",
@@ -1909,6 +2339,501 @@
           "why": {
             "en": "On a normal Saturday it closes at 4 p.m., two hours before 6. Half an hour longer is 4.30 p.m.: 1630.",
             "vi": "Thứ Bảy bình thường đóng cửa lúc 4 giờ chiều, sớm hơn 6 giờ hai tiếng. Thêm nửa tiếng là 4 giờ 30 chiều: 1630."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hotel",
+    "level": "B2",
+    "icon": "🏨",
+    "title": {
+      "en": "Room 309",
+      "vi": "Phòng 309"
+    },
+    "scene": [
+      {
+        "en": "You wake up in a hotel room that you have no memory of booking.",
+        "vi": "Bạn tỉnh dậy trong một phòng khách sạn mà bạn không nhớ mình đã đặt."
+      },
+      {
+        "en": "The phone is dead, and the door seems to have been locked from the outside.",
+        "vi": "Điện thoại không có tín hiệu, còn cửa có vẻ đã bị khóa từ bên ngoài."
+      }
+    ],
+    "words": [
+      {
+        "word": "discount",
+        "meaningVi": "giảm giá"
+      },
+      {
+        "word": "complimentary",
+        "meaningVi": "miễn phí, tặng kèm"
+      },
+      {
+        "word": "check out",
+        "meaningVi": "trả phòng"
+      },
+      {
+        "word": "tear off",
+        "meaningVi": "xé mất"
+      },
+      {
+        "word": "handwriting",
+        "meaningVi": "chữ viết tay"
+      },
+      {
+        "word": "nor",
+        "meaningVi": "cũng không"
+      }
+    ],
+    "things": [
+      {
+        "id": "bill",
+        "icon": "🧾",
+        "name": {
+          "en": "Hotel bill",
+          "vi": "Hóa đơn khách sạn"
+        },
+        "text": [
+          {
+            "en": "Room 309. Three nights at 40 dollars a night, less a ten per cent discount.",
+            "vi": "Phòng 309. Ba đêm, mỗi đêm 40 đô la, trừ giảm giá mười phần trăm."
+          },
+          {
+            "en": "Breakfast: complimentary. The total has been torn off.",
+            "vi": "Bữa sáng: miễn phí. Phần tổng cộng đã bị xé mất."
+          }
+        ]
+      },
+      {
+        "id": "guests",
+        "icon": "📋",
+        "name": {
+          "en": "List of guests",
+          "vi": "Danh sách khách"
+        },
+        "text": [
+          {
+            "en": "Dr Frost, room 207. Checked out on Sunday.",
+            "vi": "Bác sĩ Frost, phòng 207. Trả phòng hôm Chủ nhật."
+          },
+          {
+            "en": "Ms Bell, room 305. Leaving on Friday.",
+            "vi": "Cô Bell, phòng 305. Rời đi thứ Sáu."
+          },
+          {
+            "en": "Mr Stone, room 412. Staying until further notice.",
+            "vi": "Ông Stone, phòng 412. Ở lại đến khi có thông báo mới."
+          }
+        ]
+      },
+      {
+        "id": "safe",
+        "icon": "🔐",
+        "name": {
+          "en": "Safe",
+          "vi": "Két sắt"
+        },
+        "text": [
+          {
+            "en": "A sticker says: \"The code is the total on your bill.\"",
+            "vi": "Miếng dán ghi: \"Mã là tổng tiền trên hóa đơn của bạn.\""
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "Three numbers",
+            "vi": "Ba chữ số"
+          },
+          "answer": "108",
+          "hint": {
+            "en": "Work out the price of the room, then take off the discount. You owe nothing for breakfast.",
+            "vi": "Tính tiền phòng, rồi trừ phần giảm giá. Bữa sáng bạn không phải trả."
+          },
+          "why": {
+            "en": "Three nights cost 120 dollars. Ten per cent of that is 12, and 120 - 12 = 108.",
+            "vi": "Ba đêm là 120 đô la. Mười phần trăm là 12, và 120 - 12 = 108."
+          }
+        }
+      },
+      {
+        "id": "note",
+        "icon": "📓",
+        "name": {
+          "en": "Note in your own handwriting",
+          "vi": "Mẩu giấy do chính bạn viết"
+        },
+        "text": [
+          {
+            "en": "\"In case I forget again: the last clue is in an envelope meant for another guest.\"",
+            "vi": "\"Phòng khi tôi lại quên: manh mối cuối ở trong một phong bì gửi cho khách khác.\""
+          },
+          {
+            "en": "\"It isn't for the one who has already left, nor for anyone on my floor.\"",
+            "vi": "\"Nó không gửi cho người đã đi, cũng không gửi cho ai ở cùng tầng với tôi.\""
+          }
+        ],
+        "after": "safe"
+      },
+      {
+        "id": "envelopes",
+        "icon": "📮",
+        "name": {
+          "en": "Three envelopes",
+          "vi": "Ba phong bì"
+        },
+        "text": [
+          {
+            "en": "Somebody has pushed them under your door. None of them is for you.",
+            "vi": "Ai đó đã nhét chúng dưới cửa phòng bạn. Không cái nào gửi cho bạn."
+          }
+        ],
+        "lock": {
+          "kind": "pick",
+          "ask": {
+            "en": "Whose envelope do you open?",
+            "vi": "Bạn mở phong bì của ai?"
+          },
+          "answer": "Mr Stone",
+          "hint": {
+            "en": "Compare your note with the list of guests. Your own room number is on the bill.",
+            "vi": "So mẩu giấy với danh sách khách. Số phòng của bạn ở trên hóa đơn."
+          },
+          "why": {
+            "en": "Dr Frost has already left, and Ms Bell is on the third floor, like you. It must be for Mr Stone.",
+            "vi": "Bác sĩ Frost đã đi, còn cô Bell ở tầng ba như bạn. Vậy phong bì phải là của Mr Stone."
+          },
+          "options": [
+            "Dr Frost",
+            "Ms Bell",
+            "Mr Stone"
+          ]
+        }
+      },
+      {
+        "id": "riddle",
+        "icon": "✉️",
+        "name": {
+          "en": "Letter",
+          "vi": "Lá thư"
+        },
+        "text": [
+          {
+            "en": "\"The word on the door is something you can catch but never throw.\"",
+            "vi": "\"Từ trên cánh cửa là thứ bạn có thể mắc phải (catch) nhưng không bao giờ ném được.\""
+          },
+          {
+            "en": "\"You might well have caught one if you had slept with the window open in January.\"",
+            "vi": "\"Rất có thể bạn đã bị nếu ngủ mở cửa sổ vào tháng Giêng.\""
+          }
+        ],
+        "after": "envelopes"
+      },
+      {
+        "id": "door",
+        "icon": "🚪",
+        "name": {
+          "en": "Door",
+          "vi": "Cửa ra"
+        },
+        "text": [
+          {
+            "en": "There is a lock with four letters above the handle.",
+            "vi": "Phía trên tay nắm có ổ khóa bốn chữ cái."
+          }
+        ],
+        "lock": {
+          "kind": "word",
+          "ask": {
+            "en": "Four letters",
+            "vi": "Bốn chữ cái"
+          },
+          "answer": "COLD",
+          "hint": {
+            "en": "It makes you sneeze. The same word also describes a January night.",
+            "vi": "Nó làm bạn hắt hơi. Từ này cũng dùng để tả một đêm tháng Giêng."
+          },
+          "why": {
+            "en": "You can catch a cold, but you can't throw one: COLD.",
+            "vi": "Bạn có thể bị cảm (catch a cold), nhưng không thể ném nó đi: COLD."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "greenhouse",
+    "level": "B2",
+    "icon": "🌿",
+    "title": {
+      "en": "The Botanist's Greenhouse",
+      "vi": "Nhà kính của nhà thực vật học"
+    },
+    "scene": [
+      {
+        "en": "You were told to wait in the greenhouse, and that was an hour ago.",
+        "vi": "Người ta bảo bạn đợi trong nhà kính, và đó là chuyện một tiếng trước."
+      },
+      {
+        "en": "The glass door has no handle on the inside, and it is getting uncomfortably warm.",
+        "vi": "Cửa kính không có tay nắm phía trong, và không khí ngày càng nóng khó chịu."
+      }
+    ],
+    "words": [
+      {
+        "word": "fern",
+        "meaningVi": "cây dương xỉ"
+      },
+      {
+        "word": "every other day",
+        "meaningVi": "cách một ngày một lần"
+      },
+      {
+        "word": "go without",
+        "meaningVi": "chịu được khi không có"
+      },
+      {
+        "word": "drain away",
+        "meaningVi": "rút đi"
+      },
+      {
+        "word": "soil",
+        "meaningVi": "đất trồng"
+      },
+      {
+        "word": "decade",
+        "meaningVi": "thập kỷ"
+      }
+    ],
+    "things": [
+      {
+        "id": "labels",
+        "icon": "🏷️",
+        "name": {
+          "en": "Plant labels",
+          "vi": "Nhãn cây"
+        },
+        "text": [
+          {
+            "en": "Orchid: water twice a week. Fern: water every other day.",
+            "vi": "Phong lan: tưới hai lần một tuần. Dương xỉ: tưới cách một ngày một lần."
+          },
+          {
+            "en": "Cactus: can go without water for a month.",
+            "vi": "Xương rồng: có thể sống không cần nước cả tháng."
+          }
+        ]
+      },
+      {
+        "id": "diary",
+        "icon": "📔",
+        "name": {
+          "en": "Botanist's diary",
+          "vi": "Nhật ký của nhà thực vật học"
+        },
+        "text": [
+          {
+            "en": "\"1 June. Watered the fern this morning, and I mean to follow the label to the letter.\"",
+            "vi": "\"1 tháng Sáu. Sáng nay tưới cây dương xỉ, và tôi định làm đúng y theo nhãn.\""
+          },
+          {
+            "en": "\"Should anyone need my instructions, they are under the plant that needs me least.\"",
+            "vi": "\"Nếu ai cần hướng dẫn của tôi, chúng ở dưới cái cây ít cần đến tôi nhất.\""
+          }
+        ]
+      },
+      {
+        "id": "thermometer",
+        "icon": "🌡️",
+        "name": {
+          "en": "Thermometer",
+          "vi": "Nhiệt kế"
+        },
+        "text": [
+          {
+            "en": "A note beside it: \"On no account let it fall below 18 or rise above 26.\"",
+            "vi": "Ghi chú bên cạnh: \"Tuyệt đối không để xuống dưới 18 hay lên trên 26.\""
+          }
+        ]
+      },
+      {
+        "id": "plaque",
+        "icon": "🪧",
+        "name": {
+          "en": "Plaque",
+          "vi": "Tấm biển"
+        },
+        "text": [
+          {
+            "en": "\"This greenhouse was rebuilt in 1935, a decade and a half after it was first built.\"",
+            "vi": "\"Nhà kính này được xây lại năm 1935, một thập kỷ rưỡi sau khi được xây lần đầu.\""
+          }
+        ]
+      },
+      {
+        "id": "pots",
+        "icon": "🪴",
+        "name": {
+          "en": "Three pots",
+          "vi": "Ba chậu cây"
+        },
+        "text": [
+          {
+            "en": "An orchid, a fern and a cactus stand in a row.",
+            "vi": "Một cây phong lan, một cây dương xỉ và một cây xương rồng xếp thành hàng."
+          }
+        ],
+        "lock": {
+          "kind": "pick",
+          "ask": {
+            "en": "Which pot do you lift?",
+            "vi": "Bạn nhấc chậu nào lên?"
+          },
+          "answer": "the cactus",
+          "hint": {
+            "en": "The diary talks about the plant that needs the least care. The labels tell you which that is.",
+            "vi": "Nhật ký nói về cái cây ít cần chăm nhất. Các nhãn cho biết đó là cây nào."
+          },
+          "why": {
+            "en": "It can go without water for a month, so nothing here needs the botanist less than the cactus.",
+            "vi": "Nó sống được cả tháng không cần nước, nên không cây nào ít cần chăm hơn cây xương rồng (the cactus)."
+          },
+          "options": [
+            "the orchid",
+            "the fern",
+            "the cactus"
+          ]
+        }
+      },
+      {
+        "id": "instructions",
+        "icon": "📝",
+        "name": {
+          "en": "Instructions",
+          "vi": "Hướng dẫn"
+        },
+        "text": [
+          {
+            "en": "\"To empty the pond, use the pump. Its code has two parts.\"",
+            "vi": "\"Để rút nước hồ, hãy dùng máy bơm. Mã của nó có hai phần.\""
+          },
+          {
+            "en": "\"First, how many times I water the fern from the 1st to the 10th of June. Then the lowest temperature I allow in here.\"",
+            "vi": "\"Đầu tiên là số lần tôi tưới dương xỉ từ ngày 1 đến ngày 10 tháng Sáu. Sau đó là nhiệt độ thấp nhất tôi cho phép ở đây.\""
+          }
+        ],
+        "after": "pots"
+      },
+      {
+        "id": "pump",
+        "icon": "🚰",
+        "name": {
+          "en": "Pump",
+          "vi": "Máy bơm"
+        },
+        "text": [
+          {
+            "en": "It stands next to a small pond, and it has a number lock.",
+            "vi": "Nó đặt cạnh một cái hồ nhỏ và có khóa số."
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "Three numbers",
+            "vi": "Ba chữ số"
+          },
+          "answer": "518",
+          "hint": {
+            "en": "\"Every other day\" means one day yes, the next day no, and she began on the 1st. Then read the note by the thermometer.",
+            "vi": "\"Every other day\" là một ngày có, một ngày không, và bắt đầu từ ngày 1. Sau đó đọc ghi chú cạnh nhiệt kế."
+          },
+          "why": {
+            "en": "The 1st, 3rd, 5th, 7th and 9th make 5 times. It must not fall below 18, so the code is 518.",
+            "vi": "Các ngày 1, 3, 5, 7 và 9 là 5 lần. Nhiệt độ không được dưới 18, nên mã là 518."
+          }
+        }
+      },
+      {
+        "id": "box",
+        "icon": "📦",
+        "name": {
+          "en": "Metal box",
+          "vi": "Hộp kim loại"
+        },
+        "text": [
+          {
+            "en": "It appears as the water drains away. On the lid:",
+            "vi": "Nó lộ ra khi nước rút đi. Trên nắp ghi:"
+          },
+          {
+            "en": "\"Nobody ever planted me, yet here I am among the roses. Pull me up, and I'll be back within the week.\"",
+            "vi": "\"Chưa ai từng trồng tôi, vậy mà tôi vẫn ở đây giữa khóm hồng. Nhổ tôi lên thì trong tuần tôi lại mọc.\""
+          }
+        ],
+        "after": "pump",
+        "lock": {
+          "kind": "word",
+          "ask": {
+            "en": "Four letters",
+            "vi": "Bốn chữ cái"
+          },
+          "answer": "WEED",
+          "hint": {
+            "en": "Every gardener hates them. It is a plant growing where nobody wants it.",
+            "vi": "Người làm vườn nào cũng ghét. Đó là một cái cây mọc ở nơi không ai muốn."
+          },
+          "why": {
+            "en": "A wild plant that comes back however often you pull it up is a WEED.",
+            "vi": "Cây dại nhổ bao nhiêu lần vẫn mọc lại là cỏ dại: WEED."
+          }
+        }
+      },
+      {
+        "id": "paper",
+        "icon": "📜",
+        "name": {
+          "en": "Paper from the box",
+          "vi": "Tờ giấy trong hộp"
+        },
+        "text": [
+          {
+            "en": "\"The door opens with the year in which this greenhouse was first built.\"",
+            "vi": "\"Cửa mở bằng năm nhà kính này được xây lần đầu.\""
+          }
+        ],
+        "after": "box"
+      },
+      {
+        "id": "door",
+        "icon": "🚪",
+        "name": {
+          "en": "Glass door",
+          "vi": "Cửa kính"
+        },
+        "text": [
+          {
+            "en": "There are four small wheels where the handle should be.",
+            "vi": "Có bốn bánh xoay nhỏ ở chỗ đáng lẽ là tay nắm."
+          }
+        ],
+        "lock": {
+          "kind": "digits",
+          "ask": {
+            "en": "Four numbers",
+            "vi": "Bốn chữ số"
+          },
+          "answer": "1920",
+          "hint": {
+            "en": "The plaque gives a later year. A decade is ten years.",
+            "vi": "Tấm biển ghi một năm muộn hơn. Một thập kỷ là mười năm."
+          },
+          "why": {
+            "en": "A decade and a half is 15 years, and 1935 - 15 = 1920.",
+            "vi": "Một thập kỷ rưỡi là 15 năm, và 1935 - 15 = 1920."
           }
         }
       }

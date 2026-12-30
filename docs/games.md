@@ -22,7 +22,7 @@ Ngoài ra có **Thoát khỏi phòng** (`docs/escape.md`) và **Thám tử**, l�
 
 ### Câu của Săn lỗi sai
 
-120 câu viết riêng, 30 câu mỗi trình độ, trong `server/internal/hunt/lines.tsv`: trình độ,
+240 câu viết riêng, 60 câu mỗi trình độ, trong `server/internal/hunt/lines.tsv`: trình độ,
 câu với từ sai ghi `[sai|đúng|một dạng sai khác]`, và lý do. Không lấy từ ngân hàng câu hỏi
 vì ghép một đáp án sai vào nhiều khi vẫn ra câu đúng. Câu mới phải chỉ có một chỗ sai và
 chỉ sửa được ở chỗ đó. Thêm vào cuối trình độ và không đổi thứ tự: mã câu là vị trí của nó.

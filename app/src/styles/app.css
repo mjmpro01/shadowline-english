@@ -6240,7 +6240,7 @@ h1.shelf-title.shelf-title {
   align-items: center;
   gap: 4px;
   min-height: 96px;
-  padding: 10px 6px;
+  padding: var(--space-3) 2px;
   border: 2px solid var(--color-divider);
   border-radius: 12px;
   background: var(--color-surface);

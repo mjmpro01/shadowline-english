@@ -432,6 +432,150 @@
   ]
  },
  {
+  "id": "phone",
+  "level": "A2",
+  "stage": "market",
+  "title": {
+   "en": "The Lost Phone",
+   "vi": "Chiếc điện thoại bị mất"
+  },
+  "scene": [
+   {
+    "en": "Ms. Hien was in a café. At ten o'clock she put her phone on the table and went to wash her hands.",
+    "vi": "Cô Hiền ở quán cà phê. Lúc mười giờ cô đặt điện thoại lên bàn rồi đi rửa tay."
+   },
+   {
+    "en": "When she came back, the phone was gone.",
+    "vi": "Khi cô quay lại, điện thoại đã biến mất."
+   },
+   {
+    "en": "Three people know the café well.",
+    "vi": "Có ba người quen thuộc với quán này."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "street_kid",
+    "name": "Nga",
+    "role": {
+     "en": "a schoolgirl",
+     "vi": "một nữ sinh"
+    },
+    "lines": [
+     {
+      "en": "I was not there. I had a Maths lesson at school from ten to eleven.",
+      "vi": "Em không ở đó. Em học Toán ở trường từ mười giờ đến mười một giờ."
+     },
+     {
+      "en": "I like the café because the cakes are good.",
+      "vi": "Em thích quán đó vì bánh ngon."
+     },
+     {
+      "en": "My bag is yellow, but many people have yellow bags.",
+      "vi": "Túi của em màu vàng, nhưng nhiều người cũng có túi vàng."
+     }
+    ]
+   },
+   {
+    "character": "farmer",
+    "name": "Sau",
+    "role": {
+     "en": "sells eggs",
+     "vi": "bán trứng"
+    },
+    "lines": [
+     {
+      "en": "I came at half past nine with some eggs.",
+      "vi": "Tôi mang trứng đến lúc chín rưỡi."
+     },
+     {
+      "en": "I stayed for ten minutes, and then I left.",
+      "vi": "Tôi ở lại mười phút rồi đi."
+     },
+     {
+      "en": "My bag is big and brown.",
+      "vi": "Túi của tôi to và màu nâu."
+     }
+    ]
+   },
+   {
+    "character": "rope_dart",
+    "name": "Vu",
+    "role": {
+     "en": "a visitor",
+     "vi": "một người khách"
+    },
+    "lines": [
+     {
+      "en": "I sat next to the window and drank tea.",
+      "vi": "Tôi ngồi cạnh cửa sổ và uống trà."
+     },
+     {
+      "en": "I read a newspaper for an hour.",
+      "vi": "Tôi đọc báo một tiếng."
+     },
+     {
+      "en": "I didn't see the phone.",
+      "vi": "Tôi không thấy chiếc điện thoại."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "The café opens at nine o'clock every day.",
+    "vi": "Quán mở cửa lúc chín giờ mỗi ngày."
+   },
+   {
+    "en": "Today is Sunday, and the school is closed on Sundays.",
+    "vi": "Hôm nay là Chủ nhật, và trường đóng cửa ngày Chủ nhật."
+   },
+   {
+    "en": "At five past ten, somebody with a yellow bag ran out of the café.",
+    "vi": "Lúc mười giờ năm phút, ai đó mang túi vàng chạy ra khỏi quán."
+   },
+   {
+    "en": "The table is near the door, far from the window.",
+    "vi": "Cái bàn ở gần cửa ra vào, xa cửa sổ."
+   }
+  ],
+  "answer": {
+   "suspect": 0,
+   "line": 0,
+   "clue": 1
+  },
+  "why": {
+   "en": "There are no lessons on Sundays because the school is closed. Nga was at the café. She was the person with the yellow bag.",
+   "vi": "Chủ nhật trường đóng cửa nên không có tiết học nào. Nga đã ở quán cà phê. Cô bé chính là người mang túi vàng."
+  },
+  "words": [
+   {
+    "word": "wash",
+    "meaningVi": "rửa"
+   },
+   {
+    "word": "lesson",
+    "meaningVi": "tiết học"
+   },
+   {
+    "word": "visitor",
+    "meaningVi": "khách"
+   },
+   {
+    "word": "closed",
+    "meaningVi": "đóng cửa"
+   },
+   {
+    "word": "near",
+    "meaningVi": "gần"
+   },
+   {
+    "word": "far from",
+    "meaningVi": "xa"
+   }
+  ]
+ },
+ {
   "id": "painting",
   "level": "B1",
   "stage": "arena",
@@ -1096,6 +1240,338 @@
   ]
  },
  {
+  "id": "medal",
+  "level": "B1",
+  "stage": "arena",
+  "title": {
+   "en": "The Stolen Medal",
+   "vi": "Tấm huy chương bị đánh cắp"
+  },
+  "scene": [
+   {
+    "en": "The sports club keeps its only gold medal in a glass case.",
+    "vi": "Câu lạc bộ thể thao giữ tấm huy chương vàng duy nhất trong tủ kính."
+   },
+   {
+    "en": "On Saturday, between six and seven in the evening, somebody broke the glass and took it.",
+    "vi": "Tối thứ Bảy, trong khoảng sáu đến bảy giờ, ai đó đập kính và lấy nó đi."
+   },
+   {
+    "en": "The club is five minutes' walk from the sea.",
+    "vi": "Câu lạc bộ cách biển năm phút đi bộ."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "swordswoman",
+    "name": "Trang",
+    "role": {
+     "en": "a runner at the club",
+     "vi": "vận động viên chạy của câu lạc bộ"
+    },
+    "lines": [
+     {
+      "en": "I went for a run along the beach that evening, as I often do.",
+      "vi": "Tối đó tôi chạy bộ dọc bãi biển, như tôi vẫn thường làm."
+     },
+     {
+      "en": "Then I sat on the sand and watched the sun go down over the sea.",
+      "vi": "Sau đó tôi ngồi trên cát ngắm mặt trời lặn xuống biển."
+     },
+     {
+      "en": "I had hoped to win that medal myself, but I came second.",
+      "vi": "Tôi từng mong tự mình giành tấm huy chương đó, nhưng tôi về nhì."
+     }
+    ]
+   },
+   {
+    "character": "spear_guard",
+    "name": "Hung",
+    "role": {
+     "en": "looks after the building",
+     "vi": "trông coi tòa nhà"
+    },
+    "lines": [
+     {
+      "en": "I locked the front door at six, as usual.",
+      "vi": "Tôi khóa cửa trước lúc sáu giờ như mọi khi."
+     },
+     {
+      "en": "I noticed the broken glass when I came back at seven.",
+      "vi": "Tôi thấy kính vỡ khi quay lại lúc bảy giờ."
+     },
+     {
+      "en": "I've worked here for ten years, and nothing like this has ever happened.",
+      "vi": "Tôi làm ở đây mười năm và chưa từng có chuyện như thế này."
+     }
+    ]
+   },
+   {
+    "character": "war_drummer",
+    "name": "Cuong",
+    "role": {
+     "en": "a coach",
+     "vi": "huấn luyện viên"
+    },
+    "lines": [
+     {
+      "en": "I was teaching in the gym next door until seven.",
+      "vi": "Tôi dạy ở phòng tập bên cạnh đến bảy giờ."
+     },
+     {
+      "en": "My students can tell you that I never left the room.",
+      "vi": "Học trò của tôi có thể nói với bạn rằng tôi không rời phòng lúc nào."
+     },
+     {
+      "en": "The medal was won by one of them, so I was proud of it.",
+      "vi": "Một em trong số đó đã giành huy chương nên tôi rất tự hào."
+     }
+    ]
+   },
+   {
+    "character": "fan_dancer",
+    "name": "Kim",
+    "role": {
+     "en": "a journalist",
+     "vi": "nhà báo"
+    },
+    "lines": [
+     {
+      "en": "I was going to take photos of the medal on Sunday morning.",
+      "vi": "Tôi định chụp ảnh tấm huy chương vào sáng Chủ nhật."
+     },
+     {
+      "en": "I came by train and didn't get here until nine on Saturday evening.",
+      "vi": "Tôi đi tàu và mãi chín giờ tối thứ Bảy mới đến đây."
+     },
+     {
+      "en": "I only heard the news when I arrived at the club.",
+      "vi": "Tôi chỉ biết tin khi đến câu lạc bộ."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "The town has only one beach. It faces east, so people go there to see the sun rise over the sea.",
+    "vi": "Thị trấn chỉ có một bãi biển. Nó hướng về phía đông, nên người ta ra đó ngắm mặt trời mọc trên biển."
+   },
+   {
+    "en": "The thief climbed in through a small window at the back.",
+    "vi": "Kẻ trộm trèo vào qua một cửa sổ nhỏ phía sau."
+   },
+   {
+    "en": "There was some sand on the floor under the window.",
+    "vi": "Có một ít cát trên sàn dưới cửa sổ."
+   },
+   {
+    "en": "The lesson in the gym finished at seven, and twelve students were there.",
+    "vi": "Buổi tập ở phòng bên kết thúc lúc bảy giờ, có mười hai học trò tham gia."
+   }
+  ],
+  "answer": {
+   "suspect": 0,
+   "line": 1,
+   "clue": 0
+  },
+  "why": {
+   "en": "The sun goes down in the west, but the beach faces east, so Trang couldn't have watched it go down over the sea. She did run on the beach, and then she climbed in with sand on her shoes.",
+   "vi": "Mặt trời lặn ở phía tây, còn bãi biển hướng đông, nên Trang không thể ngắm mặt trời lặn xuống biển. Cô có chạy trên bãi biển, rồi trèo vào với cát dính trên giày."
+  },
+  "words": [
+   {
+    "word": "medal",
+    "meaningVi": "huy chương"
+   },
+   {
+    "word": "glass case",
+    "meaningVi": "tủ kính"
+   },
+   {
+    "word": "face east",
+    "meaningVi": "hướng về phía đông"
+   },
+   {
+    "word": "coach",
+    "meaningVi": "huấn luyện viên"
+   },
+   {
+    "word": "climb",
+    "meaningVi": "trèo"
+   },
+   {
+    "word": "sand",
+    "meaningVi": "cát"
+   }
+  ]
+ },
+ {
+  "id": "teapot",
+  "level": "B1",
+  "stage": "temple",
+  "title": {
+   "en": "The Silver Teapot",
+   "vi": "Chiếc ấm bạc"
+  },
+  "scene": [
+   {
+    "en": "The tea house by the temple is famous for its old silver teapot.",
+    "vi": "Quán trà cạnh chùa nổi tiếng nhờ chiếc ấm bạc cổ."
+   },
+   {
+    "en": "It was on the shelf when the tea house closed last night, but this morning the shelf was empty.",
+    "vi": "Tối qua lúc quán đóng cửa ấm vẫn ở trên kệ, nhưng sáng nay kệ trống trơn."
+   },
+   {
+    "en": "It is now the middle of July.",
+    "vi": "Bây giờ là giữa tháng Bảy."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "blacksmith",
+    "name": "Nhan",
+    "role": {
+     "en": "repairs pots and pans",
+     "vi": "sửa nồi niêu"
+    },
+    "lines": [
+     {
+      "en": "I've got a silver teapot at home too, but I bought mine at the market.",
+      "vi": "Nhà tôi cũng có một chiếc ấm bạc, nhưng tôi mua nó ở chợ."
+     },
+     {
+      "en": "I paid for it on the thirty-first of June, and I wrote the date on the receipt.",
+      "vi": "Tôi trả tiền ngày ba mươi mốt tháng Sáu và đã ghi ngày lên hóa đơn."
+     },
+     {
+      "en": "I haven't been to the tea house since the spring.",
+      "vi": "Tôi chưa đến quán trà từ mùa xuân đến giờ."
+     }
+    ]
+   },
+   {
+    "character": "herb_girl",
+    "name": "Suong",
+    "role": {
+     "en": "works at the tea house",
+     "vi": "làm ở quán trà"
+    },
+    "lines": [
+     {
+      "en": "I washed the teapot and put it back on the shelf before we closed.",
+      "vi": "Tôi rửa ấm và đặt lại lên kệ trước khi đóng cửa."
+     },
+     {
+      "en": "I locked the door myself and gave the key to the owner.",
+      "vi": "Tôi tự khóa cửa và đưa chìa cho bà chủ."
+     },
+     {
+      "en": "Then I walked home with my mother.",
+      "vi": "Rồi tôi đi bộ về với mẹ."
+     }
+    ]
+   },
+   {
+    "character": "dragon_dancer",
+    "name": "Loc",
+    "role": {
+     "en": "a customer",
+     "vi": "một người khách"
+    },
+    "lines": [
+     {
+      "en": "I was the last customer to leave.",
+      "vi": "Tôi là người khách cuối cùng ra về."
+     },
+     {
+      "en": "I went back because I'd forgotten my hat, but the door was already locked.",
+      "vi": "Tôi quay lại vì để quên mũ, nhưng cửa đã khóa."
+     },
+     {
+      "en": "I thought I would get it the next day.",
+      "vi": "Tôi nghĩ hôm sau lấy cũng được."
+     }
+    ]
+   },
+   {
+    "character": "forest_archer",
+    "name": "Nhu",
+    "role": {
+     "en": "the owner's niece",
+     "vi": "cháu gái bà chủ"
+    },
+    "lines": [
+     {
+      "en": "My aunt has always said the teapot will be mine one day.",
+      "vi": "Dì tôi luôn nói một ngày nào đó chiếc ấm sẽ là của tôi."
+     },
+     {
+      "en": "I spent the night at a friend's house in the next village.",
+      "vi": "Tối đó tôi ngủ ở nhà bạn ở làng bên."
+     },
+     {
+      "en": "We played cards until midnight.",
+      "vi": "Chúng tôi chơi bài đến nửa đêm."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "On the calendar in the tea house, June ends on Sunday the thirtieth.",
+    "vi": "Trên tờ lịch trong quán trà, tháng Sáu kết thúc vào Chủ nhật ngày ba mươi."
+   },
+   {
+    "en": "The lock is old and can be opened with a thin piece of metal.",
+    "vi": "Ổ khóa đã cũ và có thể mở bằng một miếng kim loại mỏng."
+   },
+   {
+    "en": "A man's hat was still on a chair this morning.",
+    "vi": "Sáng nay vẫn còn một chiếc mũ đàn ông trên ghế."
+   },
+   {
+    "en": "The owner keeps her key under her pillow at night.",
+    "vi": "Ban đêm bà chủ để chìa khóa dưới gối."
+   }
+  ],
+  "answer": {
+   "suspect": 0,
+   "line": 1,
+   "clue": 0
+  },
+  "why": {
+   "en": "June has only thirty days, so nobody can have paid for anything on the thirty-first. Nhan wrote the receipt himself. He works with metal, and the old lock was easy for him.",
+   "vi": "Tháng Sáu chỉ có ba mươi ngày, nên không ai có thể trả tiền vào ngày ba mươi mốt. Nhân đã tự viết hóa đơn. Ông làm nghề kim loại, và ổ khóa cũ rất dễ với ông."
+  },
+  "words": [
+   {
+    "word": "receipt",
+    "meaningVi": "hóa đơn"
+   },
+   {
+    "word": "shelf",
+    "meaningVi": "kệ"
+   },
+   {
+    "word": "owner",
+    "meaningVi": "chủ"
+   },
+   {
+    "word": "niece",
+    "meaningVi": "cháu gái"
+   },
+   {
+    "word": "pillow",
+    "meaningVi": "gối"
+   },
+   {
+    "word": "silver",
+    "meaningVi": "bạc"
+   }
+  ]
+ },
+ {
   "id": "violin",
   "level": "B2",
   "stage": "arena",
@@ -1590,6 +2066,338 @@
    {
     "word": "genuine",
     "meaningVi": "thật, không giả"
+   }
+  ]
+ },
+ {
+  "id": "photograph",
+  "level": "B2",
+  "stage": "tower",
+  "title": {
+   "en": "The Winning Photograph",
+   "vi": "Bức ảnh đoạt giải"
+  },
+  "scene": [
+   {
+    "en": "The town's photography competition has only one rule that matters: every picture must have been taken by the entrant, this year.",
+    "vi": "Cuộc thi ảnh của thị trấn chỉ có một luật quan trọng: mỗi bức ảnh phải do chính người dự thi chụp, trong năm nay."
+   },
+   {
+    "en": "A week after the prizes were announced in June, the judges received a note claiming that one of the entries was a fraud.",
+    "vi": "Một tuần sau khi công bố giải vào tháng Sáu, ban giám khảo nhận được mẩu giấy nói rằng một bài dự thi là gian lận."
+   },
+   {
+    "en": "Four entrants have been asked how they took their pictures.",
+    "vi": "Bốn người dự thi được hỏi họ đã chụp ảnh như thế nào."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "wind_sage",
+    "name": "Mien",
+    "role": {
+     "en": "a retired teacher",
+     "vi": "giáo viên đã nghỉ hưu"
+    },
+    "lines": [
+     {
+      "en": "Mine shows the market just as it was opening one morning in May.",
+      "vi": "Ảnh của tôi chụp khu chợ đúng lúc mở cửa một sáng tháng Năm."
+     },
+     {
+      "en": "I'd set my alarm for four, and I very nearly went back to sleep.",
+      "vi": "Tôi đặt báo thức bốn giờ, và suýt nữa thì ngủ tiếp."
+     },
+     {
+      "en": "I've never entered a competition before, let alone won a prize.",
+      "vi": "Tôi chưa từng dự thi bao giờ, nói gì đến đoạt giải."
+     }
+    ]
+   },
+   {
+    "character": "rope_dart",
+    "name": "Khang",
+    "role": {
+     "en": "a tour guide",
+     "vi": "hướng dẫn viên du lịch"
+    },
+    "lines": [
+     {
+      "en": "I took mine from the middle of the old bridge, one foggy morning in late March.",
+      "vi": "Tôi chụp ảnh của mình từ giữa cây cầu cũ, một sáng sương mù cuối tháng Ba."
+     },
+     {
+      "en": "I had to wait for almost two hours before the fog began to lift.",
+      "vi": "Tôi phải đợi gần hai tiếng sương mới bắt đầu tan."
+     },
+     {
+      "en": "I'm told the judges were particularly impressed by the light.",
+      "vi": "Tôi nghe nói ban giám khảo đặc biệt ấn tượng với ánh sáng."
+     }
+    ]
+   },
+   {
+    "character": "phoenix_archer",
+    "name": "Uyen",
+    "role": {
+     "en": "a wedding photographer",
+     "vi": "thợ ảnh cưới"
+    },
+    "lines": [
+     {
+      "en": "Mine was taken at a wedding in April, while the guests were dancing.",
+      "vi": "Ảnh của tôi chụp ở một đám cưới hồi tháng Tư, lúc khách đang nhảy."
+     },
+     {
+      "en": "Strictly speaking I was at work, but I don't see why that should matter.",
+      "vi": "Nói đúng ra lúc đó tôi đang làm việc, nhưng tôi không thấy có gì quan trọng."
+     },
+     {
+      "en": "I'd hardly risk my reputation for such a small prize.",
+      "vi": "Tôi chẳng đời nào mạo hiểm danh tiếng vì một giải nhỏ như vậy."
+     }
+    ]
+   },
+   {
+    "character": "tower_master",
+    "name": "Thinh",
+    "role": {
+     "en": "owns the camera shop",
+     "vi": "chủ tiệm máy ảnh"
+    },
+    "lines": [
+     {
+      "en": "I took mine through my shop window during the February flood.",
+      "vi": "Tôi chụp ảnh qua cửa kính tiệm trong trận lụt tháng Hai."
+     },
+     {
+      "en": "By then the water had come up to the third step.",
+      "vi": "Lúc đó nước đã dâng đến bậc thềm thứ ba."
+     },
+     {
+      "en": "I lent cameras to two of the other entrants, as it happens.",
+      "vi": "Nhân tiện, tôi có cho hai người dự thi khác mượn máy."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "The market opens at five in the morning all year round.",
+    "vi": "Chợ mở cửa lúc năm giờ sáng quanh năm."
+   },
+   {
+    "en": "The rules say nothing about pictures taken at work.",
+    "vi": "Thể lệ không nói gì về ảnh chụp lúc làm việc."
+   },
+   {
+    "en": "The old bridge was swept away by the flood in February, and it has yet to be rebuilt.",
+    "vi": "Cây cầu cũ bị lũ cuốn trôi hồi tháng Hai và đến nay chưa được xây lại."
+   },
+   {
+    "en": "Some prints by a photographer who died years ago have disappeared from the museum.",
+    "vi": "Một số bức ảnh của một nhiếp ảnh gia đã mất nhiều năm trước biến mất khỏi bảo tàng."
+   }
+  ],
+  "answer": {
+   "suspect": 1,
+   "line": 0,
+   "clue": 2
+  },
+  "why": {
+   "en": "By late March there was no bridge left to stand on. Khang's picture must be older than the flood: he had taken it from the museum and entered it as his own.",
+   "vi": "Cuối tháng Ba thì cây cầu không còn để mà đứng. Bức ảnh của Khang hẳn phải có từ trước trận lụt: ông lấy nó từ bảo tàng rồi dự thi như ảnh của mình."
+  },
+  "words": [
+   {
+    "word": "entrant",
+    "meaningVi": "người dự thi"
+   },
+   {
+    "word": "fraud",
+    "meaningVi": "sự gian lận"
+   },
+   {
+    "word": "let alone",
+    "meaningVi": "nói gì đến"
+   },
+   {
+    "word": "sweep away",
+    "meaningVi": "cuốn trôi"
+   },
+   {
+    "word": "reputation",
+    "meaningVi": "danh tiếng"
+   },
+   {
+    "word": "print",
+    "meaningVi": "bản in ảnh"
+   }
+  ]
+ },
+ {
+  "id": "manuscript",
+  "level": "B2",
+  "stage": "arena",
+  "title": {
+   "en": "The Night Express",
+   "vi": "Chuyến tàu tốc hành đêm"
+  },
+  "scene": [
+   {
+    "en": "A novelist was travelling south on the night express with the only copy of her new book.",
+    "vi": "Một tiểu thuyết gia đi về phương nam trên chuyến tàu đêm, mang theo bản duy nhất của cuốn sách mới."
+   },
+   {
+    "en": "At some point between two and three in the morning, it was stolen from her compartment while she slept.",
+    "vi": "Vào khoảng giữa hai và ba giờ sáng, nó bị lấy khỏi khoang của bà trong lúc bà ngủ."
+   },
+   {
+    "en": "Only four other passengers were in the same carriage.",
+    "vi": "Chỉ có bốn hành khách khác ở cùng toa."
+   }
+  ],
+  "suspects": [
+   {
+    "character": "jade_general",
+    "name": "Nghia",
+    "role": {
+     "en": "a retired officer",
+     "vi": "sĩ quan đã nghỉ hưu"
+    },
+    "lines": [
+     {
+      "en": "I slept like a log from eleven until breakfast.",
+      "vi": "Tôi ngủ say như chết từ mười một giờ đến bữa sáng."
+     },
+     {
+      "en": "I gather there was a good deal of shouting, but none of it woke me.",
+      "vi": "Tôi nghe nói có la hét khá nhiều, nhưng chẳng tiếng nào làm tôi thức."
+     },
+     {
+      "en": "I always take something to help me sleep when I travel.",
+      "vi": "Tôi luôn uống gì đó cho dễ ngủ khi đi xa."
+     }
+    ]
+   },
+   {
+    "character": "twin_sabre",
+    "name": "Oanh",
+    "role": {
+     "en": "a publisher",
+     "vi": "chủ nhà xuất bản"
+    },
+    "lines": [
+     {
+      "en": "I'd offered her a fortune for that book, and she'd turned me down.",
+      "vi": "Tôi đã trả bà ấy cả gia tài cho cuốn sách đó, và bà ấy từ chối."
+     },
+     {
+      "en": "I make no secret of the fact that I wanted it.",
+      "vi": "Tôi không giấu chuyện mình muốn có nó."
+     },
+     {
+      "en": "But I was playing chess with the steward from midnight until four.",
+      "vi": "Nhưng tôi chơi cờ với nhân viên phục vụ tàu từ nửa đêm đến bốn giờ."
+     }
+    ]
+   },
+   {
+    "character": "chain_whip",
+    "name": "Sang",
+    "role": {
+     "en": "a salesman",
+     "vi": "nhân viên bán hàng"
+    },
+    "lines": [
+     {
+      "en": "My compartment is next to the engine, so I hardly slept at all.",
+      "vi": "Khoang của tôi sát đầu máy nên tôi hầu như không ngủ được."
+     },
+     {
+      "en": "At half past two I was sitting in the dining car over a cup of coffee.",
+      "vi": "Lúc hai rưỡi tôi đang ngồi ở toa ăn với một tách cà phê."
+     },
+     {
+      "en": "I'd never heard of the woman until this morning.",
+      "vi": "Đến sáng nay tôi mới nghe đến tên bà ấy."
+     }
+    ]
+   },
+   {
+    "character": "shadow_runner",
+    "name": "Giang",
+    "role": {
+     "en": "a student",
+     "vi": "sinh viên"
+    },
+    "lines": [
+     {
+      "en": "I got off to stretch my legs when we stopped at Vinh.",
+      "vi": "Tôi xuống tàu cho đỡ mỏi chân khi tàu dừng ở Vinh."
+     },
+     {
+      "en": "I was only on the platform for five minutes or so.",
+      "vi": "Tôi chỉ ở trên sân ga khoảng năm phút."
+     },
+     {
+      "en": "My coat got soaked, and it still hasn't dried.",
+      "vi": "Áo khoác tôi ướt sũng, đến giờ vẫn chưa khô."
+     }
+    ]
+   }
+  ],
+  "clues": [
+   {
+    "en": "The steward admits, with some embarrassment, that he lost six games of chess that night.",
+    "vi": "Nhân viên phục vụ tàu ngượng ngùng thừa nhận đêm đó anh thua sáu ván cờ."
+   },
+   {
+    "en": "The dining car is locked at midnight and doesn't open again until six.",
+    "vi": "Toa ăn khóa cửa lúc nửa đêm và đến sáu giờ mới mở lại."
+   },
+   {
+    "en": "It was pouring with rain when the train stopped at Vinh at five to two.",
+    "vi": "Trời mưa như trút khi tàu dừng ở Vinh lúc hai giờ kém năm."
+   },
+   {
+    "en": "There was a half-empty packet of sleeping pills in the officer's bag.",
+    "vi": "Trong túi của viên sĩ quan có một vỉ thuốc ngủ đã dùng một nửa."
+   }
+  ],
+  "answer": {
+   "suspect": 2,
+   "line": 1,
+   "clue": 1
+  },
+  "why": {
+   "en": "The dining car had been locked since midnight, so Sang can't have been drinking coffee there at half past two. He was in the novelist's compartment, looking for something he could sell.",
+   "vi": "Toa ăn đã khóa từ nửa đêm, nên Sang không thể ngồi uống cà phê ở đó lúc hai rưỡi. Ông ta ở trong khoang của nữ nhà văn, tìm thứ có thể đem bán."
+  },
+  "words": [
+   {
+    "word": "compartment",
+    "meaningVi": "khoang tàu"
+   },
+   {
+    "word": "carriage",
+    "meaningVi": "toa tàu"
+   },
+   {
+    "word": "steward",
+    "meaningVi": "nhân viên phục vụ trên tàu"
+   },
+   {
+    "word": "turn down",
+    "meaningVi": "từ chối"
+   },
+   {
+    "word": "platform",
+    "meaningVi": "sân ga"
+   },
+   {
+    "word": "soaked",
+    "meaningVi": "ướt sũng"
    }
   ]
  }
