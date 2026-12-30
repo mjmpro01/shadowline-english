@@ -177,3 +177,30 @@ test('there is no such game as chess', async ({ page }) => {
   await page.goto('/games/chess')
   await expect(page.getByRole('alert')).toHaveText('There is no such game.')
 })
+
+test('the day has three quests, whose coins are taken once', async ({ page }) => {
+  await page.goto('/games')
+  const quests = page.getByTestId('game-quests')
+  await expect(quests.locator('.arena-quest')).toHaveCount(3)
+  await expect(quests).toContainText('0 of 3 done')
+  await expect(quests.getByRole('button', { name: 'Claim' }).first()).toBeDisabled()
+
+  // Which three come up is the day's: one done and one not, to take from.
+  const day = (claimed: boolean) => ({
+    quests: [
+      { kind: 'hunt', target: 5, progress: 5, done: true, claimed, coins: 10 },
+      { kind: 'room', target: 1, progress: 0, done: false, claimed: false, coins: 10 },
+    ],
+    chest: { ready: false, claimed: false, coins: 20 },
+  })
+  await page.route('**/api/games/quests', (r) => r.fulfill({ json: day(false) }))
+  await page.route('**/api/games/quests/claim', (r) => {
+    expect(r.request().postDataJSON()).toEqual({ quest: 'hunt' })
+    return r.fulfill({ json: day(true) })
+  })
+  await page.reload()
+  await quests.getByRole('listitem').filter({ hasText: 'find 5 mistakes' }).getByRole('button', { name: 'Claim' }).click()
+  await expect(page.getByText('+10 coins!')).toBeVisible()
+  await expect(quests.getByRole('listitem').first()).toContainText('Claimed')
+  await expect(quests.getByRole('button', { name: 'Open' })).toBeDisabled()
+})

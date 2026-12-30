@@ -6319,3 +6319,25 @@ h1.shelf-title.shelf-title {
 .room h2:focus {
   outline: none;
 }
+
+/* — Nhiệm vụ Trò chơi — */
+.quest-fold summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  cursor: pointer;
+}
+.quest-fold summary::before {
+  content: '▸';
+  color: var(--color-text-muted);
+}
+.quest-fold[open] summary::before {
+  content: '▾';
+}
+.quest-fold summary .card-meta {
+  margin-left: auto;
+}
+.quest-fold[open] summary {
+  margin-bottom: var(--space-2);
+}
