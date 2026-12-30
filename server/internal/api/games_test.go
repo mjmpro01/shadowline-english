@@ -219,3 +219,29 @@ func TestTheCafeGivesOutOrdersAndTheirTickets(t *testing.T) {
 		t.Fatalf("%d mistakes kept", n)
 	}
 }
+
+func TestTheEarTellsWordsApart(t *testing.T) {
+	h := newHarness(t)
+	c := h.login("learner@example.com")
+	round := h.gameRound(t, c, "ear", "B1")
+	if len(round.Sounds) != 40 || len(round.Words) != 0 || len(round.Sounds[0].Options) != 3 || round.Sounds[0].Why == "" {
+		t.Fatalf("%+v", round)
+	}
+	answers := []store.GameAnswer{}
+	for i, q := range round.Sounds[:6] {
+		answers = append(answers, store.GameAnswer{Word: q.ID, Right: i != 2})
+	}
+	missed := round.Sounds[2]
+	got := expect[store.GameResult](t, c.json("POST", "/api/games/ear", store.GamePlay{Round: round.ID, Answers: answers}), http.StatusOK)
+	if got != (store.GameResult{Score: 50, Best: 50, Coins: 5, Points: 75}) {
+		t.Fatalf("%+v", got)
+	}
+	if n := h.count(t, `select count(*) from mistakes where kind = 'bank' and source = 'game' and item = 'ear:`+strings.ReplaceAll(missed.ID, "'", "''")+`'
+		and detail->>'prompt' like '/%/ = ___' and detail->>'explain' <> ''`); n != 1 {
+		t.Fatalf("%d words to go over", n)
+	}
+	next := h.gameRound(t, c, "ear", "A1")
+	if next.Sounds[0].ID != missed.ID {
+		t.Fatalf("the missed one first: %+v", next.Sounds[0])
+	}
+}

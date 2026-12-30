@@ -5931,6 +5931,57 @@ h1.shelf-title.shelf-title {
 .game-why {
   font-size: 17px;
 }
+.ear-options {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+}
+.ear-options .game-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 160px;
+  padding: 12px 4px;
+  overflow-wrap: anywhere;
+}
+.ear-options strong {
+  font-size: 22px;
+}
+.ear-options .card-meta {
+  font-weight: 400;
+  text-align: center;
+}
+.ear-options .duel-kbd {
+  margin-top: 4px;
+}
+.ear-ipa {
+  min-height: 1.5em;
+  font-size: 15px;
+  font-weight: 400;
+}
+.ear-options [data-state='right'] {
+  border-color: var(--score-good);
+}
+.ear-options [data-state='wrong'] {
+  border-color: var(--score-attention);
+  animation: game-shake 0.3s;
+}
+.ear-options [data-state='gone'] {
+  opacity: 0.5;
+}
+.ear-why {
+  min-height: 4.5em;
+  margin: 0;
+}
+.game-missed li.ear-missed {
+  flex-wrap: wrap;
+}
+.ear-missed > .card-meta {
+  flex-basis: 100%;
+}
 .cafe-customer {
   display: grid;
   grid-template-columns: 96px 1fr;

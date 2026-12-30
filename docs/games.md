@@ -1,6 +1,6 @@
 # Trò chơi
 
-`/games`: năm trò ngắn, ba trò dùng kho từ (`docs/wordbank.md`), ở trình độ A1–B2 do người học
+`/games`: sáu trò ngắn, ba trò dùng kho từ (`docs/wordbank.md`), ở trình độ A1–B2 do người học
 chọn. Mặc định là trình độ đã chọn cho Từ mới hôm nay. Trên điện thoại, vào từ tab Luyện.
 
 | Trò | Thời gian | Cách chơi | Luyện |
@@ -10,6 +10,7 @@ chọn. Mặc định là trình độ đã chọn cho Từ mới hôm nay. Trê
 | Nối nghĩa (`match`) | 60 giây | Ghép năm từ với năm nghĩa, hết bảng này đến bảng khác | Từ vựng |
 | Săn lỗi sai (`hunt`) | 90 giây | Câu rơi xuống có đúng một từ sai ngữ pháp, chạm vào từ đó. Sau mỗi câu hiện cách sửa và lý do | Ngữ pháp, TOEIC Part 5 |
 | Quán cà phê (`cafe`) | 120 giây | Nghe khách gọi món, chọn đủ các dòng trên phiếu, bấm Phục vụ trước khi khách đi | Nghe chi tiết, con số |
+| Tai thính (`ear`) | 60 giây | Nghe một từ, chọn nó giữa hai từ (A1, A2) hoặc ba từ (B1, B2) nghe gần giống. Chọn sai thì nghe lại cả hai và đọc mẹo phân biệt | Phân biệt âm |
 
 - Đồng hồ dừng khi đang hiện đáp án, và khi tab bị ẩn.
 - Từ rơi cùng nhau là những từ dễ nghe lẫn, nhưng không bao giờ đồng âm hay trùng nghĩa
@@ -37,10 +38,20 @@ chỗ hay mang đi. B2 như B1 nhưng khách đổi ý hoặc nhắc món thư�
 Máy không có giọng đọc thì hiện chữ; người học cũng có thể tự chọn đọc thay vì nghe.
 Món làm sai được xem lại ở cuối ván, không vào Ôn lỗi sai vì câu chỉ có trong ván đó.
 
+### Từ của Tai thính
+
+113 bộ từ trong `server/internal/ear/sounds.tsv`: trình độ, tên các mẹo phân biệt, rồi
+`từ=phiên âm=nghĩa`. Phiên âm theo giọng Mỹ và khớp với `glosses.tsv` (có test). Không dùng
+từ có hai cách đọc (*live*, *read*) hay đồng âm trong cùng một bộ. Mã của bộ là các từ nối
+bằng `-`, nên không đổi từ trong bộ đã có. Không có giọng đọc hoặc không tiện nghe thì hiện
+phiên âm để đọc.
+
+Từ nghe sai vào Ôn lỗi sai như một câu trắc nghiệm (`bank`, mã `ear:…`) hỏi bằng phiên âm.
+
 ## Nhiệm vụ mỗi ngày
 
 Ba nhiệm vụ một ngày (giờ Việt Nam), hiện ở đầu trang Trò chơi và sau mỗi ván: một về từ
-(bắt 10 từ, nối 10 cặp, phục vụ 4 khách), một về câu (xếp 4 câu, tìm 5 lỗi), một rộng hơn
+(bắt 10 từ, nối 10 cặp, phục vụ 4 khách, nghe đúng 12 từ), một về câu (xếp 4 câu, tìm 5 lỗi), một rộng hơn
 (đúng 6 lần liên tiếp, chơi 3 trò khác nhau, khép một vụ án, thoát một phòng). Mỗi người
 một bộ, giữ nguyên cả ngày. Ai đã hết vụ án hay hết phòng thì không gặp nhiệm vụ đó.
 
@@ -78,8 +89,8 @@ giả trông hợp lý, nên đừng gắn phần thưởng lớn vào bảng n�
 
 - `GET /api/games`: trình độ, kỷ lục, trò đã nhận xu hôm nay.
 - `GET /api/games/board`: bảng xếp hạng tuần.
-- `GET /api/games/{game}/round?level=`: `{id, words}`, một ván mới; Săn lỗi sai có `lines`, Quán cà phê có `orders` và `menu`.
+- `GET /api/games/{game}/round?level=`: `{id, words}`, một ván mới; Săn lỗi sai có `lines`, Quán cà phê có `orders` và `menu`, Tai thính có `sounds`.
 - `POST /api/games/{game}` với `{round, answers}`: lưu ván, trả điểm, kỷ lục, xu, điểm xếp
   hạng. Gửi lại cùng `round` không tính hai lần.
 
-Bảng `game_plays` (migration `00075`) và `game_rounds` (migration `00076`, thêm `hunt` ở `00079`, `cafe` ở `00080`).
+Bảng `game_plays` (migration `00075`) và `game_rounds` (migration `00076`, thêm `hunt` ở `00079`, `cafe` ở `00080`, `ear` ở `00083`).

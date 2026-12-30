@@ -57,7 +57,7 @@ test('words are caught by key and by tap, scored, paid once, and a miss is revie
   const row = page.getByTestId('games-board').getByRole('listitem')
   await expect(row).toHaveCount(1)
   await expect(row).toContainText('(You)')
-  await expect(row).toContainText('1/5 games')
+  await expect(row).toContainText('1/6 games')
   await expect(row).toContainText('96')
 })
 
@@ -171,6 +171,38 @@ test('orders are heard, made up and served, and one got wrong is shown', async (
   await expect(done).toContainText('10 points')
   await expect(done.locator('.game-missed')).toContainText(say)
   await expect(done).not.toContainText('Review mistakes')
+})
+
+test('a word is told from the ones like it, and one heard wrong is explained', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/games/ear?level=B1')
+  await page.getByRole('button', { name: 'Start' }).click()
+  const ear = page.getByTestId('game-ear')
+  const tiles = ear.locator('.game-tile')
+  const words = () => tiles.locator('strong').allTextContents()
+  await expect(tiles).toHaveCount(3)
+
+  const first = (await ear.getAttribute('data-word')) ?? ''
+  await expect(ear).not.toContainText('/')
+  await page.keyboard.press(String((await words()).indexOf(first) + 1))
+  await expect(page.getByTestId('game-score')).toHaveText('10')
+  await expect(tiles.first()).toContainText('/')
+  await page.clock.runFor(1000)
+  await expect(ear.getByRole('status')).toBeEmpty()
+
+  const second = (await ear.getAttribute('data-word')) ?? ''
+  await tiles.nth(((await words()).indexOf(second) + 1) % 3).click()
+  await expect(page.getByTestId('game-score')).toHaveText('10')
+  await expect(ear.getByRole('status')).toContainText(`It was “${second}”.`)
+  await expect(ear.locator('[data-state=right]')).toContainText(second)
+  await timeUp(page)
+  const done = page.getByTestId('game-done')
+  await expect(done).toContainText('10 points')
+  await expect(done.locator('.ear-missed')).toHaveCount(1)
+  await expect(done.locator('.ear-missed strong')).toHaveText(second)
+  await page.goto('/review')
+  await page.getByRole('tab', { name: 'All mistakes' }).click()
+  await expect(page.locator('.review-detail').filter({ hasText: `/ = ${second}` })).toBeVisible()
 })
 
 test('there is no such game as chess', async ({ page }) => {

@@ -39,7 +39,7 @@ type gameQuest struct {
 // gameQuests is what a day draws from, one of each row: words, sentences, and
 // something longer.
 var gameQuests = [3][]gameQuest{
-	{{GameCatch, 10}, {GameMatch, 10}, {GameCafe, 4}},
+	{{GameCatch, 10}, {GameMatch, 10}, {GameCafe, 4}, {GameEar, 12}},
 	{{GameBuild, 4}, {GameHunt, 5}},
 	{{QuestRun, 6}, {QuestGames, 3}, {QuestCase, 1}, {QuestRoom, 1}},
 }

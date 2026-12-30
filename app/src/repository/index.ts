@@ -1156,7 +1156,7 @@ export interface BankWord {
   clipId?: string | null
 }
 
-export type GameName = 'catch' | 'build' | 'match' | 'hunt' | 'cafe'
+export type GameName = 'catch' | 'build' | 'match' | 'hunt' | 'cafe' | 'ear'
 
 /** One line of a café's ticket, and what can be tapped on it. */
 export interface MenuField {
@@ -1171,6 +1171,15 @@ export interface CafeOrder {
   /** The option that belongs on each line of the menu. */
   ticket: Record<string, string>
   look: CharacterLook
+}
+
+/** A word said, and the ones it could be, for Tai thính. */
+export interface EarQuestion {
+  id: string
+  word: string
+  options: { word: string; ipa: string; meaningVi: string }[]
+  /** What tells them apart, in Vietnamese. */
+  why: string
 }
 
 /** A sentence with one wrong word, for Săn lỗi sai. */
@@ -1306,6 +1315,8 @@ export interface GameRound {
   /** The café's orders, and the lines of its ticket. */
   orders?: CafeOrder[]
   menu?: MenuField[]
+  /** Words to tell apart by ear. */
+  sounds?: EarQuestion[]
 }
 
 /** A game's name for right answers in it, or something across the games. */

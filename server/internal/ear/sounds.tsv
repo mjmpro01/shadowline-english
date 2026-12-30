@@ -1,0 +1,136 @@
+# Tai thính: words easily heard as each other. A tip is "@name<TAB>text"; a set is
+# level, the tips that tell its words apart, then word=how it is said=meaning.
+# A set is known by its words: do not change them in one that is there.
+@i	/ɪ/ ngắn, môi thả lỏng. /i/ dài hơn, môi kéo sang hai bên như đang cười.
+@e	/ɛ/ gần với "e", miệng mở vừa. /æ/ nằm giữa "a" và "e", hàm hạ thấp và miệng bè ra.
+@ie	/ɪ/ ngắn, miệng gần khép. /ɛ/ gần với "e", miệng mở vừa. /æ/ miệng mở rộng và bè ra.
+@a	/æ/ nằm giữa "a" và "e", miệng bè ra. /ʌ/ ngắn, gần với "ă" hoặc "â". /ɑ/ gần với "a", miệng mở to.
+@u	/ʊ/ ngắn, môi hơi tròn. /u/ dài hơn, môi tròn và đưa ra trước.
+@o	/oʊ/ trượt từ "ô" sang "u". Các âm kia đứng yên từ đầu đến cuối.
+@er	/ɝ/ gần với "ơ", lưỡi cong lên suốt âm.
+@th	/θ/ đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi. /t/ là một tiếng bật, /s/ là tiếng xì, còn /z/ rung cổ họng.
+@dh	/ð/ đặt đầu lưỡi giữa hai hàm răng và rung cổ họng. /d/ là một tiếng bật, lưỡi ở sau răng.
+@lr	/l/ đầu lưỡi chạm phía sau răng trên. /ɹ/ lưỡi cong lên và không chạm vào đâu, môi hơi tròn.
+@pb	/p/ bật ra một luồng hơi, cổ họng không rung. /b/ gần như không có hơi, cổ họng rung.
+@sh	/ʃ/ chu môi, tiếng hơi trầm. /s/ môi bè, tiếng xì cao và sắc.
+@ch	/ʃ/ là luồng hơi kéo dài. /tʃ/ bắt đầu bằng một tiếng bật. /dʒ/ giống /tʃ/ nhưng rung cổ họng.
+@fv	/f/ và /v/: răng trên chạm môi dưới, chỉ /v/ rung cổ họng. /w/ chỉ tròn môi, răng không chạm môi.
+@end	Chỉ khác nhau ở âm cuối. Người Việt hay bỏ âm này, còn tiếng Anh thì luôn đọc ra.
+@long	Trước âm cuối rung như /d/, /z/, /v/, /b/, /g/, nguyên âm kéo dài hơn. Trước /t/, /s/, /f/, /p/, /k/, nguyên âm ngắn và gọn.
+@two	Hai phụ âm đi liền nhau, đọc đủ cả hai. Chú ý âm thứ hai.
+@ending	Đuôi -s, -ed hay -th là một âm nhẹ ở cuối, dễ sót nếu không để ý.
+@teen	-teen có /i/ dài và âm /n/ ở cuối. -ty nhẹ, ngắn, trọng âm rơi vào đầu từ.
+@syll	Đếm số âm tiết: /ˈkwaɪət/ có hai, hai từ kia chỉ có một.
+A1	i	ship=ʃɪp=con tàu|sheep=ʃip=con cừu
+A1	i	sit=sɪt=ngồi|seat=sit=chỗ ngồi
+A1	i	fill=fɪl=làm đầy|feel=fil=cảm thấy
+A1	i	hit=hɪt=đánh|heat=hit=hơi nóng
+A1	i	bin=bɪn=thùng rác|bean=bin=hạt đậu
+A1	i	chip=tʃɪp=khoai tây chiên|cheap=tʃip=rẻ
+A1	e	bed=bɛd=cái giường|bad=bæd=tệ
+A1	e	men=mɛn=những người đàn ông|man=mæn=người đàn ông
+A1	e	pen=pɛn=cái bút|pan=pæn=cái chảo
+A1	th	three=θɹi=số ba|tree=tɹi=cái cây
+A1	th	think=θɪŋk=nghĩ|sink=sɪŋk=bồn rửa
+A1	lr	light=laɪt=ánh sáng|right=ɹaɪt=đúng, bên phải
+A1	lr	long=lɔŋ=dài|wrong=ɹɔŋ=sai
+A1	lr	glass=ɡlæs=ly, kính|grass=ɡɹæs=cỏ
+A1	pb	pie=paɪ=bánh nướng|buy=baɪ=mua
+A1	pb	pear=pɛɹ=quả lê|bear=bɛɹ=con gấu
+A1	pb	park=pɑɹk=công viên|bark=bɑɹk=sủa
+A1	sh	she=ʃi=cô ấy|sea=si=biển
+A1	ch	shoe=ʃu=chiếc giày|chew=tʃu=nhai
+A1	ch	shop=ʃɑp=cửa hàng|chop=tʃɑp=chặt, thái
+A1	end	bus=bʌs=xe buýt|but=bʌt=nhưng
+A1	end	nice=naɪs=tốt, dễ chịu|night=naɪt=đêm
+A1	end	like=laɪk=thích|light=laɪt=ánh sáng
+A1	end	place=pleɪs=nơi|plate=pleɪt=cái đĩa
+A1	end	five=faɪv=số năm|fine=faɪn=ổn, khỏe
+A1	long	rice=ɹaɪs=cơm, gạo|ride=ɹaɪd=đi xe, cưỡi
+A1	fv	fan=fæn=cái quạt|van=væn=xe tải nhỏ
+A1	fv	west=wɛst=phía tây|vest=vɛst=áo gi-lê
+A1	a	cat=kæt=con mèo|cut=kʌt=cắt
+A1	a	hat=hæt=cái mũ|hot=hɑt=nóng
+A2	i	slip=slɪp=trượt chân|sleep=slip=ngủ
+A2	i	rich=ɹɪtʃ=giàu|reach=ɹitʃ=với tới
+A2	i	pick=pɪk=chọn, hái|peak=pik=đỉnh núi
+A2	i	hill=hɪl=ngọn đồi|heel=hil=gót chân
+A2	u	full=fʊl=đầy|fool=ful=kẻ ngốc
+A2	u	pull=pʊl=kéo|pool=pul=hồ bơi
+A2	e	send=sɛnd=gửi|sand=sænd=cát
+A2	e	said=sɛd=đã nói|sad=sæd=buồn
+A2	e	dead=dɛd=chết|dad=dæd=bố
+A2	a	cap=kæp=mũ lưỡi trai|cup=kʌp=cái tách
+A2	a	match=mætʃ=que diêm, trận đấu|much=mʌtʃ=nhiều
+A2	a	ran=ɹæn=đã chạy|run=ɹʌn=chạy
+A2	th	mouth=maʊθ=cái miệng|mouse=maʊs=con chuột
+A2	th	thick=θɪk=dày|sick=sɪk=ốm
+A2	th	thank=θæŋk=cảm ơn|tank=tæŋk=bể chứa, xe tăng
+A2	th	both=boʊθ=cả hai|boat=boʊt=con thuyền
+A2	dh	they=ðeɪ=họ|day=deɪ=ngày
+A2	dh	then=ðɛn=sau đó|den=dɛn=hang thú
+A2	ch	wash=wɑʃ=rửa|watch=wɑtʃ=xem, đồng hồ
+A2	ch	cash=kæʃ=tiền mặt|catch=kætʃ=bắt
+A2	ch	share=ʃɛɹ=chia sẻ|chair=tʃɛɹ=cái ghế
+A2	ch	joke=dʒoʊk=câu đùa|choke=tʃoʊk=mắc nghẹn
+A2	long	rope=ɹoʊp=dây thừng|robe=ɹoʊb=áo choàng
+A2	long	back=bæk=lưng, phía sau|bag=bæɡ=cái túi
+A2	long	card=kɑɹd=tấm thẻ|cart=kɑɹt=xe đẩy
+A2	long	ice=aɪs=đá lạnh|eyes=aɪz=đôi mắt
+A2	long	leaf=lif=chiếc lá|leave=liv=rời đi
+A2	long	coat=koʊt=áo khoác|code=koʊd=mã
+A2	lr	collect=kəˈlɛkt=thu thập|correct=kəˈɹɛkt=đúng, sửa
+A2	lr	fly=flaɪ=bay|fry=fɹaɪ=chiên
+A2	lr	play=pleɪ=chơi|pray=pɹeɪ=cầu nguyện
+B1	a	cap=kæp=mũ lưỡi trai|cup=kʌp=cái tách|cop=kɑp=cảnh sát
+B1	a	hat=hæt=cái mũ|hut=hʌt=túp lều|hot=hɑt=nóng
+B1	a	cat=kæt=con mèo|cut=kʌt=cắt|cot=kɑt=giường cũi
+B1	a	lack=læk=sự thiếu|luck=lʌk=may mắn|lock=lɑk=ổ khóa
+B1	ie	pin=pɪn=ghim|pen=pɛn=cái bút|pan=pæn=cái chảo
+B1	ie	bid=bɪd=trả giá|bed=bɛd=cái giường|bad=bæd=tệ
+B1	ie	sit=sɪt=ngồi|set=sɛt=đặt, bộ|sat=sæt=đã ngồi
+B1	ie	big=bɪɡ=to|beg=bɛɡ=cầu xin|bag=bæɡ=cái túi
+B1	ie	trick=tɹɪk=mẹo, trò lừa|trek=tɹɛk=chuyến đi bộ dài|track=tɹæk=đường mòn, theo dõi
+B1	ie,a	fin=fɪn=vây cá|fan=fæn=cái quạt|fun=fʌn=niềm vui
+B1	end,long	back=bæk=lưng, phía sau|bag=bæɡ=cái túi|bat=bæt=con dơi
+B1	end,long	right=ɹaɪt=đúng, bên phải|ride=ɹaɪd=đi xe, cưỡi|rice=ɹaɪs=cơm, gạo
+B1	end	wife=waɪf=vợ|wide=waɪd=rộng|wise=waɪz=khôn ngoan
+B1	end	safe=seɪf=an toàn|save=seɪv=cứu, tiết kiệm|same=seɪm=giống nhau
+B1	end,long	seat=sit=chỗ ngồi|seed=sid=hạt giống|seek=sik=tìm kiếm
+B1	th	think=θɪŋk=nghĩ|sink=sɪŋk=bồn rửa|zinc=zɪŋk=kẽm
+B1	th	thank=θæŋk=cảm ơn|tank=tæŋk=bể chứa, xe tăng|sank=sæŋk=đã chìm
+B1	th,fv	three=θɹi=số ba|tree=tɹi=cái cây|free=fɹi=miễn phí, tự do
+B1	sh,ch	sip=sɪp=nhấp một ngụm|ship=ʃɪp=con tàu|chip=tʃɪp=khoai tây chiên
+B1	ch	sheep=ʃip=con cừu|cheap=tʃip=rẻ|jeep=dʒip=xe jeep
+B1	ch	two=tu=số hai|chew=tʃu=nhai|shoe=ʃu=chiếc giày
+B1	fv	fine=faɪn=ổn, khỏe|vine=vaɪn=cây leo|wine=waɪn=rượu vang
+B1	two	pay=peɪ=trả tiền|play=pleɪ=chơi|pray=pɹeɪ=cầu nguyện
+B1	two,lr	class=klæs=lớp học|glass=ɡlæs=ly, kính|grass=ɡɹæs=cỏ
+B1	u,o	pull=pʊl=kéo|pool=pul=hồ bơi|pole=poʊl=cây cột
+B1	o	want=wɑnt=muốn|won't=woʊnt=sẽ không|went=wɛnt=đã đi
+B2	er,o	work=wɝk=làm việc|walk=wɔk=đi bộ|woke=woʊk=đã thức dậy
+B2	er	first=fɝst=đầu tiên|fast=fæst=nhanh|fist=fɪst=nắm đấm
+B2	er	heard=hɝd=đã nghe|hard=hɑɹd=khó, cứng|head=hɛd=cái đầu
+B2	er	shirt=ʃɝt=áo sơ mi|short=ʃɔɹt=ngắn|shot=ʃɑt=cú bắn
+B2	er,lr	word=wɝd=từ|world=wɝld=thế giới|whirl=wɝl=xoay tít
+B2	ending	work=wɝk=làm việc|works=wɝks=làm việc (thêm -s)|worked=wɝkt=đã làm việc
+B2	ending	play=pleɪ=chơi|plays=pleɪz=chơi (thêm -s)|played=pleɪd=đã chơi
+B2	ending	ask=æsk=hỏi|asks=æsks=hỏi (thêm -s)|asked=æskt=đã hỏi
+B2	ending	month=mʌnθ=tháng|months=mʌnθs=những tháng|mouth=maʊθ=cái miệng
+B2	ending,th	six=sɪks=số sáu|sixth=sɪksθ=thứ sáu|sick=sɪk=ốm
+B2	end,dh	breath=bɹɛθ=hơi thở|breathe=bɹið=thở|breed=bɹid=giống, nhân giống
+B2	long	price=pɹaɪs=giá|prize=pɹaɪz=giải thưởng|pride=pɹaɪd=niềm tự hào
+B2	long	loose=lus=lỏng|lose=luz=thua, mất|lost=lɔst=đã mất
+B2	syll	quite=kwaɪt=khá là|quiet=ˈkwaɪət=yên lặng|quit=kwɪt=từ bỏ
+B2	o	cost=kɔst=chi phí|coast=koʊst=bờ biển|cast=kæst=dàn diễn viên
+B2	end	soup=sup=món canh|soap=soʊp=xà phòng|soak=soʊk=ngâm
+B2	fv,pb	berry=ˈbɛɹi=quả mọng|very=ˈvɛɹi=rất|ferry=ˈfɛɹi=phà
+B2	lr,two	collect=kəˈlɛkt=thu thập|correct=kəˈɹɛkt=đúng, sửa|connect=kəˈnɛkt=kết nối
+B2	teen	thirteen=θɝˈtin=mười ba|thirty=ˈθɝti=ba mươi|third=θɝd=thứ ba
+B2	teen	fourteen=fɔɹˈtin=mười bốn|forty=ˈfɔɹti=bốn mươi|fourth=fɔɹθ=thứ tư
+B2	teen	fifteen=fɪfˈtin=mười lăm|fifty=ˈfɪfti=năm mươi|fifth=fɪfθ=thứ năm
+B2	teen	sixteen=sɪksˈtin=mười sáu|sixty=ˈsɪksti=sáu mươi|sixth=sɪksθ=thứ sáu
+B2	ie,a	staff=stæf=nhân viên|stuff=stʌf=đồ đạc|stiff=stɪf=cứng
+B2	lr,two	crowd=kɹaʊd=đám đông|cloud=klaʊd=đám mây|clown=klaʊn=chú hề
+B2	ie,lr	flesh=flɛʃ=thịt|fresh=fɹɛʃ=tươi|flash=flæʃ=lóe sáng
+B2	th,two	threat=θɹɛt=mối đe dọa|thread=θɹɛd=sợi chỉ|tread=tɹɛd=giẫm lên
