@@ -66,6 +66,7 @@ const STUDY_ROUTES = [
   '/vocabulary/today/dictation',
   '/games/:game',
   '/games/detective/:id',
+  '/games/escape/:id',
   '/arena/duel',
 ]
 
@@ -80,6 +81,7 @@ export function AppShell() {
   const studying = !matchPath('/dialogues/roleplay', pathname)
     && !matchPath('/dialogues/phrasebook', pathname)
     && !matchPath('/games/detective', pathname)
+    && !matchPath('/games/escape', pathname)
     && STUDY_ROUTES.some((pattern) => matchPath(pattern, pathname))
   const section = '/' + pathname.split('/')[1].toLowerCase()
   const toeic = ['/tests', '/mocks', '/speaking', '/writing'].includes(section) || !!matchPath('/vocabulary/toeic/*', pathname)

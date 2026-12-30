@@ -5,12 +5,13 @@ import { FighterSprite } from '../components/FighterSprite'
 import { Icon } from '../components/Icon'
 import { Loading } from '../components/LoadState'
 import { Stars } from '../components/Stars'
+import { TextLine } from '../components/TextLine'
 import { ApiError } from '../lib/api'
 import { explain } from '../lib/errors'
 import { useRemote } from '../lib/remote'
 import { play } from '../lib/sfx'
 import { canSpeak, speak, stopSpeaking } from '../lib/speak'
-import { repository, type Case, type CaseText } from '../repository'
+import { repository, type Case } from '../repository'
 import '../styles/arena.css'
 
 /** One mystery: read the clues and what each suspect says, then pick the lie
@@ -45,20 +46,6 @@ function Load({ id }: { id: string }) {
       </div>
     )
   return <Mystery first={remote.value} />
-}
-
-/** An English sentence, with its Vietnamese once the case is closed. */
-function Line({ text }: { text: CaseText }) {
-  return (
-    <span className="case-text">
-      <span lang="en">{text.en}</span>
-      {text.vi && (
-        <span className="card-meta" lang="vi">
-          {text.vi}
-        </span>
-      )}
-    </span>
-  )
 }
 
 interface Picked {
@@ -156,7 +143,7 @@ function Mystery({ first }: { first: Case }) {
               </div>
             </>
           )}
-          {c.why && <Line text={c.why} />}
+          {c.why && <TextLine text={c.why} />}
           <div className="row gap-2 wrap">
             {c.next && (
               <Link to={`/games/detective/${c.next}`} className="btn btn-primary">
@@ -181,7 +168,7 @@ function Mystery({ first }: { first: Case }) {
         </div>
         <div className="stack gap-2 case-story">
           {c.scene.map((x, i) => (
-            <Line key={i} text={x} />
+            <TextLine key={i} text={x} />
           ))}
         </div>
         <details className="case-words">
@@ -216,7 +203,7 @@ function Mystery({ first }: { first: Case }) {
               <span className="case-number" aria-hidden="true">
                 {i + 1}
               </span>
-              <Line text={x} />
+              <TextLine text={x} />
             </button>
           ))}
         </div>
@@ -255,7 +242,7 @@ function Mystery({ first }: { first: Case }) {
                     disabled={closed || busy}
                     onClick={() => setSaid(on ? null : { suspect: at, line: i })}
                   >
-                    <Line text={l} />
+                    <TextLine text={l} />
                   </button>
                 )
               })}

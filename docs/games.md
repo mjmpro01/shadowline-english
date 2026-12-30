@@ -18,7 +18,7 @@ chọn. Mặc định là trình độ đã chọn cho Từ mới hôm nay. Trê
   chuyển sang hiện nghĩa.
 - Máy bật giảm chuyển động: từ đứng yên, một thanh cho biết thời gian còn lại.
 
-Ngoài ra có **Thám tử**, là các vụ án để đọc, không tính giờ: xem `docs/detective.md`.
+Ngoài ra có **Thoát khỏi phòng** (`docs/escape.md`) và **Thám tử**, là các vụ án để đọc, không tính giờ: xem `docs/detective.md`.
 
 ### Câu của Săn lỗi sai
 

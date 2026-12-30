@@ -10,7 +10,7 @@ import '../styles/arena.css'
 
 const LEVELS: WordLevel[] = ['A1', 'A2', 'B1', 'B2']
 
-/** Trò chơi: the quick games, at a level the learner picks, and the cases. */
+/** Trò chơi: the quick games, at a level the learner picks, the cases and the rooms. */
 export function GamesScreen() {
   const t = useT()
   const remote = useRemote('', () => repository.games())
@@ -67,6 +67,14 @@ function Hub({ state }: { state: GamesState }) {
             <span className="card-title">{t('cases.title')}</span>
             <span className="card-meta">{t('cases.body')}</span>
             <span className="games-best">{t('cases.range')}</span>
+          </span>
+        </Link>
+        <Link to="/games/escape" className="card elev-sm train-choice" data-testid="game-escape">
+          <img src="/arena/stages/tower.png" alt="" aria-hidden="true" className="case-stage" decoding="async" />
+          <span className="stack train-choice-text" style={{ gap: 4 }}>
+            <span className="card-title">{t('escape.title')}</span>
+            <span className="card-meta">{t('escape.body')}</span>
+            <span className="games-best">{t('escape.range')}</span>
           </span>
         </Link>
       </div>

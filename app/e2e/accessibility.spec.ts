@@ -21,7 +21,7 @@ test('every screen has one top-level heading', async ({ page }) => {
   const practice = new URL(page.url()).pathname
   const clip = practice.replace(/\/practice$/, '')
 
-  for (const path of ['/dashboard', '/library', practice, clip, `${clip}/dub`, '/vocabulary', '/vocabulary/practice', '/toeic', '/toeic/progress', '/toeic/practice', '/toeic/practice/5', '/games', '/games/catch', '/games/detective', '/games/detective/mooncakes', '/mocks', '/mocks/new/writing-1', '/speaking', '/writing', '/tests', '/vocabulary/toeic', '/vocabulary/toeic/office', '/progress', '/guide', '/profile']) {
+  for (const path of ['/dashboard', '/library', practice, clip, `${clip}/dub`, '/vocabulary', '/vocabulary/practice', '/toeic', '/toeic/progress', '/toeic/practice', '/toeic/practice/5', '/games', '/games/catch', '/games/detective', '/games/detective/mooncakes', '/games/escape', '/games/escape/classroom', '/mocks', '/mocks/new/writing-1', '/speaking', '/writing', '/tests', '/vocabulary/toeic', '/vocabulary/toeic/office', '/progress', '/guide', '/profile']) {
     await page.goto(path)
     await expect(page.locator('main h1'), path).toHaveCount(1)
   }

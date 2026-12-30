@@ -263,6 +263,12 @@ export interface Repository {
   case(id: string): Promise<Case>
   /** A suspect's line and the clue against it; `misses` is the tries failed so far. */
   accuse(id: string, accusation: CaseAccusation & { misses: number }): Promise<CaseVerdict>
+  /** Thoát khỏi phòng: the rooms, and how far the learner is in each. */
+  rooms(): Promise<RoomList>
+  room(id: string): Promise<EscapeRoom>
+  openLock(id: string, lock: string, answer: string): Promise<RoomMove>
+  /** The next hint for a lock; `have` is how many of its hints are shown. */
+  hintLock(id: string, lock: string, have: number): Promise<EscapeRoom>
   /** The words of a new round of a game. */
   gameRound(game: string, level: string): Promise<GameRound>
   gameBoard(): Promise<GameBoard>
@@ -1224,6 +1230,61 @@ export interface CaseVerdict {
   liar: boolean
   coins: number
   case: Case
+}
+
+export interface RoomCard {
+  id: string
+  level: WordLevel
+  icon: string
+  title: CaseText
+  opened: number
+  locks: number
+  /** One to three; null while inside. */
+  stars: number | null
+}
+
+export interface RoomList {
+  rooms: RoomCard[]
+  paid: boolean
+  coins: number
+}
+
+/** Something in a room to look at, perhaps with a lock on it. */
+export interface RoomThing {
+  id: string
+  icon: string
+  name: CaseText
+  text: CaseText[]
+  lock?: {
+    kind: 'digits' | 'word' | 'pick'
+    ask: CaseText
+    /** How many digits or letters. */
+    length: number
+    options?: string[]
+    open: boolean
+    hints: CaseText[]
+    /** Once it is open. */
+    answer?: string
+    why?: CaseText
+  }
+}
+
+export interface EscapeRoom extends RoomCard {
+  scene: CaseText[]
+  words: { word: string; meaningVi: string }[]
+  /** What the learner has got to so far. */
+  things: RoomThing[]
+  misses: number
+  hints: number
+  maxHints: number
+  /** Another room not left yet, or "". */
+  next: string
+}
+
+export interface RoomMove {
+  right: boolean
+  coins: number
+  room: EscapeRoom
 }
 
 export interface GamesState {
@@ -2321,6 +2382,22 @@ class ApiRepository implements Repository {
 
   accuse(id: string, accusation: CaseAccusation & { misses: number }) {
     return api.send<CaseVerdict>('POST', `/api/cases/${encodeURIComponent(id)}/accuse`, accusation)
+  }
+
+  rooms() {
+    return api.get<RoomList>('/api/escape')
+  }
+
+  room(id: string) {
+    return api.get<EscapeRoom>(`/api/escape/${encodeURIComponent(id)}`)
+  }
+
+  openLock(id: string, lock: string, answer: string) {
+    return api.send<RoomMove>('POST', `/api/escape/${encodeURIComponent(id)}/open`, { lock, answer })
+  }
+
+  hintLock(id: string, lock: string, have: number) {
+    return api.send<EscapeRoom>('POST', `/api/escape/${encodeURIComponent(id)}/hint`, { lock, have })
   }
 
   games() {

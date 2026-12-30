@@ -10,8 +10,8 @@ export const GAMES: { name: GameName; seconds: number; art: string }[] = [
   { name: 'catch', seconds: 60, art: '/ui/train-shadow.webp' },
   { name: 'build', seconds: 90, art: '/ui/train-dictation.webp' },
   { name: 'match', seconds: 60, art: '/ui/train-flashcards.webp' },
-  { name: 'hunt', seconds: 90, art: '/ui/blog-grammar.webp' },
-  { name: 'cafe', seconds: 120, art: '/ui/blog-speaking.webp' },
+  { name: 'hunt', seconds: 90, art: '/ui/train-hunt.webp' },
+  { name: 'cafe', seconds: 120, art: '/ui/train-cafe.webp' },
 ]
 
 export interface GameAnswer {
