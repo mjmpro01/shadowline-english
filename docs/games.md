@@ -19,7 +19,7 @@ chọn. Mặc định là trình độ đã chọn cho Từ mới hôm nay. Trê
   chuyển sang hiện nghĩa.
 - Máy bật giảm chuyển động: từ đứng yên, một thanh cho biết thời gian còn lại.
 
-Ngoài ra có **Thoát khỏi phòng** (`docs/escape.md`) và **Thám tử**, là các vụ án để đọc, không tính giờ: xem `docs/detective.md`.
+Ngoài ra có **Nhìn là hiểu** (`docs/look.md`), học hành động qua hình cử động, **Thoát khỏi phòng** (`docs/escape.md`) và **Thám tử**, là các vụ án để đọc, không tính giờ: xem `docs/detective.md`.
 
 ### Câu của Săn lỗi sai
 
@@ -52,7 +52,7 @@ Từ nghe sai vào Ôn lỗi sai như một câu trắc nghiệm (`bank`, mã `e
 
 Ba nhiệm vụ một ngày (giờ Việt Nam), hiện ở đầu trang Trò chơi và sau mỗi ván: một về từ
 (bắt 10 từ, nối 10 cặp, phục vụ 4 khách, nghe đúng 12 từ), một về câu (xếp 4 câu, tìm 5 lỗi), một rộng hơn
-(đúng 6 lần liên tiếp, chơi 3 trò khác nhau, khép một vụ án, thoát một phòng). Mỗi người
+(đúng 6 lần liên tiếp, chơi 3 trò khác nhau, khép một vụ án, thoát một phòng, học xong một bài Nhìn là hiểu). Mỗi người
 một bộ, giữ nguyên cả ngày. Ai đã hết vụ án hay hết phòng thì không gặp nhiệm vụ đó.
 
 Mỗi nhiệm vụ 10 xu, xong cả ba thêm rương 20 xu, bấm để nhận. Không nhận thì hết ngày mất.

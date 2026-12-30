@@ -40,6 +40,8 @@ export interface SpeakOptions {
    *  takes the browser's next English voice, or the same one lower when there
    *  is only one. */
   voice?: 0 | 1
+  /** How fast: 1 is the voice's own speed. */
+  rate?: number
   /** Called when it has been said, or was stopped. Not when something else
    *  said after it cut it off. */
   onEnd?: () => void
@@ -51,7 +53,7 @@ let current: SpeechSynthesisUtterance | null = null
 
 /** Says a phrase, stopping anything still being said. Slightly slow: it is
  *  said to be copied, not to be overheard. */
-export function speak(text: string, { voice = 0, onEnd }: SpeakOptions = {}) {
+export function speak(text: string, { voice = 0, rate = 0.9, onEnd }: SpeakOptions = {}) {
   if (!canSpeak()) {
     onEnd?.()
     return
@@ -59,7 +61,7 @@ export function speak(text: string, { voice = 0, onEnd }: SpeakOptions = {}) {
   const phrase = text.replace(/["“”]/g, '').trim()
   const utterance = new SpeechSynthesisUtterance(phrase)
   utterance.lang = 'en-US'
-  utterance.rate = 0.9
+  utterance.rate = rate
   const voices = englishVoices()
   const chosen = voices[Math.min(voice, voices.length - 1)]
   if (chosen) utterance.voice = chosen

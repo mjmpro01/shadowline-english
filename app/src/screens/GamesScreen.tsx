@@ -4,6 +4,7 @@ import { useT } from '../i18n'
 import { Medal } from '../components/Art'
 import { GameQuests } from '../components/GameQuests'
 import { Loading } from '../components/LoadState'
+import { LookScene } from '../components/LookScene'
 import { GAMES } from '../lib/games'
 import { useRemote } from '../lib/remote'
 import { repository, type GamesState, type WordLevel } from '../repository'
@@ -63,6 +64,17 @@ function Hub({ state }: { state: GamesState }) {
             </Link>
           )
         })}
+        <Link to="/games/look" className="card elev-sm train-choice" data-testid="game-look">
+          <span className="look-cover">
+            <LookScene picture={{ who: 'boy', verb: 'jump', object: '' }} fills />
+            <LookScene picture={{ who: 'girl', verb: 'dance', object: '' }} fills />
+          </span>
+          <span className="stack train-choice-text" style={{ gap: 4 }}>
+            <span className="card-title">{t('look.title')}</span>
+            <span className="card-meta">{t('look.body')}</span>
+            <span className="games-best">{t('look.range')}</span>
+          </span>
+        </Link>
         <Link to="/games/detective" className="card elev-sm train-choice" data-testid="game-detective">
           <img src="/ui/train-detective.webp" alt="" aria-hidden="true" width={720} height={480} decoding="async" />
           <span className="stack train-choice-text" style={{ gap: 4 }}>

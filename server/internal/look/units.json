@@ -1,0 +1,1260 @@
+[
+ {
+  "id": "moving",
+  "level": "A1",
+  "title": {
+   "en": "On the Move",
+   "vi": "Đi, chạy, nhảy"
+  },
+  "cover": {
+   "who": "boy",
+   "verb": "jump",
+   "object": ""
+  },
+  "verbs": [
+   {
+    "id": "walk",
+    "base": "walk",
+    "ing": "walking",
+    "vi": "đi bộ",
+    "objects": {
+     "": ""
+    }
+   },
+   {
+    "id": "run",
+    "base": "run",
+    "ing": "running",
+    "vi": "chạy",
+    "objects": {
+     "": ""
+    }
+   },
+   {
+    "id": "jump",
+    "base": "jump",
+    "ing": "jumping",
+    "vi": "nhảy",
+    "objects": {
+     "": ""
+    }
+   },
+   {
+    "id": "sit",
+    "base": "sit",
+    "ing": "sitting",
+    "vi": "ngồi",
+    "objects": {
+     "": "on a chair"
+    }
+   },
+   {
+    "id": "sleep",
+    "base": "sleep",
+    "ing": "sleeping",
+    "vi": "ngủ",
+    "objects": {
+     "": ""
+    }
+   }
+  ],
+  "story": [
+   {
+    "picture": {
+     "who": "boy",
+     "verb": "sleep",
+     "object": ""
+    },
+    "text": "The boy is sleeping. But it is time for school!"
+   },
+   {
+    "picture": {
+     "who": "boy",
+     "verb": "run",
+     "object": ""
+    },
+    "text": "Now he is running. He is very late!"
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "walk",
+     "object": ""
+    },
+    "text": "The girl is walking. She is not late.",
+    "ask": {
+     "q": "Who is late?",
+     "right": {
+      "who": "boy",
+      "verb": "run",
+      "object": ""
+     },
+     "wrong": {
+      "who": "girl",
+      "verb": "walk",
+      "object": ""
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "sit",
+     "object": ""
+    },
+    "text": "Now the girl is sitting at school. Where is the boy?"
+   },
+   {
+    "picture": {
+     "who": "boy",
+     "verb": "jump",
+     "object": ""
+    },
+    "text": "The boy is jumping. “I am here!” he says."
+   },
+   {
+    "picture": {
+     "who": "boy",
+     "verb": "sleep",
+     "object": ""
+    },
+    "text": "Now he is at school, and he is sleeping again!",
+    "ask": {
+     "q": "What is the boy doing now?",
+     "right": {
+      "who": "boy",
+      "verb": "sleep",
+      "object": ""
+     },
+     "wrong": {
+      "who": "boy",
+      "verb": "jump",
+      "object": ""
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "food",
+  "level": "A1",
+  "title": {
+   "en": "Breakfast Time",
+   "vi": "Bữa sáng"
+  },
+  "cover": {
+   "who": "man",
+   "verb": "cook",
+   "object": "egg"
+  },
+  "verbs": [
+   {
+    "id": "eat",
+    "base": "eat",
+    "ing": "eating",
+    "vi": "ăn",
+    "objects": {
+     "apple": "an apple",
+     "banana": "a banana",
+     "bread": "some bread",
+     "cake": "some cake"
+    }
+   },
+   {
+    "id": "drink",
+    "base": "drink",
+    "ing": "drinking",
+    "vi": "uống",
+    "objects": {
+     "water": "water",
+     "milk": "milk",
+     "juice": "orange juice"
+    }
+   },
+   {
+    "id": "cut",
+    "base": "cut",
+    "ing": "cutting",
+    "vi": "cắt",
+    "objects": {
+     "apple": "an apple",
+     "bread": "some bread",
+     "cake": "a cake"
+    }
+   },
+   {
+    "id": "pour",
+    "base": "pour",
+    "ing": "pouring",
+    "vi": "rót",
+    "objects": {
+     "water": "some water",
+     "milk": "some milk",
+     "juice": "some juice"
+    }
+   },
+   {
+    "id": "cook",
+    "base": "cook",
+    "ing": "cooking",
+    "vi": "nấu",
+    "objects": {
+     "egg": "an egg",
+     "fish": "a fish",
+     "soup": "some soup"
+    }
+   }
+  ],
+  "story": [
+   {
+    "picture": {
+     "who": "man",
+     "verb": "cook",
+     "object": "egg"
+    },
+    "text": "The man is cooking an egg. It is for breakfast."
+   },
+   {
+    "picture": {
+     "who": "man",
+     "verb": "cut",
+     "object": "bread"
+    },
+    "text": "He is cutting some bread, too."
+   },
+   {
+    "picture": {
+     "who": "man",
+     "verb": "pour",
+     "object": "milk"
+    },
+    "text": "Now he is pouring some milk into a glass."
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "drink",
+     "object": "milk"
+    },
+    "text": "The girl is drinking the milk. “Thank you, Dad!”",
+    "ask": {
+     "q": "Who is drinking the milk?",
+     "right": {
+      "who": "girl",
+      "verb": "drink",
+      "object": "milk"
+     },
+     "wrong": {
+      "who": "man",
+      "verb": "drink",
+      "object": "milk"
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "eat",
+     "object": "bread"
+    },
+    "text": "She is eating the bread. She is eating the egg, too!"
+   },
+   {
+    "picture": {
+     "who": "man",
+     "verb": "eat",
+     "object": "apple"
+    },
+    "text": "Now there is no bread and no egg. The man is eating an apple.",
+    "ask": {
+     "q": "What is the man eating?",
+     "right": {
+      "who": "man",
+      "verb": "eat",
+      "object": "apple"
+     },
+     "wrong": {
+      "who": "man",
+      "verb": "eat",
+      "object": "bread"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "things",
+  "level": "A1",
+  "title": {
+   "en": "The Big Box",
+   "vi": "Cái thùng to"
+  },
+  "cover": {
+   "who": "woman",
+   "verb": "push",
+   "object": "box"
+  },
+  "verbs": [
+   {
+    "id": "open",
+    "base": "open",
+    "ing": "opening",
+    "vi": "mở",
+    "objects": {
+     "door": "the door",
+     "window": "the window",
+     "box": "the box"
+    }
+   },
+   {
+    "id": "close",
+    "base": "close",
+    "ing": "closing",
+    "vi": "đóng",
+    "objects": {
+     "door": "the door",
+     "window": "the window",
+     "box": "the box"
+    }
+   },
+   {
+    "id": "push",
+    "base": "push",
+    "ing": "pushing",
+    "vi": "đẩy",
+    "objects": {
+     "box": "a big box",
+     "cart": "a shopping cart"
+    }
+   },
+   {
+    "id": "pull",
+    "base": "pull",
+    "ing": "pulling",
+    "vi": "kéo",
+    "objects": {
+     "box": "a heavy box",
+     "cart": "a shopping cart"
+    }
+   },
+   {
+    "id": "carry",
+    "base": "carry",
+    "ing": "carrying",
+    "vi": "mang, bê",
+    "objects": {
+     "box": "a box",
+     "bag": "a bag"
+    }
+   }
+  ],
+  "story": [
+   {
+    "picture": {
+     "who": "man",
+     "verb": "push",
+     "object": "box"
+    },
+    "text": "The man is pushing a big box. It is very heavy."
+   },
+   {
+    "picture": {
+     "who": "boy",
+     "verb": "pull",
+     "object": "box"
+    },
+    "text": "The boy is pulling it. It is still very heavy!",
+    "ask": {
+     "q": "Who is pulling the box?",
+     "right": {
+      "who": "boy",
+      "verb": "pull",
+      "object": "box"
+     },
+     "wrong": {
+      "who": "man",
+      "verb": "push",
+      "object": "box"
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "woman",
+     "verb": "open",
+     "object": "door"
+    },
+    "text": "The woman is opening the door. Now the box can come in."
+   },
+   {
+    "picture": {
+     "who": "woman",
+     "verb": "close",
+     "object": "door"
+    },
+    "text": "Now she is closing the door, because it is cold outside.",
+    "ask": {
+     "q": "What is the woman doing now?",
+     "right": {
+      "who": "woman",
+      "verb": "close",
+      "object": "door"
+     },
+     "wrong": {
+      "who": "woman",
+      "verb": "open",
+      "object": "door"
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "open",
+     "object": "box"
+    },
+    "text": "The girl is opening the box. What is in it?"
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "carry",
+     "object": "box"
+    },
+    "text": "It is another box! It is small, and the girl is carrying it."
+   }
+  ]
+ },
+ {
+  "id": "morning",
+  "level": "A1",
+  "title": {
+   "en": "Good Morning",
+   "vi": "Buổi sáng"
+  },
+  "cover": {
+   "who": "girl",
+   "verb": "brush",
+   "object": "teeth"
+  },
+  "verbs": [
+   {
+    "id": "wake",
+    "base": "wake up",
+    "ing": "waking up",
+    "vi": "thức dậy",
+    "objects": {
+     "": ""
+    }
+   },
+   {
+    "id": "wash",
+    "base": "wash",
+    "ing": "washing",
+    "vi": "rửa",
+    "objects": {
+     "hands": "{poss} hands",
+     "face": "{poss} face",
+     "plate": "a plate"
+    }
+   },
+   {
+    "id": "brush",
+    "base": "brush",
+    "ing": "brushing",
+    "vi": "đánh (răng), chải (tóc)",
+    "objects": {
+     "teeth": "{poss} teeth",
+     "hair": "{poss} hair"
+    }
+   },
+   {
+    "id": "puton",
+    "base": "put on",
+    "ing": "putting on",
+    "vi": "đội vào, đeo vào",
+    "objects": {
+     "hat": "a hat",
+     "glasses": "{poss} glasses"
+    }
+   },
+   {
+    "id": "takeoff",
+    "base": "take off",
+    "ing": "taking off",
+    "vi": "bỏ ra, tháo ra",
+    "objects": {
+     "hat": "{poss} hat",
+     "glasses": "{poss} glasses"
+    }
+   }
+  ],
+  "story": [
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "wake",
+     "object": ""
+    },
+    "text": "It is six o’clock. The girl is waking up."
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "wash",
+     "object": "face"
+    },
+    "text": "She is washing her face. The water is cold!"
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "brush",
+     "object": "teeth"
+    },
+    "text": "Now she is brushing her teeth."
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "brush",
+     "object": "hair"
+    },
+    "text": "She is brushing her hair. She has a lot of hair!",
+    "ask": {
+     "q": "What is she brushing now?",
+     "right": {
+      "who": "girl",
+      "verb": "brush",
+      "object": "hair"
+     },
+     "wrong": {
+      "who": "girl",
+      "verb": "brush",
+      "object": "teeth"
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "puton",
+     "object": "hat"
+    },
+    "text": "She is putting on her hat. She is ready for school."
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "takeoff",
+     "object": "hat"
+    },
+    "text": "But today is Sunday! She is taking off her hat.",
+    "ask": {
+     "q": "What is she doing now?",
+     "right": {
+      "who": "girl",
+      "verb": "takeoff",
+      "object": "hat"
+     },
+     "wrong": {
+      "who": "girl",
+      "verb": "puton",
+      "object": "hat"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "evening",
+  "level": "A1",
+  "title": {
+   "en": "A Quiet Evening",
+   "vi": "Một buổi tối yên tĩnh"
+  },
+  "cover": {
+   "who": "man",
+   "verb": "read",
+   "object": "book"
+  },
+  "verbs": [
+   {
+    "id": "read",
+    "base": "read",
+    "ing": "reading",
+    "vi": "đọc",
+    "objects": {
+     "book": "a book",
+     "newspaper": "a newspaper"
+    }
+   },
+   {
+    "id": "write",
+    "base": "write",
+    "ing": "writing",
+    "vi": "viết",
+    "objects": {
+     "letter": "a letter"
+    }
+   },
+   {
+    "id": "paint",
+    "base": "paint",
+    "ing": "painting",
+    "vi": "vẽ, sơn",
+    "objects": {
+     "picture": "a picture",
+     "wall": "a wall"
+    }
+   },
+   {
+    "id": "sing",
+    "base": "sing",
+    "ing": "singing",
+    "vi": "hát",
+    "objects": {
+     "": ""
+    }
+   },
+   {
+    "id": "dance",
+    "base": "dance",
+    "ing": "dancing",
+    "vi": "nhảy múa",
+    "objects": {
+     "": ""
+    }
+   }
+  ],
+  "story": [
+   {
+    "picture": {
+     "who": "man",
+     "verb": "read",
+     "object": "book"
+    },
+    "text": "It is evening. The man is reading a book. The house is quiet."
+   },
+   {
+    "picture": {
+     "who": "woman",
+     "verb": "paint",
+     "object": "picture"
+    },
+    "text": "The woman is painting a picture. She is quiet, too."
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "sing",
+     "object": ""
+    },
+    "text": "But now the girl is singing. She is very loud!"
+   },
+   {
+    "picture": {
+     "who": "boy",
+     "verb": "dance",
+     "object": ""
+    },
+    "text": "The boy likes her song. He is dancing.",
+    "ask": {
+     "q": "Who is singing?",
+     "right": {
+      "who": "girl",
+      "verb": "sing",
+      "object": ""
+     },
+     "wrong": {
+      "who": "boy",
+      "verb": "dance",
+      "object": ""
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "man",
+     "verb": "write",
+     "object": "letter"
+    },
+    "text": "The man cannot read now. He is writing a letter: “Dear neighbours, we are sorry!”",
+    "ask": {
+     "q": "What is the man doing?",
+     "right": {
+      "who": "man",
+      "verb": "write",
+      "object": "letter"
+     },
+     "wrong": {
+      "who": "man",
+      "verb": "read",
+      "object": "book"
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "man",
+     "verb": "dance",
+     "object": ""
+    },
+    "text": "But it is a good song. Now the man is dancing, too!"
+   }
+  ]
+ },
+ {
+  "id": "outside",
+  "level": "A2",
+  "title": {
+   "en": "A Day at the Beach",
+   "vi": "Một ngày ở biển"
+  },
+  "cover": {
+   "who": "girl",
+   "verb": "ride",
+   "object": "bike"
+  },
+  "verbs": [
+   {
+    "id": "ride",
+    "base": "ride",
+    "ing": "riding",
+    "vi": "đi (xe), cưỡi",
+    "objects": {
+     "bike": "a bike",
+     "motorbike": "a motorbike"
+    }
+   },
+   {
+    "id": "throw",
+    "base": "throw",
+    "ing": "throwing",
+    "vi": "ném",
+    "objects": {
+     "": "a ball"
+    }
+   },
+   {
+    "id": "catch",
+    "base": "catch",
+    "ing": "catching",
+    "vi": "bắt lấy",
+    "objects": {
+     "": "a ball"
+    }
+   },
+   {
+    "id": "kick",
+    "base": "kick",
+    "ing": "kicking",
+    "vi": "đá",
+    "objects": {
+     "": "a ball"
+    }
+   },
+   {
+    "id": "swim",
+    "base": "swim",
+    "ing": "swimming",
+    "vi": "bơi",
+    "objects": {
+     "": "in the sea"
+    }
+   }
+  ],
+  "story": [
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "ride",
+     "object": "bike"
+    },
+    "text": "The girl is riding her bike to the beach. Her friend is waiting for her there."
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "throw",
+     "object": ""
+    },
+    "text": "She has a new ball, and she is throwing it to him."
+   },
+   {
+    "picture": {
+     "who": "boy",
+     "verb": "catch",
+     "object": ""
+    },
+    "text": "The boy is catching the ball with both hands."
+   },
+   {
+    "picture": {
+     "who": "boy",
+     "verb": "kick",
+     "object": ""
+    },
+    "text": "Now he is kicking the ball very hard. Too hard! It is going into the sea.",
+    "ask": {
+     "q": "How does the ball get into the sea?",
+     "right": {
+      "who": "boy",
+      "verb": "kick",
+      "object": ""
+     },
+     "wrong": {
+      "who": "boy",
+      "verb": "catch",
+      "object": ""
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "swim",
+     "object": ""
+    },
+    "text": "It is her favourite ball, so the girl is swimming after it.",
+    "ask": {
+     "q": "What is the girl doing?",
+     "right": {
+      "who": "girl",
+      "verb": "swim",
+      "object": ""
+     },
+     "wrong": {
+      "who": "girl",
+      "verb": "ride",
+      "object": "bike"
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "throw",
+     "object": ""
+    },
+    "text": "She has the ball again. She is throwing it to the boy, but not into the sea!"
+   }
+  ]
+ },
+ {
+  "id": "home",
+  "level": "A2",
+  "title": {
+   "en": "Saturday Jobs",
+   "vi": "Việc nhà thứ Bảy"
+  },
+  "cover": {
+   "who": "man",
+   "verb": "sweep",
+   "object": ""
+  },
+  "verbs": [
+   {
+    "id": "sweep",
+    "base": "sweep",
+    "ing": "sweeping",
+    "vi": "quét",
+    "objects": {
+     "": "the floor"
+    }
+   },
+   {
+    "id": "water",
+    "base": "water",
+    "ing": "watering",
+    "vi": "tưới",
+    "objects": {
+     "": "the flowers"
+    }
+   },
+   {
+    "id": "hang",
+    "base": "hang",
+    "ing": "hanging",
+    "vi": "treo",
+    "objects": {
+     "picture": "a picture on the wall",
+     "clock": "a clock on the wall"
+    }
+   },
+   {
+    "id": "fix",
+    "base": "fix",
+    "ing": "fixing",
+    "vi": "sửa",
+    "objects": {
+     "bike": "a bike",
+     "chair": "a chair"
+    }
+   },
+   {
+    "id": "climb",
+    "base": "climb",
+    "ing": "climbing",
+    "vi": "leo, trèo",
+    "objects": {
+     "ladder": "a ladder",
+     "tree": "a tree"
+    }
+   }
+  ],
+  "story": [
+   {
+    "picture": {
+     "who": "man",
+     "verb": "sweep",
+     "object": ""
+    },
+    "text": "It is Saturday, and everyone is helping at home. The man is sweeping the floor."
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "water",
+     "object": ""
+    },
+    "text": "The girl is in the garden. She is watering the flowers because it has not rained this week.",
+    "ask": {
+     "q": "Who is outside?",
+     "right": {
+      "who": "girl",
+      "verb": "water",
+      "object": ""
+     },
+     "wrong": {
+      "who": "man",
+      "verb": "sweep",
+      "object": ""
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "woman",
+     "verb": "fix",
+     "object": "chair"
+    },
+    "text": "The woman is fixing an old chair. One of its legs is broken."
+   },
+   {
+    "picture": {
+     "who": "boy",
+     "verb": "climb",
+     "object": "ladder"
+    },
+    "text": "The boy is climbing a ladder because the wall is very high."
+   },
+   {
+    "picture": {
+     "who": "boy",
+     "verb": "hang",
+     "object": "picture"
+    },
+    "text": "He is hanging a picture of his family on the wall.",
+    "ask": {
+     "q": "What is the boy putting on the wall?",
+     "right": {
+      "who": "boy",
+      "verb": "hang",
+      "object": "picture"
+     },
+     "wrong": {
+      "who": "boy",
+      "verb": "hang",
+      "object": "clock"
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "man",
+     "verb": "sit",
+     "object": ""
+    },
+    "text": "The man is tired, so he is sitting on the old chair. Now it is strong again!"
+   }
+  ]
+ },
+ {
+  "id": "people",
+  "level": "A2",
+  "title": {
+   "en": "At the Station",
+   "vi": "Ở nhà ga"
+  },
+  "cover": {
+   "who": "man",
+   "verb": "hug",
+   "object": ""
+  },
+  "verbs": [
+   {
+    "id": "wave",
+    "base": "wave",
+    "ing": "waving",
+    "vi": "vẫy tay",
+    "objects": {
+     "": ""
+    }
+   },
+   {
+    "id": "point",
+    "base": "point",
+    "ing": "pointing",
+    "vi": "chỉ tay",
+    "objects": {
+     "bird": "at a bird",
+     "cat": "at a cat"
+    }
+   },
+   {
+    "id": "give",
+    "base": "give",
+    "ing": "giving",
+    "vi": "đưa, tặng",
+    "objects": {
+     "flower": "{to} a flower",
+     "gift": "{to} a present"
+    }
+   },
+   {
+    "id": "hug",
+    "base": "hug",
+    "ing": "hugging",
+    "vi": "ôm",
+    "objects": {
+     "": "{to}"
+    }
+   },
+   {
+    "id": "shake",
+    "base": "shake hands",
+    "ing": "shaking hands",
+    "vi": "bắt tay",
+    "objects": {
+     "": "with {to}"
+    }
+   }
+  ],
+  "story": [
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "wave",
+     "object": ""
+    },
+    "text": "The girl is at the station. She is waving because she can see her brother’s train."
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "hug",
+     "object": ""
+    },
+    "text": "Now she is hugging her brother. They have not met for a year!",
+    "ask": {
+     "q": "What is she doing with her brother?",
+     "right": {
+      "who": "girl",
+      "verb": "hug",
+      "object": ""
+     },
+     "wrong": {
+      "who": "girl",
+      "verb": "shake",
+      "object": ""
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "boy",
+     "verb": "give",
+     "object": "gift"
+    },
+    "text": "The boy is giving his father a present from the city."
+   },
+   {
+    "picture": {
+     "who": "man",
+     "verb": "shake",
+     "object": ""
+    },
+    "text": "The man is shaking hands with a woman. She is his son’s teacher."
+   },
+   {
+    "picture": {
+     "who": "girl",
+     "verb": "point",
+     "object": "cat"
+    },
+    "text": "The girl is pointing at a cat. It has travelled on the train, too!",
+    "ask": {
+     "q": "What is the girl pointing at?",
+     "right": {
+      "who": "girl",
+      "verb": "point",
+      "object": "cat"
+     },
+     "wrong": {
+      "who": "girl",
+      "verb": "point",
+      "object": "bird"
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "man",
+     "verb": "wave",
+     "object": ""
+    },
+    "text": "It is time to go home. The man is waving at a taxi."
+   }
+  ]
+ },
+ {
+  "id": "accidents",
+  "level": "B1",
+  "title": {
+   "en": "The Worst Morning",
+   "vi": "Buổi sáng tệ nhất"
+  },
+  "cover": {
+   "who": "man",
+   "verb": "slip",
+   "object": ""
+  },
+  "verbs": [
+   {
+    "id": "shiver",
+    "base": "shiver",
+    "ing": "shivering",
+    "vi": "run lên vì lạnh",
+    "objects": {
+     "": ""
+    }
+   },
+   {
+    "id": "spill",
+    "base": "spill",
+    "ing": "spilling",
+    "vi": "làm đổ",
+    "objects": {
+     "coffee": "some coffee",
+     "milk": "some milk",
+     "juice": "some juice"
+    }
+   },
+   {
+    "id": "slip",
+    "base": "slip",
+    "ing": "slipping",
+    "vi": "trượt chân",
+    "objects": {
+     "": "on a banana skin"
+    }
+   },
+   {
+    "id": "drop",
+    "base": "drop",
+    "ing": "dropping",
+    "vi": "làm rơi",
+    "objects": {
+     "plate": "a plate",
+     "phone": "{poss} phone"
+    }
+   },
+   {
+    "id": "sneeze",
+    "base": "sneeze",
+    "ing": "sneezing",
+    "vi": "hắt hơi",
+    "objects": {
+     "": ""
+    }
+   }
+  ],
+  "story": [
+   {
+    "picture": {
+     "who": "man",
+     "verb": "shiver",
+     "object": ""
+    },
+    "text": "It is the coldest day of the year, and the heating is broken. The man is shivering."
+   },
+   {
+    "picture": {
+     "who": "man",
+     "verb": "spill",
+     "object": "coffee"
+    },
+    "text": "He has made some coffee to get warm, but now he is spilling it all over the table.",
+    "ask": {
+     "q": "What is he spilling?",
+     "right": {
+      "who": "man",
+      "verb": "spill",
+      "object": "coffee"
+     },
+     "wrong": {
+      "who": "man",
+      "verb": "spill",
+      "object": "milk"
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "man",
+     "verb": "slip",
+     "object": ""
+    },
+    "text": "He runs to get a cloth, but he does not look down. He is slipping on a banana skin!"
+   },
+   {
+    "picture": {
+     "who": "man",
+     "verb": "drop",
+     "object": "phone"
+    },
+    "text": "He gets up to call a friend, but his hands are still wet. He is dropping his phone!"
+   },
+   {
+    "picture": {
+     "who": "man",
+     "verb": "sneeze",
+     "object": ""
+    },
+    "text": "And now he is sneezing. He must have caught a cold.",
+    "ask": {
+     "q": "What is happening to him now?",
+     "right": {
+      "who": "man",
+      "verb": "sneeze",
+      "object": ""
+     },
+     "wrong": {
+      "who": "man",
+      "verb": "shiver",
+      "object": ""
+     }
+    }
+   },
+   {
+    "picture": {
+     "who": "man",
+     "verb": "sleep",
+     "object": ""
+    },
+    "text": "In the end he goes back to bed. He is sleeping, and at last nothing can go wrong."
+   }
+  ]
+ }
+]

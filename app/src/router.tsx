@@ -38,6 +38,8 @@ import { CaseScreen } from './screens/CaseScreen'
 import { EscapeScreen } from './screens/EscapeScreen'
 import { CasesScreen } from './screens/CasesScreen'
 import { EscapesScreen } from './screens/EscapesScreen'
+import { LookScreen } from './screens/LookScreen'
+import { LooksScreen } from './screens/LooksScreen'
 import { GameScreen } from './screens/GameScreen'
 import { GamesScreen } from './screens/GamesScreen'
 import { ToeicPartScreen } from './screens/ToeicPartScreen'
@@ -114,6 +116,8 @@ export const router = createBrowserRouter([
       { path: 'games', element: <GamesScreen /> },
       { path: 'games/detective', element: <CasesScreen /> },
       { path: 'games/detective/:id', element: <CaseScreen /> },
+      { path: 'games/look', element: <LooksScreen /> },
+      { path: 'games/look/:id', element: <LookScreen /> },
       { path: 'games/escape', element: <EscapesScreen /> },
       { path: 'games/escape/:id', element: <EscapeScreen /> },
       { path: 'games/:game', element: <GameScreen /> },

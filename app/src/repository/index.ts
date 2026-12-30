@@ -263,6 +263,12 @@ export interface Repository {
   case(id: string): Promise<Case>
   /** A suspect's line and the clue against it; `misses` is the tries failed so far. */
   accuse(id: string, accusation: CaseAccusation & { misses: number }): Promise<CaseVerdict>
+  /** Nhìn là hiểu: the lessons in pictures, and those done. */
+  lookUnits(): Promise<LookList>
+  lookUnit(id: string): Promise<LookUnit>
+  /** A lesson done to its end: `slips` is the questions missed at first,
+   *  `missed` the actions they were about. */
+  finishLook(id: string, slips: number, missed: string[]): Promise<LookDone>
   /** Thoát khỏi phòng: the rooms, and how far the learner is in each. */
   rooms(): Promise<RoomList>
   room(id: string): Promise<EscapeRoom>
@@ -1281,6 +1287,63 @@ export interface RoomThing {
   }
 }
 
+/** Somebody doing something, drawn by LookScene. */
+export interface LookPicture {
+  who: 'man' | 'woman' | 'boy' | 'girl'
+  verb: string
+  /** One of the verb's objects, "" where it has only one thing to say. */
+  object: string
+}
+
+export interface LookVerb {
+  id: string
+  base: string
+  ing: string
+  vi: string
+  /** What it is done to, as said after the verb: {poss} is his or her, {to}
+   *  the other person. */
+  objects: Record<string, string>
+}
+
+export interface LookLine {
+  picture: LookPicture
+  text: string
+  ask?: { q: string; right: LookPicture; wrong: LookPicture }
+}
+
+export interface LookCard {
+  id: string
+  level: string
+  title: CaseText
+  cover: LookPicture
+  words: string[]
+  stars: number | null
+}
+
+export interface LookList {
+  units: LookCard[]
+  paid: boolean
+  coins: number
+}
+
+export interface LookUnit {
+  id: string
+  level: string
+  title: CaseText
+  cover: LookPicture
+  verbs: LookVerb[]
+  story: LookLine[]
+  /** Actions of the lessons done before it. */
+  known: LookVerb[]
+}
+
+export interface LookDone {
+  stars: number
+  coins: number
+  /** The lesson to go on to, or "". */
+  next: string
+}
+
 export interface EscapeRoom extends RoomCard {
   scene: CaseText[]
   words: { word: string; meaningVi: string }[]
@@ -1320,7 +1383,7 @@ export interface GameRound {
 }
 
 /** A game's name for right answers in it, or something across the games. */
-export type GameQuestKind = GameName | 'run' | 'games' | 'case' | 'room'
+export type GameQuestKind = GameName | 'run' | 'games' | 'case' | 'room' | 'look'
 
 export interface GameQuests {
   quests: { kind: GameQuestKind; target: number; progress: number; done: boolean; claimed: boolean; coins: number }[]
@@ -2404,6 +2467,18 @@ class ApiRepository implements Repository {
 
   accuse(id: string, accusation: CaseAccusation & { misses: number }) {
     return api.send<CaseVerdict>('POST', `/api/cases/${encodeURIComponent(id)}/accuse`, accusation)
+  }
+
+  lookUnits() {
+    return api.get<LookList>('/api/look')
+  }
+
+  lookUnit(id: string) {
+    return api.get<LookUnit>(`/api/look/${encodeURIComponent(id)}`)
+  }
+
+  finishLook(id: string, slips: number, missed: string[]) {
+    return api.send<LookDone>('POST', `/api/look/${encodeURIComponent(id)}/finish`, { slips, missed })
   }
 
   rooms() {
