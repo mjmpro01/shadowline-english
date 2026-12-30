@@ -57,7 +57,7 @@ test('words are caught by key and by tap, scored, paid once, and a miss is revie
   const row = page.getByTestId('games-board').getByRole('listitem')
   await expect(row).toHaveCount(1)
   await expect(row).toContainText('(You)')
-  await expect(row).toContainText('1/4 games')
+  await expect(row).toContainText('1/5 games')
   await expect(row).toContainText('96')
 })
 
@@ -135,6 +135,42 @@ test('the wrong word is hunted, put right, and explained', async ({ page }) => {
   await page.goto('/review')
   await page.getByRole('tab', { name: 'All mistakes' }).click()
   await expect(page.locator('.review-detail').filter({ hasText: why }).first()).toBeVisible()
+})
+
+test('orders are heard, made up and served, and one got wrong is shown', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/games/cafe?level=B2')
+  await page.getByRole('button', { name: 'Start' }).click()
+  const cafe = page.getByTestId('game-cafe')
+  const serve = page.getByRole('button', { name: 'Serve' })
+  const ticket = async () => JSON.parse((await cafe.getAttribute('data-ticket')) ?? '{}') as Record<string, string>
+  const labels: Record<string, string> = { '0': 'no sugar', '1': '1 sugar', '2': '2 sugars', here: 'for here', away: 'take away' }
+  const fill = async (order: Record<string, string>) => {
+    for (const [field, id] of Object.entries(order))
+      await cafe.locator(`[data-field=${field}]`).getByRole('button', { name: labels[id] ?? id, exact: true }).click()
+  }
+
+  await expect(serve).toBeDisabled()
+  await fill(await ticket())
+  await serve.click()
+  await expect(page.getByTestId('game-score')).toHaveText('10')
+  await expect(cafe).toContainText('A happy customer')
+  await page.clock.runFor(1600)
+  await expect(cafe).toHaveAttribute('data-order', 'o2')
+
+  const order = await ticket()
+  await fill({ ...order, place: order.place === 'here' ? 'away' : 'here' })
+  await serve.click()
+  await expect(page.getByTestId('game-score')).toHaveText('10')
+  await expect(cafe.locator('[data-field=place] [data-state=wrong]')).toHaveCount(1)
+  const say = (await cafe.locator('.cafe-says p').first().textContent()) ?? ''
+  expect(say).toContain(order.drink)
+  // Nobody else is served: they leave, and the time ends.
+  await timeUp(page)
+  const done = page.getByTestId('game-done')
+  await expect(done).toContainText('10 points')
+  await expect(done.locator('.game-missed')).toContainText(say)
+  await expect(done).not.toContainText('Review mistakes')
 })
 
 test('there is no such game as chess', async ({ page }) => {

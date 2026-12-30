@@ -1,6 +1,6 @@
 # Trò chơi
 
-`/games`: bốn trò ngắn, ba trò dùng kho từ (`docs/wordbank.md`), ở trình độ A1–B2 do người học
+`/games`: năm trò ngắn, ba trò dùng kho từ (`docs/wordbank.md`), ở trình độ A1–B2 do người học
 chọn. Mặc định là trình độ đã chọn cho Từ mới hôm nay. Trên điện thoại, vào từ tab Luyện.
 
 | Trò | Thời gian | Cách chơi | Luyện |
@@ -9,6 +9,7 @@ chọn. Mặc định là trình độ đã chọn cho Từ mới hôm nay. Trê
 | Xếp câu (`build`) | 90 giây | Nhìn nghĩa, chạm các từ của câu ví dụ theo thứ tự. Sai lần hai là mất câu | Trật tự từ |
 | Nối nghĩa (`match`) | 60 giây | Ghép năm từ với năm nghĩa, hết bảng này đến bảng khác | Từ vựng |
 | Săn lỗi sai (`hunt`) | 90 giây | Câu rơi xuống có đúng một từ sai ngữ pháp, chạm vào từ đó. Sau mỗi câu hiện cách sửa và lý do | Ngữ pháp, TOEIC Part 5 |
+| Quán cà phê (`cafe`) | 120 giây | Nghe khách gọi món, chọn đủ các dòng trên phiếu, bấm Phục vụ trước khi khách đi | Nghe chi tiết, con số |
 
 - Đồng hồ dừng khi đang hiện đáp án, và khi tab bị ẩn.
 - Từ rơi cùng nhau là những từ dễ nghe lẫn, nhưng không bao giờ đồng âm hay trùng nghĩa
@@ -27,6 +28,14 @@ vì ghép một đáp án sai vào nhiều khi vẫn ra câu đúng. Câu mới 
 chỉ sửa được ở chỗ đó. Thêm vào cuối trình độ và không đổi thứ tự: mã câu là vị trí của nó.
 
 Câu bỏ lỡ vào Ôn lỗi sai như một câu trắc nghiệm (`bank`, mã `hunt:…`) với ba lựa chọn đó.
+
+### Khách của Quán cà phê
+
+Lời gọi món được ghép ngẫu nhiên cho từng ván trong `server/internal/cafe`, cùng phiếu đúng
+của nó. A1: số lượng, đồ uống, đồ ăn. A2 thêm cỡ. B1: đồ uống, cỡ, sữa, đường, uống tại
+chỗ hay mang đi. B2 như B1 nhưng khách đổi ý hoặc nhắc món thường uống, lời cuối mới tính.
+Máy không có giọng đọc thì hiện chữ; người học cũng có thể tự chọn đọc thay vì nghe.
+Món làm sai được xem lại ở cuối ván, không vào Ôn lỗi sai vì câu chỉ có trong ván đó.
 
 ## Điểm và xu
 
@@ -58,8 +67,8 @@ giả trông hợp lý, nên đừng gắn phần thưởng lớn vào bảng n�
 
 - `GET /api/games`: trình độ, kỷ lục, trò đã nhận xu hôm nay.
 - `GET /api/games/board`: bảng xếp hạng tuần.
-- `GET /api/games/{game}/round?level=`: `{id, words}`, một ván mới; Săn lỗi sai có `lines`.
+- `GET /api/games/{game}/round?level=`: `{id, words}`, một ván mới; Săn lỗi sai có `lines`, Quán cà phê có `orders` và `menu`.
 - `POST /api/games/{game}` với `{round, answers}`: lưu ván, trả điểm, kỷ lục, xu, điểm xếp
   hạng. Gửi lại cùng `round` không tính hai lần.
 
-Bảng `game_plays` (migration `00075`) và `game_rounds` (migration `00076`, thêm trò `hunt` ở `00079`).
+Bảng `game_plays` (migration `00075`) và `game_rounds` (migration `00076`, thêm `hunt` ở `00079`, `cafe` ở `00080`).

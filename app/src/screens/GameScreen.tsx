@@ -12,9 +12,9 @@ import { playSentence, stopSentence } from '../lib/sentenceAudio'
 import { play, setSoundOn, soundOn, unlockSound } from '../lib/sfx'
 import { canSpeak, speak, stopSpeaking, unlockSpeech } from '../lib/speak'
 import { repository, type GameName, type GameResult, type GameRound } from '../repository'
-import { BuildGame, CatchGame, HuntGame, MatchGame } from './GamePlay'
+import { BuildGame, CafeGame, CatchGame, HuntGame, MatchGame } from './GamePlay'
 
-const PLAY = { catch: CatchGame, build: BuildGame, match: MatchGame, hunt: HuntGame }
+const PLAY = { catch: CatchGame, build: BuildGame, match: MatchGame, hunt: HuntGame, cafe: CafeGame }
 
 /** One game at one level: how it is played, the play, and what it came to. */
 export function GameScreen() {
@@ -179,7 +179,7 @@ function Playing({ game, seconds, round, onDone }: PlayingProps) {
       <div className="game-time" aria-hidden="true">
         <span style={{ width: `${(left / seconds) * 100}%` }} />
       </div>
-      <Game words={round.words} lines={round.lines ?? []} run={run} held={held} onAnswer={answer} hold={hold} onOut={finish} />
+      <Game words={round.words} lines={round.lines ?? []} orders={round.orders ?? []} menu={round.menu ?? []} run={run} held={held} onAnswer={answer} hold={hold} onOut={finish} />
     </div>
   )
 }
@@ -250,10 +250,25 @@ function Outcome({ game, level, answers, round, onAgain }: OutcomeProps) {
       {right < answers.length && (
         <section className="stack gap-2" aria-labelledby="game-missed">
           <h2 id="game-missed" style={{ margin: 0 }}>
-            {t(game === 'hunt' ? 'games.hunt.missed' : 'games.missed')}
+            {t(game === 'hunt' ? 'games.hunt.missed' : game === 'cafe' ? 'games.cafe.missed' : 'games.missed')}
           </h2>
-          <div className="card-meta">{t('games.missedBody')}</div>
+          {game !== 'cafe' && <div className="card-meta">{t('games.missedBody')}</div>}
           <ul className="game-missed">
+            {(round.orders ?? [])
+              .filter((o) => answers.some((a) => !a.right && a.word === o.id))
+              .map((o) => (
+                <li key={o.id} lang="en">
+                  {canSpeak() && (
+                    <button type="button" className="btn btn-ghost" aria-label={t('games.hear', o.say)} onClick={() => speak(o.say, { voice: o.look.female ? 0 : 1 })}>
+                      <Icon name="volume" size={18} />
+                    </button>
+                  )}
+                  <span className="stack" style={{ gap: 0 }}>
+                    <span>{o.say}</span>
+                    <strong>{round.menu?.map((f) => f.options.find((x) => x.id === o.ticket[f.id])?.label).join(' · ')}</strong>
+                  </span>
+                </li>
+              ))}
             {(round.lines ?? [])
               .filter((l) => answers.some((a) => !a.right && a.word === l.id))
               .map((l) => {

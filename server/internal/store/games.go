@@ -11,13 +11,15 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
+	"github.com/shadowline/server/internal/cafe"
 	"github.com/shadowline/server/internal/hunt"
 )
 
 // Trò chơi: one-minute games on the word bank. "catch" is a word heard and
 // caught as it falls, "build" a sentence put in order, "match" words paired
 // with their meanings. "hunt" is the odd one: sentences of its own, each with a
-// wrong word to find (package hunt).
+// wrong word to find (package hunt). "cafe" is orders to listen to and
+// make up (package cafe).
 
 // ActGame is a game played: each game's first good play of a day counts toward
 // the goal.
@@ -31,11 +33,12 @@ const (
 	GameBuild = "build"
 	GameMatch = "match"
 	GameHunt  = "hunt"
+	GameCafe  = "cafe"
 )
 
 // Games is every game with how many words a round of it brings: more than its
 // minute has time for.
-var Games = map[string]int{GameCatch: 40, GameBuild: 14, GameMatch: 40, GameHunt: 20}
+var Games = map[string]int{GameCatch: 40, GameBuild: 14, GameMatch: 40, GameHunt: 20, GameCafe: 16}
 
 // gamePace is the least time an answer takes in each game, most of it the
 // answer being shown before the next one.
@@ -44,6 +47,7 @@ var gamePace = map[string]time.Duration{
 	GameBuild: 2 * time.Second,
 	GameMatch: 400 * time.Millisecond,
 	GameHunt:  2 * time.Second,
+	GameCafe:  3 * time.Second,
 }
 
 // GameWeight is what a score is worth on the week's board at each level, in
@@ -122,6 +126,9 @@ type GameRound struct {
 	Words []WordbankEntry `json:"words"`
 	// Lines is a hunt's sentences, in place of words.
 	Lines []hunt.Line `json:"lines,omitempty"`
+	// Orders is the café's, and Menu the lines of its ticket.
+	Orders []cafe.Order `json:"orders,omitempty"`
+	Menu   []cafe.Field `json:"menu,omitempty"`
 }
 
 // GameRound draws the words of one round: a few the learner has been getting
@@ -134,6 +141,9 @@ func (s *Store) GameRound(ctx context.Context, user uuid.UUID, game, level strin
 	}
 	if game == GameHunt {
 		return s.huntRound(ctx, user, level, now)
+	}
+	if game == GameCafe {
+		return s.cafeRound(ctx, user, level, now)
 	}
 	rows, err := s.pool.Query(ctx, `
 		with fits as (
@@ -199,6 +209,19 @@ func (s *Store) huntRound(ctx context.Context, user uuid.UUID, level string, now
 		out.Lines = append(out.Lines, hunt.Lines[id])
 	}
 	out.ID, err = s.keepRound(ctx, user, GameHunt, level, ids, now)
+	return out, err
+}
+
+// cafeRound makes up the orders of a round at the café.
+func (s *Store) cafeRound(ctx context.Context, user uuid.UUID, level string, now time.Time) (GameRound, error) {
+	out := GameRound{Words: []WordbankEntry{}, Menu: cafe.Menu[level],
+		Orders: cafe.Round(level, Games[GameCafe], rand.New(rand.NewSource(rand.Int63())))}
+	ids := make([]string, 0, len(out.Orders))
+	for _, o := range out.Orders {
+		ids = append(ids, o.ID)
+	}
+	var err error
+	out.ID, err = s.keepRound(ctx, user, GameCafe, level, ids, now)
 	return out, err
 }
 
@@ -329,7 +352,7 @@ func (s *Store) FinishGame(ctx context.Context, user uuid.UUID, game string, pla
 		}); err != nil {
 			return err
 		}
-		if game != GameHunt && len(known) != len(words) {
+		if game != GameHunt && game != GameCafe && len(known) != len(words) {
 			return ErrGameSheet
 		}
 
@@ -358,7 +381,8 @@ func (s *Store) FinishGame(ctx context.Context, user uuid.UUID, game string, pla
 		}
 		var wrong []NewMistake
 		for _, a := range play.Answers {
-			if a.Right {
+			// An order is made up for its round: there is nothing to ask again.
+			if a.Right || game == GameCafe {
 				continue
 			}
 			if game == GameHunt {
