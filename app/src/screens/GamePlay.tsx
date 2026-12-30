@@ -1,16 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useT } from '../i18n'
+import { FighterSprite } from '../components/FighterSprite'
 import { Icon } from '../components/Icon'
-import { catchLanes, driftMs, fallMs, matchBoards, sentenceTiles, shuffled } from '../lib/games'
+import { catchLanes, driftMs, fallMs, matchBoards, patienceMs, sentenceTiles, shuffled } from '../lib/games'
 import { useFrame } from '../lib/frame'
 import { playSentence } from '../lib/sentenceAudio'
 import { canSpeak, speak } from '../lib/speak'
-import type { BankWord, HuntLine } from '../repository'
+import '../styles/arena.css'
+import type { BankWord, CafeOrder, HuntLine, MenuField } from '../repository'
 
 interface GameProps {
   words: BankWord[]
   /** A hunt's sentences. */
   lines: HuntLine[]
+  /** A café's orders, and the lines of its ticket. */
+  orders: CafeOrder[]
+  menu: MenuField[]
   /** Right answers in a row. */
   run: number
   /** An answer is being shown: the clock stands still, nothing is taken. */
@@ -323,6 +328,102 @@ export function HuntGame({ lines, run, held, onAnswer, hold, onOut }: GameProps)
       <div className="game-ask game-why">
         <p role="status">{picked === null ? t('games.hunt.ask') : line.why}</p>
       </div>
+    </div>
+  )
+}
+
+/** Quán cà phê: a customer says what they want, and the ticket is filled in
+ *  before they lose patience. Then the order is shown, with what was wrong. */
+export function CafeGame({ orders, menu, run, held, onAnswer, hold, onOut }: GameProps) {
+  const t = useT()
+  const [at, setAt] = useState(0)
+  const [ticket, setTicket] = useState<Record<string, string>>({})
+  const [served, setServed] = useState<'right' | 'wrong' | 'late' | null>(null)
+  // With no voice to hear, or by choice, the order is read instead.
+  const [reading, setReading] = useState(!canSpeak())
+  const bar = useRef<HTMLSpanElement>(null)
+  const waited = useRef(0)
+  const order = orders[at]
+  const voice = order.look.female ? 0 : 1
+  const full = menu.every((f) => ticket[f.id])
+
+  useEffect(() => {
+    if (!reading) speak(order.say, { voice })
+  }, [order, voice, reading])
+
+  const serve = (late = false) => {
+    if (held || served) return
+    const right = !late && menu.every((f) => ticket[f.id] === order.ticket[f.id])
+    setServed(right ? 'right' : late ? 'late' : 'wrong')
+    onAnswer(order.id, right)
+    hold(right ? 1500 : 5000, () => {
+      if (at + 1 >= orders.length) return onOut()
+      waited.current = 0
+      setTicket({})
+      setServed(null)
+      setAt(at + 1)
+    })
+  }
+
+  useFrame(!held, (dt) => {
+    waited.current += dt / patienceMs(order.say, menu.length, run)
+    if (bar.current) bar.current.style.width = `${Math.max(0, 1 - waited.current) * 100}%`
+    if (waited.current >= 1) serve(true)
+  })
+
+  return (
+    <div className="stack gap-3" data-testid="game-cafe" data-order={order.id} data-ticket={JSON.stringify(order.ticket)}>
+      <div className="cafe-customer">
+        <FighterSprite key={order.id} character={order.look} size={96} animation={served === 'right' ? 'win' : served ? 'hit' : 'idle'} />
+        <div className="cafe-says">
+          {served || reading ? (
+            <p lang="en">{order.say}</p>
+          ) : (
+            <button type="button" className="btn btn-secondary" onClick={() => speak(order.say, { voice })}>
+              <Icon name="volume" size={18} />
+              {t('arena.ask.hearAgain')}
+            </button>
+          )}
+          <p role="status" className="cafe-word" data-right={served === 'right'}>
+            {served && t(`games.cafe.${served}`)}
+          </p>
+          <span className="cafe-patience" aria-hidden="true">
+            <span ref={bar} />
+          </span>
+        </div>
+      </div>
+      <div className="cafe-ticket" data-served={served ?? undefined}>
+        {menu.map((f) => (
+          <div key={f.id} role="group" aria-label={t(`games.cafe.${f.id}` as 'games.cafe.drink')} className="cafe-line" data-field={f.id}>
+            {f.options.map((o) => {
+              const on = ticket[f.id] === o.id
+              const right = order.ticket[f.id] === o.id
+              return (
+                <button
+                  key={o.id}
+                  type="button"
+                  lang="en"
+                  aria-pressed={on}
+                  disabled={served !== null}
+                  data-state={served === null ? undefined : right ? 'right' : on ? 'wrong' : undefined}
+                  onClick={() => setTicket({ ...ticket, [f.id]: o.id })}
+                >
+                  {o.icon && <span aria-hidden="true">{o.icon} </span>}
+                  {o.label}
+                </button>
+              )
+            })}
+          </div>
+        ))}
+      </div>
+      <button type="button" className="btn btn-primary" disabled={!full || served !== null} onClick={() => serve()}>
+        {t('games.cafe.serve')}
+      </button>
+      {canSpeak() && (
+        <button type="button" className="link-button" style={{ alignSelf: 'center' }} onClick={() => setReading(!reading)}>
+          {t(reading ? 'games.useSound' : 'games.cafe.read')}
+        </button>
+      )}
     </div>
   )
 }

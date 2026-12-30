@@ -199,3 +199,23 @@ func TestAHuntIsForTheWrongWord(t *testing.T) {
 		t.Fatalf("the missed one there: %v, %d different", found, len(seen))
 	}
 }
+
+func TestTheCafeGivesOutOrdersAndTheirTickets(t *testing.T) {
+	h := newHarness(t)
+	c := h.login("learner@example.com")
+	round := h.gameRound(t, c, "cafe", "B2")
+	if len(round.Orders) != 16 || len(round.Menu) != 5 || round.Orders[0].Say == "" || len(round.Orders[0].Ticket) != 5 {
+		t.Fatalf("%+v", round)
+	}
+	answers := []store.GameAnswer{}
+	for i, o := range round.Orders[:6] {
+		answers = append(answers, store.GameAnswer{Word: o.ID, Right: i != 0})
+	}
+	got := expect[store.GameResult](t, c.json("POST", "/api/games/cafe", store.GamePlay{Round: round.ID, Answers: answers}), http.StatusOK)
+	if got != (store.GameResult{Score: 70, Best: 70, Coins: 5, Points: 140}) {
+		t.Fatalf("%+v", got)
+	}
+	if n := h.count(t, `select count(*) from mistakes`); n != 0 {
+		t.Fatalf("%d mistakes kept", n)
+	}
+}

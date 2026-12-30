@@ -4,13 +4,14 @@ import type { BankWord, GameName } from '../repository'
  * Trò chơi: the rules of the one-minute games on the word bank, without the
  * screen. "catch" is a word heard and caught as it falls, "build" a sentence
  * put in order, "match" words paired with their meanings, "hunt" the wrong
- * word of a sentence found before it lands.
+ * word of a sentence found before it lands, "cafe" an order heard and made up.
  */
 export const GAMES: { name: GameName; seconds: number; art: string }[] = [
   { name: 'catch', seconds: 60, art: '/ui/train-shadow.webp' },
   { name: 'build', seconds: 90, art: '/ui/train-dictation.webp' },
   { name: 'match', seconds: 60, art: '/ui/train-flashcards.webp' },
   { name: 'hunt', seconds: 90, art: '/ui/blog-grammar.webp' },
+  { name: 'cafe', seconds: 120, art: '/ui/blog-speaking.webp' },
 ]
 
 export interface GameAnswer {
@@ -49,6 +50,13 @@ export function fallMs(run: number): number {
  *  grows, never under two thirds. */
 export function driftMs(words: number, run: number): number {
   return (4000 + words * 900) * Math.max(0.65, 1 - run * 0.04)
+}
+
+/** How long a customer waits: time to hear the order twice and tap every line
+ *  of the ticket, less as the run grows, never under three quarters. */
+export function patienceMs(say: string, lines: number, run: number): number {
+  const heard = say.split(/\s+/).length * 420
+  return (4000 + heard * 2 + lines * 1300) * Math.max(0.75, 1 - run * 0.03)
 }
 
 /** Words that sound the same: no asking which of them was said. */

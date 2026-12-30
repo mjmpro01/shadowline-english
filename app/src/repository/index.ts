@@ -1147,7 +1147,22 @@ export interface BankWord {
   clipId?: string | null
 }
 
-export type GameName = 'catch' | 'build' | 'match' | 'hunt'
+export type GameName = 'catch' | 'build' | 'match' | 'hunt' | 'cafe'
+
+/** One line of a café's ticket, and what can be tapped on it. */
+export interface MenuField {
+  id: string
+  options: { id: string; label: string; icon?: string }[]
+}
+
+/** A customer's order, for Quán cà phê. */
+export interface CafeOrder {
+  id: string
+  say: string
+  /** The option that belongs on each line of the menu. */
+  ticket: Record<string, string>
+  look: CharacterLook
+}
 
 /** A sentence with one wrong word, for Săn lỗi sai. */
 export interface HuntLine {
@@ -1224,6 +1239,9 @@ export interface GameRound {
   words: BankWord[]
   /** A hunt's sentences, in place of words. */
   lines?: HuntLine[]
+  /** The café's orders, and the lines of its ticket. */
+  orders?: CafeOrder[]
+  menu?: MenuField[]
 }
 
 export interface GameBoardRow {
