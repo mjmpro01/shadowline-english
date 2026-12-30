@@ -41,8 +41,8 @@ func TestGameQuestsPayOnceEachAndAChestForAll(t *testing.T) {
 	plays := func(at string) {
 		t.Helper()
 		run(`insert into game_plays (user_id, play_key, game, level, score, points, right_n, wrong_n, streak, at)
-			select u.id, gen_random_uuid(), g, 'A1', 100, 100, 10, 0, 10, ` + at + `
-			from users u, unnest(array['catch', 'build', 'match', 'hunt', 'cafe']) g where u.email = 'learner@example.com'`)
+			select u.id, gen_random_uuid(), g, 'A1', 100, 100, 12, 0, 12, ` + at + `
+			from users u, unnest(array['catch', 'build', 'match', 'hunt', 'cafe', 'ear']) g where u.email = 'learner@example.com'`)
 	}
 	plays(`now() - interval '2 days'`)
 	if q = quests(); q.Quests[0].Progress != 0 {

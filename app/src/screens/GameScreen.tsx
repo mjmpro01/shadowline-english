@@ -13,9 +13,9 @@ import { playSentence, stopSentence } from '../lib/sentenceAudio'
 import { play, setSoundOn, soundOn, unlockSound } from '../lib/sfx'
 import { canSpeak, speak, stopSpeaking, unlockSpeech } from '../lib/speak'
 import { repository, type GameName, type GameResult, type GameRound } from '../repository'
-import { BuildGame, CafeGame, CatchGame, HuntGame, MatchGame } from './GamePlay'
+import { BuildGame, CafeGame, CatchGame, EarGame, HuntGame, MatchGame } from './GamePlay'
 
-const PLAY = { catch: CatchGame, build: BuildGame, match: MatchGame, hunt: HuntGame, cafe: CafeGame }
+const PLAY = { catch: CatchGame, build: BuildGame, match: MatchGame, hunt: HuntGame, cafe: CafeGame, ear: EarGame }
 
 /** One game at one level: how it is played, the play, and what it came to. */
 export function GameScreen() {
@@ -180,7 +180,7 @@ function Playing({ game, seconds, round, onDone }: PlayingProps) {
       <div className="game-time" aria-hidden="true">
         <span style={{ width: `${(left / seconds) * 100}%` }} />
       </div>
-      <Game words={round.words} lines={round.lines ?? []} orders={round.orders ?? []} menu={round.menu ?? []} run={run} held={held} onAnswer={answer} hold={hold} onOut={finish} />
+      <Game words={round.words} lines={round.lines ?? []} orders={round.orders ?? []} menu={round.menu ?? []} sounds={round.sounds ?? []} run={run} held={held} onAnswer={answer} hold={hold} onOut={finish} />
     </div>
   )
 }
@@ -270,6 +270,29 @@ function Outcome({ game, level, answers, round, onAgain }: OutcomeProps) {
                     <span>{o.say}</span>
                     <strong>{round.menu?.map((f) => f.options.find((x) => x.id === o.ticket[f.id])?.label).join(' · ')}</strong>
                   </span>
+                </li>
+              ))}
+            {(round.sounds ?? [])
+              .filter((q) => answers.some((a) => !a.right && a.word === q.id))
+              .map((q) => (
+                <li key={q.id} className="ear-missed">
+                  {/* The one that was said first, then what it is not. */}
+                  {[...q.options].sort((a, b) => Number(b.word === q.word) - Number(a.word === q.word)).map((o) => (
+                    <span key={o.word} className="row gap-1">
+                      {canSpeak() && (
+                        <button type="button" className="btn btn-ghost" aria-label={t('games.hear', o.word)} onClick={() => speak(o.word)}>
+                          <Icon name="volume" size={18} />
+                        </button>
+                      )}
+                      <span className="stack" style={{ gap: 0 }}>
+                        <span>
+                          {o.word === q.word ? <strong lang="en">{o.word}</strong> : <span lang="en">{o.word}</span>} <span className="mono">/{o.ipa}/</span>
+                        </span>
+                        <span className="card-meta">{o.meaningVi}</span>
+                      </span>
+                    </span>
+                  ))}
+                  <span className="card-meta">{q.why}</span>
                 </li>
               ))}
             {(round.lines ?? [])

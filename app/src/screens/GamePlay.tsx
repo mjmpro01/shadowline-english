@@ -7,7 +7,7 @@ import { useFrame } from '../lib/frame'
 import { playSentence } from '../lib/sentenceAudio'
 import { canSpeak, speak } from '../lib/speak'
 import '../styles/arena.css'
-import type { BankWord, CafeOrder, HuntLine, MenuField } from '../repository'
+import type { BankWord, CafeOrder, EarQuestion, HuntLine, MenuField } from '../repository'
 
 interface GameProps {
   words: BankWord[]
@@ -16,6 +16,8 @@ interface GameProps {
   /** A café's orders, and the lines of its ticket. */
   orders: CafeOrder[]
   menu: MenuField[]
+  /** Words to tell apart by ear. */
+  sounds: EarQuestion[]
   /** Right answers in a row. */
   run: number
   /** An answer is being shown: the clock stands still, nothing is taken. */
@@ -422,6 +424,78 @@ export function CafeGame({ orders, menu, run, held, onAnswer, hold, onOut }: Gam
       {canSpeak() && (
         <button type="button" className="link-button" style={{ alignSelf: 'center' }} onClick={() => setReading(!reading)}>
           {t(reading ? 'games.useSound' : 'games.cafe.read')}
+        </button>
+      )}
+    </div>
+  )
+}
+
+/** Tai thính: a word is said, and picked from the two or three it could be.
+ *  Then how each is said is shown; picked wrong, both are said, one after the
+ *  other, to hear the difference. */
+export function EarGame({ sounds, held, onAnswer, hold, onOut }: GameProps) {
+  const t = useT()
+  const [at, setAt] = useState(0)
+  const [picked, setPicked] = useState<string | null>(null)
+  // With no voice to hear, or by choice, how it is said is read instead.
+  const [reading, setReading] = useState(!canSpeak())
+  const q = sounds[at]
+  const right = picked === q.word
+
+  useEffect(() => {
+    if (!reading) speak(q.word)
+  }, [q, reading])
+
+  const pick = (word: string) => {
+    if (held || picked !== null) return
+    setPicked(word)
+    onAnswer(q.id, word === q.word)
+    if (word !== q.word && !reading) speak(q.word, { onEnd: () => speak(word) })
+    hold(word === q.word ? 900 : 4500, () => {
+      if (at + 1 >= sounds.length) return onOut()
+      setPicked(null)
+      setAt(at + 1)
+    })
+  }
+  useNumberKeys((i) => q.options[i] && pick(q.options[i].word))
+
+  return (
+    <div className="stack gap-3" data-testid="game-ear" data-word={q.word} data-question={q.id}>
+      <div className="game-ask">
+        {reading ? (
+          <p className="mono">/{q.options.find((o) => o.word === q.word)?.ipa}/</p>
+        ) : (
+          <button type="button" className="btn btn-secondary" disabled={picked !== null} onClick={() => speak(q.word)}>
+            <Icon name="volume" size={18} />
+            {t('arena.ask.hearAgain')}
+          </button>
+        )}
+      </div>
+      <div className="ear-options">
+        {q.options.map((o, i) => (
+          <button
+            key={`${q.id}/${o.word}`}
+            type="button"
+            className="game-tile"
+            data-state={picked === null ? undefined : o.word === q.word ? 'right' : o.word === picked ? 'wrong' : 'gone'}
+            onClick={() => pick(o.word)}
+          >
+            <strong lang="en">{o.word}</strong>
+            {/* Its place is kept, so that nothing moves when it comes. */}
+            <span className="mono ear-ipa">
+              {picked === null ? '' : `/${o.ipa}/`}
+            </span>
+            <span className="card-meta">{o.meaningVi}</span>
+            <kbd className="duel-kbd">{i + 1}</kbd>
+          </button>
+        ))}
+      </div>
+      <p role="status" className="game-why ear-why">
+        {picked !== null && (right ? t('games.ear.right') : `${t('games.ear.wrong', q.word)} ${q.why}`)}
+      </p>
+      {canSpeak() && (
+        <button type="button" className="link-button" style={{ alignSelf: 'center' }} onClick={() => setReading(!reading)}>
+          {t(reading ? 'games.useSound' : 'games.ear.read')}
         </button>
       )}
     </div>

@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"errors"
+	"fmt"
 	"math/rand"
 	"slices"
 	"strings"
@@ -12,6 +13,7 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"github.com/shadowline/server/internal/cafe"
+	"github.com/shadowline/server/internal/ear"
 	"github.com/shadowline/server/internal/hunt"
 )
 
@@ -19,7 +21,8 @@ import (
 // caught as it falls, "build" a sentence put in order, "match" words paired
 // with their meanings. "hunt" is the odd one: sentences of its own, each with a
 // wrong word to find (package hunt). "cafe" is orders to listen to and
-// make up (package cafe).
+// make up (package cafe), and "ear" words told from ones that sound much the
+// same (package ear).
 
 // ActGame is a game played: each game's first good play of a day counts toward
 // the goal.
@@ -34,11 +37,12 @@ const (
 	GameMatch = "match"
 	GameHunt  = "hunt"
 	GameCafe  = "cafe"
+	GameEar   = "ear"
 )
 
 // Games is every game with how many words a round of it brings: more than its
 // minute has time for.
-var Games = map[string]int{GameCatch: 40, GameBuild: 14, GameMatch: 40, GameHunt: 20, GameCafe: 16}
+var Games = map[string]int{GameCatch: 40, GameBuild: 14, GameMatch: 40, GameHunt: 20, GameCafe: 16, GameEar: 40}
 
 // gamePace is the least time an answer takes in each game, most of it the
 // answer being shown before the next one.
@@ -48,6 +52,7 @@ var gamePace = map[string]time.Duration{
 	GameMatch: 400 * time.Millisecond,
 	GameHunt:  2 * time.Second,
 	GameCafe:  3 * time.Second,
+	GameEar:   time.Second,
 }
 
 // GameWeight is what a score is worth on the week's board at each level, in
@@ -129,6 +134,8 @@ type GameRound struct {
 	// Orders is the café's, and Menu the lines of its ticket.
 	Orders []cafe.Order `json:"orders,omitempty"`
 	Menu   []cafe.Field `json:"menu,omitempty"`
+	// Sounds is the words to tell apart by ear.
+	Sounds []ear.Question `json:"sounds,omitempty"`
 }
 
 // GameRound draws the words of one round: a few the learner has been getting
@@ -144,6 +151,9 @@ func (s *Store) GameRound(ctx context.Context, user uuid.UUID, game, level strin
 	}
 	if game == GameCafe {
 		return s.cafeRound(ctx, user, level, now)
+	}
+	if game == GameEar {
+		return s.earRound(ctx, user, level, now)
 	}
 	rows, err := s.pool.Query(ctx, `
 		with fits as (
@@ -182,19 +192,13 @@ func (s *Store) GameRound(ctx context.Context, user uuid.UUID, game, level strin
 // wrong, at any level, the rest from the level.
 func (s *Store) huntRound(ctx context.Context, user uuid.UUID, level string, now time.Time) (GameRound, error) {
 	out := GameRound{Words: []WordbankEntry{}}
-	rows, err := s.pool.Query(ctx, `
-		select item from mistakes where user_id = $1 and kind = $2 and resolved_at is null and item like $3
-		order by random() limit $4`, user, MistakeBank, huntItem+"%", gameMistakes)
-	if err != nil {
-		return out, err
-	}
-	missed, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	missed, err := s.missedItems(ctx, user, huntItem)
 	if err != nil {
 		return out, err
 	}
 	var ids []string
-	for _, item := range missed {
-		if id := strings.TrimPrefix(item, huntItem); hunt.Lines[id].ID != "" {
+	for _, id := range missed {
+		if hunt.Lines[id].ID != "" {
 			ids = append(ids, id)
 		}
 	}
@@ -225,9 +229,63 @@ func (s *Store) cafeRound(ctx context.Context, user uuid.UUID, level string, now
 	return out, err
 }
 
+// earRound draws the words of a round of Tai thính, a few that were heard wrong
+// before among them.
+func (s *Store) earRound(ctx context.Context, user uuid.UUID, level string, now time.Time) (GameRound, error) {
+	out := GameRound{Words: []WordbankEntry{}}
+	missed, err := s.missedItems(ctx, user, earItem)
+	if err != nil {
+		return out, err
+	}
+	missed = slices.DeleteFunc(missed, func(id string) bool {
+		_, ok := ear.Find(id)
+		return !ok
+	})
+	out.Sounds = ear.Round(level, Games[GameEar], missed, rand.New(rand.NewSource(rand.Int63())))
+	ids := make([]string, 0, len(out.Sounds))
+	for _, q := range out.Sounds {
+		ids = append(ids, q.ID)
+	}
+	out.ID, err = s.keepRound(ctx, user, GameEar, level, ids, now)
+	return out, err
+}
+
+// missedItems is a few of what a learner gets wrong in a game with sentences or
+// words of its own, by their ids there.
+func (s *Store) missedItems(ctx context.Context, user uuid.UUID, prefix string) ([]string, error) {
+	rows, err := s.pool.Query(ctx, `
+		select substr(item, length($3) + 1) from mistakes
+		where user_id = $1 and kind = $2 and resolved_at is null and starts_with(item, $3)
+		order by random() limit $4`, user, MistakeBank, prefix, gameMistakes)
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(rows, pgx.RowTo[string])
+}
+
+// earMistake asks for a word heard wrong again, in writing: which of them is
+// said so.
+func earMistake(id string) NewMistake {
+	q, _ := ear.Find(id)
+	d := MistakeDetail{Answer: q.Word}
+	means := make([]string, 0, len(q.Options))
+	for _, w := range q.Options {
+		d.Options = append(d.Options, w.Word)
+		means = append(means, fmt.Sprintf("%s /%s/: %s", w.Word, w.IPA, w.MeaningVi))
+		if w.Word == q.Word {
+			d.Prompt = "/" + w.IPA + "/ = ___"
+		}
+	}
+	d.Explain = strings.Join(means, "; ") + ". " + q.Why
+	return NewMistake{Kind: MistakeBank, Item: earItem + id, Source: FromGame, Detail: d}
+}
+
 // huntItem starts the name a hunt's sentence is kept under among the mistakes:
 // asked again there as a bank question is.
 const huntItem = "hunt:"
+
+// earItem is the same for a word of Tai thính.
+const earItem = "ear:"
 
 // keepRound remembers what a round gave out, for its result to be checked by.
 func (s *Store) keepRound(ctx context.Context, user uuid.UUID, game, level string, words []string, now time.Time) (uuid.UUID, error) {
@@ -352,7 +410,7 @@ func (s *Store) FinishGame(ctx context.Context, user uuid.UUID, game string, pla
 		}); err != nil {
 			return err
 		}
-		if game != GameHunt && game != GameCafe && len(known) != len(words) {
+		if game != GameHunt && game != GameCafe && game != GameEar && len(known) != len(words) {
 			return ErrGameSheet
 		}
 
@@ -383,6 +441,10 @@ func (s *Store) FinishGame(ctx context.Context, user uuid.UUID, game string, pla
 		for _, a := range play.Answers {
 			// An order is made up for its round: there is nothing to ask again.
 			if a.Right || game == GameCafe {
+				continue
+			}
+			if game == GameEar {
+				wrong = append(wrong, earMistake(a.Word))
 				continue
 			}
 			if game == GameHunt {

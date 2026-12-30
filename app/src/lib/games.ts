@@ -4,7 +4,8 @@ import type { BankWord, GameName } from '../repository'
  * Trò chơi: the rules of the one-minute games on the word bank, without the
  * screen. "catch" is a word heard and caught as it falls, "build" a sentence
  * put in order, "match" words paired with their meanings, "hunt" the wrong
- * word of a sentence found before it lands, "cafe" an order heard and made up.
+ * word of a sentence found before it lands, "cafe" an order heard and made up,
+ * "ear" a word told from the ones that sound much the same.
  */
 export const GAMES: { name: GameName; seconds: number; art: string }[] = [
   { name: 'catch', seconds: 60, art: '/ui/train-shadow.webp' },
@@ -12,6 +13,7 @@ export const GAMES: { name: GameName; seconds: number; art: string }[] = [
   { name: 'match', seconds: 60, art: '/ui/train-flashcards.webp' },
   { name: 'hunt', seconds: 90, art: '/ui/train-hunt.webp' },
   { name: 'cafe', seconds: 120, art: '/ui/train-cafe.webp' },
+  { name: 'ear', seconds: 60, art: '/ui/blog-pronunciation.webp' },
 ]
 
 export interface GameAnswer {
