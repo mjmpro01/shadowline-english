@@ -1147,7 +1147,17 @@ export interface BankWord {
   clipId?: string | null
 }
 
-export type GameName = 'catch' | 'build' | 'match'
+export type GameName = 'catch' | 'build' | 'match' | 'hunt'
+
+/** A sentence with one wrong word, for Săn lỗi sai. */
+export interface HuntLine {
+  id: string
+  words: string[]
+  /** The place of the wrong word, and what belongs there. */
+  at: number
+  right: string
+  why: string
+}
 
 /** What the games' page shows. */
 /** A sentence of a mystery; its Vietnamese comes once the case is closed. */
@@ -1212,6 +1222,8 @@ export interface GamesState {
 export interface GameRound {
   id: string
   words: BankWord[]
+  /** A hunt's sentences, in place of words. */
+  lines?: HuntLine[]
 }
 
 export interface GameBoardRow {

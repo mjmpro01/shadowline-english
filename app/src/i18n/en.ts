@@ -1840,7 +1840,7 @@ export const en = {
 
   // Games
   'nav.games': 'Games',
-  'games.intro': 'Three one-minute games to listen, build sentences and match meanings, and cases to read and solve.',
+  'games.intro': 'Quick games to listen, build sentences, match meanings and hunt grammar mistakes, and cases to read and solve.',
   'cases.title': 'Detective',
   'cases.body': 'Read what the suspects say, find the lie and the clue that shows it. Trains reading.',
   'cases.range': 'Cases from A2 to B2',
@@ -1880,6 +1880,11 @@ export const en = {
   'games.match': 'Match the meaning',
   'games.match.body': 'Pair each word with its meaning. Trains vocabulary.',
   'games.match.how': 'Tap a word, then its meaning. A word matched wrong no longer scores.',
+  'games.hunt': 'Mistake hunt',
+  'games.hunt.body': 'Tap the wrong word before the sentence lands. Trains grammar, as in TOEIC Part 5.',
+  'games.hunt.how': 'Every sentence has exactly one wrong word. Tap it before the sentence lands, then see it put right, and why.',
+  'games.hunt.ask': 'Which word is wrong?',
+  'games.hunt.missed': 'Look at these sentences again',
   'games.howTime': (s: number) => `You have ${s} seconds. The clock stops while an answer is shown.`,
   'games.howCombo': 'Every 3 right in a row raises the multiplier, up to ×5.',
   'games.best': (n: number) => `Best: ${n}`,

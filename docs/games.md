@@ -1,6 +1,6 @@
 # Trò chơi
 
-`/games`: ba trò ngắn dùng kho từ (`docs/wordbank.md`), ở trình độ A1–B2 do người học
+`/games`: bốn trò ngắn, ba trò dùng kho từ (`docs/wordbank.md`), ở trình độ A1–B2 do người học
 chọn. Mặc định là trình độ đã chọn cho Từ mới hôm nay. Trên điện thoại, vào từ tab Luyện.
 
 | Trò | Thời gian | Cách chơi | Luyện |
@@ -8,6 +8,7 @@ chọn. Mặc định là trình độ đã chọn cho Từ mới hôm nay. Trê
 | Nghe và bắt từ (`catch`) | 60 giây | Nghe một từ, bắt đúng nó trong bốn từ đang rơi. Càng đúng liên tiếp, từ rơi càng nhanh | Nghe |
 | Xếp câu (`build`) | 90 giây | Nhìn nghĩa, chạm các từ của câu ví dụ theo thứ tự. Sai lần hai là mất câu | Trật tự từ |
 | Nối nghĩa (`match`) | 60 giây | Ghép năm từ với năm nghĩa, hết bảng này đến bảng khác | Từ vựng |
+| Săn lỗi sai (`hunt`) | 90 giây | Câu rơi xuống có đúng một từ sai ngữ pháp, chạm vào từ đó. Sau mỗi câu hiện cách sửa và lý do | Ngữ pháp, TOEIC Part 5 |
 
 - Đồng hồ dừng khi đang hiện đáp án, và khi tab bị ẩn.
 - Từ rơi cùng nhau là những từ dễ nghe lẫn, nhưng không bao giờ đồng âm hay trùng nghĩa
@@ -16,7 +17,16 @@ chọn. Mặc định là trình độ đã chọn cho Từ mới hôm nay. Trê
   chuyển sang hiện nghĩa.
 - Máy bật giảm chuyển động: từ đứng yên, một thanh cho biết thời gian còn lại.
 
-Trò thứ tư, **Thám tử**, là các vụ án để đọc, không tính giờ: xem `docs/detective.md`.
+Ngoài ra có **Thám tử**, là các vụ án để đọc, không tính giờ: xem `docs/detective.md`.
+
+### Câu của Săn lỗi sai
+
+120 câu viết riêng, 30 câu mỗi trình độ, trong `server/internal/hunt/lines.tsv`: trình độ,
+câu với từ sai ghi `[sai|đúng|một dạng sai khác]`, và lý do. Không lấy từ ngân hàng câu hỏi
+vì ghép một đáp án sai vào nhiều khi vẫn ra câu đúng. Câu mới phải chỉ có một chỗ sai và
+chỉ sửa được ở chỗ đó. Thêm vào cuối trình độ và không đổi thứ tự: mã câu là vị trí của nó.
+
+Câu bỏ lỡ vào Ôn lỗi sai như một câu trắc nghiệm (`bank`, mã `hunt:…`) với ba lựa chọn đó.
 
 ## Điểm và xu
 
@@ -48,8 +58,8 @@ giả trông hợp lý, nên đừng gắn phần thưởng lớn vào bảng n�
 
 - `GET /api/games`: trình độ, kỷ lục, trò đã nhận xu hôm nay.
 - `GET /api/games/board`: bảng xếp hạng tuần.
-- `GET /api/games/{game}/round?level=`: `{id, words}`, một ván mới.
+- `GET /api/games/{game}/round?level=`: `{id, words}`, một ván mới; Săn lỗi sai có `lines`.
 - `POST /api/games/{game}` với `{round, answers}`: lưu ván, trả điểm, kỷ lục, xu, điểm xếp
   hạng. Gửi lại cùng `round` không tính hai lần.
 
-Bảng `game_plays` (migration `00075`) và `game_rounds` (migration `00076`).
+Bảng `game_plays` (migration `00075`) và `game_rounds` (migration `00076`, thêm trò `hunt` ở `00079`).

@@ -3,16 +3,21 @@ package store
 import (
 	"context"
 	"errors"
+	"math/rand"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"github.com/shadowline/server/internal/hunt"
 )
 
 // Trò chơi: one-minute games on the word bank. "catch" is a word heard and
 // caught as it falls, "build" a sentence put in order, "match" words paired
-// with their meanings.
+// with their meanings. "hunt" is the odd one: sentences of its own, each with a
+// wrong word to find (package hunt).
 
 // ActGame is a game played: each game's first good play of a day counts toward
 // the goal.
@@ -25,11 +30,12 @@ const (
 	GameCatch = "catch"
 	GameBuild = "build"
 	GameMatch = "match"
+	GameHunt  = "hunt"
 )
 
 // Games is every game with how many words a round of it brings: more than its
 // minute has time for.
-var Games = map[string]int{GameCatch: 40, GameBuild: 14, GameMatch: 40}
+var Games = map[string]int{GameCatch: 40, GameBuild: 14, GameMatch: 40, GameHunt: 20}
 
 // gamePace is the least time an answer takes in each game, most of it the
 // answer being shown before the next one.
@@ -37,6 +43,7 @@ var gamePace = map[string]time.Duration{
 	GameCatch: time.Second,
 	GameBuild: 2 * time.Second,
 	GameMatch: 400 * time.Millisecond,
+	GameHunt:  2 * time.Second,
 }
 
 // GameWeight is what a score is worth on the week's board at each level, in
@@ -113,6 +120,8 @@ func validGame(game, level string) bool {
 type GameRound struct {
 	ID    uuid.UUID       `json:"id"`
 	Words []WordbankEntry `json:"words"`
+	// Lines is a hunt's sentences, in place of words.
+	Lines []hunt.Line `json:"lines,omitempty"`
 }
 
 // GameRound draws the words of one round: a few the learner has been getting
@@ -122,6 +131,9 @@ func (s *Store) GameRound(ctx context.Context, user uuid.UUID, game, level strin
 	out := GameRound{}
 	if !validGame(game, level) {
 		return out, ErrNoGame
+	}
+	if game == GameHunt {
+		return s.huntRound(ctx, user, level, now)
 	}
 	rows, err := s.pool.Query(ctx, `
 		with fits as (
@@ -152,14 +164,59 @@ func (s *Store) GameRound(ctx context.Context, user uuid.UUID, game, level strin
 	if err != nil {
 		return out, err
 	}
-	// Rounds nobody finished are of no use by the next day.
-	if _, err := s.pool.Exec(ctx, `delete from game_rounds where user_id = $1 and at < $2`, user, now.Add(-24*time.Hour)); err != nil {
+	out.ID, err = s.keepRound(ctx, user, game, level, wordsOf(out.Words), now)
+	return out, err
+}
+
+// huntRound draws the sentences of a hunt: a few the learner has been getting
+// wrong, at any level, the rest from the level.
+func (s *Store) huntRound(ctx context.Context, user uuid.UUID, level string, now time.Time) (GameRound, error) {
+	out := GameRound{Words: []WordbankEntry{}}
+	rows, err := s.pool.Query(ctx, `
+		select item from mistakes where user_id = $1 and kind = $2 and resolved_at is null and item like $3
+		order by random() limit $4`, user, MistakeBank, huntItem+"%", gameMistakes)
+	if err != nil {
 		return out, err
 	}
-	err = s.pool.QueryRow(ctx, `
-		insert into game_rounds (user_id, game, level, words, at) values ($1, $2, $3, $4, $5) returning id`,
-		user, game, level, wordsOf(out.Words), now).Scan(&out.ID)
+	missed, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	if err != nil {
+		return out, err
+	}
+	var ids []string
+	for _, item := range missed {
+		if id := strings.TrimPrefix(item, huntItem); hunt.Lines[id].ID != "" {
+			ids = append(ids, id)
+		}
+	}
+	all := hunt.ByLevel[level]
+	for _, i := range rand.Perm(len(all)) {
+		if len(ids) < Games[GameHunt] && !slices.Contains(ids, all[i]) {
+			ids = append(ids, all[i])
+		}
+	}
+	rand.Shuffle(len(ids), func(a, b int) { ids[a], ids[b] = ids[b], ids[a] })
+	for _, id := range ids {
+		out.Lines = append(out.Lines, hunt.Lines[id])
+	}
+	out.ID, err = s.keepRound(ctx, user, GameHunt, level, ids, now)
 	return out, err
+}
+
+// huntItem starts the name a hunt's sentence is kept under among the mistakes:
+// asked again there as a bank question is.
+const huntItem = "hunt:"
+
+// keepRound remembers what a round gave out, for its result to be checked by.
+func (s *Store) keepRound(ctx context.Context, user uuid.UUID, game, level string, words []string, now time.Time) (uuid.UUID, error) {
+	var id uuid.UUID
+	// Rounds nobody finished are of no use by the next day.
+	if _, err := s.pool.Exec(ctx, `delete from game_rounds where user_id = $1 and at < $2`, user, now.Add(-24*time.Hour)); err != nil {
+		return id, err
+	}
+	err := s.pool.QueryRow(ctx, `
+		insert into game_rounds (user_id, game, level, words, at) values ($1, $2, $3, $4, $5) returning id`,
+		user, game, level, words, now).Scan(&id)
+	return id, err
 }
 
 // GameAnswer is how one word of a round went.
@@ -272,7 +329,7 @@ func (s *Store) FinishGame(ctx context.Context, user uuid.UUID, game string, pla
 		}); err != nil {
 			return err
 		}
-		if len(known) != len(words) {
+		if game != GameHunt && len(known) != len(words) {
 			return ErrGameSheet
 		}
 
@@ -302,6 +359,12 @@ func (s *Store) FinishGame(ctx context.Context, user uuid.UUID, game string, pla
 		var wrong []NewMistake
 		for _, a := range play.Answers {
 			if a.Right {
+				continue
+			}
+			if game == GameHunt {
+				l := hunt.Lines[a.Word]
+				wrong = append(wrong, NewMistake{Kind: MistakeBank, Item: huntItem + l.ID, Source: FromGame, Detail: MistakeDetail{
+					Prompt: l.Prompt, Options: l.Options, Answer: l.Options[1], Explain: l.Why}})
 				continue
 			}
 			e := known[a.Word]

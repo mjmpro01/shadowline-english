@@ -10,7 +10,7 @@ import '../styles/arena.css'
 
 const LEVELS: WordLevel[] = ['A1', 'A2', 'B1', 'B2']
 
-/** Trò chơi: three quick games on the word bank, at a level the learner picks. */
+/** Trò chơi: the quick games, at a level the learner picks, and the cases. */
 export function GamesScreen() {
   const t = useT()
   const remote = useRemote('', () => repository.games())
@@ -62,7 +62,7 @@ function Hub({ state }: { state: GamesState }) {
           )
         })}
         <Link to="/games/detective" className="card elev-sm train-choice" data-testid="game-detective">
-          <img src="/arena/stages/market.png" alt="" aria-hidden="true" className="case-stage" decoding="async" />
+          <img src="/ui/train-detective.webp" alt="" aria-hidden="true" width={720} height={480} decoding="async" />
           <span className="stack train-choice-text" style={{ gap: 4 }}>
             <span className="card-title">{t('cases.title')}</span>
             <span className="card-meta">{t('cases.body')}</span>

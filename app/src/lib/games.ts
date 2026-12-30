@@ -3,12 +3,14 @@ import type { BankWord, GameName } from '../repository'
 /**
  * Trò chơi: the rules of the one-minute games on the word bank, without the
  * screen. "catch" is a word heard and caught as it falls, "build" a sentence
- * put in order, "match" words paired with their meanings.
+ * put in order, "match" words paired with their meanings, "hunt" the wrong
+ * word of a sentence found before it lands.
  */
 export const GAMES: { name: GameName; seconds: number; art: string }[] = [
   { name: 'catch', seconds: 60, art: '/ui/train-shadow.webp' },
   { name: 'build', seconds: 90, art: '/ui/train-dictation.webp' },
   { name: 'match', seconds: 60, art: '/ui/train-flashcards.webp' },
+  { name: 'hunt', seconds: 90, art: '/ui/blog-grammar.webp' },
 ]
 
 export interface GameAnswer {
@@ -41,6 +43,12 @@ export function scoreGame(answers: GameAnswer[]): { score: number; streak: numbe
 /** How long a word takes to fall, quicker as the run grows. */
 export function fallMs(run: number): number {
   return Math.max(2800, 6000 - run * 250)
+}
+
+/** How long a sentence takes to come down: time to read it, less as the run
+ *  grows, never under two thirds. */
+export function driftMs(words: number, run: number): number {
+  return (4000 + words * 900) * Math.max(0.65, 1 - run * 0.04)
 }
 
 /** Words that sound the same: no asking which of them was said. */
