@@ -1,0 +1,113 @@
+/* Kế hoạch ôn TOEIC */
+.plan-tasks,
+.plan-week,
+.plan-ahead {
+  margin: 0;
+  list-style: none;
+}
+.plan-tasks {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+}
+.plan-task {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+  border: 2px solid var(--color-divider);
+  border-radius: 14px;
+}
+.plan-task:hover,
+.plan-task[data-next] {
+  border-color: var(--color-accent);
+}
+.plan-task[data-next] {
+  background: var(--color-accent-100);
+}
+.plan-tick {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-weight: 800;
+  border: 2px solid var(--color-text-muted);
+  border-radius: 50%;
+}
+.plan-task[data-done] .plan-tick,
+.plan-week [data-state='all'] .plan-dot {
+  color: #fff;
+  background: #2f7d4f;
+  border-color: #2f7d4f;
+}
+.plan-finished {
+  font-weight: 700;
+}
+.plan-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding: 0;
+}
+.plan-week li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.plan-dot {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid var(--color-divider);
+  border-radius: 50%;
+}
+.plan-week [data-state='some'] .plan-dot,
+.plan-week [data-today] .plan-dot {
+  border-color: var(--color-accent);
+}
+.plan-minutes {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.plan-minutes .seg {
+  justify-self: start;
+}
+.plan-ahead {
+  display: grid;
+  gap: 0;
+}
+.plan-ahead li {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+}
+.plan-ahead li + li {
+  border-top: 1px solid var(--color-divider);
+}
+.plan-ahead li > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.plan-entry {
+  display: grid;
+  gap: var(--space-2);
+  color: inherit;
+  text-decoration: none;
+  background: var(--color-accent-100);
+}
+.plan-entry:hover {
+  border-color: var(--color-accent);
+}

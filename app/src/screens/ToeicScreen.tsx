@@ -7,7 +7,9 @@ import { TestCard } from '../components/TestCard'
 import { useRemote } from '../lib/remote'
 import { useTutorEnabled } from '../lib/roleplay'
 import { repository } from '../repository'
+import { taskName } from '../lib/toeicPlan'
 import '../styles/path.css'
+import '../styles/toeicPlan.css'
 
 interface Skill {
   to: string
@@ -40,6 +42,8 @@ export function ToeicScreen() {
         <h1 style={{ margin: 0 }}>{t('nav.toeic')}</h1>
         <div className="card-meta">{t('toeic.hubIntro')}</div>
       </div>
+
+      <PlanEntry />
 
       <Link to="/toeic/progress" className="card elev-sm row between gap-3 toeic-progress-link" data-testid="toeic-progress-link">
         <span className="stack" style={{ gap: 2 }}>
@@ -107,5 +111,30 @@ export function ToeicScreen() {
         <Icon name="chevron-right" size={18} />
       </Link>
     </div>
+  )
+}
+
+/** Today's plan in a line: how much is done, and what is next. */
+function PlanEntry() {
+  const t = useT()
+  const remote = useRemote('plan', () => repository.toeicPlan())
+  const tasks = remote.state === 'ready' ? remote.value.tasks : []
+  const done = tasks.filter((task) => task.done).length
+  const next = tasks.find((task) => !task.done)
+  return (
+    <Link to="/toeic/plan" className="card elev-sm plan-entry" data-testid="toeic-plan-link">
+      <span className="row between gap-3">
+        <strong>{t('toeicPlan.title')}</strong>
+        {tasks.length > 0 && <strong>{t('toeicPlan.count', done, tasks.length)}</strong>}
+      </span>
+      {tasks.length > 0 && (
+        <span className="writing-bar" aria-hidden="true">
+          <span style={{ width: `${(done / tasks.length) * 100}%` }} />
+        </span>
+      )}
+      <span className="card-meta">
+        {next ? t('toeicPlan.next', taskName(next, t)) : tasks.length > 0 ? t('toeicPlan.finished') : t('toeicPlan.entry')}
+      </span>
+    </Link>
   )
 }

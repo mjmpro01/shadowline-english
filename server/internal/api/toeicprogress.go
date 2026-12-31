@@ -28,7 +28,8 @@ func (s *Server) handleSetToeicGoal(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	switch err := s.Store.SetToeicGoal(r.Context(), u.ID, goal, time.Now()); {
+	now := time.Now()
+	switch err := s.Store.SetToeicGoal(r.Context(), u.ID, goal, now); {
 	case errors.Is(err, store.ErrBadToeicGoal):
 		failCode(w, http.StatusBadRequest, "toeic.goal", err.Error())
 		return
@@ -36,5 +37,20 @@ func (s *Server) handleSetToeicGoal(w http.ResponseWriter, r *http.Request) {
 		s.failErr(w, err, "set toeic goal")
 		return
 	}
+	if err := s.Store.ReplanToeic(r.Context(), u.ID, s.Tutor != nil, now); err != nil {
+		s.failErr(w, err, "toeic plan")
+		return
+	}
 	s.handleToeicProgress(w, r)
+}
+
+// handleToeicPlan is what to do today for the TOEIC, and the days around it.
+func (s *Server) handleToeicPlan(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFrom(r.Context())
+	plan, err := s.Store.ToeicPlan(r.Context(), u.ID, s.Tutor != nil, time.Now())
+	if err != nil {
+		s.failErr(w, err, "toeic plan")
+		return
+	}
+	writeJSON(w, http.StatusOK, plan)
 }

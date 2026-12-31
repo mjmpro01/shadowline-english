@@ -81,7 +81,7 @@ func TestATOEICGoalIsSetChangedAndCleared(t *testing.T) {
 	if *p.Goal.ListeningReading != 750 || *p.Goal.Speaking != 150 || p.Goal.Writing != nil || *p.Goal.ExamOn != exam || *p.DaysLeft != 30 {
 		t.Fatalf("the goal: %+v", p)
 	}
-	for _, bad := range []map[string]any{{"listeningReading": 1000}, {"speaking": 210}, {"writing": 0}, {"examOn": "soon"}, {"examOn": "2099-01-01"}} {
+	for _, bad := range []map[string]any{{"listeningReading": 1000}, {"speaking": 210}, {"writing": 0}, {"examOn": "soon"}, {"examOn": "2099-01-01"}, {"minutes": 20}} {
 		expectCode(t, put(bad), http.StatusBadRequest, "toeic.goal")
 	}
 	p = expect[store.ToeicProgress](t, put(map[string]any{}), http.StatusOK)

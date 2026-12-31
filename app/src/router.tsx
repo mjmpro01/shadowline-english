@@ -44,6 +44,7 @@ import { GameScreen } from './screens/GameScreen'
 import { GamesScreen } from './screens/GamesScreen'
 import { ToeicPartScreen } from './screens/ToeicPartScreen'
 import { ToeicPartsScreen } from './screens/ToeicPartsScreen'
+import { ToeicPlanScreen } from './screens/ToeicPlanScreen'
 import { ToeicProgressScreen } from './screens/ToeicProgressScreen'
 import { ToeicScreen } from './screens/ToeicScreen'
 import { MocksScreen } from './screens/MocksScreen'
@@ -123,6 +124,7 @@ export const router = createBrowserRouter([
       { path: 'games/:game', element: <GameScreen /> },
       { path: 'toeic/practice', element: <ToeicPartsScreen /> },
       { path: 'toeic/practice/:part', element: <ToeicPartScreen /> },
+      { path: 'toeic/plan', element: <ToeicPlanScreen /> },
       { path: 'toeic/progress', element: <ToeicProgressScreen /> },
       { path: 'mocks', element: <MocksScreen /> },
       { path: 'mocks/new/:paper', element: <MockPaperScreen /> },

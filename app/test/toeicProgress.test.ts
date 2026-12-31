@@ -22,7 +22,7 @@ describe('TOEIC progress', () => {
 
   it('lists the kinds in the order of the exam, each with somewhere to practise', () => {
     const parts = [part('writing', 'opinion', 1, 5), part('reading', 'p7', 1, 2), part('writing', 'sentence', 1, 3)]
-    const writing = partsOf({ goal: { listeningReading: null, speaking: null, writing: null, examOn: null }, daysLeft: null, scores: [], parts }, 'writing')
+    const writing = partsOf({ goal: { listeningReading: null, speaking: null, writing: null, examOn: null, minutes: null }, daysLeft: null, scores: [], parts }, 'writing')
     expect(writing.map((p) => p.part)).toEqual(['sentence', 'opinion'])
     expect(writing.map(practiceFor)).toEqual(['/mocks', '/writing'])
     expect(practiceFor(part('listening', 'p3', 1, 3))).toBe('/toeic/practice/3')
