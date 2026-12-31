@@ -165,6 +165,7 @@ func (s *Server) handleUpdateVocab(w http.ResponseWriter, r *http.Request) {
 	}
 	if patch.Reviewed {
 		s.logActivity(r.Context(), u.ID, store.ActReview)
+		s.recordUse(r.Context(), u.ID, "flashcards")
 	}
 	writeJSON(w, http.StatusOK, word)
 }

@@ -15,6 +15,7 @@ import { Writer } from './pages/Writer'
 import { Import } from './pages/Import'
 import { Tutor } from './pages/Tutor'
 import { Growth } from './pages/Growth'
+import { Features } from './pages/Features'
 import { Users } from './pages/Users'
 import { Uploads } from './pages/Uploads'
 import { Login } from './pages/Login'
@@ -47,6 +48,7 @@ export const router = createBrowserRouter(
             { path: 'import', element: <Import /> },
             { path: 'tutor', element: <Tutor /> },
             { path: 'growth', element: <Growth /> },
+            { path: 'features', element: <Features /> },
             { path: 'users', element: <Users /> },
             { path: 'banners', element: <Banners /> },
             { path: 'dialogues', element: <Dialogues /> },

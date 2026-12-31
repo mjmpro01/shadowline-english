@@ -63,14 +63,9 @@ func (s *Server) handleSetGoal(w http.ResponseWriter, r *http.Request) {
 // handleGrowth is the console's Growth page: ?days= from 7 to 90, 30 unless
 // said.
 func (s *Server) handleGrowth(w http.ResponseWriter, r *http.Request) {
-	days := 30
-	if v := r.URL.Query().Get("days"); v != "" {
-		n, err := strconv.Atoi(v)
-		if err != nil || n < 7 || n > 90 {
-			fail(w, http.StatusBadRequest, "days is 7 to 90")
-			return
-		}
-		days = n
+	days, ok := periodDays(w, r)
+	if !ok {
+		return
 	}
 	growth, err := s.Store.Growth(r.Context(), days, time.Now())
 	if err != nil {
@@ -78,6 +73,21 @@ func (s *Server) handleGrowth(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, growth)
+}
+
+// periodDays is ?days=, from 7 to 90, 30 unless said. Not ok is a request
+// already refused.
+func periodDays(w http.ResponseWriter, r *http.Request) (days int, ok bool) {
+	v := r.URL.Query().Get("days")
+	if v == "" {
+		return 30, true
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil || n < 7 || n > 90 {
+		fail(w, http.StatusBadRequest, "days is 7 to 90")
+		return 0, false
+	}
+	return n, true
 }
 
 func (s *Server) handleTodaysQuestion(w http.ResponseWriter, r *http.Request) {

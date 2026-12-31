@@ -457,6 +457,35 @@ export interface Cohort {
   d30: Share | null
 }
 
+/** One part of the app over the period; every count but `uses` is of learners. */
+export interface FeatureUse {
+  key: string
+  group: string
+  /** do: something to do on its screen. view: opening it is using it.
+   *  inline: done from other screens, with none of its own. */
+  kind: 'do' | 'view' | 'inline'
+  /** Who came to its screen, used or not; null when it has none. */
+  opened: number | null
+  users: number
+  uses: number
+  /** Who used it on two days or more. */
+  returned: number
+  /** Who used it in as many days before; null when that was not counted. */
+  before: number | null
+  /** The last day anybody used it, ever; '' for never. */
+  lastDay: string
+}
+
+export interface FeatureReport {
+  today: string
+  days: number
+  /** Learners who opened the app in the period. */
+  active: number
+  /** The first day opens were counted; '' when none has been yet. */
+  since: string
+  features: FeatureUse[]
+}
+
 export interface Growth {
   today: string
   dau: number
@@ -708,6 +737,10 @@ export const repository = {
   },
 
   /** Who came and who came back over the last `days` days. */
+  features(days: number) {
+    return api.get<FeatureReport>(`/api/admin/features?days=${days}`)
+  },
+
   growth(days: number) {
     return api.get<Growth>(`/api/admin/growth?days=${days}`)
   },

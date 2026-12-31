@@ -1283,3 +1283,31 @@ textarea.question-paste {
   color: var(--color-danger, #c62828);
   overflow-wrap: anywhere;
 }
+
+/* Features: what learners use, one row each. */
+.feature-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 150px;
+  font-weight: 600;
+}
+.feature-share {
+  display: grid;
+  grid-template-columns: minmax(70px, 1fr) 76px;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.feature-share .growth-funnel-bar {
+  height: 10px;
+  border-radius: 4px;
+}
+.feature-notes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
