@@ -14,7 +14,7 @@ import type { Locale } from '../i18n'
 export const CONTACT_EMAIL = 'support@shadowline-english.com'
 
 /** The last time either document changed in substance (ISO date). */
-export const UPDATED = '2026-12-28'
+export const UPDATED = '2026-12-31'
 
 export type LegalKind = 'privacy' | 'terms'
 
@@ -43,7 +43,7 @@ const privacyEn: LegalDoc = {
           'Account details: your email address and name. If you sign in with Google, Google shares your name, email address and public profile picture with us, and we keep only your name and email address; we do not receive your Google password, contacts, files or anything else in your Google account. If you register with an email and password, the password is held by our sign-in service (Keycloak) and is never stored in plain text.',
           'Your native language and the language you choose for the app.',
           'Your recordings: the audio of each attempt ("take") and each spoken answer you record while practising, and the scores and pronunciation analysis we compute from it (pitch, loudness, timing and the words heard).',
-          'Your learning activity: the clips you open, your saved vocabulary and review schedule, practice days and streaks.',
+          'Your learning activity: the clips you open, your saved vocabulary and review schedule, practice days and streaks, and which parts of the app you open and use each day.',
           'Questions you ask the AI tutor and its answers, and the texts you write or say for the tutor to mark, with its marks.',
           'A profile picture, if you upload one.',
           'Technical data needed to run the service securely: a session cookie, sign-in times, and server logs and metrics (for example request timings and errors).',
@@ -60,6 +60,7 @@ const privacyEn: LegalDoc = {
           'To keep your progress, vocabulary and review schedule between sessions and devices.',
           'To answer your questions in the AI tutor.',
           'To show the app in your language.',
+          'To see which parts of the app are used, so that we know what to improve. We count this ourselves, on our own server.',
           'To send emails you need, such as confirming your address or resetting a password. We do not send marketing email.',
           'To keep the service running, prevent abuse (for example rate limits on the tutor) and fix problems.',
         ],
@@ -153,7 +154,7 @@ const privacyVi: LegalDoc = {
           'Thông tin tài khoản: địa chỉ email và tên. Nếu bạn đăng nhập bằng Google, Google chia sẻ với chúng tôi tên, email và ảnh đại diện công khai, và chúng tôi chỉ lưu tên và email; chúng tôi không nhận mật khẩu Google, danh bạ, tệp hay bất cứ thứ gì khác trong tài khoản Google của bạn. Nếu bạn đăng ký bằng email và mật khẩu, mật khẩu do dịch vụ đăng nhập của chúng tôi (Keycloak) giữ và không bao giờ được lưu dưới dạng văn bản thuần.',
           'Ngôn ngữ mẹ đẻ của bạn và ngôn ngữ bạn chọn cho ứng dụng.',
           'Bản ghi âm: âm thanh của mỗi lượt luyện ("take") và mỗi bài nói bạn ghi, cùng điểm số và phân tích phát âm được tính từ đó (cao độ, độ lớn, nhịp và các từ nghe được).',
-          'Hoạt động học: các clip bạn mở, từ vựng đã lưu và lịch ôn tập, ngày luyện tập và chuỗi ngày.',
+          'Hoạt động học: các clip bạn mở, từ vựng đã lưu và lịch ôn tập, ngày luyện tập và chuỗi ngày, cùng những phần nào của ứng dụng bạn mở và dùng mỗi ngày.',
           'Câu hỏi bạn gửi cho gia sư AI và câu trả lời, cùng những bài bạn viết hoặc nói để gia sư chấm và phần chấm điểm.',
           'Ảnh đại diện, nếu bạn tải lên.',
           'Dữ liệu kỹ thuật cần để vận hành an toàn: cookie phiên, thời điểm đăng nhập, nhật ký và số liệu máy chủ (ví dụ thời gian xử lý và lỗi).',
@@ -170,6 +171,7 @@ const privacyVi: LegalDoc = {
           'Lưu tiến độ, từ vựng và lịch ôn tập giữa các lần dùng và các thiết bị.',
           'Trả lời câu hỏi của bạn trong gia sư AI.',
           'Hiển thị ứng dụng bằng ngôn ngữ của bạn.',
+          'Biết phần nào của ứng dụng được dùng để cải thiện. Chúng tôi tự đếm trên máy chủ của mình.',
           'Gửi những email bạn cần, như xác nhận địa chỉ hoặc đặt lại mật khẩu. Chúng tôi không gửi email quảng cáo.',
           'Duy trì dịch vụ, ngăn lạm dụng (ví dụ giới hạn số câu hỏi cho gia sư) và sửa lỗi.',
         ],

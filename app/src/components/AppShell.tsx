@@ -5,6 +5,7 @@ import type { MessageKey } from '../i18n/en'
 import { useApp } from '../store/context'
 import { AchievementCelebration } from './AchievementCelebration'
 import { useArenaWaiting } from '../lib/arenaDot'
+import { useCountOpens } from '../lib/features'
 import { Icon, type IconName } from './Icon'
 import { TutorChat } from './TutorChat'
 import { TourProvider } from '../tour/TourProvider'
@@ -78,6 +79,7 @@ export function AppShell() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const arenaWaiting = useArenaWaiting()
+  useCountOpens()
   // Three named pages share the shape of a dialogue or a game but are browse screens.
   const studying = !matchPath('/dialogues/roleplay', pathname)
     && !matchPath('/dialogues/phrasebook', pathname)

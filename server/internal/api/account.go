@@ -81,6 +81,11 @@ func (s *Server) handleExportAccount(w http.ResponseWriter, r *http.Request) {
 		s.failErr(w, err, "export spoken answers")
 		return
 	}
+	featureDays, err := s.Store.FeatureDaysOf(ctx, u.ID)
+	if err != nil {
+		s.failErr(w, err, "export feature use")
+		return
+	}
 	type exportConversation struct {
 		store.TutorConversation
 		Messages []store.TutorTurn `json:"messages"`
@@ -147,6 +152,7 @@ func (s *Server) handleExportAccount(w http.ResponseWriter, r *http.Request) {
 		"spokenAnswers":      spoken,
 		"mockTests":          orNone(mocks),
 		"toeicGoal":          toeicGoal,
+		"featureUse":         orNone(featureDays),
 	})
 }
 

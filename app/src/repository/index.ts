@@ -115,6 +115,8 @@ export interface Repository {
   blogPost(lang: BlogLang, slug: string): Promise<BlogPost>
   /** Episodes new to the learner, followed series first. */
   newEpisodes(): Promise<NewEpisodes>
+  /** Counts an arrival at a part of the app (lib/features.ts). */
+  openedFeature(feature: string): Promise<void>
   /** Records that the learner opened an episode: no longer new to them. */
   markSeen(episodeId: string): Promise<void>
   follow(slug: string): Promise<void>
@@ -2146,6 +2148,10 @@ class ApiRepository implements Repository {
 
   newEpisodes() {
     return api.get<NewEpisodes>('/api/new')
+  }
+
+  openedFeature(feature: string) {
+    return api.send<void>('POST', '/api/opened', { feature })
   }
 
   markSeen(episodeId: string) {
