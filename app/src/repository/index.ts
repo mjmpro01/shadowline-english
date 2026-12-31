@@ -290,6 +290,8 @@ export interface Repository {
   /** The TOEIC target, the scores so far and how each kind of question goes. */
   toeicProgress(): Promise<ToeicProgress>
   setToeicGoal(goal: ToeicGoal): Promise<ToeicProgress>
+  /** What to do today for the TOEIC, and the days around it. */
+  toeicPlan(): Promise<ToeicPlan>
   /** The mock tests to sit, and the learner's own, the latest first. */
   mocks(): Promise<{ papers: MockPaper[]; mocks: MockSummary[] }>
   /** Starts a speaking test, or hands in a writing one with its texts by
@@ -700,6 +702,35 @@ export interface ToeicGoal {
   writing: number | null
   /** yyyy-mm-dd */
   examOn: string | null
+  /** How long to study a day: 15, 30 or 60; null for the usual 30. */
+  minutes: number | null
+}
+
+/** One thing to do in the TOEIC plan. */
+export interface ToeicTask {
+  kind: 'mistakes' | 'part' | 'words' | 'speaking' | 'writing' | 'test' | 'mockSpeaking' | 'mockWriting'
+  /** 1 to 7. */
+  part?: number
+  topic?: ToeicTopic
+  /** The id of a test, and whether it is a full one. */
+  test?: string
+  full?: boolean
+  minutes: number
+  /** How many make it done, and how many are done today. */
+  need: number
+}
+
+export interface ToeicPlan {
+  /** Today, yyyy-mm-dd, in Vietnam. */
+  day: string
+  goal: ToeicGoal
+  daysLeft: number | null
+  minutes: number
+  tasks: (ToeicTask & { got: number; done: boolean })[]
+  /** This week from Monday to today; nothing was planned on a day away. */
+  week: { day: string; planned: number; done: number }[]
+  /** The next days as they look now, up to the exam. */
+  ahead: { day: string; tasks: ToeicTask[] }[]
 }
 
 /** One estimated score; a mini test's is rougher. */
@@ -2535,6 +2566,10 @@ class ApiRepository implements Repository {
 
   toeicProgress() {
     return api.get<ToeicProgress>('/api/toeic/progress')
+  }
+
+  toeicPlan() {
+    return api.get<ToeicPlan>('/api/toeic/plan')
   }
 
   setToeicGoal(goal: ToeicGoal) {

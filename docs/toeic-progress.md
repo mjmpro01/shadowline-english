@@ -32,7 +32,7 @@ không tính. Nút gợi ý dẫn tới (`practiceFor` trong `app/src/lib/toeicP
 ## API
 
 - `GET /api/toeic/progress`: `{goal, daysLeft, scores, parts}`. `scores` từ cũ đến mới.
-- `PUT /api/toeic/goal {listeningReading, speaking, writing, examOn}`: thay cả mục
+- `PUT /api/toeic/goal {listeningReading, speaking, writing, examOn, minutes}`: thay cả mục
   tiêu, trường nào thiếu thì thành chưa đặt. Báo `toeic.goal` khi ngoài thang điểm
   hoặc ngày thi quá ba năm tới. Trả về như `GET`.
 

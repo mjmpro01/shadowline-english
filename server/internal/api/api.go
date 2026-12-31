@@ -240,6 +240,7 @@ func (s *Server) Routes() http.Handler {
 			r.Get("/toeic/practice/{part}", s.handleToeicPart)
 			r.Get("/toeic/progress", s.handleToeicProgress)
 			r.Put("/toeic/goal", s.handleSetToeicGoal)
+			r.Get("/toeic/plan", s.handleToeicPlan)
 			r.Get("/mocks", s.handleMocks)
 			r.Post("/mocks", s.handleCreateMock)
 			r.Get("/mocks/{id}", s.handleGetMock)

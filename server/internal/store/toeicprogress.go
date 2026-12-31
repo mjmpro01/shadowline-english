@@ -11,6 +11,7 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"github.com/shadowline/server/internal/bank"
+	"github.com/shadowline/server/internal/toeicplan"
 )
 
 // Tiến bộ TOEIC: a learner's target, every estimated score so far in the four
@@ -18,7 +19,7 @@ import (
 
 // ErrBadToeicGoal is a target the exam does not give, or a date that is not a
 // day soon enough to be an exam's.
-var ErrBadToeicGoal = errors.New("a TOEIC target is up to 990 for listening and reading, up to 200 for speaking and writing, and a date within three years")
+var ErrBadToeicGoal = errors.New("a TOEIC target is up to 990 for listening and reading, up to 200 for speaking and writing, a date within three years, and 15, 30 or 60 minutes a day")
 
 // ToeicGoal is what a learner is aiming at; nil where they have not said.
 type ToeicGoal struct {
@@ -27,6 +28,8 @@ type ToeicGoal struct {
 	Writing          *int `json:"writing"`
 	// ExamOn is the day of the exam, as 2006-01-02.
 	ExamOn *string `json:"examOn"`
+	// Minutes is how long they mean to study a day: 15, 30 or 60.
+	Minutes *int `json:"minutes"`
 }
 
 // ToeicScore is one estimated score.
@@ -217,9 +220,9 @@ func (s *Store) ToeicProgress(ctx context.Context, user uuid.UUID, now time.Time
 func (s *Store) ToeicGoal(ctx context.Context, user uuid.UUID) (ToeicGoal, error) {
 	var g ToeicGoal
 	err := s.pool.QueryRow(ctx, `
-		select listening_reading, speaking, writing, to_char(exam_on, 'YYYY-MM-DD')
+		select listening_reading, speaking, writing, to_char(exam_on, 'YYYY-MM-DD'), daily_minutes
 		from toeic_goals where user_id = $1`, user).
-		Scan(&g.ListeningReading, &g.Speaking, &g.Writing, &g.ExamOn)
+		Scan(&g.ListeningReading, &g.Speaking, &g.Writing, &g.ExamOn, &g.Minutes)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return ToeicGoal{}, nil
 	}
@@ -232,6 +235,9 @@ func (s *Store) SetToeicGoal(ctx context.Context, user uuid.UUID, g ToeicGoal, n
 	if !within(g.ListeningReading, 990) || !within(g.Speaking, 200) || !within(g.Writing, 200) {
 		return ErrBadToeicGoal
 	}
+	if g.Minutes != nil && !slices.Contains(toeicplan.Minutes, *g.Minutes) {
+		return ErrBadToeicGoal
+	}
 	if g.ExamOn != nil {
 		// A day gone by is let through: the target may be changed after the exam.
 		day, err := time.Parse(dayLayout, *g.ExamOn)
@@ -240,10 +246,11 @@ func (s *Store) SetToeicGoal(ctx context.Context, user uuid.UUID, g ToeicGoal, n
 		}
 	}
 	_, err := s.pool.Exec(ctx, `
-		insert into toeic_goals (user_id, listening_reading, speaking, writing, exam_on)
-		values ($1, $2, $3, $4, $5::text::date)
+		insert into toeic_goals (user_id, listening_reading, speaking, writing, exam_on, daily_minutes)
+		values ($1, $2, $3, $4, $5::text::date, $6)
 		on conflict (user_id) do update set listening_reading = excluded.listening_reading,
-			speaking = excluded.speaking, writing = excluded.writing, exam_on = excluded.exam_on, updated_at = now()`,
-		user, g.ListeningReading, g.Speaking, g.Writing, g.ExamOn)
+			speaking = excluded.speaking, writing = excluded.writing, exam_on = excluded.exam_on,
+			daily_minutes = excluded.daily_minutes, updated_at = now()`,
+		user, g.ListeningReading, g.Speaking, g.Writing, g.ExamOn, g.Minutes)
 	return err
 }
