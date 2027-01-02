@@ -30,13 +30,13 @@ test('a TOEIC set: a topic, its cards and quiz, then the notebook and the review
   await page.getByTestId('toeic-words-entry').click()
   await expect(page).toHaveURL(/\/vocabulary\/toeic$/)
   await expect(page.getByRole('heading', { name: 'TOEIC words', level: 1 })).toBeVisible()
-  await expect(page.locator('.toeic-topic')).toHaveCount(12)
-  await expect(page.getByTestId('toeic-words-summary')).toContainText('0/600 words learnt')
+  await expect(page.locator('.toeic-topic')).toHaveCount(14)
+  await expect(page.getByTestId('toeic-words-summary')).toContainText('0/1100 words learnt')
 
   await page.getByTestId('toeic-topic-shipping').click()
   await expect(page).toHaveURL(/\/vocabulary\/toeic\/shipping$/)
   await expect(page.getByRole('heading', { name: 'Shipping and warehouses' })).toBeVisible()
-  await expect(page.getByTestId('toeic-word-list').locator('li')).toHaveCount(50)
+  await expect(page.getByTestId('toeic-word-list').locator('li')).toHaveCount(62)
 
   const topic = (await (await page.request.get(`${API_URL}/api/toeic-words/shipping`)).json()) as { next: Word[] }
   expect(topic.next).toHaveLength(10)
@@ -79,10 +79,10 @@ test('a TOEIC set: a topic, its cards and quiz, then the notebook and the review
 
   // Back on the list: ten started, the missed word learning like the rest.
   await page.getByRole('button', { name: 'See the word list' }).click()
-  await expect(page.getByTestId('toeic-topic-summary')).toContainText('10/50 words learnt')
-  await expect(page.getByTestId('toeic-word-list').locator('li[data-status="new"]')).toHaveCount(40)
+  await expect(page.getByTestId('toeic-topic-summary')).toContainText('10/62 words learnt')
+  await expect(page.getByTestId('toeic-word-list').locator('li[data-status="new"]')).toHaveCount(52)
   await page.goto('/vocabulary/toeic')
-  await expect(page.getByTestId('toeic-topic-shipping')).toContainText('10/50 words learnt')
+  await expect(page.getByTestId('toeic-topic-shipping')).toContainText('10/62 words learnt')
 
   // The words are in the notebook with their meanings.
   await page.goto('/vocabulary')

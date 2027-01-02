@@ -117,8 +117,8 @@ func TestTheWordBankFileFollowsItsRules(t *testing.T) {
 			t.Errorf("%s: the example does not use the word: %s", r.Word, r.Example)
 		case !strings.ContainsAny(r.Example[len(r.Example)-1:], ".!?"):
 			t.Errorf("%s: the example has no end mark: %s", r.Word, r.Example)
-		// "café" is English too.
-		case vietnamese.MatchString(strings.ReplaceAll(strings.ToLower(r.Example), "café", "cafe")):
+		// "café" and "résumé" are English too.
+		case vietnamese.MatchString(strings.NewReplacer("café", "cafe", "résumé", "resume").Replace(strings.ToLower(r.Example))):
 			t.Errorf("%s: the example is not English: %s", r.Word, r.Example)
 		case !vietnamese.MatchString(strings.ToLower(r.ExampleVi)):
 			t.Errorf("%s: the translation has no Vietnamese in it: %s", r.Word, r.ExampleVi)

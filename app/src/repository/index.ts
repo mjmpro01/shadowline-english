@@ -1500,6 +1500,8 @@ export const TOEIC_TOPICS = [
   'dining',
   'property',
   'technology',
+  'photos',
+  'general',
 ] as const
 export type ToeicTopic = (typeof TOEIC_TOPICS)[number]
 

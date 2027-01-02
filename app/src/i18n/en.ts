@@ -1304,7 +1304,7 @@ export const en = {
   'speaking.pace': (n: number) => `${n} words a minute`,
   'speaking.confirmDelete': (title: string) => `Delete your answer “${title}”, its recording and its marks?`,
   'toeicWords.title': 'TOEIC words',
-  'toeicWords.entry': '600 words the TOEIC often uses, in 12 work topics',
+  'toeicWords.entry': '1,100 words the TOEIC often uses, in 14 topics',
   'toeicWords.intro': (total: number, n: number) =>
     `${total} words the TOEIC often uses, by topic. Each round teaches ${n} new words: the cards, the sound, a short quiz, then into your notebook to review at the right time.`,
   'toeicWords.started': (n: number, total: number) => `${n}/${total} words learnt`,
@@ -1322,6 +1322,8 @@ export const en = {
   'toeicWords.topic.dining': 'Dining and events',
   'toeicWords.topic.property': 'Buildings and property',
   'toeicWords.topic.technology': 'Technology',
+  'toeicWords.topic.photos': 'Photographs (Part 1)',
+  'toeicWords.topic.general': 'Common in every part',
   'toeicWords.progress': (n: number, total: number) => `${n}/${total} words learnt`,
   'toeicWords.allStarted': 'Every word of this topic learnt',
   'toeicWords.knownCount': (n: number) => `${n} known`,

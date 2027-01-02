@@ -7,7 +7,7 @@ import { TOEIC_TOPIC_MARK, topicProgress, topicState } from '../lib/toeicWords'
 import { repository, type ToeicTopicCard } from '../repository'
 
 /**
- * "Từ vựng TOEIC": the business words of the TOEIC in twelve topics, each a
+ * "Từ vựng TOEIC": the words of the TOEIC by topic, each a
  * card with how far the learner has come. A topic opens its words.
  */
 export function ToeicWordsScreen() {
@@ -43,7 +43,7 @@ export function ToeicWordsScreen() {
           ← {t('nav.toeic')}
         </Link>
         <h1 style={{ margin: '4px 0 2px' }}>{t('toeicWords.title')}</h1>
-        <div className="card-meta">{t('toeicWords.intro', total || 600, setSize)}</div>
+        <div className="card-meta">{t('toeicWords.intro', total || 1100, setSize)}</div>
       </div>
       {error && !topics && (
         <div className="card-meta" role="alert">

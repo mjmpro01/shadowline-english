@@ -14,6 +14,8 @@ export const TOEIC_TOPIC_MARK: Record<ToeicTopic, string> = {
   dining: '🍽️',
   property: '🏢',
   technology: '💻',
+  photos: '🖼️',
+  general: '⭐',
 }
 
 /** How far into a topic the learner is, in percent of its words started. */

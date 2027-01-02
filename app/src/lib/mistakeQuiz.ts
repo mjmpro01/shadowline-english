@@ -1,6 +1,7 @@
 import type { QuizQuestion } from './dailyQuiz'
 import { reading } from './dialogue'
 import type { Mistake } from '../repository'
+import { unaccented } from './text'
 
 /**
  * Ôn lỗi sai: one question per mistake, asked the way it was got wrong.
@@ -45,7 +46,7 @@ export function lineWords(line: string): string[] {
 /** A line put back in order, as compared: the words joined, no capitals or
  *  punctuation. */
 export function lineKey(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9']/g, '')
+  return unaccented(text).toLowerCase().replace(/[^a-z0-9']/g, '')
 }
 
 /** "Which word did you hear?": the word, and three other words. */

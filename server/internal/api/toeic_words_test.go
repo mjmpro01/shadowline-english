@@ -4,6 +4,8 @@ import (
 	"context"
 	"net/http"
 	"testing"
+
+	"github.com/shadowline/server/internal/db"
 )
 
 // "Từ vựng TOEIC": business words by topic, learnt ten at a time into the
@@ -43,11 +45,11 @@ func TestATOEICSetGoesIntoTheNotebookAndTheNextSetMovesOn(t *testing.T) {
 	learner := h.login("learner@example.com")
 
 	list := expect[toeicTopicsJSON](t, learner.do("GET", "/api/toeic-words", "", nil), http.StatusOK)
-	if len(list.Topics) != 12 || list.Topics[0].Topic != "office" || list.SetSize != 10 {
+	if len(list.Topics) != len(db.ToeicTopics) || list.Topics[0].Topic != "office" || list.SetSize != 10 {
 		t.Fatalf("topics: %+v", list)
 	}
 	for _, c := range list.Topics {
-		if c.Total != 50 || c.Started != 0 {
+		if c.Total < db.MinToeicWordsPerTopic || c.Started != 0 {
 			t.Errorf("%s before: %+v", c.Topic, c)
 		}
 	}
@@ -66,13 +68,19 @@ func TestATOEICSetGoesIntoTheNotebookAndTheNextSetMovesOn(t *testing.T) {
 	}
 
 	topic := expect[toeicTopicJSON](t, learner.do("GET", "/api/toeic-words/shipping", "", nil), http.StatusOK)
-	if len(topic.Words) != 50 || len(topic.Next) != 10 || topic.Started != 1 || topic.FinishedToday {
+	size := 0
+	for _, c := range list.Topics {
+		if c.Topic == "shipping" {
+			size = c.Total
+		}
+	}
+	if len(topic.Words) != size || len(topic.Next) != 10 || topic.Started != 1 || topic.FinishedToday {
 		t.Fatalf("shipping: %d words, %d next, %+v", len(topic.Words), len(topic.Next), topic.toeicCardJSON)
 	}
 	if topic.Words[0].Word != firstWord || topic.Words[0].Status != "learning" || topic.Next[0].Word == firstWord {
 		t.Fatalf("the word in the notebook: %+v, next %s", topic.Words[0], topic.Next[0].Word)
 	}
-	if len(topic.Extras) != 40 {
+	if len(topic.Extras) != size-10 {
 		t.Errorf("%d extras", len(topic.Extras))
 	}
 	for _, w := range topic.Next {

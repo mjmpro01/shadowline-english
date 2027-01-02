@@ -1,6 +1,6 @@
 # Bộ từ vựng chuẩn
 
-Khoảng 3.000 từ tiếng Anh thông dụng, chia theo trình độ A1 → B2 và theo chủ đề.
+Khoảng 3.600 từ tiếng Anh thông dụng, chia theo trình độ A1 → B2 và theo chủ đề.
 Mỗi từ có nghĩa tiếng Việt, một câu ví dụ tự nhiên và bản dịch câu ví dụ đó.
 Đây là nền cho "Từ mới hôm nay", và sau đó là chép chính tả và shadowing với
 câu của từ mới.
@@ -47,12 +47,14 @@ everyday, leisure, technology. Từ ngữ pháp và từ dùng chung dùng `gene
 **Trình độ:** lấy thứ hạng tần suất làm gốc, rồi chỉnh theo cảm nhận người dạy.
 Ví dụ `banana` xếp hạng thấp nhưng vẫn là A1.
 
-Số lượng lúc tạo, và sau khi thêm 260 từ công việc cho Từ vựng TOEIC:
+Số lượng lúc tạo, sau khi thêm 260 từ công việc cho Từ vựng TOEIC, và sau khi thêm
+375 từ hay gặp trong phần nghe TOEIC:
 
 | | A1 | A2 | B1 | B2 | Tổng |
 | --- | --- | --- | --- | --- | --- |
 | Lúc tạo | 602 | 652 | 1.015 | 756 | 3.025 |
-| Hiện nay | 602 | 654 | 1.067 | 962 | 3.285 |
+| Thêm từ công việc | 602 | 654 | 1.067 | 962 | 3.285 |
+| Hiện nay | 602 | 655 | 1.117 | 1.286 | 3.660 |
 
 ## Sửa một từ
 
@@ -165,8 +167,8 @@ app hỏi lại mỗi 5 giây trong một phút.
 
 ## Từ vựng TOEIC
 
-600 từ hay gặp trong đề TOEIC, chia thành **12 chủ đề công việc, mỗi chủ đề 50
-từ**. Mở ở **Từ vựng → Từ vựng TOEIC** (`/vocabulary/toeic`) hoặc từ tab
+1.100 từ hay gặp trong đề TOEIC, chia thành **12 chủ đề công việc, thêm Tả tranh
+(Part 1) và Hay gặp ở mọi phần**. Mỗi chủ đề có ít nhất 50 từ. Mở ở **Từ vựng → Từ vựng TOEIC** (`/vocabulary/toeic`) hoặc từ tab
 Luyện TOEIC (`/toeic`).
 
 - **Danh sách:** [`server/internal/db/data/toeic_words.tsv`](../server/internal/db/data/toeic_words.tsv),
@@ -174,13 +176,16 @@ Luyện TOEIC (`/toeic`).
   dụ, IPA và giọng đọc là của bộ từ. 260 từ chưa có trong bộ từ (`invoice`,
   `itinerary`, `warranty`, `shipment`…) đã được viết thêm vào `wordbank.tsv`,
   theo đúng quy tắc của bộ từ và chính tả Anh–Anh như phần còn lại.
-  Danh sách do Shadowline tự chọn, không chép từ sách hay danh sách nào.
+  500 từ thêm vào sau (375 từ mới trong bộ từ, 125 từ đã có sẵn) được chọn bằng cách đối
+  chiếu với các bảng từ vựng nghe TOEIC người học hay dùng, để tìm từ còn thiếu. Nghĩa,
+  câu ví dụ và cách chia chủ đề là của Shadowline, không chép từ các bảng đó.
 - **Chủ đề:** `office` (Văn phòng), `meetings` (Họp và hội nghị), `hiring`
   (Tuyển dụng, nhân sự), `finance` (Tài chính, kế toán), `marketing` (Tiếp thị, bán
   hàng), `shopping` (Mua sắm, chăm sóc khách hàng), `shipping` (Vận chuyển, kho
   hàng), `manufacturing` (Sản xuất, nhà máy), `travel` (Đi công tác), `dining` (Ăn
-  uống, sự kiện), `property` (Nhà cửa, tòa nhà), `technology` (Công nghệ, máy tính).
-  Trong một chủ đề, từ dễ (A1) đứng trước.
+  uống, sự kiện), `property` (Nhà cửa, tòa nhà), `technology` (Công nghệ, máy tính), `photos` (Tả tranh,
+  Part 1), `general` (Hay gặp ở mọi phần). Trong một chủ đề, từ dễ đứng trước; từ thêm
+  sau nằm ở cuối chủ đề để người đang học dở không bị đảo thứ tự.
 - **Học:** mỗi lượt là **10 từ** chưa có trong sổ từ vựng, theo thứ tự danh sách.
   Thẻ từ và bài kiểm tra giống "Từ mới hôm nay" (dùng chung `WordStudy`). Xong lượt:
   - các từ vào sổ từ vựng với nghĩa tiếng Việt và lịch ôn như Từ mới hôm nay;
@@ -189,9 +194,9 @@ Luyện TOEIC (`/toeic`).
 - **Trạng thái mỗi từ:** "Chưa học" (chưa có trong sổ), "Đang học", "Đã thuộc"
   (đánh dấu đã biết, hoặc đã lên tới lịch ôn 30 ngày).
 - **Sửa danh sách:** sửa `toeic_words.tsv`, rồi chạy
-  `cd server && go test ./internal/db -run TOEICWord`. Test báo chủ đề nào không đủ
+  `cd server && go test ./internal/db -run TOEICWord`. Test báo chủ đề nào có dưới
   50 từ, từ nào trùng hoặc không có trong bộ từ. Lần khởi động sau, API tự nạp lại
-  bảng `toeic_words` (migration `00069`) khi danh sách hoặc bộ từ đổi.
+  bảng `toeic_words` (migration `00069`, `00087`) khi danh sách hoặc bộ từ đổi.
 - **API:** `GET /api/toeic-words` (các chủ đề và tiến độ),
   `GET /api/toeic-words/{topic}` (các từ, trạng thái, 10 từ tiếp theo),
   `POST /api/toeic-words/{topic}/finish` (`{results: [{word, known, right}]}`).
