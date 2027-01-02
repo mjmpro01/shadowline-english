@@ -1299,7 +1299,7 @@ export const vi: Messages = {
   'speaking.pace': (n: number) => `${n} từ/phút`,
   'speaking.confirmDelete': (title: string) => `Xoá bài nói “${title}” cùng bản ghi âm và phần chấm điểm?`,
   'toeicWords.title': 'Từ vựng TOEIC',
-  'toeicWords.entry': '600 từ hay gặp trong đề TOEIC, theo 12 chủ đề công việc',
+  'toeicWords.entry': '1.100 từ hay gặp trong đề TOEIC, theo 14 chủ đề',
   'toeicWords.intro': (total: number, n: number) =>
     `${total} từ hay gặp trong đề TOEIC, chia theo chủ đề. Mỗi lượt học ${n} từ mới: xem thẻ, nghe, làm bài kiểm tra ngắn, rồi từ vào sổ từ vựng để ôn đúng lúc.`,
   'toeicWords.started': (n: number, total: number) => `Đã học ${n}/${total} từ`,
@@ -1317,6 +1317,8 @@ export const vi: Messages = {
   'toeicWords.topic.dining': 'Ăn uống, sự kiện',
   'toeicWords.topic.property': 'Nhà cửa, tòa nhà',
   'toeicWords.topic.technology': 'Công nghệ, máy tính',
+  'toeicWords.topic.photos': 'Tả tranh (Part 1)',
+  'toeicWords.topic.general': 'Hay gặp ở mọi phần',
   'toeicWords.progress': (n: number, total: number) => `Đã học ${n}/${total} từ`,
   'toeicWords.allStarted': 'Đã học hết các từ của chủ đề này',
   'toeicWords.knownCount': (n: number) => `${n} từ đã thuộc`,

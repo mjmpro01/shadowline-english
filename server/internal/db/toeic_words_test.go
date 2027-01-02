@@ -12,7 +12,7 @@ import (
 	"github.com/shadowline/server/internal/db"
 )
 
-func TestTheTOEICWordListHasFiftyWordsOfTheWordBankPerTopic(t *testing.T) {
+func TestTheTOEICWordListHasFiftyWordsOfTheWordBankOrMorePerTopic(t *testing.T) {
 	rows, err := db.ParseToeicWords(db.ToeicWordsFile())
 	if err != nil {
 		t.Fatal(err)
@@ -36,8 +36,8 @@ func TestTheTOEICWordListHasFiftyWordsOfTheWordBankPerTopic(t *testing.T) {
 		t.Errorf("%d topics, want %d", len(per), len(db.ToeicTopics))
 	}
 	for _, topic := range db.ToeicTopics {
-		if per[topic] != db.ToeicWordsPerTopic {
-			t.Errorf("%s has %d words, want %d", topic, per[topic], db.ToeicWordsPerTopic)
+		if per[topic] < db.MinToeicWordsPerTopic {
+			t.Errorf("%s has %d words, want at least %d", topic, per[topic], db.MinToeicWordsPerTopic)
 		}
 	}
 
@@ -79,6 +79,7 @@ func TestTheTOEICWordListIsLoadedOnceAndFollowsTheWordBank(t *testing.T) {
 		t.Fatalf("migrate: %v", err)
 	}
 
+	rows, _ := db.ParseToeicWords(db.ToeicWordsFile())
 	count := func(topic string) int {
 		var n int
 		if err := pool.QueryRow(ctx, `select count(*) from toeic_words where $1 = '' or topic = $1`, topic).Scan(&n); err != nil {
@@ -86,14 +87,13 @@ func TestTheTOEICWordListIsLoadedOnceAndFollowsTheWordBank(t *testing.T) {
 		}
 		return n
 	}
-	if got := count(""); got != len(db.ToeicTopics)*db.ToeicWordsPerTopic {
+	if got := count(""); got != len(rows) {
 		t.Fatalf("loaded %d words", got)
 	}
 	var first string
 	if err := pool.QueryRow(ctx, `select word from toeic_words where topic = 'office' and position = 1`).Scan(&first); err != nil {
 		t.Fatal(err)
 	}
-	rows, _ := db.ParseToeicWords(db.ToeicWordsFile())
 	if first != rows[0].Word {
 		t.Errorf("office starts with %q, the file with %q", first, rows[0].Word)
 	}
@@ -107,7 +107,7 @@ func TestTheTOEICWordListIsLoadedOnceAndFollowsTheWordBank(t *testing.T) {
 	if _, err := db.SeedToeicWords(ctx, pool, "word\ttopic\nflibbertigibbet\toffice\n", db.WordbankFile()); err == nil {
 		t.Fatal("a word outside the word bank was accepted")
 	}
-	if got := count(""); got != len(db.ToeicTopics)*db.ToeicWordsPerTopic {
+	if got := count(""); got != len(rows) {
 		t.Fatalf("a refused list changed the table: %d words", got)
 	}
 

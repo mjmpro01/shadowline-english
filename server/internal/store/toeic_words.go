@@ -12,7 +12,7 @@ import (
 	"github.com/shadowline/server/internal/db"
 )
 
-// "Từ vựng TOEIC": the word bank's business words in twelve topics, learnt ten
+// "Từ vựng TOEIC": the word bank's words for the TOEIC by topic, learnt ten
 // at a time like the day's new words, then reviewed with the notebook's cards.
 
 // ActToeicWords is a TOEIC set finished: the day's first counts toward the goal.

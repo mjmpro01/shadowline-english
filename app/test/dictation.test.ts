@@ -4,6 +4,11 @@ import { align, autoKind, countErrors, markKey, score, tokens } from '../src/lib
 const kinds = (typed: string, said: string) => align(typed, said).map((m) => m.kind)
 
 describe('a dictation checked', () => {
+  it('takes a word typed without its accents', () => {
+    const marks = align('please send your resume to the cafe', 'Please send your résumé to the café.')
+    expect(marks.every((m) => m.kind === 'right')).toBe(true)
+  })
+
   it('reads words without their punctuation or capitals', () => {
     expect(tokens('Good morning, everyone — it’s me!').map((t) => t.word)).toEqual([
       'good',

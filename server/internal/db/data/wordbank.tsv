@@ -869,7 +869,7 @@ flat	noun	A2	home	căn hộ	They rent a small flat in the centre.	Họ thuê m�
 ill	adj	A2	health	ốm	She's been ill for a week.	Cô ấy bị ốm một tuần rồi.
 kick	verb	A2	leisure	đá	Kick the ball to me!	Đá bóng sang đây cho mình!
 pair	noun	A2	clothes	đôi, cặp	I bought a new pair of shoes.	Mình mua một đôi giày mới.
-quarter	noun	A2	time	một phần tư; mười lăm phút	It's a quarter past six.	Bây giờ là sáu giờ mười lăm.
+quarter	noun	A2	time	một phần tư; mười lăm phút; quý	It's a quarter past six.	Bây giờ là sáu giờ mười lăm.
 useful	adj	A2	general	hữu ích	This app is really useful.	Ứng dụng này thật sự hữu ích.
 accident	noun	A2	travel	tai nạn	He had a car accident last year.	Năm ngoái anh ấy bị tai nạn xe hơi.
 anywhere	adv	A2	places	bất cứ đâu	You can sit anywhere you like.	Bạn ngồi đâu cũng được.
@@ -1671,7 +1671,7 @@ discuss	verb	B1	communication	thảo luận	We need to discuss the plan.	Tụi m
 emotional	adj	B1	feelings	xúc động; thuộc cảm xúc	The ending of the film was very emotional.	Cái kết của phim rất cảm động.
 hole	noun	B1	general	cái lỗ	There's a hole in my sock.	Tất của mình bị thủng một lỗ.
 payment	noun	B1	money	sự thanh toán	We accept payment by card.	Chúng tôi nhận thanh toán bằng thẻ.
-perform	verb	B1	leisure	biểu diễn	The band will perform tonight.	Tối nay ban nhạc sẽ biểu diễn.
+perform	verb	B1	leisure	biểu diễn; thực hiện	The band will perform tonight.	Tối nay ban nhạc sẽ biểu diễn.
 studio	noun	B1	leisure	phòng thu; xưởng	The band is recording in the studio.	Ban nhạc đang thu âm trong phòng thu.
 chapter	noun	B1	school	chương (sách)	Read chapter two for homework.	Bài tập về nhà là đọc chương hai.
 confidence	noun	B1	feelings	sự tự tin	Practice gives you confidence.	Luyện tập giúp bạn tự tin.
@@ -2020,7 +2020,7 @@ wrap	verb	B1	shopping	gói	Can you wrap it as a gift?	Bạn gói nó thành quà
 emotion	noun	B1	feelings	cảm xúc	She hides her emotions well.	Cô ấy giấu cảm xúc rất giỏi.
 nightmare	noun	B1	feelings	ác mộng	I had a nightmare last night.	Đêm qua mình gặp ác mộng.
 uncomfortable	adj	B1	general	không thoải mái	These shoes are uncomfortable.	Đôi giày này đi không thoải mái.
-assignment	noun	B1	school	bài tập lớn	I have to finish my assignment tonight.	Tối nay mình phải làm xong bài tập lớn.
+assignment	noun	B1	school	bài tập lớn; việc được giao	I have to finish my assignment tonight.	Tối nay mình phải làm xong bài tập lớn.
 basement	noun	B1	home	tầng hầm	We keep old boxes in the basement.	Tụi mình để thùng đồ cũ dưới tầng hầm.
 ceiling	noun	B1	home	trần nhà	There's a spider on the ceiling.	Có một con nhện trên trần nhà.
 clue	noun	B1	general	manh mối; gợi ý	Give me a clue, I can't guess.	Gợi ý cho mình đi, mình đoán không ra.
@@ -2314,7 +2314,7 @@ significant	adj	B2	general	đáng kể	There has been a significant change.	Đã
 construction	noun	B2	work	sự xây dựng	There's a lot of construction in the city.	Thành phố đang xây dựng rất nhiều.
 income	noun	B2	money	thu nhập	They live on a small income.	Họ sống bằng một khoản thu nhập ít ỏi.
 justice	noun	B2	general	công lý	The people want justice.	Người dân muốn có công lý.
-statement	noun	B2	communication	lời tuyên bố	The company made a short statement.	Công ty đưa ra một tuyên bố ngắn.
+statement	noun	B2	communication	lời tuyên bố; bản sao kê	The company made a short statement.	Công ty đưa ra một tuyên bố ngắn.
 claim	verb	B2	communication	khẳng định, cho là	He claims he saw a ghost.	Anh ta khẳng định đã nhìn thấy ma.
 global	adj	B2	general	toàn cầu	Climate change is a global problem.	Biến đổi khí hậu là vấn đề toàn cầu.
 annual	adj	B2	time	hằng năm	The company has an annual party.	Công ty có bữa tiệc thường niên.
@@ -2398,7 +2398,7 @@ background	noun	B2	people	xuất thân; nền	She comes from a poor background.	
 concept	noun	B2	school	khái niệm	The concept is hard to explain.	Khái niệm này khó giải thích.
 length	noun	B2	general	chiều dài	What's the length of the room?	Căn phòng dài bao nhiêu?
 prove	verb	B2	general	chứng minh	Can you prove it?	Bạn chứng minh được không?
-balance	noun	B2	general	sự cân bằng	It's hard to keep a balance between work and life.	Thật khó cân bằng giữa công việc và cuộc sống.
+balance	noun	B2	general	sự cân bằng; số dư	It's hard to keep a balance between work and life.	Thật khó cân bằng giữa công việc và cuộc sống.
 request	noun	B2	communication	lời yêu cầu	We received your request.	Chúng tôi đã nhận được yêu cầu của bạn.
 aid	noun	B2	health	sự trợ giúp	We need first aid here!	Ở đây cần sơ cứu!
 concerned	adj	B2	feelings	lo lắng	I'm concerned about his health.	Mình lo cho sức khỏe của anh ấy.
@@ -3284,3 +3284,378 @@ username	noun	B1	technology	tên đăng nhập	Enter your username and password 
 help desk	noun	B2	technology	bộ phận hỗ trợ kỹ thuật	Call the help desk if your computer will not start.	Hãy gọi bộ phận hỗ trợ nếu máy tính không khởi động.
 malfunction	noun	B2	technology	sự trục trặc	A malfunction in the system delayed all the flights.	Trục trặc hệ thống làm tất cả chuyến bay bị trễ.
 outage	noun	B2	technology	sự cố mất điện, mất mạng	The power outage lasted for two hours.	Sự cố mất điện kéo dài hai tiếng.
+lounge	noun	B2	places	phòng chờ, phòng nghỉ	Passengers can wait in the lounge on the second floor.	Hành khách có thể đợi ở phòng chờ trên tầng hai.
+exterior	noun	B2	places	mặt ngoài, bên ngoài	The exterior of the building is being painted.	Mặt ngoài của tòa nhà đang được sơn.
+shed	noun	B2	home	nhà kho nhỏ	The garden tools are kept in the shed.	Dụng cụ làm vườn được cất trong nhà kho nhỏ.
+barrier	noun	B2	travel	rào chắn; rào cản	Workers put up a barrier around the hole.	Công nhân dựng rào chắn quanh cái hố.
+stairway	noun	B2	places	cầu thang	A stairway leads down to the beach.	Một cầu thang dẫn xuống bãi biển.
+leftover	adj	B2	food	còn thừa	We had leftover rice for lunch.	Bữa trưa tụi mình ăn cơm còn thừa.
+use up	phrase	B1	everyday	dùng hết	Please do not use up all the paper.	Đừng dùng hết giấy nhé.
+directory	noun	B2	work	danh bạ; bảng chỉ dẫn	Look for her number in the staff directory.	Hãy tìm số của cô ấy trong danh bạ nhân viên.
+keep track of	phrase	B2	work	theo dõi, ghi lại	This app helps me keep track of my spending.	Ứng dụng này giúp mình theo dõi chi tiêu.
+revise	verb	B2	work	sửa lại, chỉnh sửa	Please revise the report before you send it.	Hãy sửa lại báo cáo trước khi gửi.
+revision	noun	B2	work	bản sửa; sự chỉnh sửa	The contract needs one small revision.	Hợp đồng cần một chỗ sửa nhỏ.
+finalise	verb	B2	work	hoàn tất, chốt	We hope to finalise the schedule by Friday.	Tụi mình mong chốt lịch trước thứ Sáu.
+take inventory	phrase	B2	work	kiểm kê hàng	The shop closes early to take inventory.	Cửa hàng đóng cửa sớm để kiểm kê hàng.
+morale	noun	B2	work	tinh thần làm việc	The bonus was good for staff morale.	Khoản thưởng rất tốt cho tinh thần nhân viên.
+flexibility	noun	B2	work	sự linh hoạt	Working from home gives us more flexibility.	Làm việc ở nhà cho tụi mình linh hoạt hơn.
+justify	verb	B2	communication	chứng minh là hợp lý	Can you justify the cost of this trip?	Bạn có thể giải thích vì sao chuyến đi đáng chi phí này không?
+pending	adj	B2	work	đang chờ xử lý	Your order is still pending.	Đơn hàng của bạn vẫn đang chờ xử lý.
+arrangement	noun	B2	work	sự sắp xếp	I will make the travel arrangements for the team.	Mình sẽ lo việc sắp xếp chuyến đi cho cả nhóm.
+arrange for	phrase	B2	work	sắp xếp, thu xếp để có	We can arrange for a car to meet you.	Tụi tôi có thể thu xếp xe đón bạn.
+transition	noun	B2	general	sự chuyển đổi	The transition to the new system was smooth.	Việc chuyển sang hệ thống mới diễn ra suôn sẻ.
+merger	noun	B2	money	sự sáp nhập	The merger of the two banks surprised everyone.	Việc sáp nhập hai ngân hàng làm ai cũng bất ngờ.
+merge	verb	B2	money	sáp nhập, gộp lại	The two companies plan to merge next year.	Hai công ty dự định sáp nhập vào năm sau.
+resolve	verb	B2	work	giải quyết	The support team will resolve the problem today.	Nhóm hỗ trợ sẽ giải quyết vấn đề trong hôm nay.
+specifications	noun	B2	technology	thông số kỹ thuật	Check the specifications before you buy a laptop.	Hãy xem thông số kỹ thuật trước khi mua máy tính.
+in advance	phrase	B1	time	trước, sớm	Please book your seats in advance.	Vui lòng đặt chỗ trước.
+implement	verb	B2	work	thực hiện, áp dụng	The company will implement the plan in May.	Công ty sẽ áp dụng kế hoạch vào tháng Năm.
+conduct	verb	B2	work	tiến hành	We conduct a customer survey every spring.	Mùa xuân nào tụi tôi cũng tiến hành khảo sát khách hàng.
+accommodate	verb	B2	places	chứa được; đáp ứng	The hall can accommodate three hundred guests.	Hội trường có thể chứa ba trăm khách.
+assess	verb	B2	work	đánh giá	An engineer came to assess the damage.	Một kỹ sư đã đến đánh giá thiệt hại.
+drastically	adv	B2	general	một cách mạnh mẽ, đáng kể	Online shopping has drastically changed our habits.	Mua sắm trên mạng đã thay đổi mạnh thói quen của chúng ta.
+dramatically	adv	B2	general	đột ngột, đáng kể	Prices have risen dramatically this year.	Giá cả năm nay đã tăng đáng kể.
+acclaimed	adj	B2	leisure	được khen ngợi	He is an acclaimed chef with three restaurants.	Anh ấy là một đầu bếp được khen ngợi, có ba nhà hàng.
+hands-on	adj	B2	school	thực hành trực tiếp	The course gives you hands-on experience.	Khóa học cho bạn trải nghiệm thực hành trực tiếp.
+on schedule	phrase	B1	time	đúng tiến độ	The new bridge will open on schedule.	Cây cầu mới sẽ mở đúng tiến độ.
+browse	verb	B2	shopping	xem lướt, dạo xem	Customers can browse the shelves for hours.	Khách có thể dạo xem các kệ hàng hàng giờ.
+clothing	noun	B1	clothes	quần áo (nói chung)	Wear warm clothing in the mountains.	Hãy mặc quần áo ấm khi lên núi.
+disrepair	noun	B2	places	tình trạng hư hỏng	The old theatre has fallen into disrepair.	Nhà hát cũ đã rơi vào tình trạng hư hỏng.
+in bulk	phrase	B2	shopping	với số lượng lớn	It is cheaper to buy coffee in bulk.	Mua cà phê số lượng lớn thì rẻ hơn.
+interactive	adj	B2	technology	có tính tương tác	Children love the interactive screens at the museum.	Trẻ em rất thích các màn hình tương tác ở bảo tàng.
+interaction	noun	B2	communication	sự tương tác, giao tiếp	The job involves a lot of interaction with customers.	Công việc này phải tiếp xúc nhiều với khách hàng.
+intensive	adj	B2	school	chuyên sâu, cấp tốc	She took an intensive course in Japanese.	Cô ấy học một khóa tiếng Nhật cấp tốc.
+follow-up	noun	B2	work	việc tiếp theo, theo dõi tiếp	We need a follow-up to last week's meeting.	Chúng ta cần một buổi tiếp theo cho cuộc họp tuần trước.
+compatible	adj	B2	technology	tương thích	This charger is compatible with most phones.	Bộ sạc này tương thích với hầu hết điện thoại.
+verify	verb	B2	technology	xác minh	We will send a code to verify your email.	Chúng tôi sẽ gửi một mã để xác minh email của bạn.
+verification	noun	B2	technology	sự xác minh	Identity verification takes about two minutes.	Việc xác minh danh tính mất khoảng hai phút.
+vendor	noun	B2	shopping	người bán, nhà cung cấp	A street vendor is selling fruit near the station.	Một người bán rong đang bán trái cây gần nhà ga.
+recline	verb	B2	body	ngả ra sau	Press this button to recline your seat.	Bấm nút này để ngả ghế ra sau.
+out of order	phrase	B1	technology	bị hỏng (máy móc)	The lift is out of order again.	Thang máy lại hỏng rồi.
+in stock	phrase	B1	shopping	còn hàng	Do you have this jacket in stock?	Áo khoác này còn hàng không?
+faulty	adj	B2	shopping	bị lỗi, hỏng	You can return a faulty product within thirty days.	Bạn có thể trả lại sản phẩm lỗi trong ba mươi ngày.
+floor plan	noun	B2	places	sơ đồ mặt bằng	The floor plan shows two meeting rooms.	Sơ đồ mặt bằng có hai phòng họp.
+timely	adj	B2	time	kịp thời	Thank you for your timely reply.	Cảm ơn bạn đã trả lời kịp thời.
+exposition	noun	B2	work	hội chợ, triển lãm lớn	Our firm has a stand at the food exposition.	Công ty tôi có một gian ở hội chợ thực phẩm.
+prospective	adj	B2	work	tiềm năng, tương lai	We met three prospective buyers this morning.	Sáng nay tụi tôi đã gặp ba người mua tiềm năng.
+attend to	phrase	B2	work	lo, giải quyết	I have some urgent matters to attend to.	Tôi có vài việc gấp phải lo.
+appear on	phrase	B2	leisure	xuất hiện trên (sóng, báo)	The singer will appear on our show tonight.	Ca sĩ sẽ xuất hiện trên chương trình của chúng tôi tối nay.
+compliment	noun	B2	communication	lời khen	Please pass my compliments to the chef.	Cho tôi gửi lời khen tới đầu bếp.
+coworker	noun	B1	work	đồng nghiệp	I usually have lunch with a coworker.	Mình thường ăn trưa với một đồng nghiệp.
+experienced	adj	B1	work	có kinh nghiệm	We are looking for an experienced driver.	Chúng tôi đang tìm một tài xế có kinh nghiệm.
+insight	noun	B2	general	sự hiểu biết sâu	The book gives a useful insight into modern business.	Cuốn sách cho cái nhìn sâu và hữu ích về kinh doanh hiện đại.
+limited	adj	B1	general	có hạn, hạn chế	Seats are limited, so book early.	Chỗ ngồi có hạn nên hãy đặt sớm.
+showcase	verb	B2	work	giới thiệu, trưng bày	The fair will showcase products from local farms.	Hội chợ sẽ giới thiệu sản phẩm của các nông trại địa phương.
+compact	adj	B2	technology	nhỏ gọn	This compact printer fits on a small desk.	Chiếc máy in nhỏ gọn này đặt vừa một bàn nhỏ.
+built-in	adj	B2	technology	gắn sẵn, tích hợp	The laptop has a built-in camera.	Máy tính xách tay có camera gắn sẵn.
+on-site	adj	B2	places	tại chỗ	The hotel has an on-site restaurant.	Khách sạn có nhà hàng ngay tại chỗ.
+innovative	adj	B2	technology	đổi mới, sáng tạo	The firm is known for its innovative designs.	Công ty nổi tiếng với những thiết kế sáng tạo.
+nomination	noun	B2	work	sự đề cử	The film received a nomination for best music.	Bộ phim nhận một đề cử cho phần nhạc hay nhất.
+streamline	verb	B2	work	tinh gọn (quy trình)	New software will streamline our ordering process.	Phần mềm mới sẽ tinh gọn quy trình đặt hàng của chúng ta.
+expire	verb	B2	time	hết hạn	My passport will expire in March.	Hộ chiếu của mình sẽ hết hạn vào tháng Ba.
+drape	verb	B2	home	phủ, khoác (vải)	They drape a white cloth over each table.	Họ phủ một tấm vải trắng lên mỗi bàn.
+countertop	noun	B2	home	mặt bàn bếp, mặt quầy	There are some plates on the countertop.	Có vài cái đĩa trên mặt bàn bếp.
+rake	verb	B2	nature	cào (lá, cỏ)	He is going to rake the leaves this afternoon.	Chiều nay anh ấy sẽ cào lá.
+counsel	noun	B2	work	lời khuyên; luật sư tư vấn	The company asked for legal counsel.	Công ty đã xin tư vấn pháp lý.
+sales figures	noun	B2	money	số liệu bán hàng	The sales figures for June look good.	Số liệu bán hàng tháng Sáu trông khả quan.
+retreat	noun	B2	work	chuyến đi tập huấn, nghỉ dưỡng	Our annual staff retreat is in the mountains.	Chuyến tập huấn nhân viên hằng năm diễn ra trên núi.
+thaw	verb	B2	food	rã đông, tan băng	Leave the fish in the fridge to thaw.	Để cá trong tủ lạnh cho rã đông.
+check out	phrase	B1	travel	trả phòng; thanh toán; xem thử	Guests must check out before noon.	Khách phải trả phòng trước buổi trưa.
+understaffed	adj	B2	work	thiếu nhân viên	The clinic is understaffed at weekends.	Phòng khám bị thiếu nhân viên vào cuối tuần.
+authorise	verb	B2	work	cho phép, phê duyệt	Only the manager can authorise this payment.	Chỉ quản lý mới có thể duyệt khoản chi này.
+profit margin	noun	B2	money	biên lợi nhuận	The profit margin on these shoes is small.	Biên lợi nhuận của mẫu giày này khá nhỏ.
+come up with	phrase	B1	general	nghĩ ra	She came up with a great idea.	Cô ấy đã nghĩ ra một ý tưởng tuyệt vời.
+discontinue	verb	B2	shopping	ngừng (sản xuất, cung cấp)	The maker plans to discontinue this model.	Nhà sản xuất định ngừng làm mẫu này.
+substitute	noun	B2	general	người hoặc vật thay thế	You can use honey as a substitute for sugar.	Bạn có thể dùng mật ong thay cho đường.
+put together	phrase	B1	general	lắp ráp; chuẩn bị	It took an hour to put together the shelf.	Mất một tiếng để lắp cái kệ.
+appealing	adj	B2	feelings	hấp dẫn	The new packaging looks more appealing.	Bao bì mới trông hấp dẫn hơn.
+appeal to	phrase	B2	feelings	thu hút, hấp dẫn	These colours appeal to younger customers.	Những màu này thu hút khách hàng trẻ.
+on display	phrase	B1	places	được trưng bày	Her paintings are on display in the lobby.	Tranh của cô ấy đang được trưng bày ở sảnh.
+tidy up	phrase	B1	home	dọn dẹp	Please tidy up the kitchen after lunch.	Hãy dọn bếp sau bữa trưa nhé.
+dimensions	noun	B2	general	kích thước	What are the dimensions of the box?	Kích thước của cái hộp là bao nhiêu?
+confirmation	noun	B2	communication	sự xác nhận	You will receive a confirmation by email.	Bạn sẽ nhận được xác nhận qua email.
+uptick	noun	B2	money	sự tăng nhẹ	We have seen an uptick in online orders.	Chúng tôi thấy đơn hàng trên mạng tăng nhẹ.
+exceed	verb	B2	general	vượt quá	Your bag must not exceed seven kilos.	Túi của bạn không được vượt quá bảy ký.
+surpass	verb	B2	general	vượt qua, vượt hơn	Sales may surpass last year's record.	Doanh số có thể vượt kỷ lục năm ngoái.
+occupancy	noun	B2	places	tỷ lệ lấp đầy; sự cư ngụ	Hotel occupancy is highest in summer.	Tỷ lệ kín phòng khách sạn cao nhất vào mùa hè.
+fully booked	phrase	B1	travel	kín chỗ	The restaurant is fully booked tonight.	Nhà hàng tối nay đã kín chỗ.
+light fixture	noun	B2	home	bộ đèn gắn cố định	A light fixture is hanging over the table.	Một bộ đèn đang treo phía trên bàn.
+pay off	phrase	B2	general	mang lại kết quả; trả hết nợ	All that hard work will pay off.	Sự chăm chỉ đó rồi sẽ được đền đáp.
+sell out	phrase	B1	shopping	bán hết	Tickets for the concert always sell out fast.	Vé buổi hòa nhạc lúc nào cũng bán hết rất nhanh.
+eager	adj	B2	feelings	háo hức	The new staff are eager to learn.	Các nhân viên mới rất háo hức học hỏi.
+outdated	adj	B2	technology	lỗi thời	Our computers are slow and outdated.	Máy tính của chúng tôi vừa chậm vừa lỗi thời.
+hydration	noun	B2	health	việc bổ sung nước	Good hydration is important when you run.	Uống đủ nước rất quan trọng khi chạy bộ.
+pertain to	phrase	B2	communication	liên quan đến	These rules pertain to all visitors.	Những quy định này áp dụng cho mọi khách đến thăm.
+moderate	adj	B2	general	vừa phải, trung bình	The hotel is clean and the prices are moderate.	Khách sạn sạch sẽ và giá vừa phải.
+mistaken	adj	B2	general	nhầm, hiểu sai	I think you are mistaken about the date.	Mình nghĩ bạn nhầm ngày rồi.
+distribute	verb	B2	work	phân phát, phân phối	Could you distribute these copies to everyone?	Bạn phát mấy bản này cho mọi người được không?
+intersection	noun	B2	travel	giao lộ, ngã tư	Turn left at the next intersection.	Rẽ trái ở ngã tư tiếp theo.
+canopy	noun	B2	places	mái che	They are sitting under a canopy outside the shop.	Họ đang ngồi dưới mái che bên ngoài cửa hàng.
+lean against	phrase	B2	body	dựa vào	Do not lean against the glass door.	Đừng dựa vào cửa kính.
+pile	noun	B1	home	đống, chồng	There is a pile of books on the floor.	Có một chồng sách trên sàn.
+stack	verb	B2	home	xếp chồng	Please stack the chairs against the wall.	Hãy xếp chồng ghế sát tường nhé.
+auditorium	noun	B2	places	khán phòng	The talk will be held in the auditorium.	Buổi nói chuyện sẽ diễn ra ở khán phòng.
+photocopy	noun	B1	work	bản sao chụp	I need a photocopy of your passport.	Tôi cần một bản sao hộ chiếu của bạn.
+sturdy	adj	B2	general	chắc chắn	These shelves are sturdy enough for heavy books.	Mấy cái kệ này đủ chắc cho sách nặng.
+shade	noun	B1	nature	bóng râm	Let's sit in the shade of that tree.	Mình ngồi dưới bóng cây kia đi.
+refer to	phrase	B2	communication	tham khảo; nói đến	Please refer to page ten for details.	Vui lòng xem trang mười để biết chi tiết.
+cash register	noun	B2	shopping	máy tính tiền	A woman is standing behind the cash register.	Một phụ nữ đang đứng sau máy tính tiền.
+take on	phrase	B2	work	đảm nhận; thuê thêm	I cannot take on any more work.	Mình không thể nhận thêm việc nữa.
+take over	phrase	B2	work	tiếp quản	Who will take over when the director retires?	Ai sẽ tiếp quản khi giám đốc nghỉ hưu?
+custodian	noun	B2	work	người trông coi tòa nhà	The custodian locks the building at ten.	Người trông coi khóa tòa nhà lúc mười giờ.
+relieved	adj	B2	feelings	nhẹ nhõm	I was relieved to hear the good news.	Mình nhẹ nhõm khi nghe tin tốt.
+incomplete	adj	B2	general	chưa đầy đủ	Your application form is incomplete.	Đơn đăng ký của bạn chưa đầy đủ.
+misunderstanding	noun	B2	communication	sự hiểu lầm	There was a misunderstanding about the price.	Đã có sự hiểu lầm về giá.
+projection	noun	B2	money	con số dự báo	The sales projection for next year is high.	Dự báo doanh số năm sau khá cao.
+suspend	verb	B2	work	tạm dừng, đình chỉ	They had to suspend the service for a week.	Họ phải tạm dừng dịch vụ một tuần.
+offhand	adv	B2	communication	ngay lúc này (chưa tra lại)	I cannot tell you the number offhand.	Mình không nói ngay con số được.
+fiscal year	noun	B2	money	năm tài chính	Our fiscal year ends in September.	Năm tài chính của chúng tôi kết thúc vào tháng Chín.
+paycheck	noun	B2	money	tiền lương, séc lương	My first paycheck came last Friday.	Tháng lương đầu tiên của mình về hôm thứ Sáu.
+athletic	adj	B2	body	thuộc thể thao; khỏe khoắn	The shop sells athletic shoes at low prices.	Cửa hàng bán giày thể thao giá thấp.
+time off	phrase	B1	work	thời gian nghỉ phép	I am taking some time off next month.	Tháng sau mình sẽ nghỉ phép ít hôm.
+patronage	noun	B2	shopping	sự ủng hộ của khách hàng	Thank you for your patronage over the years.	Cảm ơn quý khách đã ủng hộ suốt những năm qua.
+patron	noun	B2	shopping	khách quen, người sử dụng dịch vụ	Library patrons can borrow five books.	Bạn đọc thư viện được mượn năm cuốn sách.
+patronise	verb	B2	shopping	thường xuyên ủng hộ (cửa hàng)	Many tourists patronise the cafés near the harbour.	Nhiều du khách hay ghé các quán cà phê gần cảng.
+consult	verb	B2	work	hỏi ý kiến, tham khảo	You should consult a lawyer before signing.	Bạn nên hỏi luật sư trước khi ký.
+consultancy	noun	B2	work	công ty tư vấn; dịch vụ tư vấn	She runs a small consultancy from home.	Cô ấy điều hành một công ty tư vấn nhỏ tại nhà.
+consultation	noun	B2	work	buổi tư vấn	The first consultation is free.	Buổi tư vấn đầu tiên được miễn phí.
+broadcasting	noun	B2	leisure	ngành phát sóng	He has worked in broadcasting for ten years.	Anh ấy làm trong ngành phát thanh truyền hình mười năm rồi.
+usage	noun	B2	general	mức sử dụng; cách dùng	Water usage goes up in summer.	Mức sử dụng nước tăng vào mùa hè.
+take action	phrase	B2	general	hành động	We must take action before it is too late.	Chúng ta phải hành động trước khi quá muộn.
+preference	noun	B2	general	sở thích, sự ưu tiên	Do you have a preference for a window seat?	Bạn có thích ngồi cạnh cửa sổ hơn không?
+customise	verb	B2	shopping	tùy chỉnh theo ý	You can customise the colour of your bag.	Bạn có thể tùy chỉnh màu túi của mình.
+inexpensive	adj	B2	money	không đắt	There are many inexpensive hotels near the station.	Gần nhà ga có nhiều khách sạn không đắt.
+duration	noun	B2	time	khoảng thời gian kéo dài	The duration of the flight is two hours.	Thời gian bay là hai tiếng.
+unfold	verb	B2	general	mở ra, trải ra	Unfold the map and put it on the table.	Trải bản đồ ra và đặt lên bàn.
+shovel	noun	B2	nature	cái xẻng	He is moving the sand with a shovel.	Anh ấy đang xúc cát bằng xẻng.
+stroll	verb	B2	leisure	đi dạo	We like to stroll along the river after dinner.	Tụi mình thích đi dạo dọc bờ sông sau bữa tối.
+crosswalk	noun	B2	travel	vạch qua đường	Always use the crosswalk on busy roads.	Hãy luôn đi ở vạch qua đường trên những con đường đông.
+utility pole	noun	B2	places	cột điện	A car is parked next to the utility pole.	Một chiếc xe hơi đậu cạnh cột điện.
+mailing address	noun	B1	communication	địa chỉ nhận thư	Please write your mailing address on the form.	Vui lòng ghi địa chỉ nhận thư vào mẫu đơn.
+nonstop	adj	B2	travel	(bay) thẳng, không dừng	Is there a nonstop flight to Tokyo?	Có chuyến bay thẳng đến Tokyo không?
+architectural	adj	B2	places	thuộc về kiến trúc	She works for an architectural firm.	Cô ấy làm cho một công ty kiến trúc.
+fabric	noun	B2	clothes	vải	This fabric is soft and easy to wash.	Loại vải này mềm và dễ giặt.
+close down	phrase	B2	work	đóng cửa hẳn	The old factory will close down in June.	Nhà máy cũ sẽ đóng cửa hẳn vào tháng Sáu.
+robotics	noun	B2	technology	ngành robot	He teaches robotics at a technical college.	Anh ấy dạy ngành robot ở một trường kỹ thuật.
+appliance	noun	B2	home	đồ điện gia dụng	This shop repairs every kind of kitchen appliance.	Cửa hàng này sửa mọi loại đồ điện nhà bếp.
+inform	verb	B1	communication	thông báo, cho biết	Please inform us if your plans change.	Hãy báo cho chúng tôi nếu bạn đổi kế hoạch.
+flat fee	noun	B2	money	phí cố định	They charge a flat fee for delivery.	Họ thu một mức phí giao hàng cố định.
+promising	adj	B2	general	đầy triển vọng	The early results look very promising.	Kết quả ban đầu trông rất triển vọng.
+socialise	verb	B2	people	giao lưu	The lunch is a chance to socialise with colleagues.	Bữa trưa là dịp giao lưu với đồng nghiệp.
+foot traffic	noun	B2	shopping	lượng người qua lại	Shops on this street get a lot of foot traffic.	Các cửa hàng trên phố này có nhiều người qua lại.
+listing	noun	B2	shopping	mục trong danh sách, tin đăng	I saw your apartment listing on the website.	Tôi thấy tin đăng căn hộ của bạn trên trang web.
+consideration	noun	B2	general	sự cân nhắc; điều cần cân nhắc	Cost is an important consideration for small firms.	Chi phí là điều quan trọng các công ty nhỏ phải cân nhắc.
+loading dock	noun	B2	work	khu bốc dỡ hàng	The truck is waiting at the loading dock.	Xe tải đang đợi ở khu bốc dỡ hàng.
+oversee	verb	B2	work	giám sát, trông coi	She will oversee the building of the new store.	Cô ấy sẽ giám sát việc xây cửa hàng mới.
+supervise	verb	B2	work	giám sát	He has to supervise a team of ten.	Anh ấy phải giám sát một nhóm mười người.
+baseline	noun	B2	general	mức cơ sở để so sánh	Use last year's numbers as a baseline.	Hãy dùng số liệu năm ngoái làm mức so sánh.
+examination	noun	B2	health	sự kiểm tra, khám; kỳ thi	The doctor gave me a full examination.	Bác sĩ đã khám tổng quát cho mình.
+physical examination	noun	B2	health	buổi khám sức khỏe	All new drivers need a physical examination.	Mọi tài xế mới đều cần khám sức khỏe.
+physical therapy	noun	B2	health	vật lý trị liệu	He needs physical therapy for his knee.	Anh ấy cần vật lý trị liệu cho đầu gối.
+required	adj	B1	general	bắt buộc	A signature is required for this delivery.	Đơn hàng này bắt buộc phải có chữ ký.
+corporate	adj	B2	work	thuộc về công ty	The corporate office is in the city centre.	Văn phòng công ty nằm ở trung tâm thành phố.
+see to	phrase	B2	work	lo liệu	I will see to the travel plans myself.	Mình sẽ tự lo kế hoạch đi lại.
+reminder	noun	B1	communication	lời nhắc	I set a reminder for the meeting.	Mình đã đặt lời nhắc cho cuộc họp.
+remotely	adv	B2	work	từ xa	Half of our team works remotely.	Một nửa nhóm mình làm việc từ xa.
+in person	phrase	B1	communication	trực tiếp, gặp mặt	You must collect the card in person.	Bạn phải trực tiếp đến nhận thẻ.
+bring up	phrase	B2	communication	nêu ra (chủ đề)	I want to bring up one more point.	Tôi muốn nêu thêm một điểm nữa.
+bring in	phrase	B2	work	thu hút; đưa vào	The sale should bring in new customers.	Đợt giảm giá sẽ thu hút khách mới.
+management	noun	B2	work	ban quản lý; việc quản lý	Management has agreed to the new plan.	Ban quản lý đã đồng ý với kế hoạch mới.
+in the meantime	phrase	B2	time	trong lúc đó	Your room is not ready; in the meantime, enjoy some tea.	Phòng chưa xong; trong lúc đó mời bạn dùng trà.
+overbooked	adj	B2	travel	nhận đặt quá số chỗ	The flight was overbooked, so we took a later one.	Chuyến bay bị đặt quá chỗ nên tụi mình đi chuyến sau.
+roster	noun	B2	work	bảng phân công, danh sách	Check the roster to see when you work.	Xem bảng phân công để biết khi nào bạn làm.
+look over	phrase	B2	work	xem qua	Could you look over my report?	Bạn xem qua báo cáo giúp mình được không?
+look through	phrase	B1	general	xem lướt qua	He is going to look through some files.	Anh ấy sẽ xem qua vài tập hồ sơ.
+over time	phrase	B2	time	theo thời gian	The colour may change over time.	Màu có thể thay đổi theo thời gian.
+glitch	noun	B2	technology	lỗi nhỏ, trục trặc	A small glitch stopped the website for an hour.	Một lỗi nhỏ làm trang web ngừng một tiếng.
+rectify	verb	B2	work	sửa chữa, khắc phục	We will rectify the billing error today.	Chúng tôi sẽ sửa lỗi hóa đơn trong hôm nay.
+press release	noun	B2	communication	thông cáo báo chí	The press release will go out on Monday.	Thông cáo báo chí sẽ được gửi vào thứ Hai.
+run out	phrase	B1	everyday	hết, cạn	We will run out of milk tomorrow.	Ngày mai nhà mình sẽ hết sữa.
+run low on	phrase	B2	everyday	sắp hết	The printers often run low on ink.	Mấy cái máy in hay bị sắp hết mực.
+get in touch	phrase	B1	communication	liên lạc	Please get in touch if you need help.	Hãy liên lạc nếu bạn cần giúp.
+ramp	noun	B2	places	đường dốc, lối dốc	Push the cart up the ramp.	Hãy đẩy xe hàng lên lối dốc.
+help yourself	phrase	B1	food	cứ tự nhiên (lấy đồ ăn)	Please help yourself to coffee and cake.	Mời bạn cứ tự nhiên dùng cà phê và bánh.
+renew	verb	B2	general	gia hạn	I need to renew my library card.	Mình cần gia hạn thẻ thư viện.
+every other week	phrase	B2	time	hai tuần một lần	The team meets every other week.	Nhóm họp hai tuần một lần.
+sign up	phrase	B1	general	đăng ký	You can sign up for the class online.	Bạn có thể đăng ký lớp học trên mạng.
+grand opening	noun	B2	shopping	lễ khai trương	Everything is half price at the grand opening.	Mọi thứ giảm nửa giá trong lễ khai trương.
+handcrafted	adj	B2	shopping	làm thủ công	The market sells handcrafted wooden toys.	Chợ bán đồ chơi gỗ làm thủ công.
+instructor	noun	B2	school	người hướng dẫn	The instructor showed us how to breathe.	Người hướng dẫn chỉ chúng tôi cách thở.
+fill out	phrase	B1	work	điền (mẫu đơn)	Please fill out this form in black ink.	Vui lòng điền mẫu đơn này bằng mực đen.
+former	adj	B2	time	trước đây, cũ	The former manager now lives in Spain.	Người quản lý trước đây giờ sống ở Tây Ban Nha.
+stop by	phrase	B1	everyday	ghé qua	Stop by my office when you are free.	Khi nào rảnh thì ghé văn phòng mình nhé.
+adjust	verb	B2	general	điều chỉnh	You can adjust the height of the chair.	Bạn có thể chỉnh độ cao của ghế.
+adjustment	noun	B2	general	sự điều chỉnh	We made a small adjustment to the plan.	Chúng tôi đã điều chỉnh nhẹ kế hoạch.
+virtually	adv	B2	technology	qua mạng; gần như	You can attend the meeting virtually.	Bạn có thể dự họp qua mạng.
+workflow	noun	B2	work	quy trình làm việc	The new tool made our workflow much faster.	Công cụ mới làm quy trình làm việc nhanh hơn nhiều.
+up to	phrase	B1	general	tối đa đến	Save up to fifty percent this weekend.	Tiết kiệm tới năm mươi phần trăm cuối tuần này.
+thermostat	noun	B2	home	bộ điều chỉnh nhiệt độ	The thermostat is set to twenty degrees.	Bộ điều nhiệt được đặt ở hai mươi độ.
+tricky	adj	B2	general	khó, rắc rối	The last question was tricky.	Câu cuối cùng khá khó.
+vent	noun	B2	home	lỗ thông gió	Warm air comes out of this vent.	Hơi ấm thổi ra từ lỗ thông gió này.
+steadily	adv	B2	general	đều đặn	Our sales have grown steadily since January.	Doanh số của chúng tôi tăng đều từ tháng Một.
+inquire	verb	B2	communication	hỏi thông tin	I am calling to inquire about the job.	Tôi gọi để hỏi thông tin về công việc.
+missing	adj	B1	general	bị mất, còn thiếu	One of the boxes is missing.	Một trong mấy cái hộp bị mất.
+tracking number	noun	B2	shopping	mã theo dõi đơn hàng	Use the tracking number to find your parcel.	Dùng mã theo dõi để tìm gói hàng của bạn.
+business trip	noun	B1	travel	chuyến công tác	She is on a business trip this week.	Tuần này cô ấy đi công tác.
+express train	noun	B1	travel	tàu nhanh	The express train takes only forty minutes.	Tàu nhanh chỉ mất bốn mươi phút.
+report to	phrase	B2	work	trình diện; chịu sự quản lý của	New staff should report to the front desk.	Nhân viên mới hãy đến trình diện ở quầy lễ tân.
+report for	phrase	B2	work	có mặt để làm (việc)	You must report for work at eight.	Bạn phải có mặt làm việc lúc tám giờ.
+staffing	noun	B2	work	việc bố trí nhân sự	We have a staffing problem this summer.	Hè này chúng tôi gặp vấn đề về nhân sự.
+congestion	noun	B2	travel	sự tắc nghẽn	Traffic congestion is worst at five o'clock.	Kẹt xe nặng nhất lúc năm giờ.
+clarification	noun	B2	communication	lời giải thích rõ	I asked for clarification of the new rules.	Mình đã nhờ giải thích rõ các quy định mới.
+assumption	noun	B2	general	sự giả định	Your plan is based on a wrong assumption.	Kế hoạch của bạn dựa trên một giả định sai.
+up-to-date	adj	B2	general	cập nhật, mới nhất	Is this an up-to-date price list?	Đây có phải bảng giá mới nhất không?
+testimonial	noun	B2	shopping	lời nhận xét của khách hàng	The website has a testimonial from a happy customer.	Trang web có lời nhận xét của một khách hàng hài lòng.
+reassurance	noun	B2	feelings	lời trấn an, sự yên tâm	Nervous travellers often need reassurance from the crew.	Hành khách lo lắng thường cần phi hành đoàn trấn an.
+trade show	noun	B2	work	hội chợ thương mại	We met many buyers at the trade show.	Chúng tôi gặp nhiều người mua ở hội chợ thương mại.
+start off	phrase	B2	general	bắt đầu	Let's start off with a short video.	Chúng ta bắt đầu bằng một video ngắn nhé.
+fabulous	adj	B2	feelings	tuyệt vời	You look fabulous in that dress!	Bạn mặc chiếc váy đó trông tuyệt vời!
+live stream	noun	B2	technology	buổi phát trực tiếp	Thousands of people watched the live stream.	Hàng nghìn người đã xem buổi phát trực tiếp.
+public transportation	noun	B1	travel	giao thông công cộng	I use public transportation to get to work.	Mình đi làm bằng phương tiện công cộng.
+power line	noun	B2	places	đường dây điện	The storm damaged a power line near our house.	Cơn bão làm hỏng một đường dây điện gần nhà mình.
+pantry	noun	B2	home	phòng hoặc tủ để đồ ăn	There are snacks in the office pantry.	Trong phòng để đồ ăn của văn phòng có đồ ăn vặt.
+pleased	adj	B1	feelings	hài lòng, vui	We are pleased with the results.	Chúng tôi hài lòng với kết quả.
+running late	phrase	B1	time	bị trễ giờ	I am running late because of the rain.	Mình đang bị trễ vì trời mưa.
+packed	adj	B2	places	chật kín người	The train was packed this morning.	Sáng nay tàu chật kín người.
+billing	noun	B2	money	việc lập hóa đơn	Call the billing department about this charge.	Hãy gọi bộ phận hóa đơn về khoản phí này.
+unexpected	adj	B2	general	bất ngờ	We had an unexpected visitor last night.	Tối qua nhà mình có khách bất ngờ.
+as per	phrase	B2	work	theo (yêu cầu, hợp đồng)	The goods were sent as per your request.	Hàng đã được gửi theo yêu cầu của bạn.
+insert	verb	B2	technology	chèn, đưa vào	Insert your card and enter your number.	Đưa thẻ vào và nhập số của bạn.
+incorrectly	adv	B2	general	không đúng, sai	My name was spelled incorrectly on the ticket.	Tên mình bị viết sai trên vé.
+go over	phrase	B2	communication	xem lại, rà soát	Let's go over the plan one more time.	Chúng ta xem lại kế hoạch một lần nữa nhé.
+pricing	noun	B2	money	việc định giá; mức giá	Our pricing depends on the size of the order.	Giá của chúng tôi tùy vào lượng đặt hàng.
+featured	adj	B2	leisure	nổi bật, được giới thiệu	The featured speaker tonight is a famous writer.	Diễn giả chính tối nay là một nhà văn nổi tiếng.
+videoconference	noun	B2	technology	cuộc họp qua video	We hold a videoconference with the Paris team weekly.	Hằng tuần chúng tôi họp video với nhóm ở Paris.
+for now	phrase	B1	time	tạm thời, lúc này	You can use my desk for now.	Tạm thời bạn cứ dùng bàn của mình.
+credentials	noun	B2	work	bằng cấp; thông tin đăng nhập	Please bring your credentials to the interview.	Vui lòng mang theo bằng cấp khi đến phỏng vấn.
+confusing	adj	B1	feelings	khó hiểu, gây rối	The signs in this station are confusing.	Bảng chỉ dẫn ở nhà ga này khá khó hiểu.
+look to	phrase	B2	general	dự định, tìm cách	Many firms look to expand in Asia.	Nhiều công ty tìm cách mở rộng ở châu Á.
+happen to	phrase	B2	general	tình cờ	Do you happen to know the time?	Bạn có tình cờ biết mấy giờ rồi không?
+give away	phrase	B2	general	tặng, cho đi; để lộ	They give away free samples every Saturday.	Thứ Bảy nào họ cũng tặng hàng dùng thử miễn phí.
+dedication	noun	B2	feelings	sự tận tâm	We thank the nurses for their dedication.	Chúng tôi cảm ơn các y tá vì sự tận tâm.
+protocol	noun	B2	work	quy định, quy trình chuẩn	All visitors must follow the safety protocol.	Mọi khách đều phải theo quy trình an toàn.
+emphasise	verb	B2	communication	nhấn mạnh	I want to emphasise the importance of safety.	Tôi muốn nhấn mạnh tầm quan trọng của an toàn.
+on short notice	phrase	B2	time	gấp, không báo trước lâu	Thank you for coming on short notice.	Cảm ơn bạn đã đến dù được báo gấp.
+striking	adj	B2	general	nổi bật, gây ấn tượng	The hotel has a striking glass roof.	Khách sạn có mái kính rất nổi bật.
+luncheon	noun	B2	food	tiệc trưa (trang trọng)	The mayor will speak at the luncheon.	Thị trưởng sẽ phát biểu ở tiệc trưa.
+in phases	phrase	B2	time	theo từng giai đoạn	The office will be repaired in phases.	Văn phòng sẽ được sửa theo từng giai đoạn.
+alternate	adj	B2	general	thay thế; luân phiên	Take the alternate route during the repairs.	Hãy đi đường thay thế trong lúc sửa chữa.
+vacate	verb	B2	places	dọn đi, trả lại chỗ	Tenants must vacate the flat by Sunday.	Người thuê phải trả căn hộ trước Chủ nhật.
+halt	verb	B2	general	dừng lại	Heavy snow may halt all train services.	Tuyết dày có thể làm mọi chuyến tàu dừng lại.
+permit	noun	B2	work	giấy phép	You need a permit to park here.	Bạn cần giấy phép để đậu xe ở đây.
+catch up on	phrase	B2	work	làm bù, giải quyết việc tồn	I need to catch up on my emails.	Mình cần giải quyết đống email tồn.
+offset	verb	B2	money	bù đắp	Higher sales helped offset the extra costs.	Doanh số cao hơn giúp bù chi phí phát sinh.
+convey	verb	B2	communication	truyền đạt	A good photo can convey a lot of feeling.	Một bức ảnh đẹp có thể truyền tải nhiều cảm xúc.
+countless	adj	B2	general	vô số	She has helped countless students over the years.	Bao năm qua cô đã giúp vô số học sinh.
+excessive	adj	B2	general	quá mức	The noise from the street is excessive.	Tiếng ồn ngoài đường quá mức.
+comply	verb	B2	work	tuân thủ	All factories must comply with the new law.	Mọi nhà máy phải tuân thủ luật mới.
+disclosure	noun	B2	communication	sự công khai thông tin	The law requires full disclosure of all fees.	Luật yêu cầu công khai đầy đủ mọi khoản phí.
+challenging	adj	B1	general	khó nhưng thú vị	Teaching is a challenging but happy job.	Dạy học là công việc khó nhưng vui.
+certification	noun	B2	work	chứng nhận, chứng chỉ	He has a certification in food safety.	Anh ấy có chứng chỉ về an toàn thực phẩm.
+hold back	phrase	B2	feelings	kìm lại; do dự	Ask anything you like; don't hold back.	Cứ hỏi thoải mái, đừng ngại.
+acknowledge	verb	B2	communication	thừa nhận; xác nhận đã nhận	Please acknowledge this email when you receive it.	Vui lòng xác nhận khi bạn nhận được email này.
+engagement	noun	B2	work	sự gắn kết, tham gia; cuộc hẹn	Short videos increase customer engagement.	Video ngắn làm khách hàng tương tác nhiều hơn.
+lamp post	noun	B2	places	cột đèn đường	A bicycle is chained to the lamp post.	Một chiếc xe đạp được khóa vào cột đèn.
+in charge of	phrase	B1	work	phụ trách	Who is in charge of this project?	Ai phụ trách dự án này?
+botanical garden	noun	B2	nature	vườn bách thảo	The botanical garden has plants from five continents.	Vườn bách thảo có cây từ năm châu lục.
+close up	phrase	B2	work	khóa cửa (cuối ngày)	Who will close up the shop tonight?	Tối nay ai khóa cửa hàng?
+set out	phrase	B2	general	bày ra; lên đường	We set out the chairs before the guests came.	Tụi mình bày ghế trước khi khách đến.
+starting salary	noun	B2	money	lương khởi điểm	The starting salary is better than I expected.	Lương khởi điểm tốt hơn mình nghĩ.
+crooked	adj	B2	general	cong, nghiêng	The picture on the wall is crooked.	Bức tranh trên tường bị nghiêng.
+rush hour	noun	B1	travel	giờ cao điểm	Avoid driving during rush hour.	Hãy tránh lái xe vào giờ cao điểm.
+head out	phrase	B2	everyday	lên đường, đi ra ngoài	We should head out before it gets dark.	Mình nên đi trước khi trời tối.
+manually	adv	B2	technology	bằng tay, thủ công	You have to open this gate manually.	Bạn phải mở cổng này bằng tay.
+talk through	phrase	B2	communication	giải thích, bàn từng bước	Can we talk through the steps together?	Chúng ta cùng bàn qua từng bước được không?
+overly	adv	B2	general	quá mức	The instructions are overly complicated.	Hướng dẫn quá phức tạp.
+set apart	phrase	B2	general	làm cho khác biệt	Good service sets this hotel apart from the rest.	Dịch vụ tốt làm khách sạn này khác hẳn những nơi khác.
+expansion	noun	B2	work	sự mở rộng	The airport expansion will create many jobs.	Việc mở rộng sân bay sẽ tạo nhiều việc làm.
+wear and tear	phrase	B2	general	sự hao mòn	The sofa shows some wear and tear.	Ghế sofa có dấu hiệu hao mòn.
+at the latest	phrase	B2	time	chậm nhất là	Send me the file by noon at the latest.	Gửi mình tệp chậm nhất là trưa nhé.
+make sure	phrase	A2	general	bảo đảm, nhớ chắc	Make sure the door is locked.	Nhớ chắc là cửa đã khóa nhé.
+anticipate	verb	B2	general	dự đoán, lường trước	We do not anticipate any delays.	Chúng tôi không dự kiến có chậm trễ nào.
+affordable	adj	B2	money	giá phải chăng	It is hard to find an affordable flat here.	Ở đây khó tìm căn hộ giá phải chăng.
+except for	phrase	B1	general	ngoại trừ	The office was empty except for one man.	Văn phòng vắng tanh, chỉ trừ một người đàn ông.
+patio	noun	B2	home	sân hiên	Lunch will be served on the patio.	Bữa trưa sẽ được phục vụ ở sân hiên.
+diplomatic	adj	B2	communication	khéo léo; thuộc ngoại giao	She gave a diplomatic answer to a hard question.	Cô ấy trả lời khéo léo một câu hỏi khó.
+convinced	adj	B2	feelings	tin chắc	I am convinced that this plan will work.	Mình tin chắc kế hoạch này sẽ thành công.
+balanced	adj	B2	health	cân bằng	Try to eat a balanced diet.	Hãy cố ăn uống cân bằng.
+input	noun	B2	work	ý kiến đóng góp; dữ liệu nhập	Thank you all for your input today.	Cảm ơn mọi người đã góp ý hôm nay.
+fit in	phrase	B2	people	hòa nhập	New students usually fit in quickly here.	Học sinh mới ở đây thường hòa nhập nhanh.
+biography	noun	B2	leisure	tiểu sử	I am reading a biography of a famous painter.	Mình đang đọc tiểu sử một họa sĩ nổi tiếng.
+beneficial	adj	B2	health	có lợi	A short walk is beneficial to your health.	Đi bộ một chút có lợi cho sức khỏe.
+at no cost	phrase	B2	money	miễn phí	We will repair the phone at no cost.	Chúng tôi sẽ sửa điện thoại miễn phí.
+free of charge	phrase	B2	money	miễn phí	Children under six travel free of charge.	Trẻ em dưới sáu tuổi được đi miễn phí.
+following	adj	B1	time	tiếp theo, sau đây	Please answer the following questions.	Vui lòng trả lời các câu hỏi sau đây.
+founder	noun	B2	work	người sáng lập	The founder still visits the factory every month.	Người sáng lập vẫn đến thăm nhà máy mỗi tháng.
+eligible	adj	B2	work	đủ điều kiện	Full-time staff are eligible for a bonus.	Nhân viên toàn thời gian đủ điều kiện nhận thưởng.
+weeknight	noun	B2	time	buổi tối ngày thường	I never go out on a weeknight.	Mình không bao giờ đi chơi tối ngày thường.
+abbreviation	noun	B2	communication	chữ viết tắt	The abbreviation for kilogram is kg.	Chữ viết tắt của kilôgam là kg.
+medication	noun	B2	health	thuốc điều trị	Take this medication twice a day.	Uống thuốc này hai lần một ngày.
+breach	noun	B2	work	sự vi phạm	This is a clear breach of the contract.	Đây rõ ràng là vi phạm hợp đồng.
+spread out	phrase	B2	general	trải ra; phân tán	The papers were spread out on the desk.	Giấy tờ được trải ra trên bàn.
+burden	noun	B2	feelings	gánh nặng	The loan became a heavy burden for them.	Khoản vay trở thành gánh nặng lớn với họ.
+wipe off	phrase	B2	home	lau sạch	He is going to wipe off the table.	Anh ấy sắp lau sạch cái bàn.
+walkway	noun	B2	places	lối đi bộ	The walkway between the buildings is covered.	Lối đi bộ giữa các tòa nhà có mái che.
+pier	noun	B2	places	cầu tàu, bến tàu	Some people are fishing from the pier.	Vài người đang câu cá trên cầu tàu.
+marina	noun	B2	places	bến du thuyền	Dozens of boats are tied up at the marina.	Hàng chục chiếc thuyền đang neo ở bến du thuyền.
+considering	prep	B2	general	xét đến, xét việc	The house is cheap considering its size.	Xét về diện tích thì căn nhà này rẻ.
+labour cost	noun	B2	money	chi phí nhân công	The labour cost is higher than the price of the parts.	Chi phí nhân công cao hơn giá phụ tùng.
+convert	verb	B2	general	chuyển đổi	They will convert the warehouse into flats.	Họ sẽ chuyển nhà kho thành căn hộ.
+operating hours	noun	B2	time	giờ hoạt động	The museum's operating hours change in winter.	Giờ hoạt động của bảo tàng thay đổi vào mùa đông.
+introductory	adj	B2	general	mở đầu; giới thiệu	New members get a low introductory price.	Thành viên mới được hưởng giá giới thiệu thấp.
+charm	noun	B2	feelings	nét quyến rũ	The old town has kept its charm.	Khu phố cổ vẫn giữ được nét quyến rũ.
+photo identification	noun	B2	travel	giấy tờ tùy thân có ảnh	You must show photo identification at the gate.	Bạn phải xuất trình giấy tờ có ảnh ở cổng.
+identification	noun	B2	travel	giấy tờ tùy thân; sự nhận dạng	Please have your identification ready.	Vui lòng chuẩn bị sẵn giấy tờ tùy thân.
+top-notch	adj	B2	general	hạng nhất, xuất sắc	The food here is top-notch.	Đồ ăn ở đây thuộc hạng nhất.
+proceed	verb	B2	general	tiến hành; đi tiếp	Passengers may now proceed to gate nine.	Hành khách có thể đi tới cổng số chín.
+market share	noun	B2	money	thị phần	Our market share grew by two percent.	Thị phần của chúng tôi tăng hai phần trăm.
+recreational	adj	B2	leisure	thuộc giải trí	The park has several recreational areas.	Công viên có vài khu giải trí.
+scenic	adj	B2	nature	có cảnh đẹp	We took the scenic road along the coast.	Tụi mình đi con đường cảnh đẹp dọc bờ biển.
+transform	verb	B2	general	biến đổi hoàn toàn	A little paint can transform a room.	Một chút sơn có thể làm căn phòng khác hẳn.
+stunning	adj	B2	feelings	đẹp lộng lẫy	The view from the top is stunning.	Cảnh nhìn từ trên đỉnh đẹp lộng lẫy.
+disappointment	noun	B2	feelings	sự thất vọng	The hotel was a big disappointment.	Khách sạn đó là một nỗi thất vọng lớn.
+dissatisfaction	noun	B2	feelings	sự không hài lòng	Many customers expressed dissatisfaction with the service.	Nhiều khách tỏ ra không hài lòng với dịch vụ.
+commercial break	noun	B2	leisure	giờ quảng cáo	We will be back after a commercial break.	Chúng tôi sẽ trở lại sau giờ quảng cáo.
+administration	noun	B2	work	việc hành chính; ban quản trị	She works in administration at a hospital.	Cô ấy làm hành chính ở một bệnh viện.
+digitise	verb	B2	technology	số hóa	The library plans to digitise its old newspapers.	Thư viện dự định số hóa báo cũ.
+lengthy	adj	B2	time	dài, kéo dài	After a lengthy meeting, they signed the deal.	Sau cuộc họp kéo dài, họ đã ký thỏa thuận.
+automobile	noun	B2	travel	xe ô tô	The automobile industry employs thousands of people here.	Ngành ô tô ở đây sử dụng hàng nghìn lao động.
+frustrated	adj	B2	feelings	bực bội	He felt frustrated after an hour on the phone.	Anh ấy bực bội sau một tiếng gọi điện.
+drop off	phrase	B1	travel	đưa đến, thả xuống	I can drop off the parcel on my way home.	Mình có thể gửi gói hàng trên đường về.
+dress shirt	noun	B2	clothes	áo sơ mi trang trọng	He wore a white dress shirt to the interview.	Anh ấy mặc áo sơ mi trắng đi phỏng vấn.
+gather	verb	B1	general	tập hợp; thu thập	Let's gather in the lobby at nine.	Chúng ta tập hợp ở sảnh lúc chín giờ nhé.
+shoelace	noun	B2	clothes	dây giày	Your shoelace has come undone.	Dây giày của bạn bị tuột kìa.
+take a sip	phrase	B2	food	nhấp một ngụm	Take a sip and tell me what you think.	Nhấp một ngụm rồi cho mình biết bạn thấy sao.
+scatter	verb	B2	general	rải, vương vãi	Toys were scattered all over the floor.	Đồ chơi vương vãi khắp sàn.
+closet	noun	B2	home	tủ âm tường, phòng chứa đồ	The cleaning supplies are in the storage closet.	Đồ lau dọn ở trong phòng chứa đồ.
+cover letter	noun	B2	work	thư xin việc	Send a cover letter with your application.	Hãy gửi thư xin việc kèm hồ sơ.
+résumé	noun	B2	work	sơ yếu lý lịch	Please send your résumé by email.	Vui lòng gửi sơ yếu lý lịch qua email.
+prescription	noun	B2	health	đơn thuốc	You need a prescription for this medicine.	Thuốc này phải có đơn của bác sĩ.
+reserved	adj	B2	places	đã đặt trước, dành riêng	This table is reserved for six people.	Bàn này đã được đặt cho sáu người.
+attendant	noun	B2	work	nhân viên phục vụ	Ask the parking attendant for a ticket.	Hãy hỏi nhân viên bãi xe để lấy vé.
+polish	verb	B2	home	đánh bóng	I polish my shoes every Sunday.	Chủ nhật nào mình cũng đánh bóng giày.
+spotless	adj	B2	home	sạch bong	The kitchen was spotless when we arrived.	Lúc tụi mình đến, căn bếp sạch bong.
+repeat customer	noun	B2	shopping	khách quay lại, khách quen	Every repeat customer gets ten percent off.	Khách quay lại nào cũng được giảm mười phần trăm.
+superior	adj	B2	general	vượt trội	This model is superior to the old one.	Mẫu này vượt trội hơn mẫu cũ.
+access to	phrase	B2	technology	quyền sử dụng, tiếp cận	Members have access to the pool.	Thành viên được sử dụng hồ bơi.
+disposable	adj	B2	everyday	dùng một lần	We no longer use disposable cups.	Chúng tôi không còn dùng cốc dùng một lần.
+fulfil	verb	B2	work	thực hiện, đáp ứng	We can fulfil your order by Thursday.	Chúng tôi có thể hoàn tất đơn hàng trước thứ Năm.
+relaxing	adj	B1	leisure	thư giãn, dễ chịu	We had a relaxing weekend at the beach.	Tụi mình có một cuối tuần thư giãn ở biển.
+coordinator	noun	B2	work	điều phối viên	The event coordinator will answer your questions.	Điều phối viên sự kiện sẽ trả lời câu hỏi của bạn.
+licensed	adj	B2	work	có giấy phép hành nghề	Only a licensed electrician should do this work.	Chỉ thợ điện có giấy phép mới nên làm việc này.
+vary	verb	B2	general	khác nhau, thay đổi	Prices vary from store to store.	Giá khác nhau tùy từng cửa hàng.
+experimental	adj	B2	technology	mang tính thử nghiệm	The car is still at an experimental stage.	Chiếc xe vẫn đang ở giai đoạn thử nghiệm.
+take notes	phrase	B1	school	ghi chép	Did anyone take notes at the meeting?	Có ai ghi chép trong cuộc họp không?
+aboard	adv	B2	travel	trên tàu, xe, máy bay	Welcome aboard this flight to Singapore.	Chào mừng quý khách lên chuyến bay đến Singapore.
+overlook	verb	B2	places	nhìn ra, trông xuống; bỏ sót	All the rooms overlook the lake.	Tất cả các phòng đều nhìn ra hồ.
+popularity	noun	B2	general	sự phổ biến, được ưa thích	The popularity of electric bikes is growing.	Xe đạp điện ngày càng được ưa chuộng.
+suburban	adj	B2	places	thuộc ngoại ô	They moved to a quiet suburban area.	Họ chuyển đến một khu ngoại ô yên tĩnh.
+previously	adv	B2	time	trước đây	She previously worked for a travel company.	Trước đây cô ấy làm cho một công ty du lịch.
+enthusiast	noun	B2	leisure	người đam mê	The shop is run by a camera enthusiast.	Cửa hàng do một người mê máy ảnh điều hành.
+in attendance	phrase	B2	work	có mặt, tham dự	Over two hundred people were in attendance.	Hơn hai trăm người đã có mặt.
+neglect	verb	B2	general	bỏ bê, xao nhãng	Don't neglect your health when you are busy.	Đừng bỏ bê sức khỏe khi bận rộn.
+hesitant	adj	B2	feelings	do dự	He was hesitant to sign the contract.	Anh ấy do dự khi ký hợp đồng.
+simplify	verb	B2	general	đơn giản hóa	This form will simplify the whole process.	Mẫu này sẽ làm cả quy trình đơn giản hơn.
+unseasonably	adv	B2	nature	trái mùa	It has been unseasonably warm this week.	Tuần này trời ấm trái mùa.
+exceptional	adj	B2	general	xuất sắc, đặc biệt	The staff provided exceptional service.	Nhân viên đã phục vụ xuất sắc.
+misplace	verb	B2	everyday	để nhầm chỗ, để thất lạc	I often misplace my keys.	Mình hay để thất lạc chìa khóa.

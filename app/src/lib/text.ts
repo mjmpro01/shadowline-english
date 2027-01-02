@@ -13,9 +13,14 @@ export function captionWords(text: string): string[] {
   return text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word))
 }
 
+/** Without accents, as "résumé" and "café" are typed on most keyboards. */
+export function unaccented(text: string): string {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+}
+
 /** Caption words are tapped with their punctuation attached; vocabulary is keyed on the bare word. */
 export function normalizeWord(raw: string): string {
-  return raw
+  return unaccented(raw)
     .toLowerCase()
     .replace(/[^a-z' ]/g, '')
     .trim()

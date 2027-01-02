@@ -1,4 +1,4 @@
-import { captionWords } from './text'
+import { captionWords, unaccented } from './text'
 
 /**
  * Checking a dictation: what the learner wrote down against what was said.
@@ -33,10 +33,10 @@ export type Mark =
   | { kind: 'extra'; typed: Token }
 
 /** A word as compared: no capitals or punctuation, but its digits kept — a
- *  year heard wrong is a mistake too — and a curly apostrophe taken for the
+ *  year heard wrong is a mistake too — no accents, and a curly apostrophe taken for the
  *  one on a keyboard. */
 function compared(raw: string): string {
-  return raw
+  return unaccented(raw)
     .toLowerCase()
     .replace(/[‘’]/g, "'")
     .replace(/[^a-z0-9']/g, '')

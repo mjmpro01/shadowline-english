@@ -11,7 +11,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-// "Từ vựng TOEIC": 600 words of the word bank by business topic, chosen for
+// "Từ vựng TOEIC": 1,100 words of the word bank by business topic, chosen for
 // Shadowline: see docs/wordbank.md.
 //
 //go:embed data/toeic_words.tsv
@@ -21,10 +21,10 @@ const toeicWordsMigration = "00069_toeic_words"
 
 // ToeicTopics are the TOEIC word list's topics, in the order the app shows them.
 var ToeicTopics = []string{"office", "meetings", "hiring", "finance", "marketing", "shopping",
-	"shipping", "manufacturing", "travel", "dining", "property", "technology"}
+	"shipping", "manufacturing", "travel", "dining", "property", "technology", "photos", "general"}
 
-// ToeicWordsPerTopic is how many words each topic has.
-const ToeicWordsPerTopic = 50
+// MinToeicWordsPerTopic is the fewest words a topic has.
+const MinToeicWordsPerTopic = 50
 
 // ToeicWordRow is one line of the TOEIC word list.
 type ToeicWordRow struct {

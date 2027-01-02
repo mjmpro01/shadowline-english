@@ -599,3 +599,503 @@ spreadsheet	technology
 help desk	technology
 malfunction	technology
 outage	technology
+use up	office
+out of order	office
+coworker	office
+tidy up	office
+photocopy	office
+inform	office
+reminder	office
+fill out	office
+stop by	office
+in charge of	office
+monthly	office
+assignment	office
+review	office
+purpose	office
+directory	office
+revise	office
+revision	office
+timely	office
+attend to	office
+counsel	office
+consult	office
+consultancy	office
+corporate	office
+see to	office
+management	office
+look over	office
+run low on	office
+renew	office
+pantry	office
+as per	office
+catch up on	office
+acknowledge	office
+at the latest	office
+abbreviation	office
+breach	office
+administration	office
+closet	office
+misplace	office
+statement	office
+come up with	meetings
+in person	meetings
+sign up	meetings
+running late	meetings
+take notes	meetings
+focus	meetings
+solution	meetings
+opportunity	meetings
+particular	meetings
+finalise	meetings
+implement	meetings
+follow-up	meetings
+retreat	meetings
+auditorium	meetings
+take action	meetings
+consideration	meetings
+bring up	meetings
+every other week	meetings
+virtually	meetings
+clarification	meetings
+assumption	meetings
+start off	meetings
+go over	meetings
+videoconference	meetings
+emphasise	meetings
+on short notice	meetings
+talk through	meetings
+input	meetings
+lengthy	meetings
+coordinator	meetings
+in attendance	meetings
+committee	meetings
+response	meetings
+appointment	hiring
+experienced	hiring
+time off	hiring
+challenging	hiring
+achievement	hiring
+volunteer	hiring
+absent	hiring
+confident	hiring
+morale	hiring
+flexibility	hiring
+hands-on	hiring
+interaction	hiring
+intensive	hiring
+nomination	hiring
+understaffed	hiring
+eager	hiring
+take on	hiring
+take over	hiring
+incomplete	hiring
+paycheck	hiring
+promising	hiring
+oversee	hiring
+supervise	hiring
+physical examination	hiring
+roster	hiring
+instructor	hiring
+former	hiring
+inquire	hiring
+report to	hiring
+report for	hiring
+staffing	hiring
+credentials	hiring
+dedication	hiring
+certification	hiring
+starting salary	hiring
+diplomatic	hiring
+fit in	hiring
+founder	hiring
+eligible	hiring
+cover letter	hiring
+résumé	hiring
+potential	hiring
+representative	hiring
+division	hiring
+quarter	finance
+keep track of	finance
+justify	finance
+merger	finance
+merge	finance
+sales figures	finance
+authorise	finance
+profit margin	finance
+uptick	finance
+exceed	finance
+surpass	finance
+pay off	finance
+projection	finance
+fiscal year	finance
+flat fee	finance
+baseline	finance
+adjustment	finance
+steadily	finance
+billing	finance
+offset	finance
+disclosure	finance
+expansion	finance
+anticipate	finance
+burden	finance
+labour cost	finance
+insurance	finance
+balance	finance
+reduction	finance
+investigate	finance
+conduct	marketing
+exposition	marketing
+prospective	marketing
+appear on	marketing
+insight	marketing
+showcase	marketing
+appealing	marketing
+appeal to	marketing
+broadcasting	marketing
+foot traffic	marketing
+bring in	marketing
+press release	marketing
+grand opening	marketing
+testimonial	marketing
+trade show	marketing
+pricing	marketing
+featured	marketing
+give away	marketing
+convey	marketing
+engagement	marketing
+set apart	marketing
+biography	marketing
+introductory	marketing
+market share	marketing
+commercial break	marketing
+popularity	marketing
+enthusiast	marketing
+poll	marketing
+release	marketing
+publish	marketing
+tournament	marketing
+attract	marketing
+highlight	marketing
+reputation	marketing
+clothing	shopping
+in stock	shopping
+sell out	shopping
+up to	shopping
+attractive	shopping
+pending	shopping
+resolve	shopping
+in bulk	shopping
+vendor	shopping
+faulty	shopping
+misunderstanding	shopping
+athletic	shopping
+patronage	shopping
+patron	shopping
+patronise	shopping
+consultation	shopping
+customise	shopping
+appliance	shopping
+rectify	shopping
+reassurance	shopping
+close up	shopping
+at no cost	shopping
+free of charge	shopping
+operating hours	shopping
+disappointment	shopping
+dissatisfaction	shopping
+dress shirt	shopping
+repeat customer	shopping
+display	shopping
+reject	shopping
+envelope	shipping
+mailing address	shipping
+missing	shipping
+drop off	shipping
+tape	shipping
+wrap	shipping
+take inventory	shipping
+dimensions	shipping
+distribute	shipping
+loading dock	shipping
+tracking number	shipping
+fulfil	shipping
+engine	manufacturing
+on schedule	manufacturing
+put together	manufacturing
+perform	manufacturing
+issue	manufacturing
+specifications	manufacturing
+streamline	manufacturing
+discontinue	manufacturing
+sturdy	manufacturing
+fabric	manufacturing
+close down	manufacturing
+handcrafted	manufacturing
+protocol	manufacturing
+halt	manufacturing
+comply	manufacturing
+manually	manufacturing
+automobile	manufacturing
+superior	manufacturing
+experimental	manufacturing
+laboratory	manufacturing
+direction	travel
+check out	travel
+business trip	travel
+express train	travel
+public transportation	travel
+rush hour	travel
+relaxing	travel
+souvenir	travel
+abroad	travel
+lounge	travel
+arrangement	travel
+arrange for	travel
+expire	travel
+confirmation	travel
+preference	travel
+inexpensive	travel
+duration	travel
+nonstop	travel
+overbooked	travel
+congestion	travel
+packed	travel
+alternate	travel
+botanical garden	travel
+charm	travel
+photo identification	travel
+identification	travel
+proceed	travel
+recreational	travel
+scenic	travel
+stunning	travel
+attendant	travel
+aboard	travel
+historic	travel
+in advance	dining
+fully booked	dining
+help yourself	dining
+frozen	dining
+melt	dining
+leftover	dining
+accommodate	dining
+acclaimed	dining
+compliment	dining
+thaw	dining
+substitute	dining
+hydration	dining
+socialise	dining
+luncheon	dining
+weeknight	dining
+top-notch	dining
+reserved	dining
+spotless	dining
+disposable	dining
+exceptional	dining
+pollution	property
+local	property
+private	property
+exterior	property
+assess	property
+disrepair	property
+floor plan	property
+on-site	property
+occupancy	property
+custodian	property
+architectural	property
+listing	property
+thermostat	property
+vent	property
+power line	property
+in phases	property
+vacate	property
+permit	property
+wear and tear	property
+affordable	property
+convert	property
+transform	property
+licensed	property
+suburban	property
+architecture	property
+expand	property
+urban	property
+charger	technology
+gadget	technology
+invent	technology
+transition	technology
+interactive	technology
+compatible	technology
+verify	technology
+verification	technology
+compact	technology
+built-in	technology
+innovative	technology
+outdated	technology
+suspend	technology
+usage	technology
+robotics	technology
+remotely	technology
+glitch	technology
+workflow	technology
+up-to-date	technology
+live stream	technology
+insert	technology
+digitise	technology
+access to	technology
+simplify	technology
+automatically	technology
+portable	technology
+internal	technology
+remote	technology
+secure	technology
+upcoming	technology
+bench	photos
+furniture	photos
+shelf	photos
+grass	photos
+feed	photos
+on display	photos
+pile	photos
+shade	photos
+look through	photos
+gather	photos
+sweep	photos
+vehicle	photos
+ceiling	photos
+fountain	photos
+spill	photos
+unpack	photos
+knit	photos
+harbour	photos
+connect	photos
+measure	photos
+shed	photos
+barrier	photos
+stairway	photos
+browse	photos
+recline	photos
+drape	photos
+countertop	photos
+rake	photos
+light fixture	photos
+intersection	photos
+canopy	photos
+lean against	photos
+stack	photos
+cash register	photos
+unfold	photos
+shovel	photos
+stroll	photos
+crosswalk	photos
+utility pole	photos
+ramp	photos
+adjust	photos
+lamp post	photos
+set out	photos
+crooked	photos
+patio	photos
+spread out	photos
+wipe off	photos
+walkway	photos
+pier	photos
+marina	photos
+shoelace	photos
+take a sip	photos
+scatter	photos
+polish	photos
+overlook	photos
+load	photos
+landscape	photos
+make sure	general
+limited	general
+required	general
+run out	general
+get in touch	general
+pleased	general
+for now	general
+confusing	general
+except for	general
+following	general
+suitable	general
+smooth	general
+properly	general
+break down	general
+realize	general
+convenient	general
+directly	general
+expect	general
+definitely	general
+regularly	general
+immediately	general
+damage	general
+instruction	general
+drastically	general
+dramatically	general
+pertain to	general
+moderate	general
+mistaken	general
+refer to	general
+relieved	general
+offhand	general
+examination	general
+physical therapy	general
+in the meantime	general
+over time	general
+tricky	general
+fabulous	general
+unexpected	general
+incorrectly	general
+look to	general
+happen to	general
+striking	general
+countless	general
+excessive	general
+hold back	general
+head out	general
+overly	general
+convinced	general
+balanced	general
+beneficial	general
+medication	general
+considering	general
+frustrated	general
+prescription	general
+vary	general
+previously	general
+neglect	general
+hesitant	general
+unseasonably	general
+status	general
+overall	general
+indicate	general
+legal	general
+effective	general
+shortly	general
+decline	general
+concern	general
+initiative	general
+obtain	general
+alternative	general
+frequency	general
+comparison	general
+decade	general
+shortage	general
+boost	general
+specifically	general
+perspective	general
+accurate	general
+approach	general
+specific	general
+additional	general
+extend	general
+reliable	general
+possibility	general
+majority	general
+eventually	general
+essential	general
+fortunate	general
+approval	general
+individual	general
+phase	general
+authority	general
